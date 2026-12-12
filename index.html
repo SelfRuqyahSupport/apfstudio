@@ -5580,16 +5580,18 @@
 
       // 4. Compact Minimal Dark Pill Subtitle (2-3 words, gold highlight — exactly like J.H. Rabby!)
       let subText = sc.subtitle || '';
+      let subLocalT = localT, subDur = dur;
       if (state.srtEntries.length > 0) {
         const hit = state.srtEntries.find((e) => t >= e.start && t <= e.end);
-        subText = hit ? hit.text : '';
+        if (hit) { subText = hit.text; subLocalT = Math.max(0, t - hit.start); subDur = Math.max(0.1, hit.end - hit.start); }
+        else subText = '';
       }
       if (subText) {
         const subScale = (state.settings.subSize || 100) / 100;
         const fs = Math.round(clamp(H * 0.052 * subScale, 15, 34));
         c.font = `700 ${fs}px '${font}', sans-serif`;
         const words = subText.trim().split(/\s+/);
-        const { chunkWords, activeWord } = getWeightedWordState(words, localT, dur, 3, state.srtEntries.length > 0);
+        const { chunkWords, activeWord } = getWeightedWordState(words, subLocalT, subDur, 3, state.srtEntries.length > 0);
         const lineStr = chunkWords.join(' ');
         const tw = c.measureText(lineStr).width;
         const pw = Math.min(W * 0.86, tw + 34);
@@ -5707,9 +5709,11 @@
 
     // 5. Subtitles (SRT or 3-5 word Karaoke Highlight strictly inside subtitleBox)
     let subText = sc.subtitle || '';
+    let subLocalT = localT, subDur = dur;
     if (state.srtEntries.length > 0) {
       const hit = state.srtEntries.find((e) => t >= e.start && t <= e.end);
-      subText = hit ? hit.text : '';
+      if (hit) { subText = hit.text; subLocalT = Math.max(0, t - hit.start); subDur = Math.max(0.1, hit.end - hit.start); }
+      else subText = '';
     }
     if (subText) {
       const sb = lay.subtitleBox;
@@ -5718,13 +5722,13 @@
       c.font = `700 ${fs}px '${font}', sans-serif`;
 
       const words = subText.trim().split(/\s+/);
-      const { chunkWords, activeWord: activeWordInChunk } = getWeightedWordState(words, localT, dur, 4, state.srtEntries.length > 0);
+      const { chunkWords, activeWord: activeWordInChunk } = getWeightedWordState(words, subLocalT, subDur, 4, state.srtEntries.length > 0);
 
       const chunkStr = chunkWords.join(' ');
       const lines = wrapText(c, chunkStr, sb.w - 24);
       const st = sc.subtitleStyle || state.project.subtitleStyle || state.settings.subStyle || 'karaoke_gold';
       const isLightBgSub = (sc.bg === 'cream_card') || (sc.bgSwitch && (localT / Math.max(0.1, dur)) >= sc.bgSwitch.at && sc.bgSwitch.bg === 'cream_card');
-      const handledV9Sub = drawViralSubtitleV9(c, W, H, sb, subText, st, th, font, localT, dur, aspect, isLightBgSub);
+      const handledV9Sub = drawViralSubtitleV9(c, W, H, sb, subText, st, th, font, subLocalT, subDur, aspect, isLightBgSub);
       if (!handledV9Sub) {
 
       if (st === 'dark_pill' || st === 'karaoke_gold') {
