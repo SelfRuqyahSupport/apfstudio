@@ -5385,10 +5385,10 @@
             c.fillStyle = isLightBg ? '#065f46' : 'rgba(34, 197, 94, 0.22)';
             c.strokeStyle = isLightBg ? '#10b981' : '#22c55e'; c.lineWidth = 2.8;
             c.shadowColor = isLightBg ? 'rgba(6, 95, 70, 0.35)' : '#22c55e'; c.shadowBlur = isLightBg ? 8 : 14;
-            roundRect(c, wx - 6, wy - fs * 0.64, wWidth + 16, fs * 1.28, 11); c.fill(); c.stroke();
+            roundRect(c, wx - 7, wy - fs * 0.78, wWidth + 18, fs * 1.48, 12); c.fill(); c.stroke();
             c.shadowBlur = 0;
             c.fillStyle = '#fde047';
-            c.fillText(wd, wx + 2, wy + 1);
+            c.fillText(wd, wx + 2, wy + 3);
             c.restore();
             wx += wWidth + 16 + c.measureText(' ').width;
           } else {
@@ -5459,9 +5459,9 @@
           const ww = c.measureText(wd).width;
           if (isHot && styleKey === 'karaoke_yellow') {
             c.fillStyle = '#facc15';
-            roundRect(c, wx - 7, wy - fs * 0.62, ww + 14, fs * 1.24, 9); c.fill();
+            roundRect(c, wx - 8, wy - fs * 0.74, ww + 16, fs * 1.40, 10); c.fill();
             c.fillStyle = '#0f172a';
-            c.fillText(wd, wx, wy + 1);
+            c.fillText(wd, wx, wy + 2);
           } else if (isHot && styleKey === 'word_glow') {
             c.save(); c.shadowColor = isLightBg ? 'rgba(15,23,42,0.25)' : '#ffffff'; c.shadowBlur = isLightBg ? 4 : 18;
             c.fillStyle = isLightBg ? '#0f172a' : '#ffffff'; c.fillText(wd, wx, wy + 1); c.restore();
