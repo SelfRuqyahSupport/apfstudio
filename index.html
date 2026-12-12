@@ -5481,9 +5481,9 @@
           const ww = c.measureText(wd).width;
           if (isHot && styleKey === 'karaoke_yellow') {
             c.fillStyle = '#facc15';
-            roundRect(c, wx - 5, wy - fs * 0.72, ww + 10, fs * 1.38, 9); c.fill();
+            roundRect(c, wx - 5, wy - fs * 0.86, ww + 10, fs * 1.54, 9); c.fill();
             c.fillStyle = '#0f172a';
-            c.fillText(wd, wx, wy + 2);
+            c.fillText(wd, wx, wy + 3);
           } else if (isHot && styleKey === 'word_glow') {
             c.save(); c.shadowColor = isLightBg ? 'rgba(15,23,42,0.25)' : '#ffffff'; c.shadowBlur = isLightBg ? 4 : 18;
             c.fillStyle = isLightBg ? '#0f172a' : '#ffffff'; c.fillText(wd, wx, wy + 1); c.restore();
