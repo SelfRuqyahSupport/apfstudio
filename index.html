@@ -830,9 +830,9 @@
             subtitle: "আজকের সমাজ মানুষকে নয়, বরং তার পকেটের ওজন দেখে সম্মান দেয়।",
             fx: ["money_rain"],
             actors: [
-              { preset: "saree_woman", x: 0.22, y: 0.72, scale: 0.85, emotion: "happy" },
-              { preset: "panjabi_elder", x: 0.50, y: 0.72, scale: 0.92, badge: "সমাজ", bubble: { text: "টাকা আছে?", style: "speech", at: 0.25 } },
-              { preset: "rich_man", x: 0.78, y: 0.72, scale: 0.88, badge: "ধনী", emotion: "happy" }
+              { preset: "saree_woman", x: 0.22, y: 0.62, scale: 0.85, emotion: "happy" },
+              { preset: "panjabi_elder", x: 0.50, y: 0.62, scale: 0.92, badge: "সমাজ", bubble: { text: "টাকা আছে?", style: "speech", at: 0.25 } },
+              { preset: "rich_man", x: 0.78, y: 0.62, scale: 0.88, badge: "ধনী", emotion: "happy" }
             ]
           },
           {
@@ -841,7 +841,7 @@
             subtitle: "গরিবের হাতে সাধারণ ফোন থাকলে সমাজ বলে—কিনতে পারোনি?",
             fx: ["spotlight"],
             actors: [
-              { preset: "lungi_man", x: 0.50, y: 0.73, scale: 0.95, badge: "গরিব", emotion: "tears", bubble: { text: "কিনতে পারোনি?", style: "thought", at: 0.3 } }
+              { preset: "lungi_man", x: 0.50, y: 0.62, scale: 0.95, badge: "গরিব", emotion: "tears", bubble: { text: "কিনতে পারোনি?", style: "thought", at: 0.3 } }
             ]
           }
         ]
@@ -876,7 +876,7 @@
             subtitle: "রাতের নীরবতায় মন খুলে দোয়া করুন, তিনি সব শোনেন।",
             fx: ["god_ray", "fireflies"],
             actors: [
-              { preset: "minimal_pray", x: 0.50, y: 0.76, scale: 1.0 }
+              { preset: "minimal_pray", x: 0.50, y: 0.60, scale: 1.0 }
             ]
           }
         ]
@@ -1550,15 +1550,15 @@
         : null;
       return { titleBox, visualBox, charBox, subtitleBox, watermarkPos: { x: W * 0.05, y: H * 0.03 } };
     }
-    // 9:16 Portrait Reels/Shorts (v9.0 Centered Zero-Overlap Layout)
+    // 9:16 Portrait Reels/Shorts (v9.0 FB/IG Reels Safe-Zone Centered Layout)
     const titleBox = { x: W * 0.07, y: H * 0.115, w: W * 0.86, h: H * 0.095 };
     const visualBox = hasChar
-      ? (hasVisual ? { x: W * 0.06, y: H * 0.225, w: W * 0.88, h: H * 0.235 } : null)
-      : { x: W * 0.06, y: H * 0.225, w: W * 0.88, h: H * 0.515 };
+      ? (hasVisual ? { x: W * 0.06, y: H * 0.220, w: W * 0.88, h: H * 0.220 } : null)
+      : { x: W * 0.06, y: H * 0.215, w: W * 0.88, h: H * 0.455 };
     const charBox = hasChar
-      ? (hasVisual ? { x: W * 0.11, y: H * 0.475, w: W * 0.78, h: H * 0.265 } : { x: W * 0.11, y: H * 0.260, w: W * 0.78, h: H * 0.475 })
+      ? (hasVisual ? { x: W * 0.11, y: H * 0.455, w: W * 0.78, h: H * 0.220 } : { x: W * 0.11, y: H * 0.245, w: W * 0.78, h: H * 0.430 })
       : null;
-    const subtitleBox = { x: W * 0.07, y: H * 0.805, w: W * 0.86, h: H * 0.082 };
+    const subtitleBox = { x: W * 0.07, y: H * 0.695, w: W * 0.86, h: H * 0.068 };
     return { titleBox, visualBox, charBox, subtitleBox, watermarkPos: { x: W * 0.06, y: H * 0.098 } };
   }
 
@@ -5257,7 +5257,7 @@
     const prog = localT / Math.max(0.1, dur);
     sc.actors.forEach((act, idx) => {
       const ax = resolveCoord(act.x, W, 0.5);
-      const ay = resolveCoord(act.y, H, 0.72);
+      const ay = resolveCoord(act.y, H, 0.62);
       const scFactor = act.scale ?? 0.9;
       const walkBob = act.walk ? Math.abs(Math.sin(t * 7 + idx)) * 10 : 0;
 
@@ -5795,8 +5795,18 @@
     return cv;
   }
 
-  function renderFrame(c, W, H, t, isExport = false) {
-    c.clearRect(0, 0, W, H);
+  function renderFrame(c, physW, physH, t, isExport = false) {
+    c.clearRect(0, 0, physW, physH);
+    const base = getCanvasDims(null);
+    const sameAspect = Math.abs((physW / Math.max(1, physH)) - (base.W / Math.max(1, base.H))) < 0.05;
+    const W = sameAspect ? base.W : physW;
+    const H = sameAspect ? base.H : physH;
+    const sx = physW / W;
+    const sy = physH / H;
+
+    c.save();
+    if (sx !== 1 || sy !== 1) c.scale(sx, sy);
+
     const cur = getSceneAtTime(t);
     const transType = cur.scene.transition || 'crossfade';
     const transDur = transType === 'none' ? 0 : 0.45;
@@ -5815,32 +5825,36 @@
         c.fillStyle = transType === 'flash_white' ? `rgba(255,255,255,${veil})` : `rgba(0,0,0,${veil})`;
         c.fillRect(0, 0, W, H);
       } else {
-        const bA = getTransBuf('A', W, H), bB = getTransBuf('B', W, H);
+        const bA = getTransBuf('A', physW, physH), bB = getTransBuf('B', physW, physH);
         const cA = bA.getContext('2d'), cB = bB.getContext('2d');
-        cA.clearRect(0, 0, W, H); cB.clearRect(0, 0, W, H);
+        cA.clearRect(0, 0, physW, physH); cB.clearRect(0, 0, physW, physH);
+        cA.save(); if (sx !== 1 || sy !== 1) cA.scale(sx, sy);
         renderSingleScene(cA, W, H, prev, cur.idx - 1, t, prev.duration + cur.localT, prev.duration, 1);
+        cA.restore();
+        cB.save(); if (sx !== 1 || sy !== 1) cB.scale(sx, sy);
         renderSingleScene(cB, W, H, cur.scene, cur.idx, t, cur.localT, cur.dur, 1);
+        cB.restore();
         if (transType === 'slide_left') {
-          c.drawImage(bA, -W * p, 0);
-          c.drawImage(bB, W * (1 - p), 0);
+          c.drawImage(bA, 0, 0, physW, physH, -W * p, 0, W, H);
+          c.drawImage(bB, 0, 0, physW, physH, W * (1 - p), 0, W, H);
         } else if (transType === 'zoom_in') {
           const sA = 1 + p * 0.22;
-          c.save(); c.globalAlpha = 1 - p; c.translate(W / 2, H / 2); c.scale(sA, sA); c.drawImage(bA, -W / 2, -H / 2); c.restore();
+          c.save(); c.globalAlpha = 1 - p; c.translate(W / 2, H / 2); c.scale(sA, sA); c.drawImage(bA, 0, 0, physW, physH, -W / 2, -H / 2, W, H); c.restore();
           const sB = 0.86 + p * 0.14;
-          c.save(); c.globalAlpha = p; c.translate(W / 2, H / 2); c.scale(sB, sB); c.drawImage(bB, -W / 2, -H / 2); c.restore();
+          c.save(); c.globalAlpha = p; c.translate(W / 2, H / 2); c.scale(sB, sB); c.drawImage(bB, 0, 0, physW, physH, -W / 2, -H / 2, W, H); c.restore();
         } else if (transType === 'wipe_left') {
-          c.drawImage(bA, 0, 0);
-          c.save(); c.beginPath(); c.rect(W * (1 - p), 0, W * p, H); c.clip(); c.drawImage(bB, 0, 0); c.restore();
+          c.drawImage(bA, 0, 0, physW, physH, 0, 0, W, H);
+          c.save(); c.beginPath(); c.rect(W * (1 - p), 0, W * p, H); c.clip(); c.drawImage(bB, 0, 0, physW, physH, 0, 0, W, H); c.restore();
         } else if (transType === 'page_turn') {
           // Storybook page-turn with spine fold shadow
-          c.drawImage(bB, 0, 0);
+          c.drawImage(bB, 0, 0, physW, physH, 0, 0, W, H);
           const foldX = W * (1 - p);
-          c.save(); c.beginPath(); c.rect(0, 0, foldX, H); c.clip(); c.drawImage(bA, 0, 0); c.restore();
+          c.save(); c.beginPath(); c.rect(0, 0, foldX, H); c.clip(); c.drawImage(bA, 0, 0, physW, physH, 0, 0, W, H); c.restore();
           const sh = c.createLinearGradient(foldX - 38, 0, foldX + 26, 0);
           sh.addColorStop(0, 'rgba(0,0,0,0)'); sh.addColorStop(0.6, 'rgba(0,0,0,0.48)'); sh.addColorStop(0.72, 'rgba(255,250,235,0.65)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
           c.fillStyle = sh; c.fillRect(foldX - 38, 0, 64, H);
         } else {
-          c.drawImage(bB, 0, 0);
+          c.drawImage(bB, 0, 0, physW, physH, 0, 0, W, H);
         }
       }
     } else {
@@ -5861,12 +5875,13 @@
       c.save();
       c.fillStyle = 'rgba(239, 68, 68, 0.25)';
       c.fillRect(0, 0, W, H * 0.11); // Top danger
-      c.fillRect(0, H * 0.81, W, H * 0.19); // Bottom Reels caption danger
-      c.fillRect(W * 0.87, H * 0.35, W * 0.13, H * 0.46); // Right Reels buttons danger
+      c.fillRect(0, H * 0.765, W, H * 0.235); // Bottom FB/IG Reels caption & audio danger
+      c.fillRect(W * 0.87, H * 0.35, W * 0.13, H * 0.415); // Right Reels buttons danger
       c.strokeStyle = '#ef4444'; c.setLineDash([6, 4]); c.lineWidth = 2;
-      c.strokeRect(W * 0.05, H * 0.11, W * 0.82, H * 0.70);
+      c.strokeRect(W * 0.05, H * 0.11, W * 0.82, H * 0.655);
       c.restore();
     }
+    c.restore();
   }
 
   // =========================================================
