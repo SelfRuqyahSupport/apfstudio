@@ -4619,6 +4619,7 @@
       const mp = clamp((prog - startAt) / Math.max(0.05, endAt - startAt), 0, 1);
       const e = easeV9(mp, L.ease || 'out');
 
+      const kind0 = L.kind || 'text';
       const from = L.from || {};
       const to = L.to || {};
       let x = resolveCoord(from.x !== undefined ? from.x + ((to.x ?? from.x) - from.x) * e : L.x, W, 0.5);
@@ -4628,6 +4629,19 @@
       let scale = (from.scale !== undefined ? from.scale + ((to.scale ?? 1) - from.scale) * e : (L.scale ?? 1));
       let rot = (from.rot !== undefined ? from.rot + ((to.rot ?? 0) - from.rot) * e : (L.rot ?? 0));
       let op = (from.opacity !== undefined ? from.opacity + ((to.opacity ?? 1) - from.opacity) * e : easeV9(lp, 'out'));
+
+      // Universal Auto-Safe-Clamp (9:16 Reels: keeps every layer strictly between titleBox & subtitleBox)
+      const isPortrait916 = (state.project.aspect || '9:16') === '9:16';
+      if (isPortrait916 && !L.freePos) {
+        if (w > W * 0.90) w = W * 0.90;
+        const halfH = (kind0 === 'text' || kind0 === 'strike_text' || kind0 === 'arrow') ? ((L.size || 30) * 0.65) : (h / 2);
+        const minSafeY = H * 0.225 + halfH;
+        const maxSafeY = H * 0.655 - halfH;
+        if (minSafeY < maxSafeY) y = clamp(y, minSafeY, maxSafeY);
+        if (['card', 'badge', 'bracket'].includes(kind0)) {
+          x = clamp(x, W * 0.05 + w / 2, W * 0.95 - w / 2);
+        }
+      }
 
       // Looping mechanical/ambient motion
       const m = L.motion || '';
@@ -4697,7 +4711,10 @@
         c.fill(); c.stroke();
         if (L.text) {
           c.fillStyle = L.color || '#ffffff';
-          c.font = `800 ${L.size || 26}px '${font}', sans-serif`;
+          let cfs = L.size || 26;
+          c.font = `800 ${cfs}px '${font}', sans-serif`;
+          const maxTw = Math.max(40, w - 28);
+          while (cfs > 13 && c.measureText(L.text).width > maxTw) { cfs -= 1; c.font = `800 ${cfs}px '${font}', sans-serif`; }
           c.textAlign = 'center'; c.textBaseline = 'middle';
           c.fillText(L.text, 0, 1);
         }
@@ -4708,8 +4725,10 @@
         c.fillStyle = L.bg || th.accent;
         c.beginPath(); c.arc(0, 0, Math.min(w, h) / 2, 0, Math.PI * 2); c.fill();
       } else if (kind === 'strike_text' || kind === 'text') {
-        const fs = L.size || Math.round(clamp(W * 0.048, 18, 44));
+        let fs = L.size || Math.round(clamp(W * 0.048, 18, 44));
         c.font = `800 ${fs}px '${font}', sans-serif`;
+        const maxLineW = W * 0.88;
+        while (fs > 15 && c.measureText(L.text || '').width > maxLineW) { fs -= 1; c.font = `800 ${fs}px '${font}', sans-serif`; }
         c.fillStyle = L.color || '#ffffff';
         c.textAlign = 'center'; c.textBaseline = 'middle';
         if (L.glow) { c.shadowColor = L.color || th.accent; c.shadowBlur = 14; }
@@ -5255,7 +5274,10 @@
     const prog = localT / Math.max(0.1, dur);
     sc.actors.forEach((act, idx) => {
       const ax = resolveCoord(act.x, W, 0.5);
-      const ay = resolveCoord(act.y, H, 0.62);
+      let ay = resolveCoord(act.y, H, 0.60);
+      if ((state.project.aspect || '9:16') === '9:16' && !act.freePos) {
+        ay = clamp(ay, H * 0.26, H * 0.60);
+      }
       const scFactor = act.scale ?? 0.9;
       const walkBob = act.walk ? Math.abs(Math.sin(t * 7 + idx)) * 10 : 0;
 
