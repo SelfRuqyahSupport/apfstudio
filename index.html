@@ -53,7 +53,7 @@
     }
     #previewCanvas {
       max-width: 100%;
-      max-height: calc(100vh - 235px);
+      max-height: 100%;
       width: auto;
       height: auto;
       border-radius: 14px;
@@ -307,7 +307,7 @@
     }
   </style>
 </head>
-<body class="h-screen flex flex-col overflow-hidden">
+<body class="h-[100dvh] flex flex-col overflow-hidden">
 
   <!-- TOP HEADER -->
   <header class="shrink-0 z-40 bg-slate-950/95 backdrop-blur-md border-b border-slate-800 px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2">
@@ -381,7 +381,7 @@
   <main class="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-12 gap-3 p-3 max-w-[1680px] w-full mx-auto overflow-hidden">
 
     <!-- LEFT PANEL: CONTROLS (5 TABS) -->
-    <section class="md:col-span-5 lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-2xl flex flex-col overflow-hidden flex-1 md:h-full min-h-0">
+    <section class="order-2 md:order-1 md:col-span-5 lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-2xl flex flex-col overflow-hidden flex-1 md:h-full min-h-0">
       <!-- Tabs Nav (Locked at Top of Left Panel) -->
       <div class="grid grid-cols-5 gap-1 p-2 bg-slate-950/90 border-b border-slate-800 shrink-0 z-30">
         <button class="tab-btn active py-2 px-1 rounded-xl text-[11px] font-semibold border border-transparent transition" data-tab="tab-presets">স্ক্রিপ্ট ও প্রিসেট</button>
@@ -1075,8 +1075,8 @@
     </section>
 
     <!-- RIGHT PANEL: LIVE PREVIEW STAGE (LOCKED IN VIEWPORT) -->
-    <section id="previewSection" class="md:col-span-7 lg:col-span-7 bg-slate-900/90 border border-slate-800 rounded-2xl p-3 flex flex-col justify-between gap-2 h-[38vh] md:h-full min-h-0 shrink-0">
-      <div class="canvas-stage flex-1 rounded-xl flex items-center justify-center p-2.5 relative min-h-[340px] md:min-h-0 overflow-hidden">
+    <section id="previewSection" class="order-1 md:order-2 md:col-span-7 lg:col-span-7 bg-slate-900/90 border border-slate-800 rounded-2xl p-2 sm:p-3 flex flex-col justify-between gap-1.5 sm:gap-2 h-[42dvh] min-h-[240px] md:h-full shrink-0 overflow-hidden">
+      <div class="canvas-stage flex-1 rounded-xl flex items-center justify-center p-1.5 sm:p-2.5 relative min-h-0 overflow-hidden">
         <canvas id="previewCanvas" width="540" height="960"></canvas>
         <button id="exitFullscreenBtn" class="hidden fixed top-4 right-4 z-50 px-3.5 py-2 rounded-xl bg-slate-900/90 border border-amber-500/50 text-amber-300 text-xs font-bold">
           ✕ ফুলস্ক্রিন বন্ধ করুন
@@ -7020,8 +7020,8 @@
     state.cancelExportFlag = false;
 
     const { W, H } = getCanvasDims(state.settings.resolution);
-    const fps = state.settings.fps;
-    const totalFrames = Math.ceil(state.totalDuration * fps);
+    let fps = state.settings.fps;
+    let totalFrames = Math.ceil(state.totalDuration * fps);
     let wakeLock = null;
 
     try {
@@ -7051,20 +7051,34 @@
         output: (chunk, meta) => muxer.addVideoChunk(chunk, meta),
         error: (e) => { exportError = e; }
       });
-      const targetBitrate = W >= 1080 ? (fps >= 60 ? 11_000_000 : 8_000_000) : 4_500_000;
-      let chosenVCodec = state.codecInfo.videoCodec;
-      for (const cand of ['avc1.64002a', 'avc1.640028', 'avc1.4d0028', 'avc1.42001f']) {
-        try {
-          const check = await VideoEncoder.isConfigSupported({ codec: cand, width: W, height: H, bitrate: targetBitrate, framerate: fps });
-          if (check.supported) { chosenVCodec = cand; break; }
-        } catch (e) {}
+      let effectiveFps = fps;
+      let targetBitrate = W >= 1080 ? (effectiveFps >= 60 ? 11_000_000 : 8_000_000) : 4_500_000;
+      let chosenVConfig = null;
+      const codecCands = ['avc1.64002a', 'avc1.640028', 'avc1.4d0028', 'avc1.420028', 'avc1.42001f'];
+      const hwModes = [undefined, 'prefer-software'];
+      const fpsCands = effectiveFps > 30 ? [effectiveFps, 30] : [effectiveFps];
+      outer: for (const fCand of fpsCands) {
+        const br = W >= 1080 ? (fCand >= 60 ? 10_000_000 : 7_000_000) : 4_000_000;
+        for (const hw of hwModes) {
+          for (const cand of codecCands) {
+            const cfg = { codec: cand, width: W, height: H, bitrate: br, framerate: fCand };
+            if (hw) cfg.hardwareAcceleration = hw;
+            try {
+              const check = await VideoEncoder.isConfigSupported(cfg);
+              if (check.supported) { chosenVConfig = cfg; effectiveFps = fCand; targetBitrate = br; break outer; }
+            } catch (e) {}
+          }
+        }
       }
-      videoEncoder.configure({
-        codec: chosenVCodec,
-        width: W, height: H,
-        bitrate: targetBitrate,
-        framerate: fps
-      });
+      if (!chosenVConfig) {
+        chosenVConfig = { codec: state.codecInfo.videoCodec || 'avc1.42001f', width: W, height: H, bitrate: targetBitrate, framerate: effectiveFps };
+      }
+      videoEncoder.configure(chosenVConfig);
+      if (effectiveFps !== fps) {
+        fps = effectiveFps;
+        totalFrames = Math.ceil(state.totalDuration * fps);
+        showToast('ডিভাইস সাপোর্টের জন্য ৩০ FPS-এ MP4 রেন্ডার হচ্ছে...');
+      }
 
       let audioEncoder = null;
       if (useAudio) {
@@ -7180,7 +7194,20 @@
       setTimeout(() => URL.revokeObjectURL(url), 6000);
       showToast(`🎉 সফল! ${W}×${H} MP4 ডাউনলোড হয়েছে!`);
     } catch (err) {
-      errBanner.textContent = `❌ এক্সপোর্ট ব্যর্থ: ${err.message || err}`;
+      const msg = String(err?.message || err || '');
+      if (/encoder|encoding|supported|configure|codec/i.test(msg) && !state.cancelExportFlag) {
+        try {
+          showToast('MP4 এনকোডার কাজ না করায় WebM হিসেবে এক্সপোর্ট হচ্ছে...');
+          await exportWebmFallback(W, H, Math.min(fps, 30));
+          return;
+        } catch (webmErr) {
+          errBanner.textContent = `❌ এক্সপোর্ট ব্যর্থ: ${msg} (WebM: ${webmErr?.message || webmErr})`;
+          errBanner.classList.remove('hidden');
+          showToast('এক্সপোর্ট ব্যর্থ হয়েছে!', true);
+          return;
+        }
+      }
+      errBanner.textContent = `❌ এক্সপোর্ট ব্যর্থ: ${msg}`;
       errBanner.classList.remove('hidden');
       showToast('এক্সপোর্ট ব্যর্থ হয়েছে!', true);
     } finally {
