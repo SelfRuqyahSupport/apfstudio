@@ -324,6 +324,10 @@
               <div>
                 <label class="text-[11px] text-slate-400">সিন টাইপ (১৫টি)</label>
                 <select id="scType" class="w-full mt-0.5 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs">
+                  <option value="kinetic_text">kinetic_text (কাইনেটিক টেক্সট v9.0)</option>
+                  <option value="actors_stage">actors_stage (অ্যাক্টর স্টেজ v9.0)</option>
+                  <option value="geo_map">geo_map (জিও-ম্যাপ v9.0)</option>
+                  <option value="widget">widget (ডাটা উইজেট v9.0)</option>
                   <option value="story">story (স্টোরি কার্টুন)</option>
                   <option value="ayat">ayat (আয়াত / হাদিস কার্ড)</option>
                   <option value="qa">qa (প্রশ্ন-উত্তর Q&amp;A)</option>
@@ -396,8 +400,29 @@
             </div>
 
             <div>
-              <label class="text-[11px] text-slate-400">শিরোনাম (Title)</label>
+              <label class="text-[11px] text-slate-400">শিরোনাম (Title — হাইলাইটের জন্য [[শব্দ]] লিখুন)</label>
               <input id="scTitle" type="text" class="w-full mt-0.5 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs" />
+              <div class="grid grid-cols-12 gap-1.5 mt-1.5 items-center">
+                <div class="col-span-6">
+                  <select id="scTitleStyle" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-[11px]" title="[[মার্ক]] কারাওকে/হাইলাইট স্টাইল">
+                    <option value="green_box">🟩 সবুজ বক্স (ডিফল্ট)</option>
+                    <option value="karaoke_yellow_box">🟡 কারাওকে হলুদ বক্স</option>
+                    <option value="color_only">🎨 বক্স-ছাড়া কালার মার্ক</option>
+                    <option value="underline_glow">✨ কালার + গ্লো আন্ডারলাইন</option>
+                    <option value="neon_pill">💎 নিয়ন পিল বক্স</option>
+                    <option value="gradient_luxury">👑 গোল্ড গ্রেডিয়েন্ট (বক্স-ছাড়া)</option>
+                    <option value="red_breaking">🚨 ব্রেকিং লাল পিল</option>
+                  </select>
+                </div>
+                <label class="col-span-3 flex items-center justify-between gap-1 bg-slate-900 border border-slate-700 rounded-lg px-1.5 py-0.5 text-[10px] text-slate-300" title="শিরোনামের ফন্ট রঙ">
+                  <span>রঙ</span>
+                  <input id="scTitleColor" type="color" value="#ffffff" class="w-5 h-5 rounded bg-transparent cursor-pointer border-0" />
+                </label>
+                <label class="col-span-3 flex items-center justify-between gap-1 bg-slate-900 border border-slate-700 rounded-lg px-1.5 py-0.5 text-[10px] text-amber-300" title="[[মার্ক]] হাইলাইট রঙ">
+                  <span>মার্ক</span>
+                  <input id="scHighlightColor" type="color" value="#fde047" class="w-5 h-5 rounded bg-transparent cursor-pointer border-0" />
+                </label>
+              </div>
             </div>
             <div>
               <label class="text-[11px] text-slate-400">সাবটাইটেল (Subtitle)</label>
@@ -700,6 +725,7 @@
                 <select id="subStyleSelect" class="w-full mt-0.5 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs">
                   <option value="karaoke_yellow">🟡 কারাওকে হলুদ বক্স (Sohel/Map v9.0)</option>
                   <option value="clean_color_highlight">🎨 বক্স-ছাড়া কালার-হাইলাইট (Viral)</option>
+                  <option value="glass_blur">🧊 গ্লাস ফ্রস্টেড পিল (Premium)</option>
                   <option value="word_glow">✨ ওয়ার্ড-বাই-ওয়ার্ড গ্লো (Tasabil v9.0)</option>
                   <option value="cream_card">🃏 ক্রিম রাউন্ডেড কার্ড (Pranto v9.0)</option>
                   <option value="gold_pill">🏅 গোল্ড বর্ডার পিল (গল্পের ভাঁজে v9.0)</option>
@@ -5566,7 +5592,7 @@
   }
 
   // --- I. Kinetic Title with Inline [[Highlight]] Support (Learn with Fahad / Drishyokotha) ---
-  function drawKineticTitle(c, tb, text, th, font, fs, localT, isLightBg) {
+  function drawKineticTitle(c, tb, text, th, font, fs, localT, isLightBg, sc = null) {
     const tp = easeOutCubic(Math.min(1, localT / 0.45));
     c.save();
     c.globalAlpha *= tp;
@@ -5577,19 +5603,23 @@
     const hasHighlight = text.includes('[[');
     const lh = fs * 1.32;
     const startY = tb.y + tb.h / 2 - ((Math.min(rawLines.length, 2) - 1) * lh) / 2;
+    const tStyle = sc?.titleStyle || state.project?.titleStyle || 'green_box';
+    const baseColor = sc?.titleColor || state.project?.titleColor || (isLightBg ? '#0f172a' : th.text);
+    const hlColor = sc?.highlightColor || state.project?.highlightColor || '#fde047';
 
     if (!hasHighlight) {
-      c.fillStyle = isLightBg ? '#0f172a' : th.text;
+      c.fillStyle = baseColor;
       c.textAlign = 'center';
       if (!isLightBg) { c.shadowColor = 'rgba(0,0,0,0.75)'; c.shadowBlur = 10; }
       rawLines.slice(0, 2).forEach((ln, idx) => c.fillText(ln, tb.x + tb.w / 2, startY + idx * lh));
     } else {
-      // Parse [[word]] segments
       const hlWords = new Set();
       text.replace(/\[\[([^\]]+)\]\]/g, (_, w) => { w.trim().split(/\s+/).forEach(p => hlWords.add(p)); return w; });
+      const hasBox = tStyle === 'green_box' || tStyle === 'karaoke_yellow_box' || tStyle === 'neon_pill' || tStyle === 'red_breaking';
       rawLines.slice(0, 2).forEach((ln, idx) => {
         const words = ln.split(' ');
-        const totalW = c.measureText(ln).width + words.filter(w => hlWords.has(w)).length * 14;
+        const extraPad = hasBox ? 14 : 2;
+        const totalW = c.measureText(ln).width + words.filter(w => hlWords.has(w)).length * extraPad;
         let wx = tb.x + tb.w / 2 - totalW / 2;
         const wy = startY + idx * lh;
         c.textAlign = 'left';
@@ -5597,18 +5627,79 @@
           const wWidth = c.measureText(wd).width;
           if (hlWords.has(wd)) {
             c.save();
-            wx += 6;
-            c.fillStyle = isLightBg ? '#065f46' : 'rgba(34, 197, 94, 0.22)';
-            c.strokeStyle = isLightBg ? '#10b981' : '#22c55e'; c.lineWidth = 2.8;
-            c.shadowColor = isLightBg ? 'rgba(6, 95, 70, 0.35)' : '#22c55e'; c.shadowBlur = isLightBg ? 8 : 14;
-            roundRect(c, wx - 7, wy - fs * 0.78, wWidth + 18, fs * 1.48, 12); c.fill(); c.stroke();
-            c.shadowBlur = 0;
-            c.fillStyle = '#fde047';
-            c.fillText(wd, wx + 2, wy + 3);
+            if (tStyle === 'color_only') {
+              c.fillStyle = hlColor;
+              c.shadowColor = isLightBg ? 'rgba(0,0,0,0.2)' : 'rgba(0,0,0,0.92)';
+              c.shadowBlur = isLightBg ? 4 : 12;
+              c.fillText(wd, wx, wy + 1);
+              wx += wWidth + c.measureText(' ').width;
+            } else if (tStyle === 'underline_glow') {
+              c.fillStyle = hlColor;
+              c.shadowColor = hlColor;
+              c.shadowBlur = 10;
+              c.fillText(wd, wx, wy + 1);
+              c.strokeStyle = hlColor;
+              c.lineWidth = 3;
+              c.beginPath();
+              c.moveTo(wx, wy + fs * 0.62);
+              c.lineTo(wx + wWidth, wy + fs * 0.62);
+              c.stroke();
+              wx += wWidth + c.measureText(' ').width;
+            } else if (tStyle === 'karaoke_yellow_box') {
+              wx += 5;
+              c.fillStyle = hlColor;
+              c.shadowColor = 'rgba(0,0,0,0.45)'; c.shadowBlur = 10;
+              roundRect(c, wx - 6, wy - fs * 0.80, wWidth + 14, fs * 1.50, 10); c.fill();
+              c.shadowBlur = 0;
+              c.fillStyle = '#0f172a';
+              c.fillText(wd, wx + 1, wy + 2);
+              wx += wWidth + 14 + c.measureText(' ').width;
+            } else if (tStyle === 'gradient_luxury') {
+              const gg = c.createLinearGradient(wx, wy - fs * 0.6, wx + wWidth, wy + fs * 0.6);
+              gg.addColorStop(0, '#fef08a');
+              gg.addColorStop(0.5, hlColor);
+              gg.addColorStop(1, '#f97316');
+              c.fillStyle = gg;
+              c.shadowColor = 'rgba(0,0,0,0.88)';
+              c.shadowBlur = 12;
+              c.fillText(wd, wx, wy + 1);
+              wx += wWidth + c.measureText(' ').width;
+            } else if (tStyle === 'red_breaking') {
+              wx += 5;
+              const rg = c.createLinearGradient(wx, wy - fs * 0.7, wx + wWidth, wy + fs * 0.7);
+              rg.addColorStop(0, '#ef4444');
+              rg.addColorStop(1, '#b91c1c');
+              c.fillStyle = rg;
+              c.shadowColor = 'rgba(220, 38, 38, 0.45)'; c.shadowBlur = 12;
+              roundRect(c, wx - 6, wy - fs * 0.78, wWidth + 16, fs * 1.48, 10); c.fill();
+              c.shadowBlur = 0;
+              c.fillStyle = '#ffffff';
+              c.fillText(wd, wx + 2, wy + 2);
+              wx += wWidth + 15 + c.measureText(' ').width;
+            } else if (tStyle === 'neon_pill') {
+              wx += 5;
+              c.fillStyle = 'rgba(15, 23, 42, 0.85)';
+              c.strokeStyle = hlColor; c.lineWidth = 2.6;
+              c.shadowColor = hlColor; c.shadowBlur = 14;
+              roundRect(c, wx - 6, wy - fs * 0.78, wWidth + 16, fs * 1.48, 12); c.fill(); c.stroke();
+              c.shadowBlur = 0;
+              c.fillStyle = hlColor;
+              c.fillText(wd, wx + 2, wy + 2);
+              wx += wWidth + 15 + c.measureText(' ').width;
+            } else {
+              wx += 6;
+              c.fillStyle = isLightBg ? '#065f46' : 'rgba(34, 197, 94, 0.22)';
+              c.strokeStyle = isLightBg ? '#10b981' : '#22c55e'; c.lineWidth = 2.8;
+              c.shadowColor = isLightBg ? 'rgba(6, 95, 70, 0.35)' : '#22c55e'; c.shadowBlur = isLightBg ? 8 : 14;
+              roundRect(c, wx - 7, wy - fs * 0.78, wWidth + 18, fs * 1.48, 12); c.fill(); c.stroke();
+              c.shadowBlur = 0;
+              c.fillStyle = hlColor;
+              c.fillText(wd, wx + 2, wy + 3);
+              wx += wWidth + 16 + c.measureText(' ').width;
+            }
             c.restore();
-            wx += wWidth + 16 + c.measureText(' ').width;
           } else {
-            c.fillStyle = isLightBg ? '#0f172a' : th.text;
+            c.fillStyle = baseColor;
             if (!isLightBg) { c.shadowColor = 'rgba(0,0,0,0.75)'; c.shadowBlur = 8; }
             c.fillText(wd, wx, wy + 1);
             c.shadowBlur = 0;
@@ -5668,6 +5759,37 @@
         c.shadowColor = isLightBg ? 'rgba(255,255,255,0.4)' : (i === 0 ? 'rgba(56, 189, 248, 0.45)' : 'rgba(0,0,0,0.5)');
         c.shadowBlur = isLightBg ? 0 : (i === 0 ? 12 : 4);
         c.fillText(ln, W / 2, startY + i * lh);
+      });
+    } else if (styleKey === 'glass_blur') {
+      const maxLineW = Math.max(...lines.map((l) => c.measureText(l).width), 120);
+      const pw = Math.min(sb.w, maxLineW + 64);
+      const ph = Math.max(sb.h, lines.length * lh + 26);
+      const px = W / 2 - pw / 2;
+      const py = sb.y + sb.h / 2 - ph / 2;
+      c.save();
+      c.fillStyle = isLightBg ? 'rgba(255, 255, 255, 0.78)' : 'rgba(15, 23, 42, 0.62)';
+      c.strokeStyle = isLightBg ? 'rgba(15, 23, 42, 0.16)' : 'rgba(255, 255, 255, 0.22)';
+      c.lineWidth = 1.5;
+      c.shadowColor = 'rgba(0,0,0,0.32)'; c.shadowBlur = 16; c.shadowOffsetY = 5;
+      roundRect(c, px, py, pw, ph, 18); c.fill(); c.stroke();
+      c.restore();
+      c.textBaseline = 'middle';
+      let cursor = 0;
+      lines.forEach((ln, li) => {
+        const wArr = ln.split(' ');
+        const baseSpace = c.measureText(' ').width + 3;
+        const totalW = wArr.reduce((acc, wd, wi) => acc + c.measureText(wd).width + (wi < wArr.length - 1 ? baseSpace : 0), 0);
+        let wx = W / 2 - totalW / 2;
+        const wy = py + ph / 2 - ((lines.length - 1) * lh) / 2 + li * lh;
+        c.textAlign = 'left';
+        wArr.forEach((wd) => {
+          const ww = c.measureText(wd).width;
+          const isHot = cursor === activeWord || taggedIndices.has(chunkStart + cursor);
+          c.fillStyle = isHot ? (isLightBg ? '#047857' : '#fde047') : (isLightBg ? '#0f172a' : '#f8fafc');
+          c.fillText(wd, wx, wy + 1);
+          wx += ww + baseSpace;
+          cursor++;
+        });
       });
     } else if (styleKey === 'clean_color_highlight') {
       c.textBaseline = 'middle';
@@ -5907,7 +6029,7 @@
       const tb = lay.titleBox;
       const fs = Math.round(clamp(W * (aspect === '9:16' ? 0.056 : 0.036), 18, 48));
       const isLightBg = (sc.bg === 'cream_card') || (sc.bgSwitch && (localT / Math.max(0.1, dur)) >= sc.bgSwitch.at && sc.bgSwitch.bg === 'cream_card');
-      drawKineticTitle(c, tb, sc.title, th, font, fs, localT, isLightBg);
+      drawKineticTitle(c, tb, sc.title, th, font, fs, localT, isLightBg, sc);
     }
 
     // 3. Visual Prop (clipped inside visualBox)
@@ -7012,6 +7134,9 @@
     $('scType').value = sc.type || 'hook';
     $('scBg').value = sc.bg || 'studio';
     $('scTitle').value = sc.title || '';
+    if ($('scTitleStyle')) $('scTitleStyle').value = sc.titleStyle || state.project?.titleStyle || 'green_box';
+    if ($('scTitleColor')) $('scTitleColor').value = sc.titleColor || state.project?.titleColor || '#ffffff';
+    if ($('scHighlightColor')) $('scHighlightColor').value = sc.highlightColor || state.project?.highlightColor || '#fde047';
     $('scSubtitle').value = sc.subtitle || '';
     $('scPose').value = sc.character?.pose || 'explaining';
     $('scExpr').value = sc.character?.expression || 'happy';
@@ -7346,6 +7471,9 @@
       sc.type = $('scType').value;
       sc.bg = $('scBg').value;
       sc.title = $('scTitle').value;
+      if ($('scTitleStyle')) sc.titleStyle = $('scTitleStyle').value;
+      if ($('scTitleColor')) sc.titleColor = $('scTitleColor').value;
+      if ($('scHighlightColor')) sc.highlightColor = $('scHighlightColor').value;
       sc.subtitle = $('scSubtitle').value;
       sc.character = { ...(sc.character || {}), pose: $('scPose').value, expression: $('scExpr').value };
       const midP = $('scMidPose').value;
@@ -7381,7 +7509,7 @@
       pushHistory();
       normalizeScenes(); renderSceneList(); syncJsonEditor(); drawPreviewNow(); autoSaveWorkspace();
     };
-    ['scType', 'scBg', 'scTitle', 'scSubtitle', 'scPose', 'scExpr', 'scMidPose', 'scEndExpr', 'scTransition', 'scWeather', 'scAmbient', 'scProp', 'scSubEn', 'scArabic', 'scDuration', 'scCamera', 'scEnter', 'scSfx', 'scExtra'].forEach((id) => {
+    ['scType', 'scBg', 'scTitle', 'scTitleStyle', 'scTitleColor', 'scHighlightColor', 'scSubtitle', 'scPose', 'scExpr', 'scMidPose', 'scEndExpr', 'scTransition', 'scWeather', 'scAmbient', 'scProp', 'scSubEn', 'scArabic', 'scDuration', 'scCamera', 'scEnter', 'scSfx', 'scExtra'].forEach((id) => {
       $(id).oninput = updateActiveScene;
     });
 
