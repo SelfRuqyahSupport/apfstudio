@@ -1100,23 +1100,23 @@
       </div>
 
       <!-- ALOR BARTA: QURAN / HADITH / QUOTES / MUSLIM FACTS TICKER -->
-      <div id="alorBartaWidget" class="shrink-0 border-t border-slate-800 bg-slate-950/90 px-3 py-2 space-y-1.5">
+      <div id="alorBartaWidget" class="shrink-0 border-t-2 border-amber-500/40 bg-slate-950/95 px-3.5 py-2.5 space-y-2">
         <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-1.5 min-w-0">
-            <span id="alorBartaBadge" class="px-1.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-[10px] font-bold shrink-0">📖 কুরআন</span>
-            <span id="alorBartaRef" class="text-[10px] text-slate-400 truncate">সূরা আল-ইনশিরাহ (৯৪:৬)</span>
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="alorBartaBadge" class="px-2 py-0.5 rounded-md bg-rose-500/15 border border-rose-500/40 text-rose-300 text-[11px] font-bold shrink-0">⚠️ বিশেষ বার্তা</span>
+            <span id="alorBartaRef" class="text-[11px] font-medium text-slate-400 truncate">2DFStudio কর্তৃপক্ষ</span>
           </div>
           <div class="flex items-center gap-1 shrink-0">
-            <button id="alorBartaPrevBtn" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px]" title="আগের বার্তা">◀</button>
-            <button id="alorBartaPlayBtn" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-amber-300 text-[10px]" title="অটো-প্লে চালু/বিরতি">⏸</button>
-            <button id="alorBartaNextBtn" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px]" title="পরের বার্তা">▶</button>
-            <button id="alorBartaCopyBtn" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-emerald-300 text-[10px]" title="বার্তাটি কপি করুন">📋</button>
-            <button id="alorBartaToggleBtn" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-400 text-[10px]" title="ছোট/বড় করুন">▾</button>
+            <button id="alorBartaPrevBtn" class="px-2 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs" title="আগের বার্তা">◀</button>
+            <button id="alorBartaPlayBtn" class="px-2 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs" title="অটো-প্লে চালু/বিরতি">⏸</button>
+            <button id="alorBartaNextBtn" class="px-2 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs" title="পরের বার্তা">▶</button>
+            <button id="alorBartaCopyBtn" class="px-2 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-emerald-300 text-xs" title="বার্তাটি কপি করুন">📋</button>
+            <button id="alorBartaToggleBtn" class="px-2 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs" title="ছোট/বড় করুন">▾</button>
           </div>
         </div>
-        <div id="alorBartaBodyWrap" class="space-y-1.5">
-          <p id="alorBartaText" class="text-[11.5px] leading-relaxed text-slate-200 transition-opacity duration-300">নিশ্চয়ই কষ্টের সাথেই রয়েছে স্বস্তি।</p>
-          <div class="w-full h-0.5 bg-slate-800 rounded-full overflow-hidden">
+        <div id="alorBartaBodyWrap" class="space-y-2">
+          <p id="alorBartaText" class="text-sm sm:text-[13px] font-medium leading-relaxed text-slate-100 transition-opacity duration-300">এই স্টুডিওতে গুনাহের কোনো প্রচারণামূলক কাজ করলে তার দায়ভার স্টুডিও কর্তৃপক্ষ নিবে না। আল্লাহকে ভয় করুন।</p>
+          <div class="w-full h-1 bg-slate-800 rounded-full overflow-hidden">
             <div id="alorBartaBar" class="h-full bg-gradient-to-r from-emerald-400 via-amber-400 to-sky-400 w-0 transition-all duration-1000 ease-linear"></div>
           </div>
         </div>
@@ -9550,11 +9550,6 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => drawPreviewNow());
     }
-  };
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bootstrapStudio);
-  } else {
-    
   // =========================================================
   // ALOR BARTA WIDGET (QURAN, HADITH, QUOTES, MUSLIM FACTS)
   // =========================================================
@@ -9600,7 +9595,7 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
       if (fade) textEl.style.opacity = '0.25';
       setTimeout(() => {
         badgeEl.textContent = item.cat;
-        badgeEl.className = `px-1.5 py-0.5 rounded-md border text-[10px] font-bold shrink-0 ${item.cls}`;
+        badgeEl.className = `px-2 py-0.5 rounded-md border text-[11px] font-bold shrink-0 ${item.cls}`;
         refEl.textContent = item.ref;
         textEl.textContent = item.text;
         textEl.style.opacity = '1';
@@ -9641,7 +9636,11 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
       };
     }
   })();
-
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootstrapStudio);
+  } else {
+    
 bootstrapStudio();
   }
 })();
