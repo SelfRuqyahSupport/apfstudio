@@ -8090,7 +8090,7 @@
     }
 
     // Character & Style bindings
-    const bindStyle = () => {
+    const bindStyle = (e) => {
       if (!state.project.character) state.project.character = {};
       state.project.character.preset = $('charPresetSelect').value;
       state.project.character.robeColor = $('robeColorInput').value;
@@ -8107,6 +8107,10 @@
       state.project.watermark = $('watermarkInput').value;
       state.settings.subStyle = $('subStyleSelect').value;
       state.project.subtitleStyle = $('subStyleSelect').value;
+      if (e?.target?.id === 'subStyleSelect' && Array.isArray(state.project?.scenes)) {
+        state.project.scenes.forEach((sc) => { delete sc.subtitleStyle; });
+        syncJsonEditor();
+      }
       state.settings.subSize = Number($('subSizeSlider').value);
       $('subSizeVal').textContent = state.settings.subSize;
       if ($('titleSizeSlider')) { state.settings.titleSize = Number($('titleSizeSlider').value); $('titleSizeVal').textContent = state.settings.titleSize; }
@@ -8115,6 +8119,7 @@
     };
     ['charPresetSelect', 'robeColorInput', 'hatColorInput', 'skinColorInput', 'glassesToggle', 'themeSelect', 'fontSelect', 'storyModeToggle', 'cleanModeToggle', 'safeZoneToggle', 'progressBarToggle', 'visualizerToggle', 'watermarkInput', 'subStyleSelect', 'subSizeSlider', 'titleSizeSlider'].forEach((id) => {
       $(id).oninput = bindStyle;
+      if (id === 'subStyleSelect') $(id).onchange = bindStyle;
     });
 
     $('logoFileInput').onchange = (e) => {
