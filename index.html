@@ -353,6 +353,9 @@
       <button id="contactInfoBtn" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 text-xs font-semibold border border-slate-700 transition" title="যোগাযোগ / Facebook ID">
         💬 কন্টাক্ট
       </button>
+      <button id="globalAdminBtn" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-semibold border border-slate-700 transition" title="এক ক্লিকে পুরো স্টুডিওর অ্যাডমিন লগইন/লগআউট">
+        🔒 Admin
+      </button>
       <button id="uiLangToggleBtn" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-indigo-300 text-xs font-semibold border border-slate-700 transition" title="বাংলা / English ভাষা পরিবর্তন">
         🌐 EN
       </button>
@@ -1082,7 +1085,7 @@
               <h2 class="text-xs font-bold text-emerald-400">🤖 AI স্কিল প্রম্পট ও নোটস (কপি/শেয়ার)</h2>
               <div class="flex items-center gap-1.5">
                 <button id="copyAiSkillBtn" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px]">📋 কপি করুন</button>
-                <button id="unlockAiSkillBtn" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-semibold text-[11px]" title="শুধু অ্যাডমিন PIN দিয়ে এডিট করুন">🔒 Admin</button>
+                <button id="unlockAiSkillBtn" class="hidden px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-semibold text-[11px]" title="শুধু অ্যাডমিন PIN দিয়ে এডিট করুন">🔒 Admin</button>
                 <button id="saveAiSkillBtn" class="hidden px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-semibold text-[11px]">💾 সেভ</button>
                 <button id="resetAiSkillBtn" class="hidden px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px]" title="ডিফল্ট স্কিলে ফিরুন">↺ ডিফল্ট</button>
               </div>
@@ -1093,7 +1096,7 @@
               <button id="aiSkillPinSubmitBtn" class="px-2.5 py-1 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[11px]">আনলক</button>
               <button id="aiSkillPinCancelBtn" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px]">✕</button>
             </div>
-            <div id="aiSkillLockHint" class="text-[10px] text-slate-400">🔒 Read-Only মোড চালু — সবাই শুধু 📋 কপি করতে পারবে। এডিট করতে Admin PIN দিন।</div>
+            <div id="aiSkillLockHint" class="text-[10px] text-slate-400">🔒 Read-Only মোড — সবাই 📋 কপি করতে পারবে। এডিট করতে উপরের 🔒 Admin দিয়ে লগইন করুন।</div>
           </div>
         </div>
 
@@ -1107,20 +1110,63 @@
             <span id="alorBartaRef" class="text-sm font-semibold text-slate-200 truncate">2DFStudio কর্তৃপক্ষ</span>
             <span id="alorBartaCount" class="text-xs font-mono font-bold text-amber-400 shrink-0">1/99</span>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button id="alorBartaPrevBtn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-sm font-bold" title="আগের বার্তা">◀</button>
-            <button id="alorBartaPlayBtn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-sm font-bold" title="অটো-প্লে চালু/বিরতি">⏸</button>
-            <button id="alorBartaNextBtn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-sm font-bold" title="পরের বার্তা">▶</button>
-            <button id="alorBartaCopyBtn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 text-sm font-bold" title="বার্তাটি কপি করুন">📋</button>
-            <button id="alorBartaToggleBtn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-bold" title="ছোট/বড় করুন">▾</button>
+          <div class="flex items-center gap-1 shrink-0 flex-wrap">
+            <button id="alorBartaSizeDecBtn" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 text-xs font-bold" title="ফন্ট ছোট করুন">A-</button>
+            <button id="alorBartaSizeIncBtn" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 text-xs font-bold" title="ফন্ট বড় করুন">A+</button>
+            <button id="alorBartaColorBtn" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-pink-300 text-xs font-bold" title="কার্ডের কালার বদলান">🎨</button>
+            <button id="alorBartaPrevBtn" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-bold" title="আগের বার্তা">◀</button>
+            <button id="alorBartaPlayBtn" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold" title="অটো-প্লে চালু/বিরতি">⏸</button>
+            <button id="alorBartaNextBtn" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-bold" title="পরের বার্তা">▶</button>
+            <button id="alorBartaCopyBtn" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 text-xs font-bold" title="বার্তাটি কপি করুন">📋</button>
+            <button id="alorBartaAdminBtn" class="hidden px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold" title="Firebase অ্যাডমিন কন্ট্রোল">⚙️</button>
+            <button id="alorBartaToggleBtn" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold" title="ছোট/বড় করুন">▾</button>
           </div>
         </div>
         <div id="alorBartaBodyWrap" class="space-y-3">
-          <div class="min-h-[210px] md:min-h-[240px] max-h-[310px] overflow-y-auto flex items-center justify-center text-center bg-slate-900/80 border border-slate-700/80 rounded-2xl px-5 py-4 shadow-inner">
-            <p id="alorBartaText" class="text-[26px] md:text-[28px] font-bold leading-snug text-slate-100 transition-opacity duration-300">এই স্টুডিও ব্যবহার করে কোনো গুনাহ, অশ্লীলতা বা অনৈতিক প্রচারণামূলক কাজ করলে তার কোনো দায়ভার স্টুডিও কর্তৃপক্ষ নেবে না। সর্বদা আল্লাহকে ভয় করুন এবং কল্যাণের পথে কনটেন্ট তৈরি করুন।</p>
+          <div id="alorBartaCardBox" class="min-h-[210px] md:min-h-[240px] max-h-[310px] overflow-y-auto flex items-center justify-center text-center bg-slate-900/80 border border-slate-700/80 rounded-2xl px-5 py-4 shadow-inner transition-all duration-300">
+            <p id="alorBartaText" style="font-size: 26px;" class="font-bold leading-snug text-slate-100 transition-opacity duration-300">এই স্টুডিও ব্যবহার করে কোনো গুনাহ, অশ্লীলতা বা অনৈতিক প্রচারণামূলক কাজ করলে তার কোনো দায়ভার স্টুডিও কর্তৃপক্ষ নেবে না। সর্বদা আল্লাহকে ভয় করুন এবং কল্যাণের পথে কনটেন্ট তৈরি করুন।</p>
           </div>
           <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
             <div id="alorBartaBar" class="h-full bg-gradient-to-r from-emerald-400 via-amber-400 to-sky-400 w-0 transition-all duration-1000 ease-linear"></div>
+          </div>
+
+          <!-- Inline Admin PIN Prompt for Alor Barta Firebase Control -->
+          <div id="alorBartaPinBox" class="hidden flex items-center gap-1.5 bg-slate-900 border border-amber-500/40 rounded-lg p-2">
+            <input id="alorBartaPinInput" type="password" class="flex-1 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs" placeholder="অ্যাডমিন PIN দিন..." />
+            <button id="alorBartaPinSubmitBtn" class="px-2.5 py-1 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs">আনলক</button>
+            <button id="alorBartaPinCancelBtn" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs">✕</button>
+          </div>
+
+          <!-- Inline Firebase Admin Editor for Alor Barta -->
+          <div id="alorBartaAdminPanel" class="hidden bg-slate-900/95 border border-amber-500/40 rounded-xl p-3 space-y-2.5 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-amber-300">🔥 আলোর বার্তা — Firebase লাইভ কন্ট্রোল</span>
+              <button id="alorBartaAdminCloseBtn" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px]">✕ বন্ধ</button>
+            </div>
+            <div class="space-y-1">
+              <label class="text-[11px] text-slate-400">⚠️ প্রথম বিশেষ বার্তা (এডিট করুন)</label>
+              <textarea id="alorBartaSpecialInput" rows="2" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-slate-100 focus:outline-none focus:border-amber-500"></textarea>
+            </div>
+            <div class="grid grid-cols-12 gap-1.5">
+              <select id="alorBartaNewCat" class="col-span-4 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-[11px]">
+                <option value="⚠️ বিশেষ বার্তা">⚠️ বিশেষ বার্তা</option>
+                <option value="📖 কুরআন">📖 কুরআন</option>
+                <option value="🌙 হাদিস">🌙 হাদিস</option>
+                <option value="🔭 ফ্যাক্ট">🔭 ফ্যাক্ট</option>
+                <option value="💎 উক্তি">💎 উক্তি</option>
+              </select>
+              <input id="alorBartaNewRef" type="text" class="col-span-8 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-[11px]" placeholder="রেফারেন্স / সূত্র (যেমন: সহীহ বুখারী)" />
+              <input id="alorBartaNewText" type="text" class="col-span-9 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-[11px]" placeholder="নতুন বার্তা লিখুন..." />
+              <button id="alorBartaAddCustomBtn" class="col-span-3 px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px]">➕ যোগ</button>
+            </div>
+            <div id="alorBartaCustomList" class="max-h-24 overflow-y-auto space-y-1"></div>
+            <div class="flex items-center justify-between gap-2 pt-1 flex-wrap">
+              <span class="text-[10px] text-slate-400">বর্তমান সাইজ ও 🎨 থিমও ডিফল্ট হিসেবে সেভ হবে</span>
+              <div class="flex items-center gap-1.5">
+                <button id="alorBartaResetRemoteBtn" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px]">↺ রিসেট</button>
+                <button id="alorBartaSaveFirebaseBtn" class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[11px]">🔥 Firebase-এ সেভ</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1271,6 +1317,22 @@
             <button id="modalAdminPinCancelBtn" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px]">✕</button>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UNIFIED GLOBAL ADMIN LOGIN MODAL -->
+  <div id="globalAdminModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-xs bg-slate-900 border border-amber-500/40 rounded-2xl p-4 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-bold text-amber-300">🔐 অ্যাডমিন লগইন</h3>
+        <button id="globalAdminCloseBtn" class="px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs">✕</button>
+      </div>
+      <p class="text-[11px] text-slate-400">একবার PIN দিলেই নোটিশ, কন্টাক্ট, AI স্কিল ও আলোর বার্তা—সব একসাথে এডিট করতে পারবেন।</p>
+      <input id="globalAdminPinInput" type="password" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-amber-500" placeholder="অ্যাডমিন PIN দিন..." />
+      <div class="flex items-center justify-end gap-2">
+        <button id="globalAdminCancelBtn" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold">বাতিল</button>
+        <button id="globalAdminSubmitBtn" class="px-4 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold">🔓 আনলক করুন</button>
       </div>
     </div>
   </div>
@@ -8511,6 +8573,7 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
         }
         return false;
       };
+      window.__verifyAdminPinHash = verifyAdminPinHash;
       let isSkillUnlocked = false;
       const setSkillLockState = (unlocked) => {
         isSkillUnlocked = unlocked;
@@ -8521,10 +8584,11 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
         if ($('aiSkillLockHint')) {
           $('aiSkillLockHint').textContent = unlocked
             ? '🔓 অ্যাডমিন এডিট মোড চালু — পরিবর্তন করে 💾 সেভ চাপুন।'
-            : '🔒 Read-Only মোড চালু — সবাই শুধু 📋 কপি করতে পারবে। এডিট করতে Admin PIN দিন।';
+            : '🔒 Read-Only মোড — সবাই 📋 কপি করতে পারবে। এডিট করতে উপরের 🔒 Admin দিয়ে লগইন করুন।';
         }
         if (window.__2dfLang === 'en' && typeof window.applyUiLanguage === 'function') window.applyUiLanguage('en');
       };
+      window.__setSkillLockState = setSkillLockState;
       setSkillLockState(false);
       try {
         const savedSkill = localStorage.getItem('2dfstudio_ai_skill_prompt');
@@ -8660,6 +8724,7 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
           notice: loadNoticeData(),
           contact: loadContactData(),
           aiSkill: ($('aiSkillTextarea')?.value || DEFAULT_AI_SKILL),
+          alorBarta: (typeof window.__getAlorBartaConfig === 'function' ? window.__getAlorBartaConfig() : null),
           updatedAt: Date.now()
         };
         const res = await fetch(ep, {
@@ -8688,6 +8753,10 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
         if (typeof data.aiSkill === 'string') {
           localStorage.setItem('2dfstudio_ai_skill_prompt', data.aiSkill);
           if ($('aiSkillTextarea')) $('aiSkillTextarea').value = data.aiSkill;
+        }
+        if (data.alorBarta && typeof data.alorBarta === 'object') {
+          try { localStorage.setItem('2dfstudio_alorbarta_remote', JSON.stringify(data.alorBarta)); } catch (e) {}
+          if (typeof window.__applyAlorBartaRemote === 'function') window.__applyAlorBartaRemote(data.alorBarta);
         }
         renderNoticeAndContact();
       } catch (e) {}
@@ -8807,6 +8876,7 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
       }
       if (window.__2dfLang === 'en' && typeof window.applyUiLanguage === 'function') window.applyUiLanguage('en');
     };
+    window.__setModalAdminState = setModalAdminState;
 
     const switchStudioInfoTab = (tab) => {
       const isContact = tab === 'contact';
@@ -9416,7 +9486,7 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
     'বাতিল': 'Cancel',
     'কোডেক চেক হচ্ছে...': 'Checking codecs...',
     'কোনো ভয়েস আপলোড করা হয়নি (সিন্থেটিক ভিসিম প্রিভিউ চালু)': 'No voice uploaded (synthetic viseme preview active)',
-    '🔒 Read-Only মোড চালু — সবাই শুধু 📋 কপি করতে পারবে। এডিট করতে Admin PIN দিন।': '🔒 Read-Only mode — anyone can 📋 Copy. Enter Admin PIN to edit.',
+    '🔒 Read-Only মোড — সবাই 📋 কপি করতে পারবে। এডিট করতে উপরের 🔒 Admin দিয়ে লগইন করুন।': '🔒 Read-Only mode — anyone can 📋 Copy. Enter Admin PIN to edit.',
     '🔓 অ্যাডমিন এডিট মোড চালু — পরিবর্তন করে 💾 সেভ চাপুন।': '🔓 Admin edit mode active — edit and click 💾 Save.',
     '🔒 শুধু অ্যাডমিন PIN দিয়ে নোটিশ ও কন্টাক্ট পরিবর্তন করতে পারবেন।': '🔒 Only Admin can edit Notice & Contact using PIN.',
     '🔓 অ্যাডমিন মোড চালু — নোটিশ ও FB ID পরিবর্তন করে সেভ করুন।': '🔓 Admin mode active — edit Notice & FB ID and save.'
@@ -10212,7 +10282,317 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
         $('alorBartaToggleBtn').textContent = collapsed ? '▴' : '▾';
       };
     }
+
+    // Font size (12px - 36px) & Colorful Card Themes
+    let cardFontSize = 26;
+    try {
+      const savedSz = parseInt(localStorage.getItem('2dfstudio_alorbarta_size') || '26', 10);
+      if (savedSz >= 12 && savedSz <= 36) cardFontSize = savedSz;
+    } catch (e) {}
+    const applyCardFontSize = (notify = false) => {
+      textEl.style.fontSize = `${cardFontSize}px`;
+      try { localStorage.setItem('2dfstudio_alorbarta_size', String(cardFontSize)); } catch (e) {}
+      if (notify) showToast(`তথ্য কার্ড ফন্ট: ${cardFontSize}px`);
+    };
+    applyCardFontSize(false);
+    if ($('alorBartaSizeDecBtn')) $('alorBartaSizeDecBtn').onclick = () => {
+      cardFontSize = Math.max(12, cardFontSize - 2);
+      applyCardFontSize(true);
+    };
+    if ($('alorBartaSizeIncBtn')) $('alorBartaSizeIncBtn').onclick = () => {
+      cardFontSize = Math.min(36, cardFontSize + 2);
+      applyCardFontSize(true);
+    };
+
+    const CARD_THEMES = [
+      { name: 'ডার্ক ক্লাসিক', bg: '', border: '', text: '' },
+      { name: 'ইসলামিক এমেরাল্ড', bg: 'linear-gradient(135deg, #064e3b 0%, #0f766e 100%)', border: '#34d399', text: '#ecfdf5' },
+      { name: 'রয়্যাল গোল্ড', bg: 'linear-gradient(135deg, #451a03 0%, #92400e 55%, #b45309 100%)', border: '#fbbf24', text: '#fef3c7' },
+      { name: 'ম্যাজেস্টিক পার্পল', bg: 'linear-gradient(135deg, #2e1065 0%, #5b21b6 60%, #7c3aed 100%)', border: '#c4b5fd', text: '#f5f3ff' },
+      { name: 'ওশান সায়ান', bg: 'linear-gradient(135deg, #0c4a6e 0%, #0369a1 55%, #0891b2 100%)', border: '#38bdf8', text: '#f0f9ff' },
+      { name: 'সানসেট রোজ', bg: 'linear-gradient(135deg, #4c0519 0%, #9f1239 60%, #be123c 100%)', border: '#fda4af', text: '#fff1f2' }
+    ];
+    let cardThemeIdx = 0;
+    try {
+      const savedTh = parseInt(localStorage.getItem('2dfstudio_alorbarta_theme') || '0', 10);
+      if (savedTh >= 0 && savedTh < CARD_THEMES.length) cardThemeIdx = savedTh;
+    } catch (e) {}
+    const applyCardTheme = (notify = false) => {
+      const box = $('alorBartaCardBox');
+      if (!box) return;
+      const th = CARD_THEMES[cardThemeIdx];
+      if (th.bg) {
+        box.style.setProperty('background', th.bg, 'important');
+        box.style.setProperty('border-color', th.border, 'important');
+        textEl.style.setProperty('color', th.text, 'important');
+      } else {
+        box.style.removeProperty('background');
+        box.style.removeProperty('border-color');
+        textEl.style.removeProperty('color');
+      }
+      try { localStorage.setItem('2dfstudio_alorbarta_theme', String(cardThemeIdx)); } catch (e) {}
+      if (notify) showToast(`🎨 কার্ড থিম: ${th.name}`);
+    };
+    applyCardTheme(false);
+    if ($('alorBartaColorBtn')) $('alorBartaColorBtn').onclick = () => {
+      cardThemeIdx = (cardThemeIdx + 1) % CARD_THEMES.length;
+      applyCardTheme(true);
+    };
+
+    // Firebase Live Control for Alor Barta
+    const BASE_ITEMS = ITEMS.map((x) => ({ ...x }));
+    const CAT_CLS_MAP = {
+      '⚠️ বিশেষ বার্তা': 'bg-rose-500/15 border-rose-500/40 text-rose-300',
+      '📖 কুরআন': 'bg-emerald-500/15 border-emerald-500/35 text-emerald-300',
+      '🌙 হাদিস': 'bg-amber-500/15 border-amber-500/35 text-amber-300',
+      '🔭 ফ্যাক্ট': 'bg-sky-500/15 border-sky-500/35 text-sky-300',
+      '💎 উক্তি': 'bg-violet-500/15 border-violet-500/35 text-violet-300'
+    };
+    let remoteCfg = { specialText: BASE_ITEMS[0].text, customItems: [], defaultSize: 26, defaultTheme: 0 };
+
+    const rebuildItemsFromCfg = () => {
+      ITEMS.length = 0;
+      ITEMS.push({
+        ...BASE_ITEMS[0],
+        text: (remoteCfg.specialText && remoteCfg.specialText.trim()) ? remoteCfg.specialText.trim() : BASE_ITEMS[0].text
+      });
+      if (Array.isArray(remoteCfg.customItems)) {
+        remoteCfg.customItems.forEach((ci) => {
+          if (ci && ci.text) {
+            const cat = ci.cat || '⚠️ বিশেষ বার্তা';
+            ITEMS.push({ cat, cls: CAT_CLS_MAP[cat] || CAT_CLS_MAP['⚠️ বিশেষ বার্তা'], ref: ci.ref || '2DFStudio', text: ci.text });
+          }
+        });
+      }
+      for (let i = 1; i < BASE_ITEMS.length; i++) ITEMS.push(BASE_ITEMS[i]);
+      if (idx >= ITEMS.length) idx = 0;
+      renderItem(false);
+    };
+
+    const renderCustomAdminList = () => {
+      const wrap = $('alorBartaCustomList');
+      if (!wrap) return;
+      wrap.innerHTML = '';
+      if (!remoteCfg.customItems.length) {
+        wrap.innerHTML = '<div class="text-[10px] text-slate-500">কোনো অতিরিক্ত কাস্টম বার্তা যোগ করা হয়নি।</div>';
+        return;
+      }
+      remoteCfg.customItems.forEach((ci, cIdx) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-2 bg-slate-950/90 border border-slate-800 rounded-lg px-2 py-1';
+        const span = document.createElement('span');
+        span.className = 'truncate text-[11px] text-slate-200';
+        span.textContent = `${ci.cat} — ${ci.text}`;
+        const del = document.createElement('button');
+        del.className = 'px-1.5 py-0.5 rounded bg-rose-900/70 hover:bg-rose-700 text-rose-200 text-[10px] shrink-0';
+        del.textContent = '✕';
+        del.onclick = () => {
+          remoteCfg.customItems.splice(cIdx, 1);
+          rebuildItemsFromCfg();
+          renderCustomAdminList();
+        };
+        row.appendChild(span);
+        row.appendChild(del);
+        wrap.appendChild(row);
+      });
+    };
+
+    const applyAlorBartaRemote = (cfg) => {
+      if (!cfg || typeof cfg !== 'object') return;
+      remoteCfg = {
+        specialText: typeof cfg.specialText === 'string' && cfg.specialText.trim() ? cfg.specialText.trim() : BASE_ITEMS[0].text,
+        customItems: Array.isArray(cfg.customItems) ? cfg.customItems.slice(0, 50) : [],
+        defaultSize: Number(cfg.defaultSize) >= 12 && Number(cfg.defaultSize) <= 36 ? Number(cfg.defaultSize) : 26,
+        defaultTheme: Number(cfg.defaultTheme) >= 0 && Number(cfg.defaultTheme) < CARD_THEMES.length ? Number(cfg.defaultTheme) : 0
+      };
+      try {
+        if (!localStorage.getItem('2dfstudio_alorbarta_size')) {
+          cardFontSize = remoteCfg.defaultSize;
+          textEl.style.fontSize = `${cardFontSize}px`;
+        }
+        if (!localStorage.getItem('2dfstudio_alorbarta_theme')) {
+          cardThemeIdx = remoteCfg.defaultTheme;
+          applyCardTheme(false);
+        }
+      } catch (e) {}
+      if ($('alorBartaSpecialInput')) $('alorBartaSpecialInput').value = remoteCfg.specialText;
+      rebuildItemsFromCfg();
+      renderCustomAdminList();
+    };
+
+    window.__applyAlorBartaRemote = applyAlorBartaRemote;
+    window.__getAlorBartaConfig = () => ({
+      specialText: ($('alorBartaSpecialInput')?.value || remoteCfg.specialText || BASE_ITEMS[0].text).trim(),
+      customItems: remoteCfg.customItems || [],
+      defaultSize: cardFontSize,
+      defaultTheme: cardThemeIdx
+    });
+
+    try {
+      const cachedRemote = JSON.parse(localStorage.getItem('2dfstudio_alorbarta_remote') || 'null');
+      if (cachedRemote) applyAlorBartaRemote(cachedRemote);
+    } catch (e) {}
+
+    let isAlorBartaAdmin = false;
+    window.__setAlorBartaAdmin = (unlocked) => {
+      isAlorBartaAdmin = Boolean(unlocked);
+      if ($('alorBartaAdminBtn')) $('alorBartaAdminBtn').classList.toggle('hidden', !isAlorBartaAdmin);
+      if (!isAlorBartaAdmin && $('alorBartaAdminPanel')) $('alorBartaAdminPanel').classList.add('hidden');
+      if ($('alorBartaPinBox')) $('alorBartaPinBox').classList.add('hidden');
+    };
+    const openAlorBartaAdmin = () => {
+      if ($('alorBartaBodyWrap')) $('alorBartaBodyWrap').classList.remove('hidden');
+      collapsed = false;
+      if ($('alorBartaToggleBtn')) $('alorBartaToggleBtn').textContent = '▾';
+      if ($('alorBartaSpecialInput')) $('alorBartaSpecialInput').value = remoteCfg.specialText;
+      renderCustomAdminList();
+      if ($('alorBartaAdminPanel')) $('alorBartaAdminPanel').classList.remove('hidden');
+    };
+    if ($('alorBartaAdminBtn')) {
+      $('alorBartaAdminBtn').onclick = () => {
+        if (isAlorBartaAdmin) {
+          if ($('alorBartaAdminPanel')) {
+            const willShow = $('alorBartaAdminPanel').classList.contains('hidden');
+            if (willShow) {
+              if ($('alorBartaSpecialInput')) $('alorBartaSpecialInput').value = remoteCfg.specialText;
+              renderCustomAdminList();
+            }
+            $('alorBartaAdminPanel').classList.toggle('hidden');
+          }
+          return;
+        }
+        if ($('alorBartaBodyWrap')) $('alorBartaBodyWrap').classList.remove('hidden');
+        collapsed = false;
+        if ($('alorBartaPinBox')) {
+          $('alorBartaPinBox').classList.toggle('hidden');
+          if (!$('alorBartaPinBox').classList.contains('hidden') && $('alorBartaPinInput')) {
+            $('alorBartaPinInput').value = '';
+            $('alorBartaPinInput').focus();
+          }
+        }
+      };
+    }
+    const tryUnlockAlorBarta = async () => {
+      const pin = ($('alorBartaPinInput')?.value || '').trim();
+      const ok = typeof window.__verifyAdminPinHash === 'function' ? await window.__verifyAdminPinHash(pin) : false;
+      if (ok) {
+        isAlorBartaAdmin = true;
+        if ($('alorBartaPinBox')) $('alorBartaPinBox').classList.add('hidden');
+        openAlorBartaAdmin();
+        showToast('🔓 আলোর বার্তা অ্যাডমিন আনলক হয়েছে!');
+      } else {
+        showToast('❌ ভুল অ্যাডমিন PIN!', true);
+      }
+    };
+    if ($('alorBartaPinSubmitBtn')) $('alorBartaPinSubmitBtn').onclick = tryUnlockAlorBarta;
+    if ($('alorBartaPinInput')) $('alorBartaPinInput').onkeydown = (e) => { if (e.key === 'Enter') tryUnlockAlorBarta(); };
+    if ($('alorBartaPinCancelBtn')) $('alorBartaPinCancelBtn').onclick = () => $('alorBartaPinBox')?.classList.add('hidden');
+    if ($('alorBartaAdminCloseBtn')) $('alorBartaAdminCloseBtn').onclick = () => $('alorBartaAdminPanel')?.classList.add('hidden');
+    if ($('alorBartaAddCustomBtn')) {
+      $('alorBartaAddCustomBtn').onclick = () => {
+        const txt = ($('alorBartaNewText')?.value || '').trim();
+        if (!txt) { showToast('আগে নতুন বার্তা লিখুন।', true); return; }
+        const cat = $('alorBartaNewCat')?.value || '⚠️ বিশেষ বার্তা';
+        const ref = ($('alorBartaNewRef')?.value || '').trim() || '2DFStudio';
+        remoteCfg.customItems.unshift({ cat, ref, text: txt });
+        $('alorBartaNewText').value = '';
+        $('alorBartaNewRef').value = '';
+        idx = 1;
+        rebuildItemsFromCfg();
+        renderCustomAdminList();
+        showToast('➕ নতুন বার্তা যুক্ত হয়েছে — লাইভ করতে 🔥 Firebase-এ সেভ চাপুন।');
+      };
+    }
+    if ($('alorBartaResetRemoteBtn')) {
+      $('alorBartaResetRemoteBtn').onclick = () => {
+        remoteCfg = { specialText: BASE_ITEMS[0].text, customItems: [], defaultSize: 26, defaultTheme: 0 };
+        if ($('alorBartaSpecialInput')) $('alorBartaSpecialInput').value = remoteCfg.specialText;
+        idx = 0;
+        rebuildItemsFromCfg();
+        renderCustomAdminList();
+        showToast('↺ ডিফল্ট ৯৯টি বার্তায় ফিরানো হয়েছে — লাইভ করতে 🔥 Firebase-এ সেভ চাপুন।');
+      };
+    }
+    if ($('alorBartaSaveFirebaseBtn')) {
+      $('alorBartaSaveFirebaseBtn').onclick = async () => {
+        remoteCfg.specialText = ($('alorBartaSpecialInput')?.value || BASE_ITEMS[0].text).trim();
+        remoteCfg.defaultSize = cardFontSize;
+        remoteCfg.defaultTheme = cardThemeIdx;
+        try { localStorage.setItem('2dfstudio_alorbarta_remote', JSON.stringify(remoteCfg)); } catch (e) {}
+        rebuildItemsFromCfg();
+        if (typeof window.__2dfPushFirebase === 'function') {
+          await window.__2dfPushFirebase(false);
+        } else {
+          showToast('✓ লোকালি সেভ হয়েছে!');
+        }
+      };
+    }
   })();
+
+    // =========================================================
+    // UNIFIED SINGLE GLOBAL ADMIN LOGIN CONTROLLER
+    // =========================================================
+    (function initGlobalAdminController() {
+      let globalUnlocked = false;
+      const setGlobalAdmin = (unlocked) => {
+        globalUnlocked = Boolean(unlocked);
+        if (typeof window.__setSkillLockState === 'function') window.__setSkillLockState(globalUnlocked);
+        if (typeof window.__setModalAdminState === 'function') window.__setModalAdminState(globalUnlocked);
+        if (typeof window.__setAlorBartaAdmin === 'function') window.__setAlorBartaAdmin(globalUnlocked);
+        const btn = $('globalAdminBtn');
+        if (btn) {
+          btn.textContent = globalUnlocked ? '🔓 Admin' : '🔒 Admin';
+          btn.classList.toggle('bg-emerald-700', globalUnlocked);
+          btn.classList.toggle('text-white', globalUnlocked);
+          btn.classList.toggle('border-emerald-400', globalUnlocked);
+          btn.classList.toggle('bg-slate-800', !globalUnlocked);
+          btn.classList.toggle('text-amber-300', !globalUnlocked);
+          btn.classList.toggle('border-slate-700', !globalUnlocked);
+        }
+      };
+      window.__setGlobalAdmin = setGlobalAdmin;
+
+      const openLoginModal = () => {
+        if ($('globalAdminModal')) $('globalAdminModal').classList.remove('hidden');
+        if ($('globalAdminPinInput')) {
+          $('globalAdminPinInput').value = '';
+          setTimeout(() => $('globalAdminPinInput').focus(), 40);
+        }
+      };
+      const closeLoginModal = () => {
+        if ($('globalAdminModal')) $('globalAdminModal').classList.add('hidden');
+      };
+
+      if ($('globalAdminBtn')) {
+        $('globalAdminBtn').onclick = () => {
+          if (globalUnlocked) {
+            setGlobalAdmin(false);
+            showToast('🔒 অ্যাডমিন মোড লক করা হয়েছে।');
+          } else {
+            openLoginModal();
+          }
+        };
+      }
+      if ($('globalAdminCloseBtn')) $('globalAdminCloseBtn').onclick = closeLoginModal;
+      if ($('globalAdminCancelBtn')) $('globalAdminCancelBtn').onclick = closeLoginModal;
+      if ($('globalAdminModal')) {
+        $('globalAdminModal').onclick = (e) => { if (e.target === $('globalAdminModal')) closeLoginModal(); };
+      }
+
+      const tryGlobalUnlock = async () => {
+        const pin = ($('globalAdminPinInput')?.value || '').trim();
+        const ok = typeof window.__verifyAdminPinHash === 'function' ? await window.__verifyAdminPinHash(pin) : false;
+        if (ok) {
+          closeLoginModal();
+          setGlobalAdmin(true);
+          showToast('🔓 অ্যাডমিন আনলক! এখন নোটিশ, কন্টাক্ট, স্কিল ও আলোর বার্তা সব এডিট করতে পারবেন।');
+        } else {
+          showToast('❌ ভুল অ্যাডমিন PIN!', true);
+        }
+      };
+      if ($('globalAdminSubmitBtn')) $('globalAdminSubmitBtn').onclick = tryGlobalUnlock;
+      if ($('globalAdminPinInput')) $('globalAdminPinInput').onkeydown = (e) => { if (e.key === 'Enter') tryGlobalUnlock(); };
+    })();
   };
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', bootstrapStudio);
