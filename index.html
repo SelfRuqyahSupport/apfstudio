@@ -10230,20 +10230,36 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
   }
 ];
 
+    let order = [];
+    let pos = 0;
     let idx = 0;
     let playing = true;
     let collapsed = false;
     let tick = 0;
     const DURATION_SEC = 10;
 
+    const buildShuffledOrder = (keepSpecialFirst = true) => {
+      const rest = [];
+      for (let i = keepSpecialFirst ? 1 : 0; i < ITEMS.length; i++) rest.push(i);
+      for (let i = rest.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [rest[i], rest[j]] = [rest[j], rest[i]];
+      }
+      order = keepSpecialFirst && ITEMS.length > 0 ? [0, ...rest] : rest;
+      pos = 0;
+      idx = order[0] ?? 0;
+    };
+
     const renderItem = (fade = true) => {
-      const item = ITEMS[idx];
+      idx = order[pos] ?? 0;
+      const item = ITEMS[idx] || ITEMS[0];
+      if (!item) return;
       if (fade) textEl.style.opacity = '0.25';
       setTimeout(() => {
         badgeEl.textContent = item.cat;
         badgeEl.className = `px-3 py-1 rounded-lg border text-sm font-bold shrink-0 ${item.cls}`;
         refEl.textContent = item.ref;
-        if ($('alorBartaCount')) $('alorBartaCount').textContent = `${idx + 1}/${ITEMS.length}`;
+        if ($('alorBartaCount')) $('alorBartaCount').textContent = `${pos + 1}/${ITEMS.length}`;
         textEl.textContent = item.text;
         textEl.style.opacity = '1';
       }, fade ? 140 : 0);
@@ -10251,6 +10267,17 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
       if (barEl) barEl.style.width = '0%';
     };
 
+    const goNextItem = () => {
+      pos++;
+      if (pos >= order.length) buildShuffledOrder(true);
+      renderItem(true);
+    };
+    const goPrevItem = () => {
+      pos = (pos - 1 + order.length) % order.length;
+      renderItem(true);
+    };
+
+    buildShuffledOrder(true);
     renderItem(false);
 
     setInterval(() => {
@@ -10258,13 +10285,12 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
       tick++;
       if (barEl) barEl.style.width = `${Math.min(100, (tick / DURATION_SEC) * 100)}%`;
       if (tick >= DURATION_SEC) {
-        idx = (idx + 1) % ITEMS.length;
-        renderItem(true);
+        goNextItem();
       }
     }, 1000);
 
-    if ($('alorBartaNextBtn')) $('alorBartaNextBtn').onclick = () => { idx = (idx + 1) % ITEMS.length; renderItem(true); };
-    if ($('alorBartaPrevBtn')) $('alorBartaPrevBtn').onclick = () => { idx = (idx - 1 + ITEMS.length) % ITEMS.length; renderItem(true); };
+    if ($('alorBartaNextBtn')) $('alorBartaNextBtn').onclick = goNextItem;
+    if ($('alorBartaPrevBtn')) $('alorBartaPrevBtn').onclick = goPrevItem;
     if ($('alorBartaPlayBtn')) $('alorBartaPlayBtn').onclick = () => {
       playing = !playing;
       $('alorBartaPlayBtn').textContent = playing ? '⏸' : '▶';
@@ -10365,7 +10391,7 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
         });
       }
       for (let i = 1; i < BASE_ITEMS.length; i++) ITEMS.push(BASE_ITEMS[i]);
-      if (idx >= ITEMS.length) idx = 0;
+      buildShuffledOrder(true);
       renderItem(false);
     };
 
