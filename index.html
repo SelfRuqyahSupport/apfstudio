@@ -8608,6 +8608,7 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
             if (parsed && Array.isArray(parsed.scenes) && parsed.scenes.length) {
               stopPlayback();
               state.project = parsed;
+              state.sceneMedia = {};
               if (typeof parsed.storyMode === 'boolean') state.settings.storyMode = parsed.storyMode;
               state.selectedSceneIdx = 0;
               state.currentTime = 0;
@@ -8618,11 +8619,48 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
           const srtEntry = entries.find((x) => x.name.toLowerCase().endsWith('.srt'));
           if (srtEntry) {
             const sTxt = td.decode(srtEntry.bytes);
+            state.settings.srtText = sTxt;
             if ($('srtTextarea')) $('srtTextarea').value = sTxt;
-            if (typeof parseSrtText === 'function') {
-              state.srtEntries = parseSrtText(sTxt);
-              srtCount = state.srtEntries.length;
+            state.srtEntries = parseSrt(sTxt);
+            srtCount = state.srtEntries.length;
+          }
+
+          const imgEntries = entries
+            .filter((x) => /\.(png|jpe?g|webp)$/i.test(x.name))
+            .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+
+          const scenes = state.project.scenes || [];
+          let seqIdx = 0;
+          for (const imgEntry of imgEntries) {
+            const base = imgEntry.name.split('/').pop().toLowerCase();
+            const ext = base.split('.').pop();
+            const mime = ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : 'image/jpeg';
+            const imgBlob = new Blob([imgEntry.bytes], { type: mime });
+            if (/^(intro|thumb|thumbnail|cover|0[._-])/.test(base)) {
+              const dataUrl = await new Promise((res) => {
+                const r = new FileReader();
+                r.onload = () => res(r.result);
+                r.readAsDataURL(imgBlob);
+              });
+              state.settings.introThumbDataUrl = dataUrl;
+              state.settings.introThumbEnabled = true;
+              const tImg = new Image();
+              await new Promise((res) => { tImg.onload = res; tImg.onerror = res; tImg.src = dataUrl; });
+              state.introThumbImg = tImg;
+              if ($('introThumbToggle')) $('introThumbToggle').checked = true;
+              if ($('introThumbStatus')) $('introThumbStatus').textContent = '✓ লোড হয়েছে';
+              hasIntro = true;
+              continue;
             }
+            const numMatch = base.match(/(\d+)/);
+            let targetIdx = numMatch ? parseInt(numMatch[1], 10) - 1 : seqIdx;
+            if (targetIdx < 0 || targetIdx >= scenes.length) targetIdx = seqIdx;
+            if (scenes[targetIdx]) {
+              const mode = scenes[targetIdx].mediaMode || 'inside_box';
+              attachMediaBlob(targetIdx, imgBlob, 'image', mode);
+              imgCount++;
+            }
+            seqIdx++;
           }
 
           const audioEntry = entries.find((x) => /\.(mp3|wav|m4a|ogg)$/i.test(x.name));
@@ -8635,40 +8673,6 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
             $('voiceFileInput').files = dt.files;
             $('voiceFileInput').dispatchEvent(new Event('change'));
             hasAudio = true;
-          }
-
-          const imgEntries = entries
-            .filter((x) => /\.(png|jpe?g|webp)$/i.test(x.name))
-            .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
-
-          const scenes = state.project.scenes || [];
-          let seqIdx = 0;
-          for (const img of imgEntries) {
-            const base = img.name.split('/').pop().toLowerCase();
-            const ext = base.split('.').pop();
-            const mime = ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : 'image/jpeg';
-            const dataUrl = await new Promise((res) => {
-              const r = new FileReader();
-              r.onload = () => res(r.result);
-              r.readAsDataURL(new Blob([img.bytes], { type: mime }));
-            });
-            if (/^(intro|thumb|thumbnail|cover|0[._-])/.test(base)) {
-              state.project.introThumbUrl = dataUrl;
-              state.project.introThumbEnabled = true;
-              if ($('introThumbToggle')) $('introThumbToggle').checked = true;
-              hasIntro = true;
-              continue;
-            }
-            const numMatch = base.match(/(\d+)/);
-            let targetIdx = numMatch ? parseInt(numMatch[1], 10) - 1 : seqIdx;
-            if (targetIdx < 0 || targetIdx >= scenes.length) targetIdx = seqIdx;
-            if (scenes[targetIdx]) {
-              scenes[targetIdx].mediaUrl = dataUrl;
-              scenes[targetIdx].mediaType = 'image';
-              if (!scenes[targetIdx].mediaMode) scenes[targetIdx].mediaMode = 'box';
-              imgCount++;
-            }
-            seqIdx++;
           }
 
           pushHistory();
