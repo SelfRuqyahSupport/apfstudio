@@ -7212,8 +7212,13 @@
     });
   }
 
+  let __autoSaveTimer = null;
   function autoSaveWorkspace() {
-    saveSlot('autosave', buildSlotPayload()).catch(() => {});
+    if (__autoSaveTimer) clearTimeout(__autoSaveTimer);
+    __autoSaveTimer = setTimeout(() => {
+      __autoSaveTimer = null;
+      saveSlot('autosave', buildSlotPayload()).catch(() => {});
+    }, 800);
   }
 
   // =========================================================
