@@ -883,6 +883,26 @@
             <h2 class="text-xs font-bold text-amber-400">IndexedDB প্রোজেক্ট স্লট (৫টি)</h2>
             <div id="slotsContainer" class="space-y-2"></div>
           </div>
+
+          <!-- AI Skill Prompt & Shareable Notes Card (Read-Only + Admin PIN Lock) -->
+          <div class="bg-slate-950/60 border border-emerald-500/30 rounded-xl p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <h2 class="text-xs font-bold text-emerald-400">🤖 AI স্কিল প্রম্পট ও নোটস (কপি/শেয়ার)</h2>
+              <div class="flex items-center gap-1.5">
+                <button id="copyAiSkillBtn" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px]">📋 কপি করুন</button>
+                <button id="unlockAiSkillBtn" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-semibold text-[11px]" title="শুধু অ্যাডমিন PIN দিয়ে এডিট করুন">🔒 Admin</button>
+                <button id="saveAiSkillBtn" class="hidden px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-semibold text-[11px]">💾 সেভ</button>
+                <button id="resetAiSkillBtn" class="hidden px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px]" title="ডিফল্ট স্কিলে ফিরুন">↺ ডিফল্ট</button>
+              </div>
+            </div>
+            <textarea id="aiSkillTextarea" rows="8" readonly class="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-[11px] font-mono text-slate-200 focus:outline-none focus:border-emerald-500" placeholder="এখানে আপনার AI স্কিল প্রম্পট বা নোটস সেভ করে রাখুন..."></textarea>
+            <div id="aiSkillPinBox" class="hidden flex items-center gap-1.5 bg-slate-900 border border-amber-500/40 rounded-lg p-1.5">
+              <input id="aiSkillPinInput" type="password" class="flex-1 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs" placeholder="অ্যাডমিন PIN দিন..." />
+              <button id="aiSkillPinSubmitBtn" class="px-2.5 py-1 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[11px]">আনলক</button>
+              <button id="aiSkillPinCancelBtn" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px]">✕</button>
+            </div>
+            <div id="aiSkillLockHint" class="text-[10px] text-slate-400">🔒 Read-Only মোড চালু — সবাই শুধু 📋 কপি করতে পারবে। এডিট করতে Admin PIN দিন।</div>
+          </div>
         </div>
 
       </div>
@@ -7279,6 +7299,7 @@
           sc.duration = Math.max(0.8, Number((nextStart - prevEnd).toFixed(2)));
           cursor = bestEnd + 1;
         }
+        pushHistory();
         normalizeScenes(); syncAllUi(); drawPreviewNow(); autoSaveWorkspace();
         showToast(`✅ ${n}টি সিন SRT-এর আসল লাইন অনুযায়ী সিঙ্ক হয়েছে!`);
       };
@@ -7399,24 +7420,33 @@
       if (!document.fullscreenElement) closeFsUi();
     });
 
-    // Undo / Redo History Stack
+    // Undo / Redo History Stack (Covers all project mutations)
     const undoStack = [];
     const redoStack = [];
-    const pushHistory = () => {
-      const snap = JSON.stringify(state.project);
-      if (undoStack[undoStack.length - 1] !== snap) {
-        undoStack.push(snap);
-        if (undoStack.length > 35) undoStack.shift();
-        redoStack.length = 0;
-      }
+    const updateUndoRedoUi = () => {
+      if ($('undoBtn')) $('undoBtn').style.opacity = undoStack.length > 1 ? '1' : '0.45';
+      if ($('redoBtn')) $('redoBtn').style.opacity = redoStack.length > 0 ? '1' : '0.45';
     };
+    const pushHistory = () => {
+      try {
+        const snap = JSON.stringify(state.project);
+        if (undoStack[undoStack.length - 1] !== snap) {
+          undoStack.push(snap);
+          if (undoStack.length > 40) undoStack.shift();
+          redoStack.length = 0;
+          updateUndoRedoUi();
+        }
+      } catch (e) {}
+    };
+    window.__push2dfHistory = pushHistory;
     pushHistory();
     const doUndo = () => {
       if (undoStack.length <= 1) return showToast('Undo করার মতো ধাপ নেই', true);
       redoStack.push(undoStack.pop());
       state.project = JSON.parse(undoStack[undoStack.length - 1]);
       normalizeScenes(); syncAllUi(); drawPreviewNow(); autoSaveWorkspace();
-      showToast('Undo সম্পন্ন');
+      updateUndoRedoUi();
+      showToast('↶ Undo সম্পন্ন');
     };
     const doRedo = () => {
       if (!redoStack.length) return showToast('Redo করার মতো ধাপ নেই', true);
@@ -7424,11 +7454,14 @@
       undoStack.push(next);
       state.project = JSON.parse(next);
       normalizeScenes(); syncAllUi(); drawPreviewNow(); autoSaveWorkspace();
-      showToast('Redo সম্পন্ন');
+      updateUndoRedoUi();
+      showToast('↷ Redo সম্পন্ন');
     };
     $('undoBtn').onclick = doUndo;
     $('redoBtn').onclick = doRedo;
     document.addEventListener('keydown', (e) => {
+      const tag = document.activeElement?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); doUndo(); }
       else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); doRedo(); }
     });
@@ -7437,11 +7470,11 @@
     $('dupSceneBtn').onclick = () => {
       const sc = state.project.scenes[state.selectedSceneIdx];
       if (!sc) return;
-      pushHistory();
       const copy = JSON.parse(JSON.stringify(sc));
       copy.title = (copy.title || 'সিন') + ' (কপি)';
       state.project.scenes.splice(state.selectedSceneIdx + 1, 0, copy);
       state.selectedSceneIdx += 1;
+      pushHistory();
       normalizeScenes(); syncAllUi(); drawPreviewNow(); autoSaveWorkspace();
       showToast('সিন ডুপ্লিকেট হয়েছে!');
     };
@@ -7507,7 +7540,7 @@
       else if (sc.type === 'list' || sc.type === 'timeline' || sc.type === 'steps') sc.items = ex ? ex.split(',').map((s) => s.trim()).filter(Boolean) : [];
       else if (sc.type === 'quiz') sc.options = ex ? ex.split(',').map((s) => s.trim()).filter(Boolean) : [];
       pushHistory();
-      normalizeScenes(); renderSceneList(); syncJsonEditor(); drawPreviewNow(); autoSaveWorkspace();
+      normalizeScenes(); renderSceneList(); pushHistory(); syncJsonEditor(); drawPreviewNow(); autoSaveWorkspace();
     };
     ['scType', 'scBg', 'scTitle', 'scTitleStyle', 'scTitleColor', 'scHighlightColor', 'scSubtitle', 'scPose', 'scExpr', 'scMidPose', 'scEndExpr', 'scTransition', 'scWeather', 'scAmbient', 'scProp', 'scSubEn', 'scArabic', 'scDuration', 'scCamera', 'scEnter', 'scSfx', 'scExtra'].forEach((id) => {
       $(id).oninput = updateActiveScene;
@@ -7519,6 +7552,7 @@
         character: { pose: 'explaining', expression: 'happy' }, camera: 'zoom_in', enter: 'pop', sfx: 'whoosh'
       });
       state.selectedSceneIdx = state.project.scenes.length - 1;
+      pushHistory();
       normalizeScenes(); syncAllUi(); drawPreviewNow(); autoSaveWorkspace();
     };
     const swapSceneMedia = (a, b) => {
@@ -7546,7 +7580,7 @@
       [state.project.scenes[i - 1], state.project.scenes[i]] = [state.project.scenes[i], state.project.scenes[i - 1]];
       swapSceneMedia(i - 1, i);
       state.selectedSceneIdx = i - 1;
-      normalizeScenes(); syncAllUi(); drawPreviewNow(); autoSaveWorkspace();
+      pushHistory(); normalizeScenes(); syncAllUi(); drawPreviewNow(); autoSaveWorkspace();
     };
     $('moveSceneDownBtn').onclick = () => {
       const i = state.selectedSceneIdx;
@@ -7554,7 +7588,7 @@
       [state.project.scenes[i + 1], state.project.scenes[i]] = [state.project.scenes[i], state.project.scenes[i + 1]];
       swapSceneMedia(i + 1, i);
       state.selectedSceneIdx = i + 1;
-      normalizeScenes(); syncAllUi(); drawPreviewNow(); autoSaveWorkspace();
+      pushHistory(); normalizeScenes(); syncAllUi(); drawPreviewNow(); autoSaveWorkspace();
     };
 
     // Per-scene Media Upload
@@ -7726,6 +7760,7 @@
       const delta = newDur - curSc.duration;
       curSc.duration = newDur;
       nextSc.duration = Math.max(1.0, Number((nextSc.duration - delta).toFixed(2)));
+      pushHistory();
       normalizeScenes(); renderSceneList(); syncSceneEditor(); syncJsonEditor(); drawPreviewNow(); autoSaveWorkspace();
       showToast(`📍 সিন #${nextIdx + 1} শুরু সেট হয়েছে ${state.currentTime.toFixed(1)}s-এ!`);
     };
@@ -7865,7 +7900,107 @@
         showToast('JSON ফরম্যাটে ভুল আছে!', true);
       }
     };
-    $('applyJsonBtn').onclick = () => {
+
+    // AI Skill Prompt & Notes (Copy / Save / Reset)
+    const DEFAULT_AI_SKILL = `---
+name: alorpothik-2dfstudio-producer
+description: Produce 9:16 short-form video content (voice scripts, 100% synced 2DFStudio v9.0 JSON, SRT subtitles, thumbnails, and captions) for the Alorpothik (আলোর পথিক) brand on Facebook Reels, YouTube Shorts, and TikTok.
+---
+
+# Alorpothik 2DFStudio v9.0 Producer
+- Studio URLs: https://apfstudio.vercel.app/ & https://astudio-inky.vercel.app/
+- Defaults: aspect "9:16", watermark "", storyMode false.
+- Dynamic Style Matrix (Pick per script mood):
+  1. Viral/Warning/News: bg "dark_minimal"|"midnight_navy_glow", titleStyle "red_breaking"|"karaoke_yellow_box", subtitleStyle "karaoke_yellow"
+  2. Islamic/Emotional/Motivation: bg "midnight_navy_glow"|"islamic_geo", titleStyle "gradient_luxury"|"color_only", subtitleStyle "clean_color_highlight"|"gold_pill"
+  3. Educational/History/Fact: bg "midnight_navy_glow"|"blueprint_grid", titleStyle "neon_pill"|"underline_glow", subtitleStyle "glass_blur"|"word_glow"
+  4. Story/Clean Card: bg "cream_card", titleStyle "green_box", subtitleStyle "cream_card"|"dual_line"
+- Title Colors: titleColor (base hex), highlightColor ([[word]] mark hex).
+- Safe-Zone (9:16): layers y: 0.24-0.62, actors y: 0.58-0.60, subtitleBox y: 0.705.
+- Audio Sync: Use ffmpeg silencedetect (-34dB, d=0.22), anchor each scene start to silence_end, and output 100% synced SRT + 0.2s Intro Thumbnail compatible JSON.`;
+
+    if ($('aiSkillTextarea')) {
+      const ADMIN_SKILL_PIN = '2026';
+      let isSkillUnlocked = false;
+      const setSkillLockState = (unlocked) => {
+        isSkillUnlocked = unlocked;
+        $('aiSkillTextarea').readOnly = !unlocked;
+        if ($('saveAiSkillBtn')) $('saveAiSkillBtn').classList.toggle('hidden', !unlocked);
+        if ($('resetAiSkillBtn')) $('resetAiSkillBtn').classList.toggle('hidden', !unlocked);
+        if ($('unlockAiSkillBtn')) $('unlockAiSkillBtn').textContent = unlocked ? '🔓 লক করুন' : '🔒 Admin';
+        if ($('aiSkillLockHint')) {
+          $('aiSkillLockHint').textContent = unlocked
+            ? '🔓 অ্যাডমিন এডিট মোড চালু — পরিবর্তন করে 💾 সেভ চাপুন।'
+            : '🔒 Read-Only মোড চালু — সবাই শুধু 📋 কপি করতে পারবে। এডিট করতে Admin PIN দিন।';
+        }
+      };
+      setSkillLockState(false);
+      try {
+        const savedSkill = localStorage.getItem('2dfstudio_ai_skill_prompt');
+        $('aiSkillTextarea').value = savedSkill !== null ? savedSkill : DEFAULT_AI_SKILL;
+      } catch (e) {
+        $('aiSkillTextarea').value = DEFAULT_AI_SKILL;
+      }
+      const saveSkillNotes = (silent = false) => {
+        if (!isSkillUnlocked) return;
+        try { localStorage.setItem('2dfstudio_ai_skill_prompt', $('aiSkillTextarea').value); } catch (e) {}
+        if (!silent) showToast('✓ AI স্কিল ও নোটস সেভ হয়েছে!');
+      };
+      $('aiSkillTextarea').oninput = () => saveSkillNotes(true);
+      if ($('unlockAiSkillBtn')) {
+        $('unlockAiSkillBtn').onclick = () => {
+          if (isSkillUnlocked) {
+            setSkillLockState(false);
+            if ($('aiSkillPinBox')) $('aiSkillPinBox').classList.add('hidden');
+            showToast('🔒 স্কিল বক্স লক করা হয়েছে।');
+            return;
+          }
+          if ($('aiSkillPinBox')) {
+            $('aiSkillPinBox').classList.toggle('hidden');
+            if (!$('aiSkillPinBox').classList.contains('hidden') && $('aiSkillPinInput')) {
+              $('aiSkillPinInput').value = '';
+              $('aiSkillPinInput').focus();
+            }
+          }
+        };
+      }
+      const tryUnlockSkill = () => {
+        const pin = ($('aiSkillPinInput')?.value || '').trim();
+        if (pin === ADMIN_SKILL_PIN) {
+          setSkillLockState(true);
+          if ($('aiSkillPinBox')) $('aiSkillPinBox').classList.add('hidden');
+          showToast('🔓 অ্যাডমিন আনলক সম্পন্ন!');
+        } else {
+          showToast('✕ ভুল PIN! এডিট করার অনুমতি নেই।', true);
+        }
+      };
+      if ($('aiSkillPinSubmitBtn')) $('aiSkillPinSubmitBtn').onclick = tryUnlockSkill;
+      if ($('aiSkillPinInput')) $('aiSkillPinInput').onkeydown = (e) => { if (e.key === 'Enter') tryUnlockSkill(); };
+      if ($('aiSkillPinCancelBtn')) $('aiSkillPinCancelBtn').onclick = () => { $('aiSkillPinBox')?.classList.add('hidden'); };
+      if ($('saveAiSkillBtn')) $('saveAiSkillBtn').onclick = () => saveSkillNotes(false);
+      if ($('resetAiSkillBtn')) {
+        $('resetAiSkillBtn').onclick = () => {
+          if (!isSkillUnlocked) return;
+          $('aiSkillTextarea').value = DEFAULT_AI_SKILL;
+          saveSkillNotes(true);
+          showToast('↺ ডিফল্ট AI স্কিল ফিরিয়ে আনা হয়েছে।');
+        };
+      }
+      if ($('copyAiSkillBtn')) {
+        $('copyAiSkillBtn').onclick = async () => {
+          try {
+            await navigator.clipboard.writeText($('aiSkillTextarea').value);
+            showToast('📋 AI স্কিল প্রম্পট কপি হয়েছে!');
+          } catch (e) {
+            $('aiSkillTextarea').select();
+            document.execCommand('copy');
+            showToast('📋 AI স্কিল প্রম্পট কপি হয়েছে!');
+          }
+        };
+      }
+    }
+
+        $('applyJsonBtn').onclick = () => {
       try {
         let parsed = parseFlexibleJson($('jsonEditor').value);
         if (Array.isArray(parsed)) parsed = { ...state.project, scenes: parsed };
@@ -7875,6 +8010,7 @@
         if (typeof parsed.storyMode === 'boolean') state.settings.storyMode = parsed.storyMode;
         state.selectedSceneIdx = 0;
         state.currentTime = 0;
+        pushHistory();
         normalizeScenes(); syncAllUi(); drawPreviewNow(); autoSaveWorkspace();
         if ($('jsonStatusBanner')) { $('jsonStatusBanner').className = 'text-[11px] text-emerald-400 font-semibold'; $('jsonStatusBanner').textContent = `✓ সফল! ${parsed.scenes.length}টি সিন অ্যাপ্লাই হয়েছে।`; }
         showToast(`JSON সফলভাবে অ্যাপ্লাই হয়েছে (${parsed.scenes.length}টি সিন)!`);
@@ -7900,6 +8036,7 @@
     const saved = await loadSlot('autosave').catch(() => null);
     if (saved && saved.project && Array.isArray(saved.project.scenes) && saved.project.scenes.length) {
       await applySlotPayload(saved);
+      if (window.__push2dfHistory) window.__push2dfHistory();
     } else {
       normalizeScenes();
       syncAllUi();
