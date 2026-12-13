@@ -428,8 +428,10 @@
               <label class="text-[11px] font-semibold text-amber-300">🖼️ কাস্টম ছবি বা ভিডিও (সিন #<span id="quickMediaSceneNum">1</span>)</label>
               <button id="clearSceneMediaBtn" class="text-[10px] text-rose-400 hover:underline">মিডিয়া সরান</button>
             </div>
-            <div class="flex items-center gap-2">
-              <input id="scMediaFile" type="file" accept="image/*,video/mp4,video/webm" class="flex-1 text-[11px] text-slate-300 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:bg-slate-800 file:text-amber-300" />
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <input id="scMediaFile" type="file" accept="*/*" class="flex-1 min-w-[140px] text-[11px] text-slate-300 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:bg-slate-800 file:text-amber-300" />
+              <input id="scVideoFile" type="file" accept="video/*,.mp4,.webm,.mov" class="hidden" />
+              <label for="scVideoFile" class="cursor-pointer px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-amber-500/40 text-amber-300 font-semibold text-[11px] shrink-0" title="মোবাইলে সরাসরি ভিডিও ফাইল বেছে নিন">🎬 ভিডিও</label>
               <select id="scMediaMode" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-[11px]">
                 <option value="inside_box">বক্সের ভেতর</option>
                 <option value="fullscreen_bg">ফুলস্ক্রিন BG</option>
@@ -6389,6 +6391,7 @@
     }
     const media = state.sceneMedia[scIdx];
     if (media && media.displayMode === 'fullscreen_bg' && media.el) {
+      if (media.type === 'video' && state.isPlaying && media.el.paused && !state.isExporting) media.el.play().catch(() => {});
       const el = media.el;
       const mw = el.videoWidth || el.naturalWidth || 16;
       const mh = el.videoHeight || el.naturalHeight || 9;
@@ -7461,6 +7464,7 @@
     const url = URL.createObjectURL(blob);
     if (type === 'video') {
       const vid = document.createElement('video');
+      vid.preload = 'auto';
       vid.src = url; vid.muted = true; vid.loop = true; vid.playsInline = true;
       vid.onloadeddata = () => { vid.play().catch(() => {}); drawPreviewNow(); };
       state.sceneMedia[scIdx] = { type: 'video', el: vid, blob, displayMode };
@@ -7560,6 +7564,8 @@
     $('scExtra').value = sc.formula || sc.number || sc.quote || sc.cta || sc.extra || (Array.isArray(sc.items) ? sc.items.join(', ') : (Array.isArray(sc.options) ? sc.options.join(', ') : ''));
     const m = state.sceneMedia[state.selectedSceneIdx];
     $('scMediaMode').value = m ? m.displayMode : 'inside_box';
+    if ($('scMediaFile')) $('scMediaFile').value = '';
+    if ($('scVideoFile')) $('scVideoFile').value = '';
   }
 
   function syncJsonEditor() {
@@ -7979,15 +7985,24 @@
       pushHistory(); normalizeScenes(); syncAllUi(); drawPreviewNow(); autoSaveWorkspace();
     };
 
-    // Per-scene Media Upload
-    $('scMediaFile').onchange = (e) => {
-      const f = e.target.files?.[0];
+    // Per-scene Media Upload (Images + Videos, Android/Xiaomi friendly)
+    const handleSceneMediaPick = (f, forcedType) => {
       if (!f) return;
-      const type = f.type.startsWith('video') ? 'video' : 'image';
-      attachMediaBlob(state.selectedSceneIdx, f, type, $('scMediaMode').value);
+      const nameLow = (f.name || '').toLowerCase();
+      const isVid = forcedType === 'video' || f.type.startsWith('video') || /\.(mp4|webm|mov|m4v|mkv|3gp)$/.test(nameLow);
+      const isImg = !isVid && (f.type.startsWith('image') || /\.(png|jpe?g|webp|gif|bmp)$/.test(nameLow));
+      if (!isVid && !isImg) {
+        showToast('দয়া করে ছবি (PNG/JPG/WebP) বা ভিডিও (MP4/WebM) ফাইল দিন!', true);
+        return;
+      }
+      attachMediaBlob(state.selectedSceneIdx, f, isVid ? 'video' : 'image', $('scMediaMode').value);
       autoSaveWorkspace();
-      showToast('কাস্টম মিডিয়া যুক্ত হয়েছে!');
+      showToast(isVid ? '🎬 সিনে ভিডিও যুক্ত হয়েছে!' : '🖼️ সিনে ছবি যুক্ত হয়েছে!');
     };
+    $('scMediaFile').onchange = (e) => handleSceneMediaPick(e.target.files?.[0]);
+    if ($('scVideoFile')) {
+      $('scVideoFile').onchange = (e) => handleSceneMediaPick(e.target.files?.[0], 'video');
+    }
     $('scMediaMode').onchange = () => {
       const m = state.sceneMedia[state.selectedSceneIdx];
       if (m) { m.displayMode = $('scMediaMode').value; drawPreviewNow(); autoSaveWorkspace(); }
@@ -7995,6 +8010,7 @@
     $('clearSceneMediaBtn').onclick = () => {
       delete state.sceneMedia[state.selectedSceneIdx];
       $('scMediaFile').value = '';
+      if ($('scVideoFile')) $('scVideoFile').value = '';
       drawPreviewNow(); autoSaveWorkspace();
     };
 
@@ -8960,23 +8976,26 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
             srtCount = state.srtEntries.length;
           }
 
-          const imgEntries = entries
-            .filter((x) => /\.(png|jpe?g|webp)$/i.test(x.name))
+          const mediaEntries = entries
+            .filter((x) => /\.(png|jpe?g|webp|mp4|webm|mov|m4v)$/i.test(x.name))
             .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
 
           const scenes = state.project.scenes || [];
           const usedSceneIdx = new Set();
           let seqIdx = 0;
-          for (const imgEntry of imgEntries) {
-            const base = imgEntry.name.split('/').pop().toLowerCase();
+          for (const mEntry of mediaEntries) {
+            const base = mEntry.name.split('/').pop().toLowerCase();
             const ext = base.split('.').pop();
-            const mime = ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : 'image/jpeg';
-            const imgBlob = new Blob([imgEntry.bytes], { type: mime });
-            if (/^(intro|thumb|thumbnail|cover|0[._-])/.test(base)) {
+            const isVid = /^(mp4|webm|mov|m4v)$/.test(ext);
+            const mime = isVid
+              ? (ext === 'webm' ? 'video/webm' : ext === 'mov' ? 'video/quicktime' : 'video/mp4')
+              : (ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : 'image/jpeg');
+            const mBlob = new Blob([mEntry.bytes], { type: mime });
+            if (!isVid && /^(intro|thumb|thumbnail|cover|0[._-])/.test(base)) {
               const dataUrl = await new Promise((res) => {
                 const r = new FileReader();
                 r.onload = () => res(r.result);
-                r.readAsDataURL(imgBlob);
+                r.readAsDataURL(mBlob);
               });
               state.settings.introThumbDataUrl = dataUrl;
               state.settings.introThumbEnabled = true;
@@ -8988,7 +9007,7 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
               hasIntro = true;
               continue;
             }
-            const numMatch = base.match(/(?:scene|sc|img|slide|s)?[_-]?(\d{1,2})(?:\D|$)/i);
+            const numMatch = base.match(/(?:scene|sc|img|vid|video|slide|s)?[_-]?(\d{1,2})(?:\D|$)/i);
             let targetIdx = numMatch ? parseInt(numMatch[1], 10) - 1 : -1;
             if (targetIdx < 0 || targetIdx >= scenes.length || usedSceneIdx.has(targetIdx)) {
               while (seqIdx < scenes.length && usedSceneIdx.has(seqIdx)) seqIdx++;
@@ -8997,15 +9016,28 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
             if (scenes[targetIdx]) {
               usedSceneIdx.add(targetIdx);
               const mode = scenes[targetIdx].mediaMode || 'fullscreen_bg';
-              const url = URL.createObjectURL(imgBlob);
-              const sImg = new Image();
-              await new Promise((res) => { sImg.onload = res; sImg.onerror = res; sImg.src = url; });
-              state.sceneMedia[targetIdx] = { type: 'image', el: sImg, blob: imgBlob, displayMode: mode };
+              const url = URL.createObjectURL(mBlob);
+              if (isVid) {
+                const sVid = document.createElement('video');
+                sVid.preload = 'auto';
+                sVid.muted = true; sVid.loop = true; sVid.playsInline = true;
+                await new Promise((res) => {
+                  const timer = setTimeout(res, 2500);
+                  sVid.onloadeddata = () => { clearTimeout(timer); res(); };
+                  sVid.onerror = () => { clearTimeout(timer); res(); };
+                  sVid.src = url;
+                });
+                state.sceneMedia[targetIdx] = { type: 'video', el: sVid, blob: mBlob, displayMode: mode };
+              } else {
+                const sImg = new Image();
+                await new Promise((res) => { sImg.onload = res; sImg.onerror = res; sImg.src = url; });
+                state.sceneMedia[targetIdx] = { type: 'image', el: sImg, blob: mBlob, displayMode: mode };
+              }
               imgCount++;
             }
           }
 
-          const audioEntry = entries.find((x) => /\.(mp3|wav|m4a|ogg|aac|opus|webm|flac)$/i.test(x.name.trim()));
+          const audioEntry = entries.find((x) => /\.(mp3|wav|m4a|ogg|aac|opus|flac)$/i.test(x.name.trim()));
           if (audioEntry && $('voiceFileInput') && typeof $('voiceFileInput').onchange === 'function') {
             const ext = audioEntry.name.split('.').pop().toLowerCase();
             const mime = ext === 'wav' ? 'audio/wav' : ext === 'ogg' ? 'audio/ogg' : ext === 'm4a' ? 'audio/mp4' : 'audio/mpeg';
@@ -9089,6 +9121,7 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
     'মুছুন': 'Delete',
     'সরান': 'Remove',
     'মিডিয়া সরান': 'Remove Media',
+      '🎬 ভিডিও': '🎬 Video',
     'বক্সের ভেতর': 'Inside Box',
     'ফুলস্ক্রিন BG': 'Fullscreen BG',
     'কত সেকেন্ড দেখাবে': 'Display Duration (sec)',
