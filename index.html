@@ -8635,6 +8635,7 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
             .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
 
           const scenes = state.project.scenes || [];
+          const usedSceneIdx = new Set();
           let seqIdx = 0;
           for (const imgEntry of imgEntries) {
             const base = imgEntry.name.split('/').pop().toLowerCase();
@@ -8657,26 +8658,29 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
               hasIntro = true;
               continue;
             }
-            const numMatch = base.match(/(\d+)/);
-            let targetIdx = numMatch ? parseInt(numMatch[1], 10) - 1 : seqIdx;
-            if (targetIdx < 0 || targetIdx >= scenes.length) targetIdx = seqIdx;
+            const numMatch = base.match(/(?:scene|sc|img|slide|s)?[_-]?(\d{1,2})(?:\D|$)/i);
+            let targetIdx = numMatch ? parseInt(numMatch[1], 10) - 1 : -1;
+            if (targetIdx < 0 || targetIdx >= scenes.length || usedSceneIdx.has(targetIdx)) {
+              while (seqIdx < scenes.length && usedSceneIdx.has(seqIdx)) seqIdx++;
+              targetIdx = seqIdx;
+            }
             if (scenes[targetIdx]) {
+              usedSceneIdx.add(targetIdx);
               const mode = scenes[targetIdx].mediaMode || 'inside_box';
-              attachMediaBlob(targetIdx, imgBlob, 'image', mode);
+              const url = URL.createObjectURL(imgBlob);
+              const sImg = new Image();
+              await new Promise((res) => { sImg.onload = res; sImg.onerror = res; sImg.src = url; });
+              state.sceneMedia[targetIdx] = { type: 'image', el: sImg, blob: imgBlob, displayMode: mode };
               imgCount++;
             }
-            seqIdx++;
           }
 
-          const audioEntry = entries.find((x) => /\.(mp3|wav|m4a|ogg)$/i.test(x.name));
-          if (audioEntry && $('voiceFileInput')) {
+          const audioEntry = entries.find((x) => /\.(mp3|wav|m4a|ogg|aac)$/i.test(x.name));
+          if (audioEntry && $('voiceFileInput') && typeof $('voiceFileInput').onchange === 'function') {
             const ext = audioEntry.name.split('.').pop().toLowerCase();
-            const mime = ext === 'wav' ? 'audio/wav' : ext === 'ogg' ? 'audio/ogg' : 'audio/mpeg';
+            const mime = ext === 'wav' ? 'audio/wav' : ext === 'ogg' ? 'audio/ogg' : ext === 'm4a' ? 'audio/mp4' : 'audio/mpeg';
             const aFile = new File([audioEntry.bytes], audioEntry.name.split('/').pop(), { type: mime });
-            const dt = new DataTransfer();
-            dt.items.add(aFile);
-            $('voiceFileInput').files = dt.files;
-            $('voiceFileInput').dispatchEvent(new Event('change'));
+            await $('voiceFileInput').onchange({ target: { files: [aFile] } });
             hasAudio = true;
           }
 
