@@ -6999,6 +6999,7 @@
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
       state.liveAudioCtx = new AC();
+      if (state.liveAudioCtx.state === 'suspended') state.liveAudioCtx.resume().catch(() => {});
       const introOff = getIntroOffset();
       if (state.voiceBuffer) {
         const vs = state.liveAudioCtx.createBufferSource();
@@ -8669,7 +8670,7 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
             }
             if (scenes[targetIdx]) {
               usedSceneIdx.add(targetIdx);
-              const mode = scenes[targetIdx].mediaMode || 'inside_box';
+              const mode = scenes[targetIdx].mediaMode || 'fullscreen_bg';
               const url = URL.createObjectURL(imgBlob);
               const sImg = new Image();
               await new Promise((res) => { sImg.onload = res; sImg.onerror = res; sImg.src = url; });
@@ -8678,7 +8679,7 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
             }
           }
 
-          const audioEntry = entries.find((x) => /\.(mp3|wav|m4a|ogg|aac)$/i.test(x.name));
+          const audioEntry = entries.find((x) => /\.(mp3|wav|m4a|ogg|aac|opus|webm|flac)$/i.test(x.name.trim()));
           if (audioEntry && $('voiceFileInput') && typeof $('voiceFileInput').onchange === 'function') {
             const ext = audioEntry.name.split('.').pop().toLowerCase();
             const mime = ext === 'wav' ? 'audio/wav' : ext === 'ogg' ? 'audio/ogg' : ext === 'm4a' ? 'audio/mp4' : 'audio/mpeg';
@@ -8697,7 +8698,7 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
             srtCount ? `SRT(${srtCount})` : null,
             imgCount ? `${imgCount}টি ছবি` : null,
             hasIntro ? 'ইন্ট্রো থাম্বনেইল' : null,
-            hasAudio ? 'ভয়েস' : null
+            hasAudio ? 'ভয়েস ✓' : 'অডিও নেই (আলাদা MP3 দিন)'
           ].filter(Boolean).join(' + ');
           showToast(`📦 ZIP আপলোড সফল: ${summary || 'সম্পন্ন'}`);
         } catch (err) {
