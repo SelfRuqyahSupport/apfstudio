@@ -124,6 +124,9 @@
     body.light-theme .text-cyan-300 {
       color: #0369a1 !important;
     }
+    body.light-theme .text-indigo-300 {
+      color: #4338ca !important;
+    }
     body.light-theme .text-rose-400,
     body.light-theme .text-rose-200 {
       color: #be123c !important;
@@ -177,6 +180,20 @@
     body.light-theme input[type="range"] {
       accent-color: #059669;
     }
+    body.light-theme #topNoticeBar {
+      background-color: #ecfdf5 !important;
+      border-color: #a7f3d0 !important;
+      color: #065f46 !important;
+    }
+    body.light-theme #studioInfoModalCard {
+      background-color: #ffffff !important;
+      border-color: #bcd6c5 !important;
+      color: #14291d !important;
+    }
+    body.light-theme #studioInfoModalCard .modal-subcard {
+      background-color: #f3faf5 !important;
+      border-color: #cde3d4 !important;
+    }
   </style>
 </head>
 <body class="h-screen flex flex-col overflow-hidden">
@@ -218,6 +235,16 @@
       <button id="selfTestBtn" class="px-2.5 py-1.5 rounded-xl bg-emerald-900/60 hover:bg-emerald-800/70 text-emerald-300 text-xs font-semibold border border-emerald-700/60 transition" title="স্বয়ংক্রিয় সেলফ-টেস্ট চালান">
         ✓ টেস্ট
       </button>
+      <button id="noticeBoardBtn" class="relative px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-semibold border border-slate-700 transition" title="অ্যাডমিন নোটিশ বোর্ড দেখুন">
+        📢 নোটিশ
+        <span id="noticeUnreadDot" class="hidden absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-slate-950"></span>
+      </button>
+      <button id="contactInfoBtn" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 text-xs font-semibold border border-slate-700 transition" title="যোগাযোগ / Facebook ID">
+        💬 কন্টাক্ট
+      </button>
+      <button id="uiLangToggleBtn" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-indigo-300 text-xs font-semibold border border-slate-700 transition" title="বাংলা / English ভাষা পরিবর্তন">
+        🌐 EN
+      </button>
       <button id="uiThemeToggleBtn" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 text-xs font-semibold border border-slate-700 transition" title="ডার্ক / সফট গ্রিন লাইট মোড পরিবর্তন">
         🌿 লাইট মোড
       </button>
@@ -229,6 +256,15 @@
       </button>
     </div>
   </header>
+
+  <!-- TOP ADMIN NOTICE BAR -->
+  <div id="topNoticeBar" class="hidden shrink-0 bg-amber-500/10 border-b border-amber-500/30 px-3 sm:px-5 py-1.5 flex items-center justify-between gap-2 text-xs text-amber-200">
+    <button id="topNoticeOpenBtn" class="flex-1 min-w-0 flex items-center gap-2 text-left truncate hover:underline">
+      <span class="shrink-0 px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold text-[10px]">📢 নোটিশ</span>
+      <span id="topNoticeText" class="truncate text-slate-200"></span>
+    </button>
+    <button id="closeTopNoticeBtn" class="shrink-0 px-1.5 py-0.5 rounded hover:bg-slate-800 text-slate-400 hover:text-white text-xs" title="ব্যানার লুকান">✕</button>
+  </div>
 
   <!-- MAIN WORKSPACE -->
   <main class="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-12 gap-3 p-3 max-w-[1680px] w-full mx-auto overflow-hidden">
@@ -6946,7 +6982,7 @@
   }
 
   function updatePlayButtons() {
-    const lbl = state.isPlaying ? '⏸ পজ' : '▶ প্লে';
+    const isEnLang = window.__2dfLang === 'en'; const lbl = state.isPlaying ? (isEnLang ? '⏸ Pause' : '⏸ পজ') : (isEnLang ? '▶ Play' : '▶ প্লে');
     $('playPauseBtn').textContent = lbl;
     if ($('hdrPlayBtn')) $('hdrPlayBtn').textContent = lbl;
   }
@@ -7060,6 +7096,10 @@
       await saveSlot(b.dataset.key, buildSlotPayload());
       showToast('প্রোজেক্ট স্লটে সেভ হয়েছে!');
       renderSlotsUi();
+    try {
+      const savedLang = localStorage.getItem('2dfstudio_ui_lang');
+      if (savedLang === 'en' && window.applyUiLanguage) window.applyUiLanguage('en');
+    } catch (e) {}
     });
     cont.querySelectorAll('.slot-load').forEach((b) => b.onclick = async () => {
       const d = await loadSlot(b.dataset.key);
@@ -7140,6 +7180,7 @@
         state.currentTime = getIntroOffset() + sc.voice[0] + 0.4;
         renderSceneList();
         syncSceneEditor();
+        if (window.__2dfLang === 'en' && typeof window.applyUiLanguage === 'function') window.applyUiLanguage('en');
         drawPreviewNow();
       };
       cont.appendChild(btn);
@@ -7225,6 +7266,9 @@
     renderSceneList();
     syncSceneEditor();
     syncJsonEditor();
+    if (window.__2dfLang === 'en' && typeof window.applyUiLanguage === 'function') {
+      window.applyUiLanguage('en');
+    }
   }
 
   function applyUiTheme(mode) {
@@ -7232,7 +7276,10 @@
     document.body.classList.toggle('light-theme', isLight);
     const btn = $('uiThemeToggleBtn');
     if (btn) {
-      btn.textContent = isLight ? '🌙 ডার্ক মোড' : '🌿 লাইট মোড';
+      const isEn = window.__2dfLang === 'en';
+      btn.textContent = isLight
+        ? (isEn ? '🌙 Dark Mode' : '🌙 ডার্ক মোড')
+        : (isEn ? '🌿 Light Mode' : '🌿 লাইট মোড');
     }
     try { localStorage.setItem('2dfstudio_ui_mode', isLight ? 'light' : 'dark'); } catch (e) {}
   }
@@ -7933,6 +7980,7 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
             ? '🔓 অ্যাডমিন এডিট মোড চালু — পরিবর্তন করে 💾 সেভ চাপুন।'
             : '🔒 Read-Only মোড চালু — সবাই শুধু 📋 কপি করতে পারবে। এডিট করতে Admin PIN দিন।';
         }
+        if (window.__2dfLang === 'en' && typeof window.applyUiLanguage === 'function') window.applyUiLanguage('en');
       };
       setSkillLockState(false);
       try {
@@ -8000,6 +8048,210 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
       }
     }
 
+    // =========================================================
+    // NOTICE BOARD & CONTACT (FB ID) WITH ADMIN PIN LOCK
+    // =========================================================
+    const DEFAULT_STUDIO_NOTICE = {
+      enabled: true,
+      title: '📢 অ্যাডমিন নোটিশ বোর্ড',
+      body: 'স্বাগতম 2DFStudio v9.0-তে! নতুন আপডেট, রিলস টিপস বা জরুরি ঘোষণা এখানে দেখতে পাবেন।',
+      updatedAt: 'আপডেটেড'
+    };
+    const DEFAULT_STUDIO_CONTACT = {
+      name: 'Admin / Support',
+      role: 'যেকোনো সহায়তা বা যোগাযোগের জন্য',
+      fbId: 'https://www.facebook.com/'
+    };
+    const ADMIN_INFO_PIN = '2026';
+    let isInfoAdminUnlocked = false;
+
+    const formatFbUrl = (raw) => {
+      const val = (raw || '').trim();
+      if (!val) return '#';
+      if (/^https?:\/\//i.test(val)) return val;
+      if (/^(www\.)?(facebook\.com|fb\.com)\//i.test(val)) return 'https://' + val;
+      return 'https://www.facebook.com/' + val.replace(/^@/, '');
+    };
+
+    const loadNoticeData = () => {
+      try {
+        const raw = localStorage.getItem('2dfstudio_admin_notice');
+        if (raw) return { ...DEFAULT_STUDIO_NOTICE, ...JSON.parse(raw) };
+      } catch (e) {}
+      return { ...DEFAULT_STUDIO_NOTICE };
+    };
+    const loadContactData = () => {
+      try {
+        const raw = localStorage.getItem('2dfstudio_admin_contact');
+        if (raw) return { ...DEFAULT_STUDIO_CONTACT, ...JSON.parse(raw) };
+      } catch (e) {}
+      return { ...DEFAULT_STUDIO_CONTACT };
+    };
+
+    const renderNoticeAndContact = () => {
+      const notice = loadNoticeData();
+      const contact = loadContactData();
+      const hasNotice = Boolean(notice.enabled && (notice.body || '').trim());
+
+      if ($('noticeUnreadDot')) $('noticeUnreadDot').classList.toggle('hidden', !hasNotice);
+      if ($('topNoticeBar')) {
+        const dismissed = sessionStorage.getItem('2df_notice_dismissed') === '1';
+        $('topNoticeBar').classList.toggle('hidden', !hasNotice || dismissed);
+      }
+      if ($('topNoticeText')) {
+        $('topNoticeText').textContent = (notice.title ? notice.title + ': ' : '') + (notice.body || '').replace(/\s+/g, ' ').trim();
+      }
+      if ($('noticeDisplayTitle')) $('noticeDisplayTitle').textContent = notice.title || '📢 অ্যাডমিন নোটিশ বোর্ড';
+      if ($('noticeDisplayBody')) $('noticeDisplayBody').textContent = (notice.body || '').trim() || 'এই মুহূর্তে কোনো নতুন নোটিশ নেই।';
+      if ($('noticeUpdatedBadge')) $('noticeUpdatedBadge').textContent = notice.updatedAt || 'আপডেটেড';
+
+      if ($('noticeEnabledChk')) $('noticeEnabledChk').checked = Boolean(notice.enabled);
+      if ($('noticeTitleInput')) $('noticeTitleInput').value = notice.title || '';
+      if ($('noticeBodyInput')) $('noticeBodyInput').value = notice.body || '';
+
+      if ($('contactDisplayName')) $('contactDisplayName').textContent = contact.name || 'Admin / Support';
+      if ($('contactDisplayRole')) $('contactDisplayRole').textContent = contact.role || '';
+      const fbUrl = formatFbUrl(contact.fbId);
+      if ($('contactDisplayFbText')) $('contactDisplayFbText').textContent = contact.fbId || 'FB ID সেট করা হয়নি';
+      if ($('contactFbLink')) {
+        $('contactFbLink').href = fbUrl;
+        $('contactFbLink').classList.toggle('opacity-50', fbUrl === '#');
+        $('contactFbLink').classList.toggle('pointer-events-none', fbUrl === '#');
+      }
+
+      if ($('contactNameInput')) $('contactNameInput').value = contact.name || '';
+      if ($('contactRoleInput')) $('contactRoleInput').value = contact.role || '';
+      if ($('contactFbInput')) $('contactFbInput').value = contact.fbId || '';
+    };
+
+    const setModalAdminState = (unlocked) => {
+      isInfoAdminUnlocked = unlocked;
+      if ($('noticeAdminFields')) $('noticeAdminFields').classList.toggle('hidden', !unlocked);
+      if ($('contactAdminFields')) $('contactAdminFields').classList.toggle('hidden', !unlocked);
+      if ($('modalAdminUnlockBtn')) $('modalAdminUnlockBtn').textContent = unlocked ? '🔓 লক করুন' : '🔒 Admin এডিট';
+      if ($('modalAdminHint')) {
+        $('modalAdminHint').textContent = unlocked
+          ? '🔓 অ্যাডমিন মোড চালু — নোটিশ ও FB ID পরিবর্তন করে সেভ করুন।'
+          : '🔒 শুধু অ্যাডমিন PIN দিয়ে নোটিশ ও কন্টাক্ট পরিবর্তন করতে পারবেন।';
+      }
+      if (window.__2dfLang === 'en' && typeof window.applyUiLanguage === 'function') window.applyUiLanguage('en');
+    };
+
+    const openStudioInfoModal = () => {
+      renderNoticeAndContact();
+      if ($('studioInfoModal')) {
+        $('studioInfoModal').classList.remove('hidden');
+        $('studioInfoModal').classList.add('flex');
+      }
+    };
+    const closeStudioInfoModal = () => {
+      if ($('studioInfoModal')) {
+        $('studioInfoModal').classList.add('hidden');
+        $('studioInfoModal').classList.remove('flex');
+      }
+      if ($('modalAdminPinBox')) $('modalAdminPinBox').classList.add('hidden');
+    };
+
+    if ($('noticeBoardBtn')) $('noticeBoardBtn').onclick = openStudioInfoModal;
+    if ($('contactInfoBtn')) $('contactInfoBtn').onclick = openStudioInfoModal;
+    if ($('topNoticeOpenBtn')) $('topNoticeOpenBtn').onclick = openStudioInfoModal;
+    if ($('closeTopNoticeBtn')) {
+      $('closeTopNoticeBtn').onclick = () => {
+        try { sessionStorage.setItem('2df_notice_dismissed', '1'); } catch (e) {}
+        if ($('topNoticeBar')) $('topNoticeBar').classList.add('hidden');
+      };
+    }
+    if ($('closeStudioInfoModalBtn')) $('closeStudioInfoModalBtn').onclick = closeStudioInfoModal;
+    if ($('studioInfoModal')) {
+      $('studioInfoModal').onclick = (e) => { if (e.target === $('studioInfoModal')) closeStudioInfoModal(); };
+    }
+
+    if ($('modalAdminUnlockBtn')) {
+      $('modalAdminUnlockBtn').onclick = () => {
+        if (isInfoAdminUnlocked) {
+          setModalAdminState(false);
+          if ($('modalAdminPinBox')) $('modalAdminPinBox').classList.add('hidden');
+          showToast('🔒 অ্যাডমিন এডিট লক করা হয়েছে।');
+          return;
+        }
+        if ($('modalAdminPinBox')) {
+          $('modalAdminPinBox').classList.toggle('hidden');
+          if (!$('modalAdminPinBox').classList.contains('hidden') && $('modalAdminPinInput')) {
+            $('modalAdminPinInput').value = '';
+            $('modalAdminPinInput').focus();
+          }
+        }
+      };
+    }
+    const tryUnlockInfoAdmin = () => {
+      const pin = ($('modalAdminPinInput')?.value || '').trim();
+      if (pin === ADMIN_INFO_PIN) {
+        setModalAdminState(true);
+        if ($('modalAdminPinBox')) $('modalAdminPinBox').classList.add('hidden');
+        showToast('🔓 অ্যাডমিন আনলক সম্পন্ন!');
+      } else {
+        showToast('✕ ভুল PIN! এডিট করার অনুমতি নেই।', true);
+      }
+    };
+    if ($('modalAdminPinSubmitBtn')) $('modalAdminPinSubmitBtn').onclick = tryUnlockInfoAdmin;
+    if ($('modalAdminPinInput')) $('modalAdminPinInput').onkeydown = (e) => { if (e.key === 'Enter') tryUnlockInfoAdmin(); };
+    if ($('modalAdminPinCancelBtn')) $('modalAdminPinCancelBtn').onclick = () => { $('modalAdminPinBox')?.classList.add('hidden'); };
+
+    if ($('saveNoticeBtn')) {
+      $('saveNoticeBtn').onclick = () => {
+        if (!isInfoAdminUnlocked) return;
+        const payload = {
+          enabled: Boolean($('noticeEnabledChk')?.checked),
+          title: ($('noticeTitleInput')?.value || '').trim() || '📢 অ্যাডমিন নোটিশ বোর্ড',
+          body: ($('noticeBodyInput')?.value || '').trim(),
+          updatedAt: new Date().toLocaleDateString('bn-BD', { day: 'numeric', month: 'short', year: 'numeric' })
+        };
+        try {
+          localStorage.setItem('2dfstudio_admin_notice', JSON.stringify(payload));
+          sessionStorage.removeItem('2df_notice_dismissed');
+        } catch (e) {}
+        renderNoticeAndContact();
+        showToast('✓ নোটিশ বোর্ড সেভ হয়েছে!');
+      };
+    }
+    if ($('clearNoticeBtn')) {
+      $('clearNoticeBtn').onclick = () => {
+        if (!isInfoAdminUnlocked) return;
+        const payload = { enabled: false, title: '📢 অ্যাডমিন নোটিশ বোর্ড', body: '', updatedAt: 'খালি' };
+        try { localStorage.setItem('2dfstudio_admin_notice', JSON.stringify(payload)); } catch (e) {}
+        renderNoticeAndContact();
+        showToast('🗑 নোটিশ খালি করা হয়েছে।');
+      };
+    }
+    if ($('saveContactBtn')) {
+      $('saveContactBtn').onclick = () => {
+        if (!isInfoAdminUnlocked) return;
+        const payload = {
+          name: ($('contactNameInput')?.value || '').trim() || 'Admin / Support',
+          role: ($('contactRoleInput')?.value || '').trim(),
+          fbId: ($('contactFbInput')?.value || '').trim()
+        };
+        try { localStorage.setItem('2dfstudio_admin_contact', JSON.stringify(payload)); } catch (e) {}
+        renderNoticeAndContact();
+        showToast('✓ কন্টাক্ট ও FB ID সেভ হয়েছে!');
+      };
+    }
+    if ($('copyFbIdBtn')) {
+      $('copyFbIdBtn').onclick = async () => {
+        const contact = loadContactData();
+        const text = (contact.fbId || '').trim();
+        if (!text) { showToast('কোনো FB ID সেট করা নেই।', true); return; }
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('📋 FB ID কপি হয়েছে!');
+        } catch (e) {
+          showToast('📋 FB ID: ' + text);
+        }
+      };
+    }
+    setModalAdminState(false);
+    renderNoticeAndContact();
+
         $('applyJsonBtn').onclick = () => {
       try {
         let parsed = parseFlexibleJson($('jsonEditor').value);
@@ -8018,6 +8270,238 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
         if ($('jsonStatusBanner')) { $('jsonStatusBanner').className = 'text-[11px] text-rose-400 font-semibold'; $('jsonStatusBanner').textContent = `✕ JSON এরর: ${e.message}`; }
         showToast(`JSON এরর: ${e.message}`, true);
       }
+    };
+  }
+
+  // =========================================================
+  // 15B. BENGALI <-> ENGLISH UI LANGUAGE TOGGLE
+  // =========================================================
+  const BN_EN_EXACT = {
+    'স্ক্রিপ্ট ও প্রিসেট': 'Script & Presets',
+    'সিন ও মিডিয়া': 'Scenes & Media',
+    'ক্যারেক্টার ও স্টাইল': 'Character & Style',
+    'অডিও ও এক্সপোর্ট': 'Audio & Export',
+    'JSON ও স্লট': 'JSON & Slots',
+    '📐 সেফ-জোন': '📐 Safe-Zone',
+    '🖼 কভার PNG': '🖼 Cover PNG',
+    '✓ টেস্ট': '✓ Test',
+    '📢 নোটিশ': '📢 Notice',
+    '💬 কন্টাক্ট': '💬 Contact',
+    '🌿 লাইট মোড': '🌿 Light Mode',
+    '🌙 ডার্ক মোড': '🌙 Dark Mode',
+    '⛶ ফুলস্ক্রিন': '⛶ Fullscreen',
+    '✕ ফুলস্ক্রিন বন্ধ করুন': '✕ Exit Fullscreen',
+    '▶ প্লে': '▶ Play',
+    '❚❚ থামান': '❚❚ Pause',
+    '⏸ পজ': '⏸ Pause',
+    '↺ শুরু': '↺ Reset',
+    '📍 ট্যাপ-সিঙ্ক (পরের সিন এখানে / M)': '📍 Tap-Sync (Next Scene / M)',
+    '১-ক্লিক ডেমো প্রিসেট': '1-Click Demo Presets',
+    'স্ক্রিপ্ট → অটো সিন জেনারেটর': 'Script → Auto Scene Generator',
+    'প্রতি অনুচ্ছেদ = ১টি সিন': '1 Paragraph = 1 Scene',
+    '✨ স্ক্রিপ্ট থেকে সিন তৈরি করুন': '✨ Generate Scenes from Script',
+    '+ নতুন সিন': '+ New Scene',
+    '⧉ কপি': '⧉ Duplicate',
+    'সিন ডুপ্লিকেট': 'Duplicate Scene',
+    'মুছুন': 'Delete',
+    'সরান': 'Remove',
+    'মিডিয়া সরান': 'Remove Media',
+    'বক্সের ভেতর': 'Inside Box',
+    'ফুলস্ক্রিন BG': 'Fullscreen BG',
+    'কত সেকেন্ড দেখাবে': 'Display Duration (sec)',
+    'সে.': 's',
+    'থাম্বনেইল নেই': 'No Thumbnail',
+    '🎬 ভিডিওর শুরুতে থাম্বনেইল (Intro)': '🎬 Intro Thumbnail at Video Start',
+    'সময় (সেকেন্ড)': 'Duration (sec)',
+    'সিন টাইপ (১৫টি)': 'Scene Type',
+    'শিরোনাম (Title — হাইলাইটের জন্য [[শব্দ]] লিখুন)': 'Title (use [[word]] to highlight)',
+    'শিরোনামের ফন্ট রঙ': 'Title Font Color',
+    '[[মার্ক]] হাইলাইট রঙ': '[[Mark]] Highlight Color',
+    '[[মার্ক]] কারাওকে/হাইলাইট স্টাইল': '[[Mark]] Highlight / Title Style',
+    'সাবটাইটেল (Subtitle)': 'Subtitle',
+    'দ্বিতীয় সাবটাইটেল (EN/অতিরিক্ত)': 'Secondary Subtitle (EN / Extra)',
+    'আরবি / রেফারেন্স (Ayat/Q&A)': 'Arabic / Reference (Ayat/Q&A)',
+    'অতিরিক্ত ডেটা (সূত্র / বড় সংখ্যা / লিস্ট কমা দিয়ে)': 'Extra Data (Formula / Big Number / Comma List)',
+    'ক্যামেরা': 'Camera',
+    'এন্টার অ্যানিমেশন': 'Enter Animation',
+    'সিন ট্রানজিশন': 'Scene Transition',
+    'আবহাওয়া ইফেক্ট': 'Weather Effect',
+    'আবহ শব্দ (Ambient)': 'Ambient Sound',
+    'সিন SFX চালু': 'Enable Scene SFX',
+    'SFX সাউন্ড': 'SFX Sound',
+    'ক্যারেক্টার সেটিংস (২০টি প্রিসেট)': 'Character Settings (20 Presets)',
+    'পোজ (১৮টি)': 'Pose (18)',
+    'মুখভঙ্গি (৯টি)': 'Expression (9)',
+    'পোশাক': 'Outfit',
+    'গায়ের রঙ': 'Skin Tone',
+    'টুপি/পাগড়ি': 'Cap / Turban',
+    'হাতে প্রপ (Prop)': 'Hand Prop',
+    'চশমা পরান (Glasses)': 'Wear Glasses',
+    'মাঝপথে পোজ (at: 0.45 ≈ 2.3s)': 'Mid Pose (at: 0.45 ≈ 2.3s)',
+    'শেষে মুখভঙ্গি (at: 0.75 ≈ 3.8s)': 'End Expression (at: 0.75 ≈ 3.8s)',
+    'থিম, ফন্ট ও লেআউট': 'Theme, Font & Layout',
+    'কালার থিম (৬টি)': 'Color Theme (6)',
+    'বাংলা ফন্ট (৪টি)': 'Bengali Font (4)',
+    'ব্যাকগ্রাউন্ড (৭টি)': 'Background Style',
+    'কার্টুন স্টোরি মোড': 'Cartoon Story Mode',
+    'ক্লিন মোড': 'Clean Mode',
+    'টপ প্রোগ্রেস বার': 'Top Progress Bar',
+    'অডিও ভিজ্যুয়ালাইজার': 'Audio Visualizer',
+    'সেফ জোন গাইড': 'Safe Zone Guide',
+    'ওয়াটারমার্ক ও সাবটাইটেল': 'Watermark & Subtitles',
+    'ওয়াটারমার্ক টেক্সট': 'Watermark Text',
+    'খালি রাখলে ওয়াটারমার্ক থাকবে না': 'Leave blank for no watermark',
+    'সাবটাইটেল স্টাইল': 'Subtitle Style',
+    'ভয়েসওভার আপলোড (MP3 / WAV — ৬-ভিসিম লিপ-সিঙ্ক)': 'Voiceover Upload (MP3 / WAV — 6-Viseme Lip-Sync)',
+    'ভয়েস আপলোডে সিন অটো-ম্যাচ': 'Auto-match scenes on voice upload',
+    '⚡ অটো-ফিট': '⚡ Auto-Fit',
+    'অডিওর বিরতি ও শব্দের দৈর্ঘ্য দেখে সব সিন অটো-সিঙ্ক': 'Auto-sync all scenes using audio pauses & word length',
+    '📝 SRT সাবটাইটেল ও টাইম সিঙ্ক': '📝 SRT Subtitles & Time Sync',
+    '📁 .srt আপলোড': '📁 Upload .srt',
+    '⚡ SRT অনুযায়ী সিনের সময় সিঙ্ক করুন': '⚡ Sync Scene Timings from SRT',
+    'ব্যাকগ্রাউন্ড মিউজিক (BGM) ও SFX': 'Background Music (BGM) & SFX',
+    'অটো-ডাকিং (কথায় BGM কমবে)': 'Auto-Ducking (Lower BGM on Voice)',
+    '🎙️ সরাসরি ElevenLabs API দিয়ে ভয়েস জেনারেট (ঐচ্ছিক)': '🎙️ Generate Voice via ElevenLabs API (Optional)',
+    'জেনারেট': 'Generate',
+    'ফ্রেম-বাই-ফ্রেম MP4 এক্সপোর্ট': 'Frame-by-Frame MP4 Export',
+    'রেজোলিউশন': 'Resolution',
+    'ফ্রেম রেট (FPS)': 'Frame Rate (FPS)',
+    '🎬 Export MP4 ভিডিও': '🎬 Export MP4 Video',
+    '🎵 মিক্সড অডিও (.wav)': '🎵 Mixed Audio (.wav)',
+    'মিক্সড অডিও (.wav)': 'Mixed Audio (.wav)',
+    'Episode JSON এডিটর': 'Episode JSON Editor',
+    '📁 .json আপলোড': '📁 Upload .json',
+    'IndexedDB প্রোজেক্ট স্লট (৫টি)': 'IndexedDB Project Slots (5)',
+    '🤖 AI স্কিল প্রম্পট ও নোটস (কপি/শেয়ার)': '🤖 AI Skill Prompt & Notes (Copy/Share)',
+    '📋 কপি করুন': '📋 Copy',
+    '🔒 Admin': '🔒 Admin',
+    '🔓 লক করুন': '🔓 Lock',
+    '💾 সেভ': '💾 Save',
+    '↺ ডিফল্ট': '↺ Default',
+    'আনলক': 'Unlock',
+    'নোটিশ বোর্ড ও যোগাযোগ': 'Notice Board & Contact',
+    '✕ বন্ধ': '✕ Close',
+    '📢 অ্যাডমিন নোটিশ বোর্ড': '📢 Admin Notice Board',
+    'টপ নোটিশ ব্যানার ও নোটিশ চালু রাখুন': 'Enable top notice banner & notice',
+    '💾 নোটিশ সেভ': '💾 Save Notice',
+    '🗑 খালি করুন': '🗑 Clear',
+    '💬 যোগাযোগ (Contact)': '💬 Contact',
+    '📘 Facebook প্রোফাইল খুলুন': '📘 Open Facebook Profile',
+    '📋 FB ID কপি': '📋 Copy FB ID',
+    '💾 কন্টাক্ট সেভ': '💾 Save Contact',
+    '🔒 Admin এডিট': '🔒 Admin Edit',
+    'আপডেট': 'Updated',
+    'আপডেটেড': 'Updated',
+    'খালি': 'Empty',
+    'সতর্কতা:': 'Warning:',
+    'রেন্ডার হচ্ছে...': 'Rendering...',
+    'বাতিল': 'Cancel',
+    'কোডেক চেক হচ্ছে...': 'Checking codecs...',
+    'কোনো ভয়েস আপলোড করা হয়নি (সিন্থেটিক ভিসিম প্রিভিউ চালু)': 'No voice uploaded (synthetic viseme preview active)',
+    '🔒 Read-Only মোড চালু — সবাই শুধু 📋 কপি করতে পারবে। এডিট করতে Admin PIN দিন।': '🔒 Read-Only mode — anyone can 📋 Copy. Enter Admin PIN to edit.',
+    '🔓 অ্যাডমিন এডিট মোড চালু — পরিবর্তন করে 💾 সেভ চাপুন।': '🔓 Admin edit mode active — edit and click 💾 Save.',
+    '🔒 শুধু অ্যাডমিন PIN দিয়ে নোটিশ ও কন্টাক্ট পরিবর্তন করতে পারবেন।': '🔒 Only Admin can edit Notice & Contact using PIN.',
+    '🔓 অ্যাডমিন মোড চালু — নোটিশ ও FB ID পরিবর্তন করে সেভ করুন।': '🔓 Admin mode active — edit Notice & FB ID and save.'
+  };
+
+  const BN_EN_PHRASES = [
+    ['সিন তালিকা', 'Scenes'],
+    ['সিন এডিটর', 'Scene Editor'],
+    ['ছবি বা ভিডিও', 'Image or Video'],
+    ['কাস্টম ছবি বা ভিডিও', 'Custom Image or Video'],
+    ['(সিন #', '(Scene #'],
+    ['সিন ', 'Scene '],
+    ['BGM ভলিউম', 'BGM Volume'],
+    ['ফন্ট সাইজ', 'Font Size'],
+    ['সামনে/পিছনে অফসেট', 'Time Offset'],
+    ['রঙ', 'Color'],
+    ['মার্ক', 'Mark'],
+    ['টি সিন', ' Scenes'],
+    ['টি)', ')']
+  ];
+
+  const __bnTextCache = new WeakMap();
+  const translateBnToEn = (bn) => {
+    const trimmed = bn.trim();
+    if (!trimmed) return bn;
+    if (BN_EN_EXACT[trimmed]) {
+      return bn.replace(trimmed, BN_EN_EXACT[trimmed]);
+    }
+    let out = bn;
+    for (const [k, v] of BN_EN_PHRASES) {
+      if (out.includes(k)) out = out.split(k).join(v);
+    }
+    return out;
+  };
+
+  window.applyUiLanguage = (lang) => {
+    const targetLang = lang === 'en' ? 'en' : 'bn';
+    window.__2dfLang = targetLang;
+    try { localStorage.setItem('2dfstudio_ui_lang', targetLang); } catch (e) {}
+
+    const langBtn = $('uiLangToggleBtn');
+    if (langBtn) langBtn.textContent = targetLang === 'en' ? '🌐 বাংলা' : '🌐 EN';
+
+    const skipIds = new Set([
+      'jsonEditor', 'scriptInput', 'srtTextarea', 'aiSkillTextarea',
+      'scTitle', 'scSub', 'scSubEn', 'scRef', 'scData', 'scWatermark',
+      'noticeDisplayTitle', 'noticeDisplayBody', 'contactDisplayName', 'contactDisplayRole', 'contactDisplayFbText',
+      'topNoticeText'
+    ]);
+
+    const roots = [document.querySelector('header'), $('topNoticeBar'), document.querySelector('main'), $('studioInfoModal')].filter(Boolean);
+    for (const root of roots) {
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+      let node;
+      while ((node = walker.nextNode())) {
+        const p = node.parentElement;
+        if (!p) continue;
+        if (p.tagName === 'SCRIPT' || p.tagName === 'STYLE' || p.tagName === 'TEXTAREA') continue;
+        if (skipIds.has(p.id)) continue;
+        const val = node.nodeValue;
+        if (!val || !val.trim()) continue;
+        if (!__bnTextCache.has(node)) {
+          if (/[\u0980-\u09FF]/.test(val)) {
+            __bnTextCache.set(node, val);
+          } else {
+            continue;
+          }
+        }
+        const origBn = __bnTextCache.get(node);
+        node.nodeValue = targetLang === 'en' ? translateBnToEn(origBn) : origBn;
+      }
+
+      root.querySelectorAll('[placeholder], [title]').forEach((el) => {
+        if (el.hasAttribute('placeholder')) {
+          const ph = el.getAttribute('placeholder');
+          if (!el.dataset.bnPlaceholder && /[\u0980-\u09FF]/.test(ph)) el.dataset.bnPlaceholder = ph;
+          if (el.dataset.bnPlaceholder) {
+            el.setAttribute('placeholder', targetLang === 'en' ? translateBnToEn(el.dataset.bnPlaceholder) : el.dataset.bnPlaceholder);
+          }
+        }
+        if (el.hasAttribute('title')) {
+          const tt = el.getAttribute('title');
+          if (!el.dataset.bnTitle && /[\u0980-\u09FF]/.test(tt)) el.dataset.bnTitle = tt;
+          if (el.dataset.bnTitle) {
+            el.setAttribute('title', targetLang === 'en' ? translateBnToEn(el.dataset.bnTitle) : el.dataset.bnTitle);
+          }
+        }
+      });
+    }
+
+    const isLight = document.body.classList.contains('light-theme');
+    if ($('uiThemeToggleBtn')) {
+      $('uiThemeToggleBtn').textContent = isLight
+        ? (targetLang === 'en' ? '🌙 Dark Mode' : '🌙 ডার্ক মোড')
+        : (targetLang === 'en' ? '🌿 Light Mode' : '🌿 লাইট মোড');
+    }
+  };
+
+  if ($('uiLangToggleBtn')) {
+    $('uiLangToggleBtn').onclick = () => {
+      const next = window.__2dfLang === 'en' ? 'bn' : 'en';
+      window.applyUiLanguage(next);
+      showToast(next === 'en' ? '🌐 Switched to English UI' : '🌐 বাংলা ইন্টারফেস চালু হয়েছে');
     };
   }
 
@@ -8055,5 +8539,86 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
   }
 })();
 </script>
+
+  <!-- NOTICE BOARD & CONTACT MODAL -->
+  <div id="studioInfoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-3">
+    <div id="studioInfoModalCard" class="w-full max-w-lg bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-base">📌</span>
+          <h3 class="text-sm font-bold text-white">নোটিশ বোর্ড ও যোগাযোগ</h3>
+        </div>
+        <button id="closeStudioInfoModalBtn" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs">✕ বন্ধ</button>
+      </div>
+
+      <div class="p-4 space-y-4 overflow-y-auto">
+        <!-- Notice Board Section -->
+        <div class="modal-subcard bg-slate-950/70 border border-slate-800 rounded-xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h4 id="noticeDisplayTitle" class="text-xs font-bold text-amber-400 uppercase tracking-wider">📢 অ্যাডমিন নোটিশ বোর্ড</h4>
+            <span id="noticeUpdatedBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">আপডেট</span>
+          </div>
+          <p id="noticeDisplayBody" class="text-xs text-slate-200 whitespace-pre-line leading-relaxed"></p>
+
+          <!-- Admin Edit Notice Fields -->
+          <div id="noticeAdminFields" class="hidden pt-2 border-t border-slate-800 space-y-2">
+            <label class="flex items-center gap-2 text-[11px] text-slate-300 cursor-pointer">
+              <input id="noticeEnabledChk" type="checkbox" class="rounded border-slate-600 text-amber-500" />
+              <span>টপ নোটিশ ব্যানার ও নোটিশ চালু রাখুন</span>
+            </label>
+            <input id="noticeTitleInput" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" placeholder="নোটিশের শিরোনাম..." />
+            <textarea id="noticeBodyInput" rows="3" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white" placeholder="সবাইকে জানানোর জন্য জরুরি ঘোষণা লিখুন..."></textarea>
+            <div class="flex items-center gap-2">
+              <button id="saveNoticeBtn" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs">💾 নোটিশ সেভ</button>
+              <button id="clearNoticeBtn" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-rose-300 text-xs">🗑 খালি করুন</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Section -->
+        <div class="modal-subcard bg-slate-950/70 border border-slate-800 rounded-xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-xs font-bold text-sky-400 uppercase tracking-wider">💬 যোগাযোগ (Contact)</h4>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">Facebook</span>
+          </div>
+          <div class="space-y-1">
+            <div id="contactDisplayName" class="text-sm font-bold text-white"></div>
+            <div id="contactDisplayRole" class="text-[11px] text-slate-400"></div>
+            <div class="text-[11px] text-sky-300 font-mono break-all" id="contactDisplayFbText"></div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <a id="contactFbLink" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs inline-flex items-center gap-1.5 transition">
+              📘 Facebook প্রোফাইল খুলুন
+            </a>
+            <button id="copyFbIdBtn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs transition">
+              📋 FB ID কপি
+            </button>
+          </div>
+
+          <!-- Admin Edit Contact Fields -->
+          <div id="contactAdminFields" class="hidden pt-2 border-t border-slate-800 space-y-2">
+            <input id="contactNameInput" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" placeholder="নাম (যেমন: Faysal Sarkar)..." />
+            <input id="contactRoleInput" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" placeholder="পরিচিতি / নোট (যেমন: Admin & Support)..." />
+            <input id="contactFbInput" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" placeholder="Facebook ID, ইউজারনেম বা প্রোফাইল লিংক..." />
+            <button id="saveContactBtn" class="px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs">💾 কন্টাক্ট সেভ</button>
+          </div>
+        </div>
+
+        <!-- Admin PIN Unlock Footer -->
+        <div class="pt-1 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span id="modalAdminHint" class="text-[10px] text-slate-400">🔒 শুধু অ্যাডমিন PIN দিয়ে নোটিশ ও কন্টাক্ট পরিবর্তন করতে পারবেন।</span>
+            <button id="modalAdminUnlockBtn" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-semibold text-[11px]">🔒 Admin এডিট</button>
+          </div>
+          <div id="modalAdminPinBox" class="hidden flex items-center gap-1.5 bg-slate-950 border border-amber-500/40 rounded-lg p-1.5">
+            <input id="modalAdminPinInput" type="password" class="flex-1 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-white" placeholder="অ্যাডমিন PIN দিন..." />
+            <button id="modalAdminPinSubmitBtn" class="px-2.5 py-1 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[11px]">আনলক</button>
+            <button id="modalAdminPinCancelBtn" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px]">✕</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
 </body>
 </html>
