@@ -6,7 +6,7 @@
   <title>2DFStudio v9.0 — Ultimate Universal Edition</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;700&family=Tiro+Bangla:ital@0;1&family=Baloo+Da+2:wght@500;700;800&family=Mukta:wght@500;700;800&family=Noto+Serif+Bengali:wght@500;700;800&family=Galada&family=Atma:wght@500;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -723,12 +723,17 @@
                 </select>
               </div>
               <div>
-                <label class="text-[11px] text-slate-400">বাংলা ফন্ট (৪টি)</label>
+                <label class="text-[11px] text-slate-400">বাংলা ফন্ট (৯টি)</label>
                 <select id="fontSelect" class="w-full mt-0.5 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs">
                   <option value="Hind Siliguri">Hind Siliguri</option>
                   <option value="Anek Bangla">Anek Bangla</option>
                   <option value="Noto Sans Bengali">Noto Sans Bengali</option>
                   <option value="Tiro Bangla">Tiro Bangla</option>
+                  <option value="Baloo Da 2">Baloo Da 2 (গোল, মজার)</option>
+                  <option value="Mukta">Mukta (ক্লিন)</option>
+                  <option value="Noto Serif Bengali">Noto Serif Bengali (গম্ভীর)</option>
+                  <option value="Galada">Galada (হাতের লেখা)</option>
+                  <option value="Atma">Atma (ভারী, ইমপ্যাক্ট)</option>
                 </select>
               </div>
             </div>
@@ -770,11 +775,21 @@
                   <option value="dark_pill">Dark Pill Box</option>
                   <option value="neon">Neon Glow</option>
                   <option value="clean_white">Clean White</option>
+                  <option value="pop_bounce">🎯 পপ-বাউন্স (Viral)</option>
+                  <option value="outline_pop">🔥 মোটা আউটলাইন</option>
+                  <option value="karaoke_sweep">🎤 কারাওকে সুইপ (বাম→ডান)</option>
+                  <option value="typewriter">⌨️ টাইপরাইটার</option>
+                  <option value="neon_tube">💡 নিয়ন টিউব</option>
+                  <option value="slide_words">⬆️ স্লাইড-আপ ওয়ার্ড</option>
                 </select>
               </div>
               <div>
-                <label class="text-[11px] text-slate-400">ফন্ট সাইজ (<span id="subSizeVal">100</span>%)</label>
-                <input id="subSizeSlider" type="range" min="75" max="135" value="100" class="w-full mt-2" />
+                <label class="text-[11px] text-slate-400">সাবটাইটেল সাইজ (<span id="subSizeVal">100</span>%)</label>
+                <input id="subSizeSlider" type="range" min="75" max="180" value="100" class="w-full mt-2" />
+              </div>
+              <div class="col-span-2">
+                <label class="text-[11px] text-slate-400">শিরোনাম (Title) সাইজ (<span id="titleSizeVal">100</span>%)</label>
+                <input id="titleSizeSlider" type="range" min="70" max="160" value="100" class="w-full mt-1" />
               </div>
             </div>
 
@@ -1001,7 +1016,7 @@
             <span id="noticeUpdatedBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">আপডেট</span>
           </div>
           <p id="noticeDisplayBody" class="text-xs text-slate-200 whitespace-pre-line leading-relaxed"></p>
-          <img id="noticeDisplayImg" src="" alt="Notice Image" class="hidden w-full max-h-80 object-contain rounded-xl border border-slate-700/70 bg-slate-950/60" />
+          <div id="noticeDisplayGallery" class="hidden space-y-2.5"></div>
 
           <!-- Admin Edit Notice Fields -->
           <div id="noticeAdminFields" class="hidden pt-2 border-t border-slate-800 space-y-2">
@@ -1011,11 +1026,15 @@
             </label>
             <input id="noticeTitleInput" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" placeholder="নোটিশের শিরোনাম..." />
             <textarea id="noticeBodyInput" rows="3" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white" placeholder="সবাইকে জানানোর জন্য জরুরি ঘোষণা লিখুন..."></textarea>
-            <div class="flex flex-wrap items-center gap-1.5">
-              <input id="noticeImgFileInput" type="file" accept="image/*" class="hidden" />
-              <label for="noticeImgFileInput" class="cursor-pointer px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-semibold text-[11px]">🖼 ওয়ার্কফ্লো/ছবি আপলোড</label>
-              <input id="noticeImgUrlInput" type="text" class="flex-1 min-w-[140px] bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-white" placeholder="অথবা ছবির লিংক দিন..." />
-              <button id="clearNoticeImgBtn" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-rose-300 text-[11px]">✕ ছবি সরান</button>
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <input id="noticeImgFileInput" type="file" accept="image/*" multiple class="hidden" />
+                <label for="noticeImgFileInput" class="cursor-pointer px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-semibold text-[11px]">🖼 একাধিক ছবি/ওয়ার্কফ্লো যোগ</label>
+                <input id="noticeImgUrlInput" type="text" class="flex-1 min-w-[120px] bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-white" placeholder="অথবা ছবির লিংক লিখে + দিন..." />
+                <button id="addNoticeImgUrlBtn" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 font-bold text-[11px]">+ যোগ</button>
+                <button id="clearNoticeImgBtn" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-rose-300 text-[11px]">✕ সব ছবি</button>
+              </div>
+              <div id="noticeAdminImgThumbs" class="hidden flex flex-wrap gap-1.5 pt-1"></div>
             </div>
             <div class="flex items-center gap-2">
               <button id="saveNoticeBtn" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs">💾 নোটিশ সেভ</button>
@@ -1066,6 +1085,17 @@
               <button id="saveFirebaseUrlBtn" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px]">🔥 কানেক্ট</button>
             </div>
             <div id="firebaseStatusHint" class="text-[10px] text-slate-400">Firebase Realtime DB URL দিলে সেভ করার সাথে সাথেই সব ভিজিটর লাইভ আপডেট পাবে।</div>
+            <details class="pt-1 border-t border-slate-800/80">
+              <summary class="text-[10px] text-emerald-300 cursor-pointer font-semibold">🔐 Firebase Auth লগইন (ঐচ্ছিক — Rules লক থাকলে)</summary>
+              <div class="mt-1.5 space-y-1.5">
+                <input id="fbApiKeyInput" type="password" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-[10px] text-white font-mono" placeholder="Firebase Web API Key (AIza...)..." />
+                <div class="grid grid-cols-2 gap-1.5">
+                  <input id="fbAdminEmailInput" type="email" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-[10px] text-white" placeholder="Admin Email..." />
+                  <input id="fbAdminPassInput" type="password" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-[10px] text-white" placeholder="Password..." />
+                </div>
+                <button id="fbAuthSignInBtn" class="px-2.5 py-1 rounded bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-[10px]">🔑 Firebase লগইন</button>
+              </div>
+            </details>
           </div>
           <button id="exportPublicHtmlBtn" class="hidden w-full py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition" title="নোটিশ, FB ID ও স্কিল সহ নতুন index.html ডাউনলোড করে Vercel-এ আপলোড করুন">
             ⬇ সবার জন্য আপডেটেড index.html ডাউনলোড করুন (Vercel)
@@ -1593,6 +1623,7 @@
       subStyle: 'karaoke_gold',
       subOffset: 0,
       subSize: 100,
+      titleSize: 100,
       bgmVolume: 0.25,
       autoDuck: true,
       sfxEnabled: true,
@@ -5868,7 +5899,29 @@
   }
 
   // --- J. 5 Viral Subtitle Presets Renderer ---
-  function drawViralSubtitleV9(c, W, H, sb, subText, styleKey, th, font, localT, dur, aspect, isLightBg = false) {
+  const PREMIUM_SUBS = ['pop_bounce', 'outline_pop', 'karaoke_sweep', 'typewriter', 'neon_tube', 'slide_words'];
+
+  function getWordFrac(words, localT, dur) {
+    const adjT = clamp(localT + Number(state.settings.subOffset || 0), 0, Math.max(0.1, dur));
+    const weights = words.map((wd) => {
+      let w = Math.max(2, wd.length);
+      if (/[।?!]$/.test(wd)) w += 6; else if (/[,;—–\-]$/.test(wd)) w += 3;
+      return w;
+    });
+    const totalW = weights.reduce((a, b) => a + b, 0) || 1;
+    const target = (adjT / Math.max(0.1, dur)) * totalW;
+    let acc = 0;
+    for (let i = 0; i < weights.length; i++) {
+      if (target <= acc + weights[i] || i === weights.length - 1) {
+        const frac = clamp((target - acc) / weights[i], 0, 1);
+        return { idx: i, frac, age: frac * (weights[i] / totalW) * dur };
+      }
+      acc += weights[i];
+    }
+    return { idx: 0, frac: 0, age: 0 };
+  }
+
+  function drawViralSubtitleV9(c, W, H, sb, subText, styleKey, th, font, localT, dur, aspect, isLightBg = false, t = 0) {
     const subScale = (state.settings.subSize || 100) / 100;
     const fs = Math.round(clamp(W * (aspect === '9:16' ? 0.044 : 0.027) * subScale, 15, 38));
     c.font = `800 ${fs}px '${font}', sans-serif`;
@@ -6014,6 +6067,74 @@
           }
           wx += ww + baseSpace;
           cursor++;
+        });
+      });
+    } else if (PREMIUM_SUBS.includes(styleKey)) {
+      const gw = getWordFrac(words, localT, dur);
+      c.textBaseline = 'middle'; c.textAlign = 'left'; c.lineJoin = 'round';
+      const gap = c.measureText(' ').width + 6;
+      let cursor = 0;
+      lines.forEach((ln, li) => {
+        const wArr = ln.split(' ');
+        const totalW = wArr.reduce((a, wd, wi) => a + c.measureText(wd).width + (wi < wArr.length - 1 ? gap : 0), 0);
+        let wx = W / 2 - totalW / 2;
+        const wy = startY + li * lh;
+        wArr.forEach((wd) => {
+          const gi = chunkStart + cursor;
+          const ww = c.measureText(wd).width;
+          const hot = gi === gw.idx, past = gi < gw.idx, tagged = taggedIndices.has(gi);
+          const age = hot ? gw.age : 9;
+          const paint = (txt, color, lw) => {
+            if (lw) { c.lineWidth = lw; c.strokeStyle = 'rgba(0,0,0,0.92)'; c.strokeText(txt, -ww / 2, 0); }
+            c.fillStyle = color; c.fillText(txt, -ww / 2, 0);
+          };
+          c.save();
+          c.translate(wx + ww / 2, wy);
+
+          if (styleKey === 'pop_bounce') {
+            const s = hot ? 0.85 + 0.35 * easeOutBack(clamp(age / 0.22, 0, 1)) : 1;
+            c.globalAlpha *= (hot || past) ? 1 : 0.35;
+            c.scale(s, s);
+            paint(wd, hot ? '#facc15' : tagged ? '#38bdf8' : '#ffffff', fs * 0.16);
+          } else if (styleKey === 'outline_pop') {
+            const s = hot ? 1.12 : 1;
+            c.scale(s, s);
+            paint(wd, hot ? '#fde047' : tagged ? '#4ade80' : '#ffffff', fs * 0.22);
+          } else if (styleKey === 'karaoke_sweep') {
+            paint(wd, 'rgba(255,255,255,0.55)', fs * 0.14);
+            if (past || hot) {
+              const f = past ? 1 : gw.frac;
+              c.save(); c.beginPath(); c.rect(-ww / 2 - 4, -fs, (ww + 8) * f, fs * 2); c.clip();
+              const g = c.createLinearGradient(-ww / 2, 0, ww / 2, 0);
+              g.addColorStop(0, '#fde047'); g.addColorStop(1, '#f59e0b');
+              c.fillStyle = g; c.fillText(wd, -ww / 2, 0);
+              c.restore();
+            }
+          } else if (styleKey === 'typewriter') {
+            if (past || hot) {
+              const txt = hot ? wd.slice(0, Math.max(1, Math.ceil(wd.length * clamp(gw.frac * 1.6, 0, 1)))) : wd;
+              paint(txt, '#f1f5f9', fs * 0.12);
+              if (hot && Math.floor(t * 6) % 2 === 0) {
+                c.fillStyle = '#facc15';
+                c.fillRect(-ww / 2 + c.measureText(txt).width + 3, -fs * 0.5, 3, fs);
+              }
+            }
+          } else if (styleKey === 'neon_tube') {
+            c.shadowColor = '#22d3ee';
+            [26, 12, 4].forEach((b) => {
+              c.shadowBlur = hot ? b : b * 0.4;
+              c.fillStyle = hot ? '#ecfeff' : 'rgba(165,243,252,0.6)';
+              c.fillText(wd, -ww / 2, 0);
+            });
+          } else if (styleKey === 'slide_words') {
+            if (past || hot) {
+              const e = hot ? easeOutCubic(clamp(age / 0.2, 0, 1)) : 1;
+              c.globalAlpha *= e; c.translate(0, (1 - e) * 18);
+              paint(wd, hot ? '#fde047' : '#ffffff', fs * 0.14);
+            }
+          }
+          c.restore();
+          wx += ww + gap; cursor++;
         });
       });
     } else {
@@ -6183,7 +6304,8 @@
     // 2. Title (auto-wrapped strictly inside titleBox)
     if (sc.title) {
       const tb = lay.titleBox;
-      const fs = Math.round(clamp(W * (aspect === '9:16' ? 0.056 : 0.036), 18, 48));
+      const titleScale = (state.settings.titleSize || 100) / 100;
+      const fs = Math.round(clamp(W * (aspect === '9:16' ? 0.056 : 0.036) * titleScale, 16, 72));
       const isLightBg = (sc.bg === 'cream_card') || (sc.bgSwitch && (localT / Math.max(0.1, dur)) >= sc.bgSwitch.at && sc.bgSwitch.bg === 'cream_card');
       drawKineticTitle(c, tb, sc.title, th, font, fs, localT, isLightBg, sc);
     }
@@ -6250,7 +6372,7 @@
       const lines = wrapText(c, chunkStr, sb.w - 24);
       const st = sc.subtitleStyle || state.project.subtitleStyle || state.settings.subStyle || 'karaoke_gold';
       const isLightBgSub = (sc.bg === 'cream_card') || (sc.bgSwitch && (localT / Math.max(0.1, dur)) >= sc.bgSwitch.at && sc.bgSwitch.bg === 'cream_card');
-      const handledV9Sub = drawViralSubtitleV9(c, W, H, sb, subText, st, th, font, subLocalT, subDur, aspect, isLightBgSub);
+      const handledV9Sub = drawViralSubtitleV9(c, W, H, sb, subText, st, th, font, subLocalT, subDur, aspect, isLightBgSub, t);
       if (!handledV9Sub) {
 
       if (st === 'dark_pill' || st === 'karaoke_gold') {
@@ -6939,7 +7061,7 @@
       const url = URL.createObjectURL(new Blob([buf], { type: 'video/mp4' }));
       const a = document.createElement('a');
       a.href = url;
-      a.download = `2dfstudio_v87_${W}x${H}.mp4`;
+      a.download = `apfstudio_v9_${W}x${H}.mp4`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 6000);
       showToast(`🎉 সফল! ${W}×${H} MP4 ডাউনলোড হয়েছে!`);
@@ -6981,7 +7103,7 @@
     const blob = new Blob(chunks, { type: 'video/webm' });
     if (blob.size < 1024) throw new Error('WebM ফাইলটি খালি।');
     const url = URL.createObjectURL(blob);
-    const a = document.createElement('a'); a.href = url; a.download = `2dfstudio_v62_${W}x${H}.webm`; a.click();
+    const a = document.createElement('a'); a.href = url; a.download = `apfstudio_v9_${W}x${H}.webm`; a.click();
     showToast('WebM ভিডিও ডাউনলোড হয়েছে!');
   }
 
@@ -7200,10 +7322,6 @@
       await saveSlot(b.dataset.key, buildSlotPayload());
       showToast('প্রোজেক্ট স্লটে সেভ হয়েছে!');
       renderSlotsUi();
-    try {
-      const savedLang = localStorage.getItem('2dfstudio_ui_lang');
-      if (savedLang === 'en' && window.applyUiLanguage) window.applyUiLanguage('en');
-    } catch (e) {}
     });
     cont.querySelectorAll('.slot-load').forEach((b) => b.onclick = async () => {
       const d = await loadSlot(b.dataset.key);
@@ -7355,9 +7473,10 @@
     $('progressBarToggle').checked = state.settings.progressBar;
     $('visualizerToggle').checked = state.settings.visualizer;
     $('watermarkInput').value = state.project.watermark ?? '';
-    $('subStyleSelect').value = state.settings.subStyle;
+    $('subStyleSelect').value = state.project.subtitleStyle || state.settings.subStyle;
     $('subSizeSlider').value = state.settings.subSize;
     $('subSizeVal').textContent = state.settings.subSize;
+    if ($('titleSizeSlider')) { $('titleSizeSlider').value = state.settings.titleSize || 100; $('titleSizeVal').textContent = state.settings.titleSize || 100; }
     if ($('subOffsetSlider')) { $('subOffsetSlider').value = String(state.settings.subOffset || 0); $('subOffsetVal').textContent = Number(state.settings.subOffset || 0).toFixed(1); }
     $('srtTextarea').value = state.settings.srtText || '';
     $('bgmVolSlider').value = Math.round(state.settings.bgmVolume * 100);
@@ -7555,7 +7674,7 @@
     $('coverPngBtn').onclick = () => {
       const a = document.createElement('a');
       a.href = canvas.toDataURL('image/png');
-      a.download = `2dfstudio_cover_${Date.now()}.png`;
+      a.download = `apfstudio_cover_${Date.now()}.png`;
       a.click();
       showToast('কভার PNG ডাউনলোড হয়েছে!');
     };
@@ -7831,11 +7950,14 @@
       state.settings.visualizer = $('visualizerToggle').checked;
       state.project.watermark = $('watermarkInput').value;
       state.settings.subStyle = $('subStyleSelect').value;
+      state.project.subtitleStyle = $('subStyleSelect').value;
       state.settings.subSize = Number($('subSizeSlider').value);
       $('subSizeVal').textContent = state.settings.subSize;
+      if ($('titleSizeSlider')) { state.settings.titleSize = Number($('titleSizeSlider').value); $('titleSizeVal').textContent = state.settings.titleSize; }
+      if (document.fonts) document.fonts.load(`800 24px "${state.settings.font}"`, 'আবক').then(drawPreviewNow);
       syncJsonEditor(); drawPreviewNow(); autoSaveWorkspace();
     };
-    ['charPresetSelect', 'robeColorInput', 'hatColorInput', 'skinColorInput', 'glassesToggle', 'themeSelect', 'fontSelect', 'storyModeToggle', 'cleanModeToggle', 'safeZoneToggle', 'progressBarToggle', 'visualizerToggle', 'watermarkInput', 'subStyleSelect', 'subSizeSlider'].forEach((id) => {
+    ['charPresetSelect', 'robeColorInput', 'hatColorInput', 'skinColorInput', 'glassesToggle', 'themeSelect', 'fontSelect', 'storyModeToggle', 'cleanModeToggle', 'safeZoneToggle', 'progressBarToggle', 'visualizerToggle', 'watermarkInput', 'subStyleSelect', 'subSizeSlider', 'titleSizeSlider'].forEach((id) => {
       $(id).oninput = bindStyle;
     });
 
@@ -8007,7 +8129,7 @@
         const buf = await renderMixedAudioBuffer(state.totalDuration);
         const wav = encodeWav(buf);
         const url = URL.createObjectURL(wav);
-        const a = document.createElement('a'); a.href = url; a.download = `2dfstudio_mix_${Date.now()}.wav`; a.click();
+        const a = document.createElement('a'); a.href = url; a.download = `apfstudio_mix_${Date.now()}.wav`; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 5000);
         showToast('মিক্সড অডিও (.wav) ডাউনলোড হয়েছে!');
       } catch (e) { showToast('WAV এক্সপোর্ট ব্যর্থ!', true); }
@@ -8067,7 +8189,9 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
 - Studio URLs: https://apfstudio.vercel.app/ & https://astudio-inky.vercel.app/
 - Defaults: aspect "9:16", watermark "", storyMode false.
 - Dynamic Style Matrix (Pick per script mood):
-  1. Viral/Warning/News: bg "dark_minimal"|"midnight_navy_glow", titleStyle "red_breaking"|"karaoke_yellow_box", subtitleStyle "karaoke_yellow"
+  1. Viral/Warning/News: bg "dark_minimal"|"midnight_navy_glow", titleStyle "red_breaking"|"karaoke_yellow_box", subtitleStyle "pop_bounce"|"outline_pop"|"karaoke_yellow"
+  5. Motion/Tech/Typewriter: subtitleStyle "karaoke_sweep"|"typewriter"|"neon_tube"|"slide_words"
+- Fonts: "Hind Siliguri"|"Noto Sans Bengali"|"Anek Bangla"|"Tiro Bangla"|"Baloo Da 2"|"Mukta"|"Noto Serif Bengali"|"Galada"|"Atma"
   2. Islamic/Emotional/Motivation: bg "midnight_navy_glow"|"islamic_geo", titleStyle "gradient_luxury"|"color_only", subtitleStyle "clean_color_highlight"|"gold_pill"
   3. Educational/History/Fact: bg "midnight_navy_glow"|"blueprint_grid", titleStyle "neon_pill"|"underline_glow", subtitleStyle "glass_blur"|"word_glow"
   4. Story/Clean Card: bg "cream_card", titleStyle "green_box", subtitleStyle "cream_card"|"dual_line"
@@ -8076,7 +8200,16 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
 - Audio Sync: Use ffmpeg silencedetect (-34dB, d=0.22), anchor each scene start to silence_end, and output 100% synced SRT + 0.2s Intro Thumbnail compatible JSON.`;/*__2DF_SKILL_END__*/
 
     if ($('aiSkillTextarea')) {
-      const ADMIN_SKILL_PIN = '2026';
+      const ADMIN_PIN_SHA256 = '158a323a7ba44870f23d96f1516dd70aa48e9a72db4ebb026b0a89e212a208ab';
+      const verifyAdminPinHash = async (pinStr) => {
+        if (!pinStr) return false;
+        if (window.crypto && crypto.subtle) {
+          const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(pinStr));
+          const hex = Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+          return hex === ADMIN_PIN_SHA256;
+        }
+        return false;
+      };
       let isSkillUnlocked = false;
       const setSkillLockState = (unlocked) => {
         isSkillUnlocked = unlocked;
@@ -8121,9 +8254,9 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
           }
         };
       }
-      const tryUnlockSkill = () => {
+      const tryUnlockSkill = async () => {
         const pin = ($('aiSkillPinInput')?.value || '').trim();
-        if (pin === ADMIN_SKILL_PIN) {
+        if (await verifyAdminPinHash(pin)) {
           setSkillLockState(true);
           if ($('aiSkillPinBox')) $('aiSkillPinBox').classList.add('hidden');
           showToast('🔓 অ্যাডমিন আনলক সম্পন্ন!');
@@ -8166,6 +8299,7 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
       title: '📢 অ্যাডমিন নোটিশ বোর্ড',
       body: 'স্বাগতম 2DFStudio v9.0-তে! নতুন আপডেট, রিলস টিপস বা জরুরি ঘোষণা এখানে দেখতে পাবেন।',
       imgUrl: '',
+      images: [],
       updatedAt: 'আপডেটেড'
     };
     const DEFAULT_STUDIO_CONTACT = {
@@ -8175,20 +8309,27 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
     };
     const DEFAULT_FIREBASE_DB_URL = 'https://apfstudio-default-rtdb.asia-southeast1.firebasedatabase.app';
     /*__2DF_INFO_END__*/
-    const ADMIN_INFO_PIN = '2026';
+    const ADMIN_INFO_PIN_SHA256 = '158a323a7ba44870f23d96f1516dd70aa48e9a72db4ebb026b0a89e212a208ab';
     const getFirebaseDbUrl = () => {
       try {
         const u = (localStorage.getItem('2dfstudio_firebase_url') || DEFAULT_FIREBASE_DB_URL || '').trim();
         return u ? u.replace(/\/+$/, '') : '';
       } catch (e) { return ''; }
     };
-    const getFirebaseEndpoint = () => {
+    const getFirebaseEndpoint = (withAuth = false) => {
       const base = getFirebaseDbUrl();
       if (!base) return '';
-      return base.endsWith('.json') ? base : base + '/2dfstudio_public.json';
+      const ep = base.endsWith('.json') ? base : base + '/2dfstudio_public.json';
+      if (withAuth) {
+        try {
+          const tok = sessionStorage.getItem('2df_fb_id_token') || '';
+          if (tok) return ep + '?auth=' + encodeURIComponent(tok);
+        } catch (e) {}
+      }
+      return ep;
     };
     const pushLiveToFirebase = async (silent = false) => {
-      const ep = getFirebaseEndpoint();
+      const ep = getFirebaseEndpoint(true);
       if (!ep) return false;
       try {
         const payload = {
@@ -8273,12 +8414,44 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
       if ($('noticeEnabledChk')) $('noticeEnabledChk').checked = Boolean(notice.enabled);
       if ($('noticeTitleInput')) $('noticeTitleInput').value = notice.title || '';
       if ($('noticeBodyInput')) $('noticeBodyInput').value = notice.body || '';
-      const nImg = (notice.imgUrl || '').trim();
-      if ($('noticeDisplayImg')) {
-        $('noticeDisplayImg').src = nImg || '';
-        $('noticeDisplayImg').classList.toggle('hidden', !nImg);
-      }
-      if ($('noticeImgUrlInput')) $('noticeImgUrlInput').value = nImg;
+      let imgs = Array.isArray(notice.images) ? notice.images.filter((x) => typeof x === 'string' && x.trim()) : [];
+      if (!imgs.length && (notice.imgUrl || '').trim()) imgs = [notice.imgUrl.trim()];
+      window.__draftNoticeImages = imgs.slice();
+      const renderNoticeGallery = (arr) => {
+        if ($('noticeDisplayGallery')) {
+          $('noticeDisplayGallery').innerHTML = '';
+          arr.forEach((src, idx) => {
+            const im = document.createElement('img');
+            im.src = src;
+            im.alt = 'Workflow / Notice ' + (idx + 1);
+            im.className = 'w-full max-h-96 object-contain rounded-xl border border-slate-700/70 bg-slate-950/60';
+            $('noticeDisplayGallery').appendChild(im);
+          });
+          $('noticeDisplayGallery').classList.toggle('hidden', arr.length === 0);
+        }
+        if ($('noticeAdminImgThumbs')) {
+          $('noticeAdminImgThumbs').innerHTML = '';
+          arr.forEach((src, idx) => {
+            const wrap = document.createElement('div');
+            wrap.className = 'relative w-14 h-14 rounded-lg overflow-hidden border border-slate-700 bg-slate-900';
+            const im = document.createElement('img');
+            im.src = src; im.className = 'w-full h-full object-cover';
+            const del = document.createElement('button');
+            del.type = 'button'; del.textContent = '✕';
+            del.className = 'absolute top-0 right-0 bg-rose-600/90 text-white text-[9px] px-1 leading-tight rounded-bl';
+            del.onclick = () => {
+              window.__draftNoticeImages.splice(idx, 1);
+              renderNoticeGallery(window.__draftNoticeImages);
+            };
+            wrap.appendChild(im); wrap.appendChild(del);
+            $('noticeAdminImgThumbs').appendChild(wrap);
+          });
+          $('noticeAdminImgThumbs').classList.toggle('hidden', arr.length === 0);
+        }
+      };
+      window.__renderNoticeGallery = renderNoticeGallery;
+      renderNoticeGallery(window.__draftNoticeImages);
+      if ($('noticeImgUrlInput')) $('noticeImgUrlInput').value = '';
 
       if ($('contactDisplayName')) $('contactDisplayName').textContent = contact.name || 'Admin / Support';
       if ($('contactDisplayRole')) $('contactDisplayRole').textContent = contact.role || '';
@@ -8412,9 +8585,15 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
         }
       };
     }
-    const tryUnlockInfoAdmin = () => {
+    const tryUnlockInfoAdmin = async () => {
       const pin = ($('modalAdminPinInput')?.value || '').trim();
-      if (pin === ADMIN_INFO_PIN) {
+      let okPin = false;
+      if (pin && window.crypto && crypto.subtle) {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(pin));
+        const hex = Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+        okPin = hex === ADMIN_INFO_PIN_SHA256;
+      }
+      if (okPin) {
         setModalAdminState(true);
         if ($('modalAdminPinBox')) $('modalAdminPinBox').classList.add('hidden');
         showToast('🔓 অ্যাডমিন আনলক সম্পন্ন!');
@@ -8429,11 +8608,15 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
     if ($('saveNoticeBtn')) {
       $('saveNoticeBtn').onclick = () => {
         if (!isInfoAdminUnlocked) return;
+        const extraUrl = ($('noticeImgUrlInput')?.value || '').trim();
+        const imgs = Array.isArray(window.__draftNoticeImages) ? window.__draftNoticeImages.slice() : [];
+        if (extraUrl && !imgs.includes(extraUrl)) imgs.push(extraUrl);
         const payload = {
           enabled: Boolean($('noticeEnabledChk')?.checked),
           title: ($('noticeTitleInput')?.value || '').trim() || '📢 অ্যাডমিন নোটিশ বোর্ড',
           body: ($('noticeBodyInput')?.value || '').trim(),
-          imgUrl: ($('noticeImgUrlInput')?.value || '').trim(),
+          imgUrl: imgs[0] || '',
+          images: imgs,
           updatedAt: new Date().toLocaleDateString('bn-BD', { day: 'numeric', month: 'short', year: 'numeric' })
         };
         try {
@@ -8448,7 +8631,7 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
     if ($('clearNoticeBtn')) {
       $('clearNoticeBtn').onclick = () => {
         if (!isInfoAdminUnlocked) return;
-        const payload = { enabled: false, title: '📢 অ্যাডমিন নোটিশ বোর্ড', body: '', imgUrl: '', updatedAt: 'খালি' };
+        const payload = { enabled: false, title: '📢 অ্যাডমিন নোটিশ বোর্ড', body: '', imgUrl: '', images: [], updatedAt: 'খালি' };
         try { localStorage.setItem('2dfstudio_admin_notice', JSON.stringify(payload)); } catch (e) {}
         renderNoticeAndContact();
         showToast('🗑 নোটিশ খালি করা হয়েছে।');
@@ -8457,35 +8640,34 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
     }
     if ($('noticeImgFileInput')) {
       $('noticeImgFileInput').onchange = async (e) => {
-        const f = e.target.files && e.target.files[0];
-        if (!f) return;
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
         try {
-          const dataUrl = await new Promise((res, rej) => {
-            const img = new Image();
-            const r = new FileReader();
-            r.onload = () => {
-              img.onload = () => {
-                const maxW = 900;
-                const scale = img.width > maxW ? (maxW / img.width) : 1;
-                const c = document.createElement('canvas');
-                c.width = Math.round(img.width * scale);
-                c.height = Math.round(img.height * scale);
-                const ctx = c.getContext('2d');
-                ctx.drawImage(img, 0, 0, c.width, c.height);
-                res(c.toDataURL('image/jpeg', 0.82));
+          if (!Array.isArray(window.__draftNoticeImages)) window.__draftNoticeImages = [];
+          for (const f of files) {
+            const dataUrl = await new Promise((res, rej) => {
+              const img = new Image();
+              const r = new FileReader();
+              r.onload = () => {
+                img.onload = () => {
+                  const maxW = 860;
+                  const scale = img.width > maxW ? (maxW / img.width) : 1;
+                  const c = document.createElement('canvas');
+                  c.width = Math.round(img.width * scale);
+                  c.height = Math.round(img.height * scale);
+                  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+                  res(c.toDataURL('image/jpeg', 0.78));
+                };
+                img.onerror = rej;
+                img.src = r.result;
               };
-              img.onerror = rej;
-              img.src = r.result;
-            };
-            r.onerror = rej;
-            r.readAsDataURL(f);
-          });
-          if ($('noticeImgUrlInput')) $('noticeImgUrlInput').value = dataUrl;
-          if ($('noticeDisplayImg')) {
-            $('noticeDisplayImg').src = dataUrl;
-            $('noticeDisplayImg').classList.remove('hidden');
+              r.onerror = rej;
+              r.readAsDataURL(f);
+            });
+            window.__draftNoticeImages.push(dataUrl);
           }
-          showToast('🖼 ছবি লোড হয়েছে! সবার জন্য সেভ করতে 💾 নোটিশ সেভ চাপুন।');
+          if (typeof window.__renderNoticeGallery === 'function') window.__renderNoticeGallery(window.__draftNoticeImages);
+          showToast(`🖼 ${files.length}টি ছবি যোগ হয়েছে! সবার জন্য সেভ করতে 💾 নোটিশ সেভ চাপুন।`);
         } catch (err) {
           showToast('✕ ছবি লোড ব্যর্থ', true);
         } finally {
@@ -8493,13 +8675,21 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
         }
       };
     }
+    if ($('addNoticeImgUrlBtn')) {
+      $('addNoticeImgUrlBtn').onclick = () => {
+        const u = ($('noticeImgUrlInput')?.value || '').trim();
+        if (!u) return;
+        if (!Array.isArray(window.__draftNoticeImages)) window.__draftNoticeImages = [];
+        window.__draftNoticeImages.push(u);
+        $('noticeImgUrlInput').value = '';
+        if (typeof window.__renderNoticeGallery === 'function') window.__renderNoticeGallery(window.__draftNoticeImages);
+      };
+    }
     if ($('clearNoticeImgBtn')) {
       $('clearNoticeImgBtn').onclick = () => {
+        window.__draftNoticeImages = [];
         if ($('noticeImgUrlInput')) $('noticeImgUrlInput').value = '';
-        if ($('noticeDisplayImg')) {
-          $('noticeDisplayImg').src = '';
-          $('noticeDisplayImg').classList.add('hidden');
-        }
+        if (typeof window.__renderNoticeGallery === 'function') window.__renderNoticeGallery([]);
       };
     }
     if ($('saveContactBtn')) {
@@ -8526,6 +8716,28 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
           showToast('📋 FB ID কপি হয়েছে!');
         } catch (e) {
           showToast('📋 FB ID: ' + text);
+        }
+      };
+    }
+    if ($('fbAuthSignInBtn')) {
+      $('fbAuthSignInBtn').onclick = async () => {
+        if (!isInfoAdminUnlocked) return;
+        const apiKey = ($('fbApiKeyInput')?.value || '').trim();
+        const email = ($('fbAdminEmailInput')?.value || '').trim();
+        const password = ($('fbAdminPassInput')?.value || '').trim();
+        if (!apiKey || !email || !password) return showToast('API Key, Email ও Password দিন!', true);
+        try {
+          const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${encodeURIComponent(apiKey)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password, returnSecureToken: true })
+          });
+          const d = await r.json();
+          if (!r.ok || !d.idToken) throw new Error(d.error?.message || 'লগইন ব্যর্থ');
+          sessionStorage.setItem('2df_fb_id_token', d.idToken);
+          showToast('🔑 Firebase Auth লগইন সফল! এখন Rules-এ "auth != null" চালু রাখতে পারবেন।');
+        } catch (err) {
+          showToast('✕ Firebase লগইন এরর: ' + err.message, true);
         }
       };
     }
@@ -8798,7 +9010,7 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
     'শেষে মুখভঙ্গি (at: 0.75 ≈ 3.8s)': 'End Expression (at: 0.75 ≈ 3.8s)',
     'থিম, ফন্ট ও লেআউট': 'Theme, Font & Layout',
     'কালার থিম (৬টি)': 'Color Theme (6)',
-    'বাংলা ফন্ট (৪টি)': 'Bengali Font (4)',
+    'বাংলা ফন্ট (৯টি)': 'Bengali Font (9)',
     'ব্যাকগ্রাউন্ড (৭টি)': 'Background Style',
     'কার্টুন স্টোরি মোড': 'Cartoon Story Mode',
     'ক্লিন মোড': 'Clean Mode',
@@ -8807,6 +9019,8 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
     'সেফ জোন গাইড': 'Safe Zone Guide',
     'ওয়াটারমার্ক ও সাবটাইটেল': 'Watermark & Subtitles',
     'ওয়াটারমার্ক টেক্সট': 'Watermark Text',
+    'সাবটাইটেল সাইজ': 'Subtitle Size',
+    'শিরোনাম (Title) সাইজ': 'Title Size',
     'খালি রাখলে ওয়াটারমার্ক থাকবে না': 'Leave blank for no watermark',
     'সাবটাইটেল স্টাইল': 'Subtitle Style',
     'ভয়েসওভার আপলোড (MP3 / WAV — ৬-ভিসিম লিপ-সিঙ্ক)': 'Voiceover Upload (MP3 / WAV — 6-Viseme Lip-Sync)',
@@ -8989,6 +9203,10 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
       drawPreviewNow();
     }
     renderSlotsUi();
+    try {
+      const savedLang = localStorage.getItem('2dfstudio_ui_lang');
+      if (savedLang === 'en' && window.applyUiLanguage) window.applyUiLanguage('en');
+    } catch (e) {}
     // Redraw once Google Fonts finish loading
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => drawPreviewNow());
