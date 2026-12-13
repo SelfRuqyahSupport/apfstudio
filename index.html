@@ -1050,6 +1050,9 @@
             <span id="modalAdminHint" class="text-[10px] text-slate-400">🔒 শুধু অ্যাডমিন PIN দিয়ে নোটিশ ও কন্টাক্ট পরিবর্তন করতে পারবেন।</span>
             <button id="modalAdminUnlockBtn" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-semibold text-[11px]">🔒 Admin এডিট</button>
           </div>
+          <button id="exportPublicHtmlBtn" class="hidden w-full py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition" title="নোটিশ, FB ID ও স্কিল সহ নতুন index.html ডাউনলোড করে Vercel-এ আপলোড করুন">
+            ⬇ সবার জন্য আপডেটেড index.html ডাউনলোড করুন (Vercel)
+          </button>
           <div id="modalAdminPinBox" class="hidden flex items-center gap-1.5 bg-slate-950 border border-amber-500/40 rounded-lg p-1.5">
             <input id="modalAdminPinInput" type="password" class="flex-1 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-white" placeholder="অ্যাডমিন PIN দিন..." />
             <button id="modalAdminPinSubmitBtn" class="px-2.5 py-1 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[11px]">আনলক</button>
@@ -8029,7 +8032,7 @@
     };
 
     // AI Skill Prompt & Notes (Copy / Save / Reset)
-    const DEFAULT_AI_SKILL = `---
+    /*__2DF_SKILL_START__*/const DEFAULT_AI_SKILL = `---
 name: alorpothik-2dfstudio-producer
 description: Produce 9:16 short-form video content (voice scripts, 100% synced 2DFStudio v9.0 JSON, SRT subtitles, thumbnails, and captions) for the Alorpothik (আলোর পথিক) brand on Facebook Reels, YouTube Shorts, and TikTok.
 ---
@@ -8044,7 +8047,7 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
   4. Story/Clean Card: bg "cream_card", titleStyle "green_box", subtitleStyle "cream_card"|"dual_line"
 - Title Colors: titleColor (base hex), highlightColor ([[word]] mark hex).
 - Safe-Zone (9:16): layers y: 0.24-0.62, actors y: 0.58-0.60, subtitleBox y: 0.705.
-- Audio Sync: Use ffmpeg silencedetect (-34dB, d=0.22), anchor each scene start to silence_end, and output 100% synced SRT + 0.2s Intro Thumbnail compatible JSON.`;
+- Audio Sync: Use ffmpeg silencedetect (-34dB, d=0.22), anchor each scene start to silence_end, and output 100% synced SRT + 0.2s Intro Thumbnail compatible JSON.`;/*__2DF_SKILL_END__*/
 
     if ($('aiSkillTextarea')) {
       const ADMIN_SKILL_PIN = '2026';
@@ -8131,6 +8134,7 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
     // =========================================================
     // NOTICE BOARD & CONTACT (FB ID) WITH ADMIN PIN LOCK
     // =========================================================
+    /*__2DF_INFO_START__*/
     const DEFAULT_STUDIO_NOTICE = {
       enabled: true,
       title: '📢 অ্যাডমিন নোটিশ বোর্ড',
@@ -8142,6 +8146,7 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
       role: 'যেকোনো সহায়তা বা যোগাযোগের জন্য',
       fbId: 'https://www.facebook.com/'
     };
+    /*__2DF_INFO_END__*/
     const ADMIN_INFO_PIN = '2026';
     let isInfoAdminUnlocked = false;
 
@@ -8208,6 +8213,7 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
       isInfoAdminUnlocked = unlocked;
       if ($('noticeAdminFields')) $('noticeAdminFields').classList.toggle('hidden', !unlocked);
       if ($('contactAdminFields')) $('contactAdminFields').classList.toggle('hidden', !unlocked);
+      if ($('exportPublicHtmlBtn')) $('exportPublicHtmlBtn').classList.toggle('hidden', !unlocked);
       if ($('modalAdminUnlockBtn')) $('modalAdminUnlockBtn').textContent = unlocked ? '🔓 লক করুন' : '🔒 Admin এডিট';
       if ($('modalAdminHint')) {
         $('modalAdminHint').textContent = unlocked
@@ -8268,7 +8274,41 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
     if ($('modalAdminUnlockBtn')) {
       $('modalAdminUnlockBtn').onclick = () => {
         if (isInfoAdminUnlocked) {
-          setModalAdminState(false);
+          if ($('exportPublicHtmlBtn')) {
+      $('exportPublicHtmlBtn').onclick = async () => {
+        if (!isInfoAdminUnlocked) return;
+        const notice = loadNoticeData();
+        const contact = loadContactData();
+        const skillVal = ($('aiSkillTextarea')?.value || DEFAULT_AI_SKILL);
+        const newInfoBlock = `/*__2DF_INFO_START__*/\n    const DEFAULT_STUDIO_NOTICE = ${JSON.stringify(notice, null, 6)};\n    const DEFAULT_STUDIO_CONTACT = ${JSON.stringify(contact, null, 6)};\n    /*__2DF_INFO_END__*/`;
+        const newSkillBlock = `/*__2DF_SKILL_START__*/const DEFAULT_AI_SKILL = ${JSON.stringify(skillVal)};/*__2DF_SKILL_END__*/`;
+        try {
+          let srcHtml = '';
+          if (location.protocol === 'http:' || location.protocol === 'https:') {
+            const resp = await fetch(location.href, { cache: 'no-store' });
+            if (resp.ok) srcHtml = await resp.text();
+          }
+          if (!srcHtml || !srcHtml.includes('/*__2DF_INFO_START__*/')) {
+            srcHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+          }
+          srcHtml = srcHtml.replace(/\/\*__2DF_INFO_START__\*\/[\s\S]*?\/\*__2DF_INFO_END__\*\//, () => newInfoBlock);
+          srcHtml = srcHtml.replace(/\/\*__2DF_SKILL_START__\*\/[\s\S]*?\/\*__2DF_SKILL_END__\*\//, () => newSkillBlock);
+          const blob = new Blob([srcHtml], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'index.html';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          showToast('⬇ আপডেটেড index.html ডাউনলোড হয়েছে! এটি Vercel-এ আপলোড করলেই সবাই দেখতে পাবে।');
+        } catch (e) {
+          showToast('✕ ডাউনলোড ব্যর্থ: ' + e.message, true);
+        }
+      };
+    }
+    setModalAdminState(false);
           if ($('modalAdminPinBox')) $('modalAdminPinBox').classList.add('hidden');
           showToast('🔒 অ্যাডমিন এডিট লক করা হয়েছে।');
           return;
@@ -8490,6 +8530,7 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
     '📋 FB ID কপি': '📋 Copy FB ID',
     '💾 কন্টাক্ট সেভ': '💾 Save Contact',
     '🔒 Admin এডিট': '🔒 Admin Edit',
+    '⬇ সবার জন্য আপডেটেড index.html ডাউনলোড করুন (Vercel)': '⬇ Download Updated index.html for Everyone (Vercel)',
     'আপডেট': 'Updated',
     'আপডেটেড': 'Updated',
     'খালি': 'Empty',
