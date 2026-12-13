@@ -905,6 +905,8 @@
             <div class="flex items-center justify-between gap-2 flex-wrap">
               <h2 class="text-xs font-bold text-amber-400">Episode JSON এডিটর</h2>
               <div class="flex items-center gap-1.5">
+                <input id="zipPackageInput" type="file" accept=".zip,application/zip" class="hidden" />
+                <label for="zipPackageInput" class="cursor-pointer px-2 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[11px]" title="JSON + SRT + MP3 + সিনের ছবি একসাথে ZIP আপলোড করুন">📦 .zip আপলোড</label>
                 <input id="jsonFileInput" type="file" accept=".json,application/json" class="hidden" />
                 <label for="jsonFileInput" class="cursor-pointer px-2 py-1 rounded-lg bg-emerald-600/85 hover:bg-emerald-500 text-white font-semibold text-[11px]">📁 .json আপলোড</label>
                 <button id="formatJsonBtn" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px]">Format</button>
@@ -999,6 +1001,7 @@
             <span id="noticeUpdatedBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">আপডেট</span>
           </div>
           <p id="noticeDisplayBody" class="text-xs text-slate-200 whitespace-pre-line leading-relaxed"></p>
+          <img id="noticeDisplayImg" src="" alt="Notice Image" class="hidden w-full max-h-80 object-contain rounded-xl border border-slate-700/70 bg-slate-950/60" />
 
           <!-- Admin Edit Notice Fields -->
           <div id="noticeAdminFields" class="hidden pt-2 border-t border-slate-800 space-y-2">
@@ -1008,6 +1011,12 @@
             </label>
             <input id="noticeTitleInput" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" placeholder="নোটিশের শিরোনাম..." />
             <textarea id="noticeBodyInput" rows="3" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white" placeholder="সবাইকে জানানোর জন্য জরুরি ঘোষণা লিখুন..."></textarea>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <input id="noticeImgFileInput" type="file" accept="image/*" class="hidden" />
+              <label for="noticeImgFileInput" class="cursor-pointer px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-semibold text-[11px]">🖼 ওয়ার্কফ্লো/ছবি আপলোড</label>
+              <input id="noticeImgUrlInput" type="text" class="flex-1 min-w-[140px] bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-white" placeholder="অথবা ছবির লিংক দিন..." />
+              <button id="clearNoticeImgBtn" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-rose-300 text-[11px]">✕ ছবি সরান</button>
+            </div>
             <div class="flex items-center gap-2">
               <button id="saveNoticeBtn" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs">💾 নোটিশ সেভ</button>
               <button id="clearNoticeBtn" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-rose-300 text-xs">🗑 খালি করুন</button>
@@ -1049,6 +1058,14 @@
           <div class="flex items-center justify-between gap-2">
             <span id="modalAdminHint" class="text-[10px] text-slate-400">🔒 শুধু অ্যাডমিন PIN দিয়ে নোটিশ ও কন্টাক্ট পরিবর্তন করতে পারবেন।</span>
             <button id="modalAdminUnlockBtn" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-semibold text-[11px]">🔒 Admin এডিট</button>
+          </div>
+          <div id="firebaseAdminBox" class="hidden bg-slate-950/80 border border-emerald-500/30 rounded-xl p-2.5 space-y-1.5">
+            <div class="text-[11px] font-bold text-emerald-300">🔥 Google Firebase লাইভ সিঙ্ক (সবার জন্য অটো-আপডেট)</div>
+            <div class="flex items-center gap-1.5">
+              <input id="firebaseDbUrlInput" type="url" class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-white font-mono" placeholder="https://your-project-default-rtdb.firebaseio.com" />
+              <button id="saveFirebaseUrlBtn" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px]">🔥 কানেক্ট</button>
+            </div>
+            <div id="firebaseStatusHint" class="text-[10px] text-slate-400">Firebase Realtime DB URL দিলে সেভ করার সাথে সাথেই সব ভিজিটর লাইভ আপডেট পাবে।</div>
           </div>
           <button id="exportPublicHtmlBtn" class="hidden w-full py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition" title="নোটিশ, FB ID ও স্কিল সহ নতুন index.html ডাউনলোড করে Vercel-এ আপলোড করুন">
             ⬇ সবার জন্য আপডেটেড index.html ডাউনলোড করুন (Vercel)
@@ -8108,7 +8125,7 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
       if ($('aiSkillPinSubmitBtn')) $('aiSkillPinSubmitBtn').onclick = tryUnlockSkill;
       if ($('aiSkillPinInput')) $('aiSkillPinInput').onkeydown = (e) => { if (e.key === 'Enter') tryUnlockSkill(); };
       if ($('aiSkillPinCancelBtn')) $('aiSkillPinCancelBtn').onclick = () => { $('aiSkillPinBox')?.classList.add('hidden'); };
-      if ($('saveAiSkillBtn')) $('saveAiSkillBtn').onclick = () => saveSkillNotes(false);
+      if ($('saveAiSkillBtn')) $('saveAiSkillBtn').onclick = () => { saveSkillNotes(false); if (window.__2dfPushFirebase) window.__2dfPushFirebase(false); };
       if ($('resetAiSkillBtn')) {
         $('resetAiSkillBtn').onclick = () => {
           if (!isSkillUnlocked) return;
@@ -8139,6 +8156,7 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
       enabled: true,
       title: '📢 অ্যাডমিন নোটিশ বোর্ড',
       body: 'স্বাগতম 2DFStudio v9.0-তে! নতুন আপডেট, রিলস টিপস বা জরুরি ঘোষণা এখানে দেখতে পাবেন।',
+      imgUrl: '',
       updatedAt: 'আপডেটেড'
     };
     const DEFAULT_STUDIO_CONTACT = {
@@ -8146,8 +8164,61 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
       role: 'যেকোনো সহায়তা বা যোগাযোগের জন্য',
       fbId: 'https://www.facebook.com/'
     };
+    const DEFAULT_FIREBASE_DB_URL = 'https://apfstudio-default-rtdb.asia-southeast1.firebasedatabase.app';
     /*__2DF_INFO_END__*/
     const ADMIN_INFO_PIN = '2026';
+    const getFirebaseDbUrl = () => {
+      try {
+        const u = (localStorage.getItem('2dfstudio_firebase_url') || DEFAULT_FIREBASE_DB_URL || '').trim();
+        return u ? u.replace(/\/+$/, '') : '';
+      } catch (e) { return ''; }
+    };
+    const getFirebaseEndpoint = () => {
+      const base = getFirebaseDbUrl();
+      if (!base) return '';
+      return base.endsWith('.json') ? base : base + '/2dfstudio_public.json';
+    };
+    const pushLiveToFirebase = async (silent = false) => {
+      const ep = getFirebaseEndpoint();
+      if (!ep) return false;
+      try {
+        const payload = {
+          notice: loadNoticeData(),
+          contact: loadContactData(),
+          aiSkill: ($('aiSkillTextarea')?.value || DEFAULT_AI_SKILL),
+          updatedAt: Date.now()
+        };
+        const res = await fetch(ep, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        if (!silent) showToast('🔥 Google Firebase-এ লাইভ আপডেট হয়েছে!');
+        return true;
+      } catch (err) {
+        if (!silent) showToast('✕ Firebase সিঙ্ক এরর: ' + err.message, true);
+        return false;
+      }
+    };
+    const fetchLiveFromFirebase = async () => {
+      const ep = getFirebaseEndpoint();
+      if (!ep) return;
+      try {
+        const res = await fetch(ep, { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || typeof data !== 'object') return;
+        if (data.notice) localStorage.setItem('2dfstudio_admin_notice', JSON.stringify(data.notice));
+        if (data.contact) localStorage.setItem('2dfstudio_admin_contact', JSON.stringify(data.contact));
+        if (typeof data.aiSkill === 'string') {
+          localStorage.setItem('2dfstudio_ai_skill_prompt', data.aiSkill);
+          if ($('aiSkillTextarea')) $('aiSkillTextarea').value = data.aiSkill;
+        }
+        renderNoticeAndContact();
+      } catch (e) {}
+    };
+    window.__2dfPushFirebase = pushLiveToFirebase;
     let isInfoAdminUnlocked = false;
 
     const formatFbUrl = (raw) => {
@@ -8193,6 +8264,12 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
       if ($('noticeEnabledChk')) $('noticeEnabledChk').checked = Boolean(notice.enabled);
       if ($('noticeTitleInput')) $('noticeTitleInput').value = notice.title || '';
       if ($('noticeBodyInput')) $('noticeBodyInput').value = notice.body || '';
+      const nImg = (notice.imgUrl || '').trim();
+      if ($('noticeDisplayImg')) {
+        $('noticeDisplayImg').src = nImg || '';
+        $('noticeDisplayImg').classList.toggle('hidden', !nImg);
+      }
+      if ($('noticeImgUrlInput')) $('noticeImgUrlInput').value = nImg;
 
       if ($('contactDisplayName')) $('contactDisplayName').textContent = contact.name || 'Admin / Support';
       if ($('contactDisplayRole')) $('contactDisplayRole').textContent = contact.role || '';
@@ -8207,6 +8284,7 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
       if ($('contactNameInput')) $('contactNameInput').value = contact.name || '';
       if ($('contactRoleInput')) $('contactRoleInput').value = contact.role || '';
       if ($('contactFbInput')) $('contactFbInput').value = contact.fbId || '';
+      if ($('firebaseDbUrlInput')) $('firebaseDbUrlInput').value = getFirebaseDbUrl();
     };
 
     const setModalAdminState = (unlocked) => {
@@ -8214,6 +8292,7 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
       if ($('noticeAdminFields')) $('noticeAdminFields').classList.toggle('hidden', !unlocked);
       if ($('contactAdminFields')) $('contactAdminFields').classList.toggle('hidden', !unlocked);
       if ($('exportPublicHtmlBtn')) $('exportPublicHtmlBtn').classList.toggle('hidden', !unlocked);
+      if ($('firebaseAdminBox')) $('firebaseAdminBox').classList.toggle('hidden', !unlocked);
       if ($('modalAdminUnlockBtn')) $('modalAdminUnlockBtn').textContent = unlocked ? '🔓 লক করুন' : '🔒 Admin এডিট';
       if ($('modalAdminHint')) {
         $('modalAdminHint').textContent = unlocked
@@ -8280,8 +8359,10 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
         const notice = loadNoticeData();
         const contact = loadContactData();
         const skillVal = ($('aiSkillTextarea')?.value || DEFAULT_AI_SKILL);
-        const newInfoBlock = `/*__2DF_INFO_START__*/\n    const DEFAULT_STUDIO_NOTICE = ${JSON.stringify(notice, null, 6)};\n    const DEFAULT_STUDIO_CONTACT = ${JSON.stringify(contact, null, 6)};\n    /*__2DF_INFO_END__*/`;
-        const newSkillBlock = `/*__2DF_SKILL_START__*/const DEFAULT_AI_SKILL = ${JSON.stringify(skillVal)};/*__2DF_SKILL_END__*/`;
+        const safeJson = (v, sp = 0) => JSON.stringify(v, null, sp).replace(/<\/script>/gi, '<\\/script>');
+        const fbUrlVal = getFirebaseDbUrl();
+        const newInfoBlock = `/*__2DF_INFO_START__*/\n    const DEFAULT_STUDIO_NOTICE = ${safeJson(notice, 6)};\n    const DEFAULT_STUDIO_CONTACT = ${safeJson(contact, 6)};\n    const DEFAULT_FIREBASE_DB_URL = ${safeJson(fbUrlVal)};\n    /*__2DF_INFO_END__*/`;
+        const newSkillBlock = `/*__2DF_SKILL_START__*/const DEFAULT_AI_SKILL = ${safeJson(skillVal)};/*__2DF_SKILL_END__*/`;
         try {
           let srcHtml = '';
           if (location.protocol === 'http:' || location.protocol === 'https:') {
@@ -8343,6 +8424,7 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
           enabled: Boolean($('noticeEnabledChk')?.checked),
           title: ($('noticeTitleInput')?.value || '').trim() || '📢 অ্যাডমিন নোটিশ বোর্ড',
           body: ($('noticeBodyInput')?.value || '').trim(),
+          imgUrl: ($('noticeImgUrlInput')?.value || '').trim(),
           updatedAt: new Date().toLocaleDateString('bn-BD', { day: 'numeric', month: 'short', year: 'numeric' })
         };
         try {
@@ -8351,15 +8433,64 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
         } catch (e) {}
         renderNoticeAndContact();
         showToast('✓ নোটিশ বোর্ড সেভ হয়েছে!');
+        pushLiveToFirebase(false);
       };
     }
     if ($('clearNoticeBtn')) {
       $('clearNoticeBtn').onclick = () => {
         if (!isInfoAdminUnlocked) return;
-        const payload = { enabled: false, title: '📢 অ্যাডমিন নোটিশ বোর্ড', body: '', updatedAt: 'খালি' };
+        const payload = { enabled: false, title: '📢 অ্যাডমিন নোটিশ বোর্ড', body: '', imgUrl: '', updatedAt: 'খালি' };
         try { localStorage.setItem('2dfstudio_admin_notice', JSON.stringify(payload)); } catch (e) {}
         renderNoticeAndContact();
         showToast('🗑 নোটিশ খালি করা হয়েছে।');
+        pushLiveToFirebase(true);
+      };
+    }
+    if ($('noticeImgFileInput')) {
+      $('noticeImgFileInput').onchange = async (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        try {
+          const dataUrl = await new Promise((res, rej) => {
+            const img = new Image();
+            const r = new FileReader();
+            r.onload = () => {
+              img.onload = () => {
+                const maxW = 900;
+                const scale = img.width > maxW ? (maxW / img.width) : 1;
+                const c = document.createElement('canvas');
+                c.width = Math.round(img.width * scale);
+                c.height = Math.round(img.height * scale);
+                const ctx = c.getContext('2d');
+                ctx.drawImage(img, 0, 0, c.width, c.height);
+                res(c.toDataURL('image/jpeg', 0.82));
+              };
+              img.onerror = rej;
+              img.src = r.result;
+            };
+            r.onerror = rej;
+            r.readAsDataURL(f);
+          });
+          if ($('noticeImgUrlInput')) $('noticeImgUrlInput').value = dataUrl;
+          if ($('noticeDisplayImg')) {
+            $('noticeDisplayImg').src = dataUrl;
+            $('noticeDisplayImg').classList.remove('hidden');
+          }
+          showToast('🖼 ছবি লোড হয়েছে! সবার জন্য সেভ করতে 💾 নোটিশ সেভ চাপুন।');
+        } catch (err) {
+          showToast('✕ ছবি লোড ব্যর্থ', true);
+        } finally {
+          e.target.value = '';
+        }
+      };
+    }
+    if ($('clearNoticeImgBtn')) {
+      $('clearNoticeImgBtn').onclick = () => {
+        if ($('noticeImgUrlInput')) $('noticeImgUrlInput').value = '';
+        if ($('noticeDisplayImg')) {
+          $('noticeDisplayImg').src = '';
+          $('noticeDisplayImg').classList.add('hidden');
+        }
       };
     }
     if ($('saveContactBtn')) {
@@ -8373,6 +8504,7 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
         try { localStorage.setItem('2dfstudio_admin_contact', JSON.stringify(payload)); } catch (e) {}
         renderNoticeAndContact();
         showToast('✓ কন্টাক্ট ও FB ID সেভ হয়েছে!');
+        pushLiveToFirebase(false);
       };
     }
     if ($('copyFbIdBtn')) {
@@ -8388,8 +8520,177 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
         }
       };
     }
+    if ($('saveFirebaseUrlBtn')) {
+      $('saveFirebaseUrlBtn').onclick = async () => {
+        if (!isInfoAdminUnlocked) return;
+        const url = ($('firebaseDbUrlInput')?.value || '').trim().replace(/\/+$/, '');
+        try {
+          if (url) localStorage.setItem('2dfstudio_firebase_url', url);
+          else localStorage.removeItem('2dfstudio_firebase_url');
+        } catch (e) {}
+        if (!url) {
+          showToast('Firebase URL সরানো হয়েছে।');
+          return;
+        }
+        const ok = await pushLiveToFirebase(false);
+        if (ok && $('firebaseStatusHint')) {
+          $('firebaseStatusHint').textContent = '✓ কানেক্টেড! এখন এই URL-সহ index.html একবার ডাউনলোড করে Vercel-এ দিলেই সবার লাইভ সিঙ্ক চালু হবে।';
+        }
+      };
+    }
     setModalAdminState(false);
     renderNoticeAndContact();
+    fetchLiveFromFirebase();
+
+    // Zero-dependency Browser ZIP Reader (supports Store=0 & Deflate=8 via DecompressionStream)
+    const parseZipEntries = async (arrayBuffer) => {
+      const u8 = new Uint8Array(arrayBuffer);
+      const view = new DataView(arrayBuffer);
+      let eocd = -1;
+      for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65557); i--) {
+        if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+      }
+      if (eocd === -1) throw new Error('সঠিক .zip ফাইল নয়');
+      const totalEntries = view.getUint16(eocd + 10, true);
+      let cdOffset = view.getUint32(eocd + 16, true);
+      const dec = new TextDecoder('utf-8');
+      const entries = [];
+      for (let n = 0; n < totalEntries; n++) {
+        if (view.getUint32(cdOffset, true) !== 0x02014b50) break;
+        const method = view.getUint16(cdOffset + 10, true);
+        const compSize = view.getUint32(cdOffset + 20, true);
+        const nameLen = view.getUint16(cdOffset + 28, true);
+        const extraLen = view.getUint16(cdOffset + 30, true);
+        const commentLen = view.getUint16(cdOffset + 32, true);
+        const localOffset = view.getUint32(cdOffset + 42, true);
+        const name = dec.decode(u8.slice(cdOffset + 46, cdOffset + 46 + nameLen));
+        cdOffset += 46 + nameLen + extraLen + commentLen;
+        if (name.endsWith('/') || name.startsWith('__MACOSX/')) continue;
+        const lNameLen = view.getUint16(localOffset + 26, true);
+        const lExtraLen = view.getUint16(localOffset + 28, true);
+        const dataStart = localOffset + 30 + lNameLen + lExtraLen;
+        const compBytes = u8.slice(dataStart, dataStart + compSize);
+        let rawBytes;
+        if (method === 0) {
+          rawBytes = compBytes;
+        } else if (method === 8) {
+          if (typeof DecompressionStream === 'undefined') throw new Error('ব্রাউজার Deflate ZIP সাপোর্ট করে না');
+          const ds = new DecompressionStream('deflate-raw');
+          const writer = ds.writable.getWriter();
+          writer.write(compBytes);
+          writer.close();
+          rawBytes = new Uint8Array(await new Response(ds.readable).arrayBuffer());
+        } else {
+          continue;
+        }
+        entries.push({ name, bytes: rawBytes });
+      }
+      return entries;
+    };
+
+    if ($('zipPackageInput')) {
+      $('zipPackageInput').onchange = async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const buf = await file.arrayBuffer();
+          const entries = await parseZipEntries(buf);
+          if (!entries.length) throw new Error('ZIP ফাইলটি খালি');
+          const td = new TextDecoder('utf-8');
+          let jsonApplied = false, srtCount = 0, imgCount = 0, hasAudio = false, hasIntro = false;
+
+          const jsonEntry = entries.find((x) => x.name.toLowerCase().endsWith('.json'));
+          if (jsonEntry) {
+            const jTxt = td.decode(jsonEntry.bytes);
+            if ($('jsonEditor')) $('jsonEditor').value = jTxt;
+            let parsed = parseFlexibleJson(jTxt);
+            if (Array.isArray(parsed)) parsed = { ...state.project, scenes: parsed };
+            if (parsed && Array.isArray(parsed.scenes) && parsed.scenes.length) {
+              stopPlayback();
+              state.project = parsed;
+              if (typeof parsed.storyMode === 'boolean') state.settings.storyMode = parsed.storyMode;
+              state.selectedSceneIdx = 0;
+              state.currentTime = 0;
+              jsonApplied = true;
+            }
+          }
+
+          const srtEntry = entries.find((x) => x.name.toLowerCase().endsWith('.srt'));
+          if (srtEntry) {
+            const sTxt = td.decode(srtEntry.bytes);
+            if ($('srtTextarea')) $('srtTextarea').value = sTxt;
+            if (typeof parseSrtText === 'function') {
+              state.srtEntries = parseSrtText(sTxt);
+              srtCount = state.srtEntries.length;
+            }
+          }
+
+          const audioEntry = entries.find((x) => /\.(mp3|wav|m4a|ogg)$/i.test(x.name));
+          if (audioEntry && $('voiceFileInput')) {
+            const ext = audioEntry.name.split('.').pop().toLowerCase();
+            const mime = ext === 'wav' ? 'audio/wav' : ext === 'ogg' ? 'audio/ogg' : 'audio/mpeg';
+            const aFile = new File([audioEntry.bytes], audioEntry.name.split('/').pop(), { type: mime });
+            const dt = new DataTransfer();
+            dt.items.add(aFile);
+            $('voiceFileInput').files = dt.files;
+            $('voiceFileInput').dispatchEvent(new Event('change'));
+            hasAudio = true;
+          }
+
+          const imgEntries = entries
+            .filter((x) => /\.(png|jpe?g|webp)$/i.test(x.name))
+            .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+
+          const scenes = state.project.scenes || [];
+          let seqIdx = 0;
+          for (const img of imgEntries) {
+            const base = img.name.split('/').pop().toLowerCase();
+            const ext = base.split('.').pop();
+            const mime = ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : 'image/jpeg';
+            const dataUrl = await new Promise((res) => {
+              const r = new FileReader();
+              r.onload = () => res(r.result);
+              r.readAsDataURL(new Blob([img.bytes], { type: mime }));
+            });
+            if (/^(intro|thumb|thumbnail|cover|0[._-])/.test(base)) {
+              state.project.introThumbUrl = dataUrl;
+              state.project.introThumbEnabled = true;
+              if ($('introThumbToggle')) $('introThumbToggle').checked = true;
+              hasIntro = true;
+              continue;
+            }
+            const numMatch = base.match(/(\d+)/);
+            let targetIdx = numMatch ? parseInt(numMatch[1], 10) - 1 : seqIdx;
+            if (targetIdx < 0 || targetIdx >= scenes.length) targetIdx = seqIdx;
+            if (scenes[targetIdx]) {
+              scenes[targetIdx].mediaUrl = dataUrl;
+              scenes[targetIdx].mediaType = 'image';
+              if (!scenes[targetIdx].mediaMode) scenes[targetIdx].mediaMode = 'box';
+              imgCount++;
+            }
+            seqIdx++;
+          }
+
+          pushHistory();
+          normalizeScenes();
+          syncAllUi();
+          drawPreviewNow();
+          autoSaveWorkspace();
+          const summary = [
+            jsonApplied ? 'JSON' : null,
+            srtCount ? `SRT(${srtCount})` : null,
+            imgCount ? `${imgCount}টি ছবি` : null,
+            hasIntro ? 'ইন্ট্রো থাম্বনেইল' : null,
+            hasAudio ? 'ভয়েস' : null
+          ].filter(Boolean).join(' + ');
+          showToast(`📦 ZIP আপলোড সফল: ${summary || 'সম্পন্ন'}`);
+        } catch (err) {
+          showToast(`✕ ZIP এরর: ${err.message}`, true);
+        } finally {
+          e.target.value = '';
+        }
+      };
+    }
 
         $('applyJsonBtn').onclick = () => {
       try {
@@ -8509,6 +8810,7 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
     '🎵 মিক্সড অডিও (.wav)': '🎵 Mixed Audio (.wav)',
     'মিক্সড অডিও (.wav)': 'Mixed Audio (.wav)',
     'Episode JSON এডিটর': 'Episode JSON Editor',
+    '📦 .zip আপলোড': '📦 Upload .zip',
     '📁 .json আপলোড': '📁 Upload .json',
     'IndexedDB প্রোজেক্ট স্লট (৫টি)': 'IndexedDB Project Slots (5)',
     '🤖 AI স্কিল প্রম্পট ও নোটস (কপি/শেয়ার)': '🤖 AI Skill Prompt & Notes (Copy/Share)',
@@ -8524,6 +8826,8 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
     '📢 অ্যাডমিন নোটিশ বোর্ড': '📢 Admin Notice Board',
     'টপ নোটিশ ব্যানার ও নোটিশ চালু রাখুন': 'Enable top notice banner & notice',
     '💾 নোটিশ সেভ': '💾 Save Notice',
+    '🖼 ওয়ার্কফ্লো/ছবি আপলোড': '🖼 Upload Workflow/Image',
+    '✕ ছবি সরান': '✕ Remove Image',
     '🗑 খালি করুন': '🗑 Clear',
     '💬 যোগাযোগ (Contact)': '💬 Contact',
     '📘 Facebook প্রোফাইল খুলুন': '📘 Open Facebook Profile',
