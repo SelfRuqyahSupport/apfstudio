@@ -53,6 +53,130 @@
     input[type="range"] {
       accent-color: #f59e0b;
     }
+
+    /* =========================================================
+       PREMIUM SOFT GREEN LIGHT MODE (body.light-theme)
+       ========================================================= */
+    body.light-theme {
+      color-scheme: light;
+      background: #edf5ef;
+      color: #14291d;
+    }
+    body.light-theme ::-webkit-scrollbar-track { background: #e1efe5; }
+    body.light-theme ::-webkit-scrollbar-thumb { background: #9fc4ad; }
+    body.light-theme ::-webkit-scrollbar-thumb:hover { background: #059669; }
+
+    body.light-theme header,
+    body.light-theme footer,
+    body.light-theme .bg-slate-950,
+    body.light-theme .bg-slate-950\/95,
+    body.light-theme .bg-slate-950\/90,
+    body.light-theme .bg-slate-950\/80,
+    body.light-theme .bg-slate-950\/70,
+    body.light-theme .bg-slate-950\/60 {
+      background-color: rgba(255, 255, 255, 0.94) !important;
+      border-color: #cfe2d5 !important;
+      box-shadow: 0 2px 12px rgba(16, 65, 38, 0.04);
+    }
+    body.light-theme .bg-slate-900,
+    body.light-theme .bg-slate-900\/90,
+    body.light-theme .bg-slate-900\/80,
+    body.light-theme .bg-slate-900\/70,
+    body.light-theme .bg-slate-900\/60 {
+      background-color: #f4faf6 !important;
+      border-color: #c8dfd0 !important;
+    }
+    body.light-theme .bg-slate-800,
+    body.light-theme .bg-slate-800\/80,
+    body.light-theme .bg-slate-800\/70 {
+      background-color: #e2efe6 !important;
+      border-color: #bed8c7 !important;
+      color: #143624 !important;
+    }
+    body.light-theme .bg-slate-800:hover {
+      background-color: #d2e6d9 !important;
+    }
+    body.light-theme .border-slate-800,
+    body.light-theme .border-slate-700 {
+      border-color: #c8dfd0 !important;
+    }
+    body.light-theme .text-white { color: #0f2419 !important; }
+    body.light-theme .text-slate-100 { color: #132a1d !important; }
+    body.light-theme .text-slate-200 { color: #1b3828 !important; }
+    body.light-theme .text-slate-300 { color: #2b4c39 !important; }
+    body.light-theme .text-slate-400 { color: #4a6b57 !important; }
+    body.light-theme .text-slate-500 { color: #5f7f6b !important; }
+
+    body.light-theme .text-amber-400,
+    body.light-theme .text-amber-300,
+    body.light-theme .text-amber-200 {
+      color: #047857 !important;
+    }
+    body.light-theme .bg-amber-500\/20 {
+      background-color: #d1fae5 !important;
+      border-color: #10b981 !important;
+    }
+    body.light-theme .text-emerald-400,
+    body.light-theme .text-emerald-300 {
+      color: #065f46 !important;
+    }
+    body.light-theme .text-sky-300,
+    body.light-theme .text-cyan-300 {
+      color: #0369a1 !important;
+    }
+    body.light-theme .text-rose-400,
+    body.light-theme .text-rose-200 {
+      color: #be123c !important;
+    }
+
+    /* Keep solid gradient/accent buttons crisp white */
+    body.light-theme .tab-btn.active,
+    body.light-theme .aspect-btn.active {
+      background: linear-gradient(135deg, #10b981, #059669) !important;
+      color: #ffffff !important;
+      border-color: #059669 !important;
+      box-shadow: 0 4px 14px rgba(5, 150, 105, 0.28) !important;
+    }
+    body.light-theme #hdrExportBtn,
+    body.light-theme #exportMp4Btn,
+    body.light-theme #applyJsonBtn,
+    body.light-theme #generateFromScriptBtn,
+    body.light-theme #addSceneBtn,
+    body.light-theme label[for="jsonFileInput"],
+    body.light-theme .bg-emerald-600,
+    body.light-theme .bg-rose-600 {
+      color: #ffffff !important;
+    }
+    body.light-theme .bg-emerald-900\/60 {
+      background-color: #d1fae5 !important;
+      border-color: #6ee7b7 !important;
+      color: #065f46 !important;
+    }
+    body.light-theme .bg-rose-900\/60 {
+      background-color: #ffe4e6 !important;
+      border-color: #fda4af !important;
+      color: #9f1239 !important;
+    }
+    body.light-theme .canvas-stage {
+      background: radial-gradient(circle at center, #dceee2 0%, #eaf4ed 100%) !important;
+    }
+    body.light-theme #previewCanvas {
+      box-shadow: 0 18px 42px rgba(16, 65, 38, 0.16), 0 0 0 1px rgba(16, 185, 129, 0.28) !important;
+    }
+    body.light-theme input:not([type="checkbox"]):not([type="range"]):not([type="color"]):not([type="file"]),
+    body.light-theme select,
+    body.light-theme textarea {
+      background-color: #ffffff !important;
+      border-color: #bcd6c5 !important;
+      color: #14291d !important;
+    }
+    body.light-theme #jsonEditor {
+      background-color: #f8fcf9 !important;
+      color: #065f46 !important;
+    }
+    body.light-theme input[type="range"] {
+      accent-color: #059669;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -97,6 +221,9 @@
       </button>
       <button id="selfTestBtn" class="px-2.5 py-1.5 rounded-xl bg-emerald-900/60 hover:bg-emerald-800/70 text-emerald-300 text-xs font-semibold border border-emerald-700/60 transition" title="স্বয়ংক্রিয় সেলফ-টেস্ট চালান">
         ✓ টেস্ট
+      </button>
+      <button id="uiThemeToggleBtn" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 text-xs font-semibold border border-slate-700 transition" title="ডার্ক / সফট গ্রিন লাইট মোড পরিবর্তন">
+        🌿 লাইট মোড
       </button>
       <button id="fullscreenBtn" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition" title="Clean Fullscreen Preview">
         ⛶ ফুলস্ক্রিন
@@ -151,6 +278,40 @@
             <button id="dupSceneBtn" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-semibold" title="সিন ডুপ্লিকেট">⧉ কপি</button>
           </div>
           <div id="sceneListContainer" class="space-y-1.5 max-h-40 overflow-y-auto pr-1"></div>
+
+          <!-- Quick Per-Scene Custom Media Upload (Directly below Scene List) -->
+          <div class="bg-slate-950/80 border border-amber-500/30 rounded-xl p-2.5 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label class="text-[11px] font-semibold text-amber-300">🖼️ কাস্টম ছবি বা ভিডিও (সিন #<span id="quickMediaSceneNum">1</span>)</label>
+              <button id="clearSceneMediaBtn" class="text-[10px] text-rose-400 hover:underline">মিডিয়া সরান</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <input id="scMediaFile" type="file" accept="image/*,video/mp4,video/webm" class="flex-1 text-[11px] text-slate-300 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:bg-slate-800 file:text-amber-300" />
+              <select id="scMediaMode" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-[11px]">
+                <option value="inside_box">বক্সের ভেতর</option>
+                <option value="fullscreen_bg">ফুলস্ক্রিন BG</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 2s Intro Thumbnail Option -->
+          <div class="bg-slate-950/80 border border-sky-500/30 rounded-xl p-2.5 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <label class="flex items-center gap-1.5 text-[11px] font-semibold text-sky-300 cursor-pointer">
+                <input id="introThumbToggle" type="checkbox" class="accent-sky-400 rounded" />
+                <span>🎬 ভিডিওর শুরুতে থাম্বনেইল (Intro)</span>
+              </label>
+              <div class="flex items-center gap-1.5">
+                <input id="introThumbSec" type="number" min="0.5" max="10" step="0.5" value="2.0" class="w-14 bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-[11px] text-center text-sky-200" title="কত সেকেন্ড দেখাবে" />
+                <span class="text-[10px] text-slate-400">সে.</span>
+                <button id="clearIntroThumbBtn" class="text-[10px] text-rose-400 hover:underline">সরান</button>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <input id="introThumbInput" type="file" accept="image/*" class="flex-1 text-[11px] text-slate-300 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:bg-slate-800 file:text-sky-300" />
+              <span id="introThumbStatus" class="text-[10px] text-slate-400">থাম্বনেইল নেই</span>
+            </div>
+          </div>
 
           <!-- Active Scene Editor -->
           <div id="sceneEditorBox" class="bg-slate-950/70 border border-slate-800 rounded-xl p-3 space-y-2.5">
@@ -443,20 +604,7 @@
               <input id="scExtra" type="text" class="w-full mt-0.5 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs" placeholder="যেমন: x² + 10x = 39 অথবা পয়েন্ট ১, পয়েন্ট ২, পয়েন্ট ৩" />
             </div>
 
-            <!-- Per-scene Custom Media Upload -->
-            <div class="pt-2 border-t border-slate-800 space-y-1.5">
-              <div class="flex items-center justify-between">
-                <label class="text-[11px] font-semibold text-amber-300">কাস্টম ছবি বা ভিডিও ক্লিপ (এই সিনের জন্য)</label>
-                <button id="clearSceneMediaBtn" class="text-[10px] text-rose-400 hover:underline">মিডিয়া সরান</button>
-              </div>
-              <div class="flex items-center gap-2">
-                <input id="scMediaFile" type="file" accept="image/*,video/mp4,video/webm" class="flex-1 text-[11px] text-slate-300 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:bg-slate-800 file:text-amber-300" />
-                <select id="scMediaMode" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-[11px]">
-                  <option value="inside_box">বক্সের ভেতর</option>
-                  <option value="fullscreen_bg">ফুলস্ক্রিন BG</option>
-                </select>
-              </div>
-            </div>
+
           </div>
         </div>
 
@@ -685,9 +833,11 @@
         <!-- TAB 5: JSON & INDEXEDDB SLOTS -->
         <div id="tab-json" class="tab-panel hidden space-y-3">
           <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-3 space-y-2">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
               <h2 class="text-xs font-bold text-amber-400">Episode JSON এডিটর</h2>
-              <div class="flex gap-1.5">
+              <div class="flex items-center gap-1.5">
+                <input id="jsonFileInput" type="file" accept=".json,application/json" class="hidden" />
+                <label for="jsonFileInput" class="cursor-pointer px-2 py-1 rounded-lg bg-emerald-600/85 hover:bg-emerald-500 text-white font-semibold text-[11px]">📁 .json আপলোড</label>
                 <button id="formatJsonBtn" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px]">Format</button>
                 <button id="applyJsonBtn" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[11px]">Apply JSON</button>
               </div>
@@ -1259,7 +1409,10 @@
       resolution: 1080,
       fps: 60,
       srtText: '',
-      logoDataUrl: null
+      logoDataUrl: null,
+      introThumbEnabled: false,
+      introThumbSec: 2.0,
+      introThumbDataUrl: null
     },
     selectedSceneIdx: 0,
     isPlaying: false,
@@ -1269,6 +1422,7 @@
     lastSfxSceneIdx: -1,
     // Runtime Media & Audio
     logoImg: null,
+    introThumbImg: null,
     sceneMedia: {}, // idx -> { type: 'image'|'video', el, blob, displayMode }
     voiceBuffer: null,
     voiceDuration: 0,
@@ -1402,9 +1556,17 @@
       last.voice[1] = Number((last.voice[0] + last.duration).toFixed(2));
       cursor = last.voice[1];
     }
-    state.totalDuration = Math.max(1, cursor);
+    state.totalDuration = Math.max(1, getIntroOffset() + cursor);
     $('totTimeLabel').textContent = formatTime(state.totalDuration);
     renderTimelineMarkers();
+  }
+
+  function getIntroOffset() {
+    if (state.settings.introThumbEnabled && state.introThumbImg) {
+      const sec = Number(state.settings.introThumbSec);
+      return Number.isFinite(sec) && sec > 0 ? sec : 2.0;
+    }
+    return 0;
   }
 
   function computeSpokenWeight(text) {
@@ -5833,7 +5995,41 @@
     c.save();
     if (sx !== 1 || sy !== 1) c.scale(sx, sy);
 
-    const cur = getSceneAtTime(t);
+    const introOff = getIntroOffset();
+    if (introOff > 0 && t < introOff) {
+      c.fillStyle = '#070b14';
+      c.fillRect(0, 0, W, H);
+      const img = state.introThumbImg;
+      const iw = img.naturalWidth || img.width || W;
+      const ih = img.naturalHeight || img.height || H;
+      const zoom = 1 + 0.04 * clamp(t / introOff, 0, 1);
+      const scale = Math.max(W / iw, H / ih) * zoom;
+      const dw = iw * scale;
+      const dh = ih * scale;
+      c.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+      if (state.settings.progressBar) {
+        const th = THEMES[state.project.theme] || THEMES.royal_gold;
+        c.fillStyle = 'rgba(255,255,255,0.18)';
+        c.fillRect(0, 0, W, 5);
+        c.fillStyle = th.accent2;
+        c.fillRect(0, 0, W * clamp(t / state.totalDuration, 0, 1), 5);
+      }
+      if (state.settings.safeZone && !isExport && state.project.aspect === '9:16') {
+        c.save();
+        c.fillStyle = 'rgba(239, 68, 68, 0.25)';
+        c.fillRect(0, 0, W, H * 0.11);
+        c.fillRect(0, H * 0.765, W, H * 0.235);
+        c.fillRect(W * 0.87, H * 0.35, W * 0.13, H * 0.415);
+        c.strokeStyle = '#ef4444'; c.setLineDash([6, 4]); c.lineWidth = 2;
+        c.strokeRect(W * 0.05, H * 0.11, W * 0.82, H * 0.655);
+        c.restore();
+      }
+      c.restore();
+      return;
+    }
+
+    const sceneT = Math.max(0, t - introOff);
+    const cur = getSceneAtTime(sceneT);
     const transType = cur.scene.transition || 'crossfade';
     const transDur = transType === 'none' ? 0 : 0.45;
 
@@ -5842,11 +6038,11 @@
       const rawP = clamp(cur.localT / transDur, 0, 1);
       const p = easeOutCubic(rawP);
       if (transType === 'crossfade') {
-        renderSingleScene(c, W, H, prev, cur.idx - 1, t, prev.duration + cur.localT, prev.duration, 1 - p);
-        renderSingleScene(c, W, H, cur.scene, cur.idx, t, cur.localT, cur.dur, p);
+        renderSingleScene(c, W, H, prev, cur.idx - 1, sceneT, prev.duration + cur.localT, prev.duration, 1 - p);
+        renderSingleScene(c, W, H, cur.scene, cur.idx, sceneT, cur.localT, cur.dur, p);
       } else if (transType === 'fade_black' || transType === 'flash_white') {
-        if (rawP < 0.5) renderSingleScene(c, W, H, prev, cur.idx - 1, t, prev.duration + cur.localT, prev.duration, 1);
-        else renderSingleScene(c, W, H, cur.scene, cur.idx, t, cur.localT, cur.dur, 1);
+        if (rawP < 0.5) renderSingleScene(c, W, H, prev, cur.idx - 1, sceneT, prev.duration + cur.localT, prev.duration, 1);
+        else renderSingleScene(c, W, H, cur.scene, cur.idx, sceneT, cur.localT, cur.dur, 1);
         const veil = 1 - Math.abs(rawP - 0.5) * 2;
         c.fillStyle = transType === 'flash_white' ? `rgba(255,255,255,${veil})` : `rgba(0,0,0,${veil})`;
         c.fillRect(0, 0, W, H);
@@ -5855,10 +6051,10 @@
         const cA = bA.getContext('2d'), cB = bB.getContext('2d');
         cA.clearRect(0, 0, physW, physH); cB.clearRect(0, 0, physW, physH);
         cA.save(); if (sx !== 1 || sy !== 1) cA.scale(sx, sy);
-        renderSingleScene(cA, W, H, prev, cur.idx - 1, t, prev.duration + cur.localT, prev.duration, 1);
+        renderSingleScene(cA, W, H, prev, cur.idx - 1, sceneT, prev.duration + cur.localT, prev.duration, 1);
         cA.restore();
         cB.save(); if (sx !== 1 || sy !== 1) cB.scale(sx, sy);
-        renderSingleScene(cB, W, H, cur.scene, cur.idx, t, cur.localT, cur.dur, 1);
+        renderSingleScene(cB, W, H, cur.scene, cur.idx, sceneT, cur.localT, cur.dur, 1);
         cB.restore();
         if (transType === 'slide_left') {
           c.drawImage(bA, 0, 0, physW, physH, -W * p, 0, W, H);
@@ -5884,7 +6080,7 @@
         }
       }
     } else {
-      renderSingleScene(c, W, H, cur.scene, cur.idx, t, cur.localT, cur.dur, 1);
+      renderSingleScene(c, W, H, cur.scene, cur.idx, sceneT, cur.localT, cur.dur, 1);
     }
 
     // Top Progress Bar
@@ -6100,12 +6296,14 @@
     const len = Math.max(sr, Math.ceil(totalDur * sr));
     const off = new OfflineAudioContext(2, len, sr);
 
+    const introOff = getIntroOffset();
+
     // 1. Voiceover
     if (state.voiceBuffer) {
       const vSrc = off.createBufferSource();
       vSrc.buffer = state.voiceBuffer;
       vSrc.connect(off.destination);
-      vSrc.start(0);
+      vSrc.start(introOff);
     }
 
     // 2. Looping Auto-Ducked BGM
@@ -6119,7 +6317,7 @@
       if (state.settings.autoDuck && state.voiceRmsEnv) {
         const step = 6; // 10Hz ducking curve
         for (let i = 0; i < state.voiceRmsEnv.length; i += step) {
-          const t = i / 60;
+          const t = introOff + i / 60;
           if (t > totalDur) break;
           const ducked = state.voiceRmsEnv[i] > 0.06 ? baseVol * 0.25 : baseVol;
           bGain.gain.setTargetAtTime(ducked, t, 0.08);
@@ -6133,8 +6331,8 @@
     // 3. Scene SFX & Ambient Audio
     if (state.settings.sfxEnabled) {
       for (const sc of state.project.scenes) {
-        if (sc.sfx && sc.sfx !== 'none') scheduleSfx(off, off.destination, sc.sfx, sc.voice[0]);
-        if (sc.ambient && sc.ambient !== 'none') scheduleAmbient(off, off.destination, sc.ambient, sc.voice[0], sc.duration || 5);
+        if (sc.sfx && sc.sfx !== 'none') scheduleSfx(off, off.destination, sc.sfx, introOff + sc.voice[0]);
+        if (sc.ambient && sc.ambient !== 'none') scheduleAmbient(off, off.destination, sc.ambient, introOff + sc.voice[0], sc.duration || 5);
       }
     }
 
@@ -6301,7 +6499,7 @@
 
         const t = f / fps;
         // Sync custom uploaded video clip to exact offline timestamp t
-        const curSc = getSceneAtTime(t);
+        const curSc = getSceneAtTime(Math.max(0, t - getIntroOffset()));
         const curMedia = state.sceneMedia[curSc.idx];
         if (curMedia && curMedia.type === 'video' && curMedia.el && Number.isFinite(curMedia.el.duration) && curMedia.el.duration > 0) {
           const vid = curMedia.el;
@@ -6441,11 +6639,16 @@
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
       state.liveAudioCtx = new AC();
+      const introOff = getIntroOffset();
       if (state.voiceBuffer) {
         const vs = state.liveAudioCtx.createBufferSource();
         vs.buffer = state.voiceBuffer;
         vs.connect(state.liveAudioCtx.destination);
-        vs.start(0, state.currentTime);
+        if (state.currentTime < introOff) {
+          vs.start(state.liveAudioCtx.currentTime + (introOff - state.currentTime), 0);
+        } else {
+          vs.start(0, state.currentTime - introOff);
+        }
         state.liveVoiceSrc = vs;
       }
       if (state.bgmBuffer && state.settings.bgmVolume > 0) {
@@ -6482,19 +6685,23 @@
       stopPlayback();
       return;
     }
+    const introOff = getIntroOffset();
+    const sceneT = state.currentTime - introOff;
     if (state.liveBgmGain && state.liveAudioCtx) {
       const baseVol = state.settings.bgmVolume || 0;
-      const voiceAmp = (state.settings.autoDuck && state.voiceBuffer) ? getAmplitudeAtTime(state.currentTime) : 0;
+      const voiceAmp = (state.settings.autoDuck && state.voiceBuffer && sceneT >= 0) ? getAmplitudeAtTime(sceneT) : 0;
       const targetGain = voiceAmp > 0.06 ? baseVol * 0.25 : baseVol;
       state.liveBgmGain.gain.setTargetAtTime(targetGain, state.liveAudioCtx.currentTime, 0.08);
     }
-    const cur = getSceneAtTime(state.currentTime);
-    if (cur.idx !== state.lastSfxSceneIdx) {
-      state.lastSfxSceneIdx = cur.idx;
-      if (state.settings.sfxEnabled && state.liveAudioCtx) {
-        if (cur.scene.sfx) scheduleSfx(state.liveAudioCtx, state.liveAudioCtx.destination, cur.scene.sfx, state.liveAudioCtx.currentTime);
-        if (cur.scene.ambient && cur.scene.ambient !== 'none') {
-          scheduleAmbient(state.liveAudioCtx, state.liveAudioCtx.destination, cur.scene.ambient, state.liveAudioCtx.currentTime, Math.max(0.5, cur.dur - cur.localT));
+    if (sceneT >= 0) {
+      const cur = getSceneAtTime(sceneT);
+      if (cur.idx !== state.lastSfxSceneIdx) {
+        state.lastSfxSceneIdx = cur.idx;
+        if (state.settings.sfxEnabled && state.liveAudioCtx) {
+          if (cur.scene.sfx) scheduleSfx(state.liveAudioCtx, state.liveAudioCtx.destination, cur.scene.sfx, state.liveAudioCtx.currentTime);
+          if (cur.scene.ambient && cur.scene.ambient !== 'none') {
+            scheduleAmbient(state.liveAudioCtx, state.liveAudioCtx.destination, cur.scene.ambient, state.liveAudioCtx.currentTime, Math.max(0.5, cur.dur - cur.localT));
+          }
         }
       }
     }
@@ -6508,8 +6715,13 @@
     renderFrame(ctx, W, H, state.currentTime, false);
     $('curTimeLabel').textContent = formatTime(state.currentTime);
     $('timelineProgress').style.width = `${clamp((state.currentTime / state.totalDuration) * 100, 0, 100)}%`;
-    const cur = getSceneAtTime(state.currentTime);
-    $('activeSceneBadge').textContent = `সিন ${cur.idx + 1} / ${state.project.scenes.length}`;
+    const introOff = getIntroOffset();
+    if (introOff > 0 && state.currentTime < introOff) {
+      $('activeSceneBadge').textContent = 'Intro থাম্বনেইল';
+    } else {
+      const cur = getSceneAtTime(Math.max(0, state.currentTime - introOff));
+      $('activeSceneBadge').textContent = `সিন ${cur.idx + 1} / ${state.project.scenes.length}`;
+    }
   }
 
   function updatePlayButtons() {
@@ -6590,6 +6802,12 @@
       const img = new Image(); img.src = state.settings.logoDataUrl;
       img.onload = () => { state.logoImg = img; drawPreviewNow(); };
     }
+    if (state.settings.introThumbDataUrl) {
+      const tImg = new Image(); tImg.src = state.settings.introThumbDataUrl;
+      tImg.onload = () => { state.introThumbImg = tImg; normalizeScenes(); drawPreviewNow(); };
+    } else {
+      state.introThumbImg = null;
+    }
     state.srtEntries = parseSrt(state.settings.srtText);
     normalizeScenes();
     syncAllUi();
@@ -6658,8 +6876,15 @@
   function renderTimelineMarkers() {
     const cont = $('timelineMarkers');
     cont.innerHTML = '';
+    const introOff = getIntroOffset();
+    if (introOff > 0) {
+      const im = document.createElement('div');
+      im.className = 'absolute top-0 bottom-0 w-0.5 bg-sky-400';
+      im.style.left = `${(introOff / Math.max(0.1, state.totalDuration)) * 100}%`;
+      cont.appendChild(im);
+    }
     state.project.scenes.forEach((sc, i) => {
-      const startPct = (sc.voice[0] / Math.max(0.1, state.totalDuration)) * 100;
+      const startPct = ((introOff + sc.voice[0]) / Math.max(0.1, state.totalDuration)) * 100;
       const durPct = ((sc.duration || 5) / Math.max(0.1, state.totalDuration)) * 100;
       if (i > 0) {
         const m = document.createElement('div');
@@ -6691,7 +6916,7 @@
       btn.innerHTML = `<span class="truncate">#${i + 1} [${sc.type}] ${sc.title || (sc.subtitle ? sc.subtitle.slice(0, 26) : 'শিরোনামহীন')}</span><span class="text-[10px] font-mono ml-2">${sc.duration}s</span>`;
       btn.onclick = () => {
         state.selectedSceneIdx = i;
-        state.currentTime = sc.voice[0] + 0.4;
+        state.currentTime = getIntroOffset() + sc.voice[0] + 0.4;
         renderSceneList();
         syncSceneEditor();
         drawPreviewNow();
@@ -6704,6 +6929,7 @@
     const sc = state.project.scenes[state.selectedSceneIdx];
     if (!sc) return;
     $('editingSceneNum').textContent = state.selectedSceneIdx + 1;
+    if ($('quickMediaSceneNum')) $('quickMediaSceneNum').textContent = state.selectedSceneIdx + 1;
     $('scType').value = sc.type || 'hook';
     $('scBg').value = sc.bg || 'studio';
     $('scTitle').value = sc.title || '';
@@ -6767,6 +6993,9 @@
     $('autoFitOnUploadToggle').checked = state.settings.autoFitOnUpload;
     $('resSelect').value = String(state.settings.resolution);
     $('fpsSelect').value = String(state.settings.fps);
+    if ($('introThumbToggle')) $('introThumbToggle').checked = Boolean(state.settings.introThumbEnabled);
+    if ($('introThumbSec')) $('introThumbSec').value = String(state.settings.introThumbSec || 2.0);
+    if ($('introThumbStatus')) $('introThumbStatus').textContent = state.introThumbImg ? '✓ সেট হয়েছে' : 'থাম্বনেইল নেই';
 
     state.selectedSceneIdx = clamp(state.selectedSceneIdx, 0, Math.max(0, state.project.scenes.length - 1));
     renderSceneList();
@@ -6774,7 +7003,24 @@
     syncJsonEditor();
   }
 
+  function applyUiTheme(mode) {
+    const isLight = mode === 'light';
+    document.body.classList.toggle('light-theme', isLight);
+    const btn = $('uiThemeToggleBtn');
+    if (btn) {
+      btn.textContent = isLight ? '🌙 ডার্ক মোড' : '🌿 লাইট মোড';
+    }
+    try { localStorage.setItem('2dfstudio_ui_mode', isLight ? 'light' : 'dark'); } catch (e) {}
+  }
+
   function initEvents() {
+    const uiThemeBtn = $('uiThemeToggleBtn');
+    if (uiThemeBtn) {
+      uiThemeBtn.onclick = () => {
+        const next = document.body.classList.contains('light-theme') ? 'dark' : 'light';
+        applyUiTheme(next);
+      };
+    }
     const hdrSafeBtn = document.getElementById('hdrSafeZoneBtn');
     if (hdrSafeBtn) {
       hdrSafeBtn.onclick = () => {
@@ -7098,6 +7344,54 @@
       drawPreviewNow(); autoSaveWorkspace();
     };
 
+    // Intro Thumbnail Upload & Controls
+    if ($('introThumbInput')) {
+      $('introThumbInput').onchange = (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        const rd = new FileReader();
+        rd.onload = () => {
+          state.settings.introThumbDataUrl = rd.result;
+          const img = new Image();
+          img.onload = () => {
+            state.introThumbImg = img;
+            state.settings.introThumbEnabled = true;
+            if ($('introThumbToggle')) $('introThumbToggle').checked = true;
+            if ($('introThumbStatus')) $('introThumbStatus').textContent = `✓ ${f.name}`;
+            normalizeScenes(); drawPreviewNow(); autoSaveWorkspace();
+            showToast('🎬 ভিডিওর শুরুতে থাম্বনেইল যুক্ত হয়েছে!');
+          };
+          img.src = rd.result;
+        };
+        rd.readAsDataURL(f);
+      };
+    }
+    if ($('introThumbToggle')) {
+      $('introThumbToggle').onchange = () => {
+        state.settings.introThumbEnabled = $('introThumbToggle').checked;
+        normalizeScenes(); drawPreviewNow(); autoSaveWorkspace();
+      };
+    }
+    if ($('introThumbSec')) {
+      $('introThumbSec').oninput = () => {
+        const v = Number($('introThumbSec').value);
+        state.settings.introThumbSec = Number.isFinite(v) && v >= 0.5 ? v : 2.0;
+        normalizeScenes(); drawPreviewNow(); autoSaveWorkspace();
+      };
+    }
+    if ($('clearIntroThumbBtn')) {
+      $('clearIntroThumbBtn').onclick = () => {
+        state.introThumbImg = null;
+        state.settings.introThumbDataUrl = null;
+        state.settings.introThumbEnabled = false;
+        if ($('introThumbInput')) $('introThumbInput').value = '';
+        if ($('introThumbToggle')) $('introThumbToggle').checked = false;
+        if ($('introThumbStatus')) $('introThumbStatus').textContent = 'থাম্বনেইল নেই';
+        normalizeScenes(); drawPreviewNow(); autoSaveWorkspace();
+        showToast('ইন্ট্রো থাম্বনেইল সরানো হয়েছে।');
+      };
+    }
+
     // Character & Style bindings
     const bindStyle = () => {
       if (!state.project.character) state.project.character = {};
@@ -7178,12 +7472,13 @@
       };
     }
     const doTapSync = () => {
-      const cur = getSceneAtTime(state.currentTime);
+      const sceneT = Math.max(0, state.currentTime - getIntroOffset());
+      const cur = getSceneAtTime(sceneT);
       const nextIdx = cur.idx + 1;
       if (nextIdx >= state.project.scenes.length) return showToast('এটাই শেষ সিন!', true);
       const curSc = state.project.scenes[cur.idx];
       const nextSc = state.project.scenes[nextIdx];
-      const newDur = Math.max(0.8, Number((state.currentTime - curSc.voice[0]).toFixed(2)));
+      const newDur = Math.max(0.8, Number((sceneT - curSc.voice[0]).toFixed(2)));
       const delta = newDur - curSc.duration;
       curSc.duration = newDur;
       nextSc.duration = Math.max(1.0, Number((nextSc.duration - delta).toFixed(2)));
@@ -7301,6 +7596,21 @@
       }
       throw new Error('বৈধ JSON পাওয়া যায়নি (ব্র্যাকেট বা কমা চেক করুন)');
     };
+    if ($('jsonFileInput')) {
+      $('jsonFileInput').onchange = async (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        try {
+          const text = await f.text();
+          $('jsonEditor').value = text;
+          $('applyJsonBtn').click();
+        } catch (err) {
+          showToast('JSON ফাইল পড়া যায়নি!', true);
+        } finally {
+          e.target.value = '';
+        }
+      };
+    }
     $('formatJsonBtn').onclick = () => {
       try {
         const parsed = parseFlexibleJson($('jsonEditor').value);
@@ -7337,6 +7647,10 @@
   const bootstrapStudio = async () => {
     if (window.__2dfBootstrapped) return;
     window.__2dfBootstrapped = true;
+    try {
+      const savedUiMode = localStorage.getItem('2dfstudio_ui_mode');
+      if (savedUiMode === 'light' || savedUiMode === 'dark') applyUiTheme(savedUiMode);
+    } catch (e) {}
     initEvents();
     await probeCodecs();
     const saved = await loadSlot('autosave').catch(() => null);
