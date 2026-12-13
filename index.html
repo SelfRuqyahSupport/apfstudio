@@ -980,6 +980,86 @@
   <!-- TOAST NOTIFICATION -->
   <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden max-w-sm px-4 py-2.5 rounded-xl bg-slate-900 border border-amber-500/60 text-white text-xs font-semibold shadow-2xl"></div>
 
+  <!-- NOTICE BOARD & CONTACT MODAL -->
+  <div id="studioInfoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-3">
+    <div id="studioInfoModalCard" class="w-full max-w-lg bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5">
+          <button id="modalTabNoticeBtn" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold text-xs transition">📢 নোটিশ বোর্ড</button>
+          <button id="modalTabContactBtn" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 border border-transparent hover:bg-slate-700 font-bold text-xs transition">💬 কন্টাক্ট</button>
+        </div>
+        <button id="closeStudioInfoModalBtn" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs">✕ বন্ধ</button>
+      </div>
+
+      <div class="p-4 space-y-4 overflow-y-auto">
+        <!-- Notice Board Section -->
+        <div id="noticeSectionPanel" class="modal-subcard bg-slate-950/70 border border-slate-800 rounded-xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h4 id="noticeDisplayTitle" class="text-xs font-bold text-amber-400 uppercase tracking-wider">📢 অ্যাডমিন নোটিশ বোর্ড</h4>
+            <span id="noticeUpdatedBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">আপডেট</span>
+          </div>
+          <p id="noticeDisplayBody" class="text-xs text-slate-200 whitespace-pre-line leading-relaxed"></p>
+
+          <!-- Admin Edit Notice Fields -->
+          <div id="noticeAdminFields" class="hidden pt-2 border-t border-slate-800 space-y-2">
+            <label class="flex items-center gap-2 text-[11px] text-slate-300 cursor-pointer">
+              <input id="noticeEnabledChk" type="checkbox" class="rounded border-slate-600 text-amber-500" />
+              <span>টপ নোটিশ ব্যানার ও নোটিশ চালু রাখুন</span>
+            </label>
+            <input id="noticeTitleInput" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" placeholder="নোটিশের শিরোনাম..." />
+            <textarea id="noticeBodyInput" rows="3" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white" placeholder="সবাইকে জানানোর জন্য জরুরি ঘোষণা লিখুন..."></textarea>
+            <div class="flex items-center gap-2">
+              <button id="saveNoticeBtn" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs">💾 নোটিশ সেভ</button>
+              <button id="clearNoticeBtn" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-rose-300 text-xs">🗑 খালি করুন</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Section -->
+        <div id="contactSectionPanel" class="hidden modal-subcard bg-slate-950/70 border border-slate-800 rounded-xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-xs font-bold text-sky-400 uppercase tracking-wider">💬 যোগাযোগ (Contact)</h4>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">Facebook</span>
+          </div>
+          <div class="space-y-1">
+            <div id="contactDisplayName" class="text-sm font-bold text-white"></div>
+            <div id="contactDisplayRole" class="text-[11px] text-slate-400"></div>
+            <div class="text-[11px] text-sky-300 font-mono break-all" id="contactDisplayFbText"></div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <a id="contactFbLink" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs inline-flex items-center gap-1.5 transition">
+              📘 Facebook প্রোফাইল খুলুন
+            </a>
+            <button id="copyFbIdBtn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs transition">
+              📋 FB ID কপি
+            </button>
+          </div>
+
+          <!-- Admin Edit Contact Fields -->
+          <div id="contactAdminFields" class="hidden pt-2 border-t border-slate-800 space-y-2">
+            <input id="contactNameInput" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" placeholder="নাম (যেমন: Faysal Sarkar)..." />
+            <input id="contactRoleInput" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" placeholder="পরিচিতি / নোট (যেমন: Admin & Support)..." />
+            <input id="contactFbInput" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" placeholder="Facebook ID, ইউজারনেম বা প্রোফাইল লিংক..." />
+            <button id="saveContactBtn" class="px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs">💾 কন্টাক্ট সেভ</button>
+          </div>
+        </div>
+
+        <!-- Admin PIN Unlock Footer -->
+        <div class="pt-1 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span id="modalAdminHint" class="text-[10px] text-slate-400">🔒 শুধু অ্যাডমিন PIN দিয়ে নোটিশ ও কন্টাক্ট পরিবর্তন করতে পারবেন।</span>
+            <button id="modalAdminUnlockBtn" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-semibold text-[11px]">🔒 Admin এডিট</button>
+          </div>
+          <div id="modalAdminPinBox" class="hidden flex items-center gap-1.5 bg-slate-950 border border-amber-500/40 rounded-lg p-1.5">
+            <input id="modalAdminPinInput" type="password" class="flex-1 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-white" placeholder="অ্যাডমিন PIN দিন..." />
+            <button id="modalAdminPinSubmitBtn" class="px-2.5 py-1 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[11px]">আনলক</button>
+            <button id="modalAdminPinCancelBtn" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px]">✕</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
 <script>
 (() => {
   'use strict';
@@ -8137,12 +8217,29 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
       if (window.__2dfLang === 'en' && typeof window.applyUiLanguage === 'function') window.applyUiLanguage('en');
     };
 
-    const openStudioInfoModal = () => {
+    const switchStudioInfoTab = (tab) => {
+      const isContact = tab === 'contact';
+      if ($('noticeSectionPanel')) $('noticeSectionPanel').classList.toggle('hidden', isContact);
+      if ($('contactSectionPanel')) $('contactSectionPanel').classList.toggle('hidden', !isContact);
+      if ($('modalTabNoticeBtn')) {
+        $('modalTabNoticeBtn').className = !isContact
+          ? 'px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold text-xs transition'
+          : 'px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 border border-transparent hover:bg-slate-700 font-bold text-xs transition';
+      }
+      if ($('modalTabContactBtn')) {
+        $('modalTabContactBtn').className = isContact
+          ? 'px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/40 font-bold text-xs transition'
+          : 'px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 border border-transparent hover:bg-slate-700 font-bold text-xs transition';
+      }
+    };
+    const openStudioInfoModal = (tab = 'notice') => {
       renderNoticeAndContact();
+      switchStudioInfoTab(tab);
       if ($('studioInfoModal')) {
         $('studioInfoModal').classList.remove('hidden');
         $('studioInfoModal').classList.add('flex');
       }
+      if (window.__2dfLang === 'en' && typeof window.applyUiLanguage === 'function') window.applyUiLanguage('en');
     };
     const closeStudioInfoModal = () => {
       if ($('studioInfoModal')) {
@@ -8152,9 +8249,11 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
       if ($('modalAdminPinBox')) $('modalAdminPinBox').classList.add('hidden');
     };
 
-    if ($('noticeBoardBtn')) $('noticeBoardBtn').onclick = openStudioInfoModal;
-    if ($('contactInfoBtn')) $('contactInfoBtn').onclick = openStudioInfoModal;
-    if ($('topNoticeOpenBtn')) $('topNoticeOpenBtn').onclick = openStudioInfoModal;
+    if ($('noticeBoardBtn')) $('noticeBoardBtn').onclick = () => openStudioInfoModal('notice');
+    if ($('contactInfoBtn')) $('contactInfoBtn').onclick = () => openStudioInfoModal('contact');
+    if ($('topNoticeOpenBtn')) $('topNoticeOpenBtn').onclick = () => openStudioInfoModal('notice');
+    if ($('modalTabNoticeBtn')) $('modalTabNoticeBtn').onclick = () => switchStudioInfoTab('notice');
+    if ($('modalTabContactBtn')) $('modalTabContactBtn').onclick = () => switchStudioInfoTab('contact');
     if ($('closeTopNoticeBtn')) {
       $('closeTopNoticeBtn').onclick = () => {
         try { sessionStorage.setItem('2df_notice_dismissed', '1'); } catch (e) {}
@@ -8379,6 +8478,7 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
     '💾 সেভ': '💾 Save',
     '↺ ডিফল্ট': '↺ Default',
     'আনলক': 'Unlock',
+    '📢 নোটিশ বোর্ড': '📢 Notice Board',
     'নোটিশ বোর্ড ও যোগাযোগ': 'Notice Board & Contact',
     '✕ বন্ধ': '✕ Close',
     '📢 অ্যাডমিন নোটিশ বোর্ড': '📢 Admin Notice Board',
@@ -8539,86 +8639,6 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
   }
 })();
 </script>
-
-  <!-- NOTICE BOARD & CONTACT MODAL -->
-  <div id="studioInfoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-3">
-    <div id="studioInfoModalCard" class="w-full max-w-lg bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
-      <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <span class="text-base">📌</span>
-          <h3 class="text-sm font-bold text-white">নোটিশ বোর্ড ও যোগাযোগ</h3>
-        </div>
-        <button id="closeStudioInfoModalBtn" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs">✕ বন্ধ</button>
-      </div>
-
-      <div class="p-4 space-y-4 overflow-y-auto">
-        <!-- Notice Board Section -->
-        <div class="modal-subcard bg-slate-950/70 border border-slate-800 rounded-xl p-3.5 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <h4 id="noticeDisplayTitle" class="text-xs font-bold text-amber-400 uppercase tracking-wider">📢 অ্যাডমিন নোটিশ বোর্ড</h4>
-            <span id="noticeUpdatedBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">আপডেট</span>
-          </div>
-          <p id="noticeDisplayBody" class="text-xs text-slate-200 whitespace-pre-line leading-relaxed"></p>
-
-          <!-- Admin Edit Notice Fields -->
-          <div id="noticeAdminFields" class="hidden pt-2 border-t border-slate-800 space-y-2">
-            <label class="flex items-center gap-2 text-[11px] text-slate-300 cursor-pointer">
-              <input id="noticeEnabledChk" type="checkbox" class="rounded border-slate-600 text-amber-500" />
-              <span>টপ নোটিশ ব্যানার ও নোটিশ চালু রাখুন</span>
-            </label>
-            <input id="noticeTitleInput" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" placeholder="নোটিশের শিরোনাম..." />
-            <textarea id="noticeBodyInput" rows="3" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white" placeholder="সবাইকে জানানোর জন্য জরুরি ঘোষণা লিখুন..."></textarea>
-            <div class="flex items-center gap-2">
-              <button id="saveNoticeBtn" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs">💾 নোটিশ সেভ</button>
-              <button id="clearNoticeBtn" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-rose-300 text-xs">🗑 খালি করুন</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Contact Section -->
-        <div class="modal-subcard bg-slate-950/70 border border-slate-800 rounded-xl p-3.5 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <h4 class="text-xs font-bold text-sky-400 uppercase tracking-wider">💬 যোগাযোগ (Contact)</h4>
-            <span class="text-[10px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">Facebook</span>
-          </div>
-          <div class="space-y-1">
-            <div id="contactDisplayName" class="text-sm font-bold text-white"></div>
-            <div id="contactDisplayRole" class="text-[11px] text-slate-400"></div>
-            <div class="text-[11px] text-sky-300 font-mono break-all" id="contactDisplayFbText"></div>
-          </div>
-          <div class="flex flex-wrap items-center gap-2 pt-1">
-            <a id="contactFbLink" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs inline-flex items-center gap-1.5 transition">
-              📘 Facebook প্রোফাইল খুলুন
-            </a>
-            <button id="copyFbIdBtn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs transition">
-              📋 FB ID কপি
-            </button>
-          </div>
-
-          <!-- Admin Edit Contact Fields -->
-          <div id="contactAdminFields" class="hidden pt-2 border-t border-slate-800 space-y-2">
-            <input id="contactNameInput" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" placeholder="নাম (যেমন: Faysal Sarkar)..." />
-            <input id="contactRoleInput" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" placeholder="পরিচিতি / নোট (যেমন: Admin & Support)..." />
-            <input id="contactFbInput" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" placeholder="Facebook ID, ইউজারনেম বা প্রোফাইল লিংক..." />
-            <button id="saveContactBtn" class="px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs">💾 কন্টাক্ট সেভ</button>
-          </div>
-        </div>
-
-        <!-- Admin PIN Unlock Footer -->
-        <div class="pt-1 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <span id="modalAdminHint" class="text-[10px] text-slate-400">🔒 শুধু অ্যাডমিন PIN দিয়ে নোটিশ ও কন্টাক্ট পরিবর্তন করতে পারবেন।</span>
-            <button id="modalAdminUnlockBtn" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-semibold text-[11px]">🔒 Admin এডিট</button>
-          </div>
-          <div id="modalAdminPinBox" class="hidden flex items-center gap-1.5 bg-slate-950 border border-amber-500/40 rounded-lg p-1.5">
-            <input id="modalAdminPinInput" type="password" class="flex-1 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-white" placeholder="অ্যাডমিন PIN দিন..." />
-            <button id="modalAdminPinSubmitBtn" class="px-2.5 py-1 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[11px]">আনলক</button>
-            <button id="modalAdminPinCancelBtn" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px]">✕</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
 
 </body>
 </html>
