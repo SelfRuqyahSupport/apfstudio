@@ -8190,11 +8190,12 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
 - Defaults: aspect "9:16", watermark "", storyMode false.
 - Dynamic Style Matrix (Pick per script mood):
   1. Viral/Warning/News: bg "dark_minimal"|"midnight_navy_glow", titleStyle "red_breaking"|"karaoke_yellow_box", subtitleStyle "pop_bounce"|"outline_pop"|"karaoke_yellow"
-  5. Motion/Tech/Typewriter: subtitleStyle "karaoke_sweep"|"typewriter"|"neon_tube"|"slide_words"
-- Fonts: "Hind Siliguri"|"Noto Sans Bengali"|"Anek Bangla"|"Tiro Bangla"|"Baloo Da 2"|"Mukta"|"Noto Serif Bengali"|"Galada"|"Atma"
   2. Islamic/Emotional/Motivation: bg "midnight_navy_glow"|"islamic_geo", titleStyle "gradient_luxury"|"color_only", subtitleStyle "clean_color_highlight"|"gold_pill"
   3. Educational/History/Fact: bg "midnight_navy_glow"|"blueprint_grid", titleStyle "neon_pill"|"underline_glow", subtitleStyle "glass_blur"|"word_glow"
   4. Story/Clean Card: bg "cream_card", titleStyle "green_box", subtitleStyle "cream_card"|"dual_line"
+  5. Motion/Tech/Typewriter: subtitleStyle "karaoke_sweep"|"typewriter"|"neon_tube"|"slide_words"
+- Fonts: "Hind Siliguri"|"Noto Sans Bengali"|"Anek Bangla"|"Tiro Bangla"|"Baloo Da 2"|"Mukta"|"Noto Serif Bengali"|"Galada"|"Atma"
+- ZIP Package: Bundle project.json + subtitles.srt + 1.png..N.png (fullscreen_bg) + intro.png (0.2s) for 1-click upload.
 - Title Colors: titleColor (base hex), highlightColor ([[word]] mark hex).
 - Safe-Zone (9:16): layers y: 0.24-0.62, actors y: 0.58-0.60, subtitleBox y: 0.705.
 - Audio Sync: Use ffmpeg silencedetect (-34dB, d=0.22), anchor each scene start to silence_end, and output 100% synced SRT + 0.2s Intro Thumbnail compatible JSON.`;/*__2DF_SKILL_END__*/
