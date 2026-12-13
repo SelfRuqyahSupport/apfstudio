@@ -561,6 +561,13 @@
                     <option value="neon_pill">💎 নিয়ন পিল বক্স</option>
                     <option value="gradient_luxury">👑 গোল্ড গ্রেডিয়েন্ট (বক্স-ছাড়া)</option>
                     <option value="red_breaking">🚨 ব্রেকিং লাল পিল</option>
+                    <option value="glass_frosted">🧊 গ্লাস ব্লার পিল (Premium)</option>
+                    <option value="cinema_gold_bar">🏆 সিনেমা গোল্ড বক্স (Premium)</option>
+                    <option value="royal_purple_glow">🔮 রয়্যাল পার্পল নিয়োন (Premium)</option>
+                    <option value="fire_gradient">🔥 ফায়ার গ্রেডিয়েন্ট (Premium)</option>
+                    <option value="cyan_electric">⚡ ইলেকট্রিক সায়ান বক্স (Premium)</option>
+                    <option value="double_outline">🎯 ডাবল স্ট্রোক + শ্যাডো (Premium)</option>
+                    <option value="brush_highlight">🖌️ হাইলাইটার ব্রাশ স্ট্রোক (Premium)</option>
                   </select>
                 </div>
                 <label class="col-span-3 flex items-center justify-between gap-1 bg-slate-900 border border-slate-700 rounded-lg px-1.5 py-0.5 text-[10px] text-slate-300" title="শিরোনামের ফন্ট রঙ">
@@ -900,9 +907,28 @@
                 <label class="text-[11px] text-slate-400">সাবটাইটেল সাইজ (<span id="subSizeVal">100</span>%)</label>
                 <input id="subSizeSlider" type="range" min="75" max="180" value="100" class="w-full mt-2" />
               </div>
-              <div class="col-span-2">
+              <div>
+                <label class="text-[11px] text-slate-400">শিরোনাম স্টাইল</label>
+                <select id="titleStyleSelect" class="w-full mt-0.5 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs">
+                  <option value="green_box">🟩 সবুজ বক্স (ডিফল্ট)</option>
+                  <option value="karaoke_yellow_box">🟡 কারাওকে হলুদ বক্স</option>
+                  <option value="color_only">🎨 বক্স-ছাড়া কালার মার্ক</option>
+                  <option value="underline_glow">✨ কালার + গ্লো আন্ডারলাইন</option>
+                  <option value="neon_pill">💎 নিয়ন পিল বক্স</option>
+                  <option value="gradient_luxury">👑 গোল্ড গ্রেডিয়েন্ট (বক্স-ছাড়া)</option>
+                  <option value="red_breaking">🚨 ব্রেকিং লাল পিল</option>
+                  <option value="glass_frosted">🧊 গ্লাস ব্লার পিল (Premium)</option>
+                  <option value="cinema_gold_bar">🏆 সিনেমা গোল্ড বক্স (Premium)</option>
+                  <option value="royal_purple_glow">🔮 রয়্যাল পার্পল নিয়োন (Premium)</option>
+                  <option value="fire_gradient">🔥 ফায়ার গ্রেডিয়েন্ট (Premium)</option>
+                  <option value="cyan_electric">⚡ ইলেকট্রিক সায়ান বক্স (Premium)</option>
+                  <option value="double_outline">🎯 ডাবল স্ট্রোক + শ্যাডো (Premium)</option>
+                  <option value="brush_highlight">🖌️ হাইলাইটার ব্রাশ স্ট্রোক (Premium)</option>
+                </select>
+              </div>
+              <div>
                 <label class="text-[11px] text-slate-400">শিরোনাম (Title) সাইজ (<span id="titleSizeVal">100</span>%)</label>
-                <input id="titleSizeSlider" type="range" min="70" max="160" value="100" class="w-full mt-1" />
+                <input id="titleSizeSlider" type="range" min="70" max="160" value="100" class="w-full mt-2" />
               </div>
             </div>
 
@@ -1071,6 +1097,29 @@
           </div>
         </div>
 
+      </div>
+
+      <!-- ALOR BARTA: QURAN / HADITH / QUOTES / MUSLIM FACTS TICKER -->
+      <div id="alorBartaWidget" class="shrink-0 border-t border-slate-800 bg-slate-950/90 px-3 py-2 space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span id="alorBartaBadge" class="px-1.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-[10px] font-bold shrink-0">📖 কুরআন</span>
+            <span id="alorBartaRef" class="text-[10px] text-slate-400 truncate">সূরা আল-ইনশিরাহ (৯৪:৬)</span>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button id="alorBartaPrevBtn" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px]" title="আগের বার্তা">◀</button>
+            <button id="alorBartaPlayBtn" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-amber-300 text-[10px]" title="অটো-প্লে চালু/বিরতি">⏸</button>
+            <button id="alorBartaNextBtn" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px]" title="পরের বার্তা">▶</button>
+            <button id="alorBartaCopyBtn" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-emerald-300 text-[10px]" title="বার্তাটি কপি করুন">📋</button>
+            <button id="alorBartaToggleBtn" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-400 text-[10px]" title="ছোট/বড় করুন">▾</button>
+          </div>
+        </div>
+        <div id="alorBartaBodyWrap" class="space-y-1.5">
+          <p id="alorBartaText" class="text-[11.5px] leading-relaxed text-slate-200 transition-opacity duration-300">নিশ্চয়ই কষ্টের সাথেই রয়েছে স্বস্তি।</p>
+          <div class="w-full h-0.5 bg-slate-800 rounded-full overflow-hidden">
+            <div id="alorBartaBar" class="h-full bg-gradient-to-r from-emerald-400 via-amber-400 to-sky-400 w-0 transition-all duration-1000 ease-linear"></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -5915,7 +5964,7 @@
     } else {
       const hlWords = new Set();
       text.replace(/\[\[([^\]]+)\]\]/g, (_, w) => { w.trim().split(/\s+/).forEach(p => hlWords.add(p)); return w; });
-      const hasBox = tStyle === 'green_box' || tStyle === 'karaoke_yellow_box' || tStyle === 'neon_pill' || tStyle === 'red_breaking';
+      const hasBox = ['green_box', 'karaoke_yellow_box', 'neon_pill', 'red_breaking', 'glass_frosted', 'cinema_gold_bar', 'royal_purple_glow', 'cyan_electric', 'brush_highlight'].includes(tStyle);
       rawLines.slice(0, 2).forEach((ln, idx) => {
         const words = ln.split(' ');
         const extraPad = hasBox ? 14 : 2;
@@ -5984,6 +6033,87 @@
               roundRect(c, wx - 6, wy - fs * 0.78, wWidth + 16, fs * 1.48, 12); c.fill(); c.stroke();
               c.shadowBlur = 0;
               c.fillStyle = hlColor;
+              c.fillText(wd, wx + 2, wy + 2);
+              wx += wWidth + 15 + c.measureText(' ').width;
+            } else if (tStyle === 'glass_frosted') {
+              wx += 5;
+              c.fillStyle = isLightBg ? 'rgba(15, 23, 42, 0.78)' : 'rgba(255, 255, 255, 0.16)';
+              c.strokeStyle = isLightBg ? 'rgba(15, 23, 42, 0.25)' : 'rgba(255, 255, 255, 0.45)';
+              c.lineWidth = 2;
+              c.shadowColor = 'rgba(0,0,0,0.4)'; c.shadowBlur = 14;
+              roundRect(c, wx - 6, wy - fs * 0.78, wWidth + 16, fs * 1.48, 14); c.fill(); c.stroke();
+              c.shadowBlur = 0;
+              c.fillStyle = hlColor;
+              c.fillText(wd, wx + 2, wy + 2);
+              wx += wWidth + 15 + c.measureText(' ').width;
+            } else if (tStyle === 'cinema_gold_bar') {
+              wx += 5;
+              const cg = c.createLinearGradient(wx, wy - fs * 0.7, wx + wWidth, wy + fs * 0.7);
+              cg.addColorStop(0, '#fef08a');
+              cg.addColorStop(0.5, '#f59e0b');
+              cg.addColorStop(1, '#d97706');
+              c.fillStyle = cg;
+              c.shadowColor = 'rgba(245, 158, 11, 0.5)'; c.shadowBlur = 14;
+              roundRect(c, wx - 6, wy - fs * 0.78, wWidth + 16, fs * 1.48, 10); c.fill();
+              c.shadowBlur = 0;
+              c.fillStyle = '#0f172a';
+              c.fillText(wd, wx + 2, wy + 2);
+              wx += wWidth + 15 + c.measureText(' ').width;
+            } else if (tStyle === 'royal_purple_glow') {
+              wx += 5;
+              const pg = c.createLinearGradient(wx, wy - fs * 0.7, wx + wWidth, wy + fs * 0.7);
+              pg.addColorStop(0, '#7c3aed');
+              pg.addColorStop(1, '#4c1d95');
+              c.fillStyle = pg;
+              c.strokeStyle = '#c4b5fd'; c.lineWidth = 2.2;
+              c.shadowColor = 'rgba(139, 92, 246, 0.65)'; c.shadowBlur = 16;
+              roundRect(c, wx - 6, wy - fs * 0.78, wWidth + 16, fs * 1.48, 12); c.fill(); c.stroke();
+              c.shadowBlur = 0;
+              c.fillStyle = '#ffffff';
+              c.fillText(wd, wx + 2, wy + 2);
+              wx += wWidth + 15 + c.measureText(' ').width;
+            } else if (tStyle === 'cyan_electric') {
+              wx += 5;
+              const cyg = c.createLinearGradient(wx, wy - fs * 0.7, wx + wWidth, wy + fs * 0.7);
+              cyg.addColorStop(0, '#06b6d4');
+              cyg.addColorStop(1, '#0284c7');
+              c.fillStyle = cyg;
+              c.strokeStyle = '#a5f3fc'; c.lineWidth = 2.2;
+              c.shadowColor = 'rgba(34, 211, 238, 0.6)'; c.shadowBlur = 16;
+              roundRect(c, wx - 6, wy - fs * 0.78, wWidth + 16, fs * 1.48, 11); c.fill(); c.stroke();
+              c.shadowBlur = 0;
+              c.fillStyle = '#ffffff';
+              c.fillText(wd, wx + 2, wy + 2);
+              wx += wWidth + 15 + c.measureText(' ').width;
+            } else if (tStyle === 'fire_gradient') {
+              const fg = c.createLinearGradient(wx, wy - fs * 0.65, wx + wWidth, wy + fs * 0.65);
+              fg.addColorStop(0, '#fef08a');
+              fg.addColorStop(0.45, '#fb923c');
+              fg.addColorStop(1, '#ef4444');
+              c.fillStyle = fg;
+              c.shadowColor = 'rgba(0,0,0,0.92)'; c.shadowBlur = 12;
+              c.fillText(wd, wx, wy + 1);
+              wx += wWidth + c.measureText(' ').width;
+            } else if (tStyle === 'double_outline') {
+              c.lineJoin = 'round';
+              c.strokeStyle = '#020617'; c.lineWidth = Math.max(5, fs * 0.18);
+              c.shadowColor = hlColor; c.shadowBlur = 14;
+              c.strokeText(wd, wx, wy + 1);
+              c.shadowBlur = 0;
+              c.fillStyle = hlColor;
+              c.fillText(wd, wx, wy + 1);
+              wx += wWidth + c.measureText(' ').width;
+            } else if (tStyle === 'brush_highlight') {
+              wx += 5;
+              c.save();
+              c.translate(wx + wWidth / 2, wy);
+              c.transform(1, 0, -0.18, 1, 0, 0);
+              c.fillStyle = hlColor;
+              c.shadowColor = 'rgba(0,0,0,0.4)'; c.shadowBlur = 8;
+              roundRect(c, -wWidth / 2 - 8, -fs * 0.68, wWidth + 20, fs * 1.32, 6);
+              c.fill();
+              c.restore();
+              c.fillStyle = '#0f172a';
               c.fillText(wd, wx + 2, wy + 2);
               wx += wWidth + 15 + c.measureText(' ').width;
             } else {
@@ -7618,6 +7748,7 @@
     $('visualizerToggle').checked = state.settings.visualizer;
     $('watermarkInput').value = state.project.watermark ?? '';
     $('subStyleSelect').value = state.project.subtitleStyle || state.settings.subStyle;
+    if ($('titleStyleSelect')) $('titleStyleSelect').value = state.project.titleStyle || state.settings.titleStyle || 'green_box';
     $('subSizeSlider').value = state.settings.subSize;
     $('subSizeVal').textContent = state.settings.subSize;
     if ($('titleSizeSlider')) { $('titleSizeSlider').value = state.settings.titleSize || 100; $('titleSizeVal').textContent = state.settings.titleSize || 100; }
@@ -8111,15 +8242,24 @@
         state.project.scenes.forEach((sc) => { delete sc.subtitleStyle; });
         syncJsonEditor();
       }
+      if ($('titleStyleSelect')) {
+        state.settings.titleStyle = $('titleStyleSelect').value;
+        state.project.titleStyle = $('titleStyleSelect').value;
+        if (e?.target?.id === 'titleStyleSelect' && Array.isArray(state.project?.scenes)) {
+          state.project.scenes.forEach((sc) => { delete sc.titleStyle; });
+          syncSceneEditor();
+          syncJsonEditor();
+        }
+      }
       state.settings.subSize = Number($('subSizeSlider').value);
       $('subSizeVal').textContent = state.settings.subSize;
       if ($('titleSizeSlider')) { state.settings.titleSize = Number($('titleSizeSlider').value); $('titleSizeVal').textContent = state.settings.titleSize; }
       if (document.fonts) document.fonts.load(`800 24px "${state.settings.font}"`, 'আবক').then(drawPreviewNow);
       syncJsonEditor(); drawPreviewNow(); autoSaveWorkspace();
     };
-    ['charPresetSelect', 'robeColorInput', 'hatColorInput', 'skinColorInput', 'glassesToggle', 'themeSelect', 'fontSelect', 'storyModeToggle', 'cleanModeToggle', 'safeZoneToggle', 'progressBarToggle', 'visualizerToggle', 'watermarkInput', 'subStyleSelect', 'subSizeSlider', 'titleSizeSlider'].forEach((id) => {
+    ['charPresetSelect', 'robeColorInput', 'hatColorInput', 'skinColorInput', 'glassesToggle', 'themeSelect', 'fontSelect', 'storyModeToggle', 'cleanModeToggle', 'safeZoneToggle', 'progressBarToggle', 'visualizerToggle', 'watermarkInput', 'subStyleSelect', 'subSizeSlider', 'titleStyleSelect', 'titleSizeSlider'].forEach((id) => {
       $(id).oninput = bindStyle;
-      if (id === 'subStyleSelect') $(id).onchange = bindStyle;
+      if (id === 'subStyleSelect' || id === 'titleStyleSelect') $(id).onchange = bindStyle;
     });
 
     $('logoFileInput').onchange = (e) => {
@@ -8348,16 +8488,12 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
 
 # Alorpothik 2DFStudio v9.0 Producer
 - Studio URLs: https://apfstudio.vercel.app/ & https://astudio-inky.vercel.app/
-- Defaults: aspect "9:16", watermark "", storyMode false.
-- Dynamic Style Matrix (Pick per script mood):
-  1. Viral/Warning/News: bg "dark_minimal"|"midnight_navy_glow", titleStyle "red_breaking"|"karaoke_yellow_box", subtitleStyle "pop_bounce"|"outline_pop"|"karaoke_yellow"
-  2. Islamic/Emotional/Motivation: bg "midnight_navy_glow"|"islamic_geo", titleStyle "gradient_luxury"|"color_only", subtitleStyle "clean_color_highlight"|"gold_pill"
-  3. Educational/History/Fact: bg "midnight_navy_glow"|"blueprint_grid", titleStyle "neon_pill"|"underline_glow", subtitleStyle "glass_blur"|"word_glow"
-  4. Story/Clean Card: bg "cream_card", titleStyle "green_box", subtitleStyle "cream_card"|"dual_line"
-  5. Motion/Tech/Typewriter: subtitleStyle "karaoke_sweep"|"typewriter"|"neon_tube"|"slide_words"
-- Fonts: "Hind Siliguri"|"Noto Sans Bengali"|"Anek Bangla"|"Tiro Bangla"|"Baloo Da 2"|"Mukta"|"Noto Serif Bengali"|"Galada"|"Atma"
-- ZIP Package: Bundle project.json + subtitles.srt + 1.png..N.png (fullscreen_bg) + intro.png (0.2s) for 1-click upload.
-- Title Colors: titleColor (base hex), highlightColor ([[word]] mark hex).
+- Defaults: aspect "9:16", watermark "", storyMode false, 0.2s Intro Thumbnail supported.
+- 1-Click ZIP Upload: Bundle project.json + subtitles.srt + 1.png..N.png or 1.mp4..N.mp4 (fullscreen_bg) + intro.png + optional .mp3.
+- Subtitle Styles (17): karaoke_yellow, clean_color_highlight, glass_blur, word_glow, cream_card, gold_pill, dual_line, karaoke_gold, dark_pill, neon, clean_white, pop_bounce, outline_pop, karaoke_sweep, typewriter, neon_tube, slide_words.
+- Title Styles (14): green_box, karaoke_yellow_box, color_only, underline_glow, neon_pill, gradient_luxury, red_breaking, glass_frosted, cinema_gold_bar, royal_purple_glow, fire_gradient, cyan_electric, double_outline, brush_highlight (wrap key words in [[...]]).
+- Bengali Fonts (9): Hind Siliguri, Noto Sans Bengali, Anek Bangla, Tiro Bangla, Baloo Da 2, Mukta, Noto Serif Bengali, Galada, Atma.
+- Colors: titleColor (base hex), highlightColor ([[word]] mark hex).
 - Safe-Zone (9:16): layers y: 0.24-0.62, actors y: 0.58-0.60, subtitleBox y: 0.705.
 - Audio Sync: Use ffmpeg silencedetect (-34dB, d=0.22), anchor each scene start to silence_end, and output 100% synced SRT + 0.2s Intro Thumbnail compatible JSON.`;/*__2DF_SKILL_END__*/
 
@@ -8438,15 +8574,38 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
           showToast('↺ ডিফল্ট AI স্কিল ফিরিয়ে আনা হয়েছে।');
         };
       }
+      const copyTextRobust = async (txt) => {
+        if (!txt) return false;
+        if (navigator.clipboard && window.isSecureContext) {
+          try { await navigator.clipboard.writeText(txt); return true; } catch (e) {}
+        }
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = txt;
+          ta.setAttribute('readonly', '');
+          ta.style.cssText = 'position:fixed;top:0;left:-9999px;width:2em;height:2em;opacity:0;font-size:16px;';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, txt.length);
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) return true;
+        } catch (e) {}
+        return false;
+      };
+      window.__copyTextRobust = copyTextRobust;
       if ($('copyAiSkillBtn')) {
         $('copyAiSkillBtn').onclick = async () => {
-          try {
-            await navigator.clipboard.writeText($('aiSkillTextarea').value);
+          const txt = $('aiSkillTextarea').value || DEFAULT_AI_SKILL;
+          const ok = await copyTextRobust(txt);
+          if (ok) {
             showToast('📋 AI স্কিল প্রম্পট কপি হয়েছে!');
-          } catch (e) {
+          } else {
+            $('aiSkillTextarea').focus();
             $('aiSkillTextarea').select();
-            document.execCommand('copy');
-            showToast('📋 AI স্কিল প্রম্পট কপি হয়েছে!');
+            $('aiSkillTextarea').setSelectionRange(0, txt.length);
+            showToast('টেক্সট সিলেক্ট হয়েছে — এখন Copy চাপুন।', true);
           }
         };
       }
@@ -8873,10 +9032,10 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
         const contact = loadContactData();
         const text = (contact.fbId || '').trim();
         if (!text) { showToast('কোনো FB ID সেট করা নেই।', true); return; }
-        try {
-          await navigator.clipboard.writeText(text);
+        const ok = typeof window.__copyTextRobust === 'function' ? await window.__copyTextRobust(text) : false;
+        if (ok) {
           showToast('📋 FB ID কপি হয়েছে!');
-        } catch (e) {
+        } else {
           showToast('📋 FB ID: ' + text);
         }
       };
@@ -9202,6 +9361,7 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
     'শিরোনাম (Title) সাইজ': 'Title Size',
     'খালি রাখলে ওয়াটারমার্ক থাকবে না': 'Leave blank for no watermark',
     'সাবটাইটেল স্টাইল': 'Subtitle Style',
+      'শিরোনাম স্টাইল': 'Title Style',
     'ভয়েসওভার আপলোড (MP3 / WAV — ৬-ভিসিম লিপ-সিঙ্ক)': 'Voiceover Upload (MP3 / WAV — 6-Viseme Lip-Sync)',
     'ভয়েস আপলোডে সিন অটো-ম্যাচ': 'Auto-match scenes on voice upload',
     '⚡ অটো-ফিট': '⚡ Auto-Fit',
@@ -9394,7 +9554,95 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', bootstrapStudio);
   } else {
-    bootstrapStudio();
+    
+  // =========================================================
+  // ALOR BARTA WIDGET (QURAN, HADITH, QUOTES, MUSLIM FACTS)
+  // =========================================================
+  (function initAlorBartaWidget() {
+    const textEl = $('alorBartaText');
+    const badgeEl = $('alorBartaBadge');
+    const refEl = $('alorBartaRef');
+    const barEl = $('alorBartaBar');
+    if (!textEl || !badgeEl || !refEl) return;
+
+    const ITEMS = [
+      { cat: '⚠️ বিশেষ বার্তা', cls: 'bg-rose-500/15 border-rose-500/40 text-rose-300', ref: '2DFStudio কর্তৃপক্ষ', text: 'এই স্টুডিওতে গুনাহের কোনো প্রচারণামূলক কাজ করলে তার দায়ভার স্টুডিও কর্তৃপক্ষ নিবে না। আল্লাহকে ভয় করুন।' },
+      { cat: '📖 কুরআন', cls: 'bg-emerald-500/15 border-emerald-500/35 text-emerald-300', ref: 'সূরা আল-ইনশিরাহ (৯৪:৬)', text: '“নিশ্চয়ই কষ্টের সাথেই রয়েছে স্বস্তি।”' },
+      { cat: '🌙 হাদিস', cls: 'bg-amber-500/15 border-amber-500/35 text-amber-300', ref: 'সহীহ বুখারী (১)', text: '“সকল কাজ নিয়তের ওপর নির্ভরশীল, আর প্রত্যেক ব্যক্তি তাই পাবে যা সে নিয়ত করে।”' },
+      { cat: '🔭 ফ্যাক্ট', cls: 'bg-sky-500/15 border-sky-500/35 text-sky-300', ref: 'ইবনে আল-হাইসাম (৯৬৫–১০৪০)', text: 'আধুনিক ক্যামেরা ও আলোকবিজ্ঞানের জনক মুসলিম বিজ্ঞানী ইবনে আল-হাইসাম—তাঁর ‘কিতাব আল-মানাজির’ থেকেই ক্যামেরা অবস্কুরার ভিত্তি তৈরি হয়।' },
+      { cat: '💎 উক্তি', cls: 'bg-violet-500/15 border-violet-500/35 text-violet-300', ref: 'হযরত আলী (রা.)', text: '“ধৈর্য দুই প্রকার: যা অপছন্দনীয় তাতে ধৈর্য ধরা, আর যা পছন্দনীয় তা থেকে নিজেকে সংযত রাখা।”' },
+      { cat: '📖 কুরআন', cls: 'bg-emerald-500/15 border-emerald-500/35 text-emerald-300', ref: 'সূরা আর-রাদ (১৩:২৮)', text: '“জেনে রেখো, আল্লাহর স্মরণেই অন্তরসমূহ প্রশান্তি লাভ করে।”' },
+      { cat: '🌙 হাদিস', cls: 'bg-amber-500/15 border-amber-500/35 text-amber-300', ref: 'সুনানে তিরমিযী (১৯৫৬)', text: '“তোমার ভাইয়ের দিকে হাসিমুখে তাকানোও একটি সদকা।”' },
+      { cat: '🔭 ফ্যাক্ট', cls: 'bg-sky-500/15 border-sky-500/35 text-sky-300', ref: 'ফাতিমা আল-ফিহরি (৮৫৯ খ্রি.)', text: 'বিশ্বের প্রাচীনতম সচল বিশ্ববিদ্যালয় মরক্কোর ‘আল-কারাউইয়িন’ প্রতিষ্ঠা করেছিলেন একজন মুসলিম নারী—ফাতিমা আল-ফিহরি।' },
+      { cat: '💎 উক্তি', cls: 'bg-violet-500/15 border-violet-500/35 text-violet-300', ref: 'হযরত উমর (রা.)', text: '“তোমাদের হিসাব নেওয়ার আগে নিজেরাই নিজেদের হিসাব নাও।”' },
+      { cat: '📖 কুরআন', cls: 'bg-emerald-500/15 border-emerald-500/35 text-emerald-300', ref: 'সূরা আল-বাকারা (২:২৮৬)', text: '“আল্লাহ কোনো ব্যক্তিকে তার সাধ্যের অতিরিক্ত দায়িত্ব অর্পণ করেন না।”' },
+      { cat: '🌙 হাদিস', cls: 'bg-amber-500/15 border-amber-500/35 text-amber-300', ref: 'সহীহ মুসলিম (২৬৯৯)', text: '“যে ব্যক্তি জ্ঞান অর্জনের পথে চলে, আল্লাহ তার জন্য জান্নাতের পথ সহজ করে দেন।”' },
+      { cat: '🔭 ফ্যাক্ট', cls: 'bg-sky-500/15 border-sky-500/35 text-sky-300', ref: 'মুহাম্মদ ইবনে মূসা আল-খোয়ারিজমি', text: 'কম্পিউটার বিজ্ঞানের ‘অ্যালগরিদম’ (Algorithm) শব্দটি এসেছে মুসলিম গণিতবিদ আল-খোয়ারিজমির নাম থেকে, আর ‘অ্যালজেব্রা’ তাঁর বই ‘আল-জাবর’ থেকে।' },
+      { cat: '💎 উক্তি', cls: 'bg-violet-500/15 border-violet-500/35 text-violet-300', ref: 'ইমাম শাফিঈ (রহ.)', text: '“সময় তরবারির মতো—তুমি যদি তাকে কাজে না লাগাও, তবে সে তোমাকে কেটে ফেলবে।”' },
+      { cat: '📖 কুরআন', cls: 'bg-emerald-500/15 border-emerald-500/35 text-emerald-300', ref: 'সূরা আত-তালাক (৬৫:৩)', text: '“যে আল্লাহর ওপর ভরসা করে, তার জন্য আল্লাহই যথেষ্ট।”' },
+      { cat: '🌙 হাদিস', cls: 'bg-amber-500/15 border-amber-500/35 text-amber-300', ref: 'সহীহ বুখারী (৬৪৬৪)', text: '“আল্লাহর কাছে সবচেয়ে প্রিয় আমল হলো তা-ই, যা নিয়মিত করা হয়—যদিও তা পরিমাণে অল্প হয়।”' },
+      { cat: '🔭 ফ্যাক্ট', cls: 'bg-sky-500/15 border-sky-500/35 text-sky-300', ref: 'ইবনে সিনা (৯৮০–১০৩৭)', text: 'ইবনে সিনার লেখা ‘আল-কানুন ফিত-তিব’ প্রায় ৬০০ বছর ধরে ইউরোপের বিশ্ববিদ্যালয়গুলোতে চিকিৎসাবিজ্ঞানের মূল পাঠ্যবই ছিল।' },
+      { cat: '💎 উক্তি', cls: 'bg-violet-500/15 border-violet-500/35 text-violet-300', ref: 'ইমাম গাজ্জালী (রহ.)', text: '“আমল ছাড়া জ্ঞান উন্মাদনা, আর জ্ঞান ছাড়া আমল শূন্যতা।”' },
+      { cat: '📖 কুরআন', cls: 'bg-emerald-500/15 border-emerald-500/35 text-emerald-300', ref: 'সূরা ইবরাহীম (১৪:৭)', text: '“যদি তোমরা কৃতজ্ঞতা প্রকাশ করো, তবে আমি অবশ্যই তোমাদের নিয়ামত আরও বাড়িয়ে দেবো।”' },
+      { cat: '🌙 হাদিস', cls: 'bg-amber-500/15 border-amber-500/35 text-amber-300', ref: 'মুসনাদে আহমাদ / তাবারানী', text: '“সর্বোত্তম মানুষ সে-ই, যে মানুষের জন্য সবচেয়ে বেশি উপকারী।”' },
+      { cat: '🔭 ফ্যাক্ট', cls: 'bg-sky-500/15 border-sky-500/35 text-sky-300', ref: 'বদিউজ্জামান আল-জাজারি (১১৩৬–১২০৬)', text: 'আধুনিক মেকানিক্যাল ইঞ্জিনিয়ারিংয়ের ক্র্যাঙ্কশ্যাফট ও প্রোগ্রামেবল অটোমেটন (প্রথম রোবট) তৈরি করেছিলেন মুসলিম প্রকৌশলী আল-জাজারি।' },
+      { cat: '💎 উক্তি', cls: 'bg-violet-500/15 border-violet-500/35 text-violet-300', ref: 'জালালুদ্দীন রুমী (রহ.)', text: '“তোমার ক্ষতস্থান দিয়েই ভেতরে আলো প্রবেশ করে।”' }
+    ];
+
+    let idx = 0;
+    let playing = true;
+    let collapsed = false;
+    let tick = 0;
+    const DURATION_SEC = 10;
+
+    const renderItem = (fade = true) => {
+      const item = ITEMS[idx];
+      if (fade) textEl.style.opacity = '0.25';
+      setTimeout(() => {
+        badgeEl.textContent = item.cat;
+        badgeEl.className = `px-1.5 py-0.5 rounded-md border text-[10px] font-bold shrink-0 ${item.cls}`;
+        refEl.textContent = item.ref;
+        textEl.textContent = item.text;
+        textEl.style.opacity = '1';
+      }, fade ? 140 : 0);
+      tick = 0;
+      if (barEl) barEl.style.width = '0%';
+    };
+
+    renderItem(false);
+
+    setInterval(() => {
+      if (!playing || collapsed) return;
+      tick++;
+      if (barEl) barEl.style.width = `${Math.min(100, (tick / DURATION_SEC) * 100)}%`;
+      if (tick >= DURATION_SEC) {
+        idx = (idx + 1) % ITEMS.length;
+        renderItem(true);
+      }
+    }, 1000);
+
+    if ($('alorBartaNextBtn')) $('alorBartaNextBtn').onclick = () => { idx = (idx + 1) % ITEMS.length; renderItem(true); };
+    if ($('alorBartaPrevBtn')) $('alorBartaPrevBtn').onclick = () => { idx = (idx - 1 + ITEMS.length) % ITEMS.length; renderItem(true); };
+    if ($('alorBartaPlayBtn')) $('alorBartaPlayBtn').onclick = () => {
+      playing = !playing;
+      $('alorBartaPlayBtn').textContent = playing ? '⏸' : '▶';
+    };
+    if ($('alorBartaCopyBtn')) $('alorBartaCopyBtn').onclick = async () => {
+      const item = ITEMS[idx];
+      const full = `${item.text} — ${item.ref}`;
+      const ok = typeof window.__copyTextRobust === 'function' ? await window.__copyTextRobust(full) : false;
+      showToast(ok ? '📋 বার্তাটি কপি হয়েছে!' : full);
+    };
+    if ($('alorBartaToggleBtn') && $('alorBartaBodyWrap')) {
+      $('alorBartaToggleBtn').onclick = () => {
+        collapsed = !collapsed;
+        $('alorBartaBodyWrap').classList.toggle('hidden', collapsed);
+        $('alorBartaToggleBtn').textContent = collapsed ? '▴' : '▾';
+      };
+    }
+  })();
+
+bootstrapStudio();
   }
 })();
 </script>
