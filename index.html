@@ -6189,7 +6189,10 @@
     }
 
     // 3. Visual Prop (clipped inside visualBox)
-    if (sc.type === 'geo_map' || sc.geoMap) {
+    const uploadedBoxMedia = state.sceneMedia[scIdx];
+    if (uploadedBoxMedia && uploadedBoxMedia.displayMode === 'inside_box' && uploadedBoxMedia.el) {
+      drawVisual(c, lay.visualBox, sc, th, t, localT, dur, font, scIdx);
+    } else if (sc.type === 'geo_map' || sc.geoMap) {
       drawUniversalGeoMap(c, lay.visualBox, sc, th, t, localT, dur, font);
     } else if (sc.type === 'widget' || sc.widget) {
       drawUniversalWidget(c, lay.visualBox, sc, th, t, localT, dur, font);
