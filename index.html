@@ -1010,18 +1010,27 @@
           </div>
 
           <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-3 space-y-3">
-            <h2 class="text-xs font-bold text-amber-400">ফ্রেম-বাই-ফ্রেম MP4 এক্সপোর্ট</h2>
-            <div class="grid grid-cols-2 gap-2">
+            <h2 class="text-xs font-bold text-amber-400">ভিডিও এক্সপোর্ট (MP4 / WebM)</h2>
+            <div class="grid grid-cols-3 gap-2">
               <div>
                 <label class="text-[11px] text-slate-400">রেজোলিউশন</label>
                 <select id="resSelect" class="w-full mt-0.5 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs">
-                  <option value="1080" selected>1080p Full HD (আল্ট্রা)</option>
+                  <option value="1080" selected>1080p Full HD</option>
+                  <option value="720">720p HD</option>
                 </select>
               </div>
               <div>
                 <label class="text-[11px] text-slate-400">ফ্রেম রেট (FPS)</label>
                 <select id="fpsSelect" class="w-full mt-0.5 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs">
-                  <option value="60" selected>60 FPS (হাই-মোশন)</option>
+                  <option value="30">30 FPS</option>
+                  <option value="60" selected>60 FPS</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[11px] text-slate-400">ফরম্যাট</label>
+                <select id="exportFormatSelect" class="w-full mt-0.5 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs">
+                  <option value="mp4" selected>MP4 (H.264)</option>
+                  <option value="webm">WebM</option>
                 </select>
               </div>
             </div>
@@ -1103,7 +1112,7 @@
       </div>
 
       <!-- ALOR BARTA: 99 QURAN / HADITH / QUOTES / MUSLIM FACTS CARD -->
-      <div id="alorBartaWidget" class="shrink-0 border-t-2 border-amber-500/50 bg-slate-950/95 px-4 py-4 space-y-3">
+      <div id="alorBartaWidget" class="shrink-0 border-t-2 border-amber-500/50 bg-slate-950/95 px-3 py-2.5 space-y-2">
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <div class="flex items-center gap-2.5 min-w-0">
             <span id="alorBartaBadge" class="px-3 py-1 rounded-lg bg-rose-500/15 border border-rose-500/40 text-rose-300 text-sm font-bold shrink-0">⚠️ বিশেষ বার্তা</span>
@@ -1123,8 +1132,8 @@
           </div>
         </div>
         <div id="alorBartaBodyWrap" class="space-y-3">
-          <div id="alorBartaCardBox" class="min-h-[210px] md:min-h-[240px] max-h-[310px] overflow-y-auto flex items-center justify-center text-center bg-slate-900/80 border border-slate-700/80 rounded-2xl px-5 py-4 shadow-inner transition-all duration-300">
-            <p id="alorBartaText" style="font-size: 26px;" class="font-bold leading-snug text-slate-100 transition-opacity duration-300">এই স্টুডিও ব্যবহার করে কোনো গুনাহ, অশ্লীলতা বা অনৈতিক প্রচারণামূলক কাজ করলে তার কোনো দায়ভার স্টুডিও কর্তৃপক্ষ নেবে না। সর্বদা আল্লাহকে ভয় করুন এবং কল্যাণের পথে কনটেন্ট তৈরি করুন।</p>
+          <div id="alorBartaCardBox" class="min-h-[115px] md:min-h-[130px] max-h-[185px] overflow-y-auto flex items-center justify-center text-center bg-slate-900/80 border border-slate-700/80 rounded-xl px-4 py-3 shadow-inner transition-all duration-300">
+            <p id="alorBartaText" style="font-size: 20px;" class="font-bold leading-snug text-slate-100 transition-opacity duration-300">এই স্টুডিও ব্যবহার করে কোনো গুনাহ, অশ্লীলতা বা অনৈতিক প্রচারণামূলক কাজ করলে তার কোনো দায়ভার স্টুডিও কর্তৃপক্ষ নেবে না। সর্বদা আল্লাহকে ভয় করুন এবং কল্যাণের পথে কনটেন্ট তৈরি করুন।</p>
           </div>
           <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
             <div id="alorBartaBar" class="h-full bg-gradient-to-r from-emerald-400 via-amber-400 to-sky-400 w-0 transition-all duration-1000 ease-linear"></div>
@@ -1856,6 +1865,7 @@
       sfxEnabled: true,
       autoFitOnUpload: true,
       resolution: 1080,
+      exportFormat: 'mp4',
       fps: 60,
       srtText: '',
       logoDataUrl: null,
@@ -7222,9 +7232,13 @@
     try {
       if (navigator.wakeLock) wakeLock = await navigator.wakeLock.request('screen').catch(() => null);
 
-      if (!state.codecInfo.webcodecs) {
+      const chosenFormat = ($('exportFormatSelect')?.value || state.settings.exportFormat || 'mp4');
+      if (chosenFormat === 'webm') {
         await exportWebmFallback(W, H, fps);
         return;
+      }
+      if (!state.codecInfo.webcodecs) {
+        throw new Error('এই ব্রাউজারে MP4 (WebCodecs) সাপোর্ট নেই। ফরম্যাট থেকে WebM সিলেক্ট করে এক্সপোর্ট করুন।');
       }
 
       $('exportStatusText').textContent = 'mp4-muxer ও অডিও প্রস্তুত হচ্ছে...';
@@ -7246,34 +7260,24 @@
         output: (chunk, meta) => muxer.addVideoChunk(chunk, meta),
         error: (e) => { exportError = e; }
       });
-      let effectiveFps = fps;
-      let targetBitrate = W >= 1080 ? (effectiveFps >= 60 ? 11_000_000 : 8_000_000) : 4_500_000;
+      const targetBitrate = W >= 1080 ? (fps >= 60 ? 10_000_000 : 7_000_000) : 4_500_000;
       let chosenVConfig = null;
       const codecCands = ['avc1.64002a', 'avc1.640028', 'avc1.4d0028', 'avc1.420028', 'avc1.42001f'];
       const hwModes = [undefined, 'prefer-software'];
-      const fpsCands = effectiveFps > 30 ? [effectiveFps, 30] : [effectiveFps];
-      outer: for (const fCand of fpsCands) {
-        const br = W >= 1080 ? (fCand >= 60 ? 10_000_000 : 7_000_000) : 4_000_000;
-        for (const hw of hwModes) {
-          for (const cand of codecCands) {
-            const cfg = { codec: cand, width: W, height: H, bitrate: br, framerate: fCand };
-            if (hw) cfg.hardwareAcceleration = hw;
-            try {
-              const check = await VideoEncoder.isConfigSupported(cfg);
-              if (check.supported) { chosenVConfig = cfg; effectiveFps = fCand; targetBitrate = br; break outer; }
-            } catch (e) {}
-          }
+      outer: for (const hw of hwModes) {
+        for (const cand of codecCands) {
+          const cfg = { codec: cand, width: W, height: H, bitrate: targetBitrate, framerate: fps };
+          if (hw) cfg.hardwareAcceleration = hw;
+          try {
+            const check = await VideoEncoder.isConfigSupported(cfg);
+            if (check.supported) { chosenVConfig = cfg; break outer; }
+          } catch (e) {}
         }
       }
       if (!chosenVConfig) {
-        chosenVConfig = { codec: state.codecInfo.videoCodec || 'avc1.42001f', width: W, height: H, bitrate: targetBitrate, framerate: effectiveFps };
+        chosenVConfig = { codec: state.codecInfo.videoCodec || 'avc1.42001f', width: W, height: H, bitrate: targetBitrate, framerate: fps };
       }
       videoEncoder.configure(chosenVConfig);
-      if (effectiveFps !== fps) {
-        fps = effectiveFps;
-        totalFrames = Math.ceil(state.totalDuration * fps);
-        showToast('ডিভাইস সাপোর্টের জন্য ৩০ FPS-এ MP4 রেন্ডার হচ্ছে...');
-      }
 
       let audioEncoder = null;
       if (useAudio) {
@@ -7390,19 +7394,10 @@
       showToast(`🎉 সফল! ${W}×${H} MP4 ডাউনলোড হয়েছে!`);
     } catch (err) {
       const msg = String(err?.message || err || '');
-      if (/encoder|encoding|supported|configure|codec/i.test(msg) && !state.cancelExportFlag) {
-        try {
-          showToast('MP4 এনকোডার কাজ না করায় WebM হিসেবে এক্সপোর্ট হচ্ছে...');
-          await exportWebmFallback(W, H, Math.min(fps, 30));
-          return;
-        } catch (webmErr) {
-          errBanner.textContent = `❌ এক্সপোর্ট ব্যর্থ: ${msg} (WebM: ${webmErr?.message || webmErr})`;
-          errBanner.classList.remove('hidden');
-          showToast('এক্সপোর্ট ব্যর্থ হয়েছে!', true);
-          return;
-        }
-      }
-      errBanner.textContent = `❌ এক্সপোর্ট ব্যর্থ: ${msg}`;
+      const hint = /encoder|encoding|supported|configure|codec/i.test(msg)
+        ? ' (টিপস: ফ্রেম রেট 30 FPS অথবা ফরম্যাট WebM সিলেক্ট করে চেষ্টা করুন)'
+        : '';
+      errBanner.textContent = `❌ এক্সপোর্ট ব্যর্থ: ${msg}${hint}`;
       errBanner.classList.remove('hidden');
       showToast('এক্সপোর্ট ব্যর্থ হয়েছে!', true);
     } finally {
@@ -7413,17 +7408,36 @@
   }
 
   async function exportWebmFallback(W, H, fps) {
-    $('exportStatusText').textContent = 'WebM ফলব্যাক রেকর্ড হচ্ছে...';
+    $('exportStatusText').textContent = `WebM (${W}×${H} @ ${fps} FPS) রেকর্ড হচ্ছে...`;
     const offCanvas = document.createElement('canvas');
     offCanvas.width = W; offCanvas.height = H;
     const offCtx = offCanvas.getContext('2d');
-    const stream = offCanvas.captureStream(fps);
-    const webmMime = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'].find((m) => MediaRecorder.isTypeSupported(m)) || '';
-    const rec = webmMime ? new MediaRecorder(stream, { mimeType: webmMime }) : new MediaRecorder(stream);
+    const vStream = offCanvas.captureStream(fps);
+    let audioCtxW = null;
+    let audioSrcW = null;
+    let combinedStream = vStream;
+    try {
+      const mixedBuf = await renderMixedAudioBuffer(state.totalDuration);
+      if (mixedBuf && (window.AudioContext || window.webkitAudioContext)) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        audioCtxW = new AC({ sampleRate: mixedBuf.sampleRate });
+        const dest = audioCtxW.createMediaStreamDestination();
+        audioSrcW = audioCtxW.createBufferSource();
+        audioSrcW.buffer = mixedBuf;
+        audioSrcW.connect(dest);
+        const tracks = [...vStream.getVideoTracks(), ...dest.stream.getAudioTracks()];
+        combinedStream = new MediaStream(tracks);
+      }
+    } catch (e) {}
+    const webmMime = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'].find((m) => MediaRecorder.isTypeSupported(m)) || '';
+    const vBitrate = W >= 1080 ? (fps >= 60 ? 10_000_000 : 7_000_000) : 4_500_000;
+    const recOpts = webmMime ? { mimeType: webmMime, videoBitsPerSecond: vBitrate } : { videoBitsPerSecond: vBitrate };
+    const rec = new MediaRecorder(combinedStream, recOpts);
     const chunks = [];
     rec.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
     const done = new Promise((r) => { rec.onstop = r; });
     rec.start();
+    if (audioSrcW) { try { audioSrcW.start(0); } catch (e) {} }
     const start = performance.now();
     while (true) {
       const t = (performance.now() - start) / 1000;
@@ -7434,13 +7448,17 @@
       $('exportPctText').textContent = `${pct}%`;
       await sleep(1000 / fps);
     }
+    try { if (audioSrcW) audioSrcW.stop(); } catch (e) {}
     rec.stop();
     await done;
+    try { if (audioCtxW) await audioCtxW.close(); } catch (e) {}
+    if (state.cancelExportFlag) return;
     const blob = new Blob(chunks, { type: 'video/webm' });
     if (blob.size < 1024) throw new Error('WebM ফাইলটি খালি।');
     const url = URL.createObjectURL(blob);
-    const a = document.createElement('a'); a.href = url; a.download = `apfstudio_v9_${W}x${H}.webm`; a.click();
-    showToast('WebM ভিডিও ডাউনলোড হয়েছে!');
+    const a = document.createElement('a'); a.href = url; a.download = `apfstudio_v9_${W}x${H}_${fps}fps.webm`; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 6000);
+    showToast(`🎉 সফল! ${W}×${H} (${fps} FPS) WebM ডাউনলোড হয়েছে!`);
   }
 
   // =========================================================
@@ -7826,6 +7844,7 @@
     $('autoFitOnUploadToggle').checked = state.settings.autoFitOnUpload;
     $('resSelect').value = String(state.settings.resolution);
     $('fpsSelect').value = String(state.settings.fps);
+    if ($('exportFormatSelect')) $('exportFormatSelect').value = state.settings.exportFormat || 'mp4';
     if ($('introThumbToggle')) $('introThumbToggle').checked = Boolean(state.settings.introThumbEnabled);
     if ($('introThumbSec')) $('introThumbSec').value = String(state.settings.introThumbSec ?? 0.2);
     if ($('introThumbStatus')) $('introThumbStatus').textContent = state.introThumbImg ? '✓ সেট হয়েছে' : 'থাম্বনেইল নেই';
@@ -8484,6 +8503,7 @@
     $('sfxToggle').onchange = () => { state.settings.sfxEnabled = $('sfxToggle').checked; };
     $('resSelect').onchange = () => { state.settings.resolution = Number($('resSelect').value); };
     $('fpsSelect').onchange = () => { state.settings.fps = Number($('fpsSelect').value); };
+    if ($('exportFormatSelect')) $('exportFormatSelect').onchange = () => { state.settings.exportFormat = $('exportFormatSelect').value; };
 
     // Export Buttons
     $('exportMp4Btn').onclick = startExportMp4;
@@ -10310,9 +10330,9 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
     }
 
     // Font size (12px - 36px) & Colorful Card Themes
-    let cardFontSize = 26;
+    let cardFontSize = 20;
     try {
-      const savedSz = parseInt(localStorage.getItem('2dfstudio_alorbarta_size') || '26', 10);
+      const savedSz = parseInt(localStorage.getItem('2dfstudio_alorbarta_size') || '20', 10);
       if (savedSz >= 12 && savedSz <= 36) cardFontSize = savedSz;
     } catch (e) {}
     const applyCardFontSize = (notify = false) => {
@@ -10374,7 +10394,7 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
       '🔭 ফ্যাক্ট': 'bg-sky-500/15 border-sky-500/35 text-sky-300',
       '💎 উক্তি': 'bg-violet-500/15 border-violet-500/35 text-violet-300'
     };
-    let remoteCfg = { specialText: BASE_ITEMS[0].text, customItems: [], defaultSize: 26, defaultTheme: 0 };
+    let remoteCfg = { specialText: BASE_ITEMS[0].text, customItems: [], defaultSize: 20, defaultTheme: 0 };
 
     const rebuildItemsFromCfg = () => {
       ITEMS.length = 0;
@@ -10531,7 +10551,7 @@ description: Produce 9:16 short-form video content (voice scripts, 100% synced 2
     }
     if ($('alorBartaResetRemoteBtn')) {
       $('alorBartaResetRemoteBtn').onclick = () => {
-        remoteCfg = { specialText: BASE_ITEMS[0].text, customItems: [], defaultSize: 26, defaultTheme: 0 };
+        remoteCfg = { specialText: BASE_ITEMS[0].text, customItems: [], defaultSize: 20, defaultTheme: 0 };
         if ($('alorBartaSpecialInput')) $('alorBartaSpecialInput').value = remoteCfg.specialText;
         idx = 0;
         rebuildItemsFromCfg();
