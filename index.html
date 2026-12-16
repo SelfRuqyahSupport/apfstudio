@@ -616,6 +616,10 @@
                 <input id="scDate" type="text" placeholder="যেমন: বিশেষ রিপোর্ট" class="w-full mt-0.5 bg-slate-900 border border-slate-700 rounded-md px-2 py-1 text-[11px]" />
               </div>
               <div class="col-span-12">
+                <label class="text-[10px] text-emerald-300 font-semibold">হাইলাইট বক্স লেখা (Highlight)</label>
+                <input id="scHighlight" type="text" placeholder="যেমন: এআই ও চিপ যুদ্ধে নতুন পরাশক্তির উত্থান!" class="w-full mt-0.5 bg-slate-900 border border-slate-700 rounded-md px-2 py-1 text-[11px]" />
+              </div>
+              <div class="col-span-12">
                 <label class="text-[10px] text-slate-400">ডকুমেন্টারি কার্ড কালার থিম (news_doc)</label>
                 <select id="scDocTheme" class="w-full mt-0.5 bg-slate-900 border border-slate-700 rounded-md px-2 py-1 text-[11px]">
                   <option value="">✨ অটো (ব্যাকগ্রাউন্ড অনুযায়ী)</option>
@@ -7796,7 +7800,7 @@
       noir_gold: {
         cardBg: 'rgba(18, 18, 22, 0.93)', cardBorder: 'rgba(245, 158, 11, 0.50)', rule: 'rgba(245, 158, 11, 0.42)',
         sourceColor: '#fbbf24', dateColor: '#a1a1aa', titleColor: '#ffffff',
-        hlBg: 'rgba(245, 158, 11, 0.84)', hlText: '#09090b',
+        hlBg: 'rgba(250, 204, 21, 0.96)', hlText: '#09090b',
         filler: 'rgba(251, 191, 36, 0.13)', stamp: 'rgba(251, 191, 36, 0.68)',
         pinColor: '#f59e0b', pinBg: 'rgba(20, 20, 26, 0.92)', pinText: '#f4f4f5', photoBorder: 'rgba(245, 158, 11, 0.52)'
       },
@@ -7932,11 +7936,11 @@
         const lw = c.measureText(ln).width;
         if (sweepP > 0.01) {
           c.fillStyle = pal.hlBg;
-          roundRect(c, padX + 16, ty - qFs * 0.62, (lw + 16) * sweepP, qFs * 1.26, 5);
+          roundRect(c, padX + 14, ty - qFs * 0.72, (lw + 20) * sweepP, qFs * 1.42, 6);
           c.fill();
         }
         c.fillStyle = pal.hlText;
-        c.fillText(ln, padX + 22, ty);
+        c.fillText(ln, padX + 24, ty + qFs * 0.04);
         ty += lineH;
       });
       ty += 8;
@@ -10504,6 +10508,7 @@
     $('scTitle').value = sc.title || '';
     if ($('scSource')) $('scSource').value = sc.source || '';
     if ($('scDate')) $('scDate').value = sc.date || '';
+    if ($('scHighlight')) $('scHighlight').value = sc.highlight || '';
     if ($('scDocTheme')) $('scDocTheme').value = sc.docTheme || '';
     if ($('scTitleStyle')) $('scTitleStyle').value = sc.titleStyle || state.project?.titleStyle || 'green_box';
     if ($('scTitleColor')) $('scTitleColor').value = sc.titleColor || state.project?.titleColor || '#ffffff';
@@ -10928,6 +10933,10 @@
         const dtVal = $('scDate').value.trim();
         if (dtVal) sc.date = dtVal; else delete sc.date;
       }
+      if ($('scHighlight')) {
+        const hlVal = $('scHighlight').value.trim();
+        if (hlVal) sc.highlight = hlVal; else delete sc.highlight;
+      }
       if ($('scDocTheme')) {
         const thVal = $('scDocTheme').value;
         if (thVal) sc.docTheme = thVal; else delete sc.docTheme;
@@ -10970,7 +10979,7 @@
       pushHistory();
       normalizeScenes(); renderSceneList(); pushHistory(); syncJsonEditor(); drawPreviewNow(); autoSaveWorkspace();
     };
-    ['scType', 'scBg', 'scTitle', 'scSource', 'scDate', 'scDocTheme', 'scTitleStyle', 'scTitleColor', 'scHighlightColor', 'scSubtitle', 'scPose', 'scExpr', 'scMidPose', 'scEndExpr', 'scTransition', 'scWeather', 'scAmbient', 'scProp', 'scSubEn', 'scArabic', 'scDuration', 'scCamera', 'scEnter', 'scSfx', 'scExtra'].forEach((id) => {
+    ['scType', 'scBg', 'scTitle', 'scSource', 'scDate', 'scHighlight', 'scDocTheme', 'scTitleStyle', 'scTitleColor', 'scHighlightColor', 'scSubtitle', 'scPose', 'scExpr', 'scMidPose', 'scEndExpr', 'scTransition', 'scWeather', 'scAmbient', 'scProp', 'scSubEn', 'scArabic', 'scDuration', 'scCamera', 'scEnter', 'scSfx', 'scExtra'].forEach((id) => {
       $(id).oninput = updateActiveScene;
     });
 
