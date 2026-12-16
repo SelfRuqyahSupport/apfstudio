@@ -7862,120 +7862,210 @@
     }
   }
 
-  function drawNewsDocScene(c, W, H, sc, th, t, localT, dur, font) {
+  function drawNewsDocScene(c, W, H, sc, th, t, localT, dur, font, scIdx = -1) {
     const isPortrait = H > W;
-    const padX = W * (isPortrait ? 0.07 : 0.09);
+    const padX = W * (isPortrait ? 0.065 : 0.09);
     const contentW = W - padX * 2;
-    const ent = easeOutCubic(clamp(localT / 0.5, 0, 1));
+    const ent = easeOutCubic(clamp(localT / 0.48, 0, 1));
     const hasSub = Boolean((sc.subtitle && sc.subtitle.trim()) || (state.srtEntries && state.srtEntries.length > 0));
-    const safeBot = isPortrait ? (hasSub ? H * 0.68 : H * 0.80) : (hasSub ? H * 0.76 : H * 0.86);
+    const safeBot = isPortrait ? (hasSub ? H * 0.65 : H * 0.78) : (hasSub ? H * 0.75 : H * 0.86);
 
-    // 1. Newspaper Clipped Card Masthead
-    let curY = H * (isPortrait ? 0.08 : 0.08);
+    // Measure text upfront so the newspaper clipping has ZERO awkward blank space
+    const metaFs = Math.round(clamp(W * (isPortrait ? 0.028 : 0.016), 12, 19));
+    const hFs = Math.round(clamp(W * (isPortrait ? 0.060 : 0.036), 22, 46));
+    const qFs = Math.round(clamp(W * (isPortrait ? 0.043 : 0.025), 16, 30));
+    const hlText = sc.highlight || sc.quote || '';
+
+    c.save();
+    c.font = `800 ${hFs}px '${font}', sans-serif`;
+    const hLines = wrapText(c, sc.title || '', contentW - 40);
+    c.font = `700 ${qFs}px '${font}', sans-serif`;
+    const qLines = hlText ? wrapText(c, hlText, contentW - 48) : [];
+    c.restore();
+
+    const media = (scIdx >= 0 && state.sceneMedia) ? state.sceneMedia[scIdx] : null;
+    const hasPhoto = Boolean(media && media.el);
+    const photoH = hasPhoto ? Math.round(contentW * (isPortrait ? 0.42 : 0.28)) : 0;
+    const fillerLinesH = hasPhoto ? 0 : (isPortrait ? 56 : 42);
+
+    const headerH = 56 + Math.round(hFs * 0.35);
+    const titleBlockH = hLines.length * (hFs * 1.26) + 14;
+    const quoteBlockH = qLines.length > 0 ? (qLines.length * (qFs * 1.50) + 18) : 0;
+    const photoBlockH = hasPhoto ? (photoH + 16) : 0;
+    const rawCardH = headerH + titleBlockH + quoteBlockH + photoBlockH + fillerLinesH + 22;
+
+    const items = Array.isArray(sc.items) ? sc.items : [];
+    const bFs = Math.round(clamp(W * (isPortrait ? 0.036 : 0.021), 14, 24));
+    const estItemsH = items.length > 0 ? (items.length * (bFs * 2.5 + 14) + 18) : 0;
+    const totalGroupH = rawCardH + estItemsH;
+    const availH = safeBot - H * 0.06;
+    const cardH = Math.min(rawCardH, Math.max(180, availH - estItemsH));
+    const cardTop = Math.max(H * 0.065, H * 0.065 + Math.max(0, (availH - (cardH + estItemsH)) * 0.35));
+
+    // 1. Newspaper Clipped Card with Torn Bottom Edge & Realistic Newsprint Texture
     c.save();
     c.globalAlpha *= ent;
-    const cardTop = curY;
-    const cardH = Math.min(safeBot - cardTop, H * (isPortrait ? 0.42 : 0.48));
-    c.fillStyle = '#fbf6e9';
-    c.strokeStyle = 'rgba(68, 52, 34, 0.35)';
-    c.lineWidth = 2;
-    c.shadowColor = 'rgba(28, 20, 12, 0.22)';
-    c.shadowBlur = 18;
-    roundRect(c, padX, cardTop, contentW, cardH, 8);
-    c.fill(); c.stroke();
-    c.shadowBlur = 0;
+    const slideY = (1 - ent) * 16;
+    const ct = cardTop + slideY;
 
-    // Top Masthead Strip
-    const metaFs = Math.round(clamp(W * (isPortrait ? 0.026 : 0.015), 11, 18));
-    c.font = `700 ${metaFs}px '${font}', sans-serif`;
-    c.fillStyle = '#7c2d12';
+    c.save();
+    c.fillStyle = '#fbf6e8';
+    c.strokeStyle = 'rgba(68, 52, 34, 0.42)';
+    c.lineWidth = 2;
+    c.shadowColor = 'rgba(28, 20, 12, 0.24)';
+    c.shadowBlur = 20;
+    c.shadowOffsetY = 6;
+    // Torn paper path (straight top/sides, subtle torn zigzag bottom edge)
+    c.beginPath();
+    c.moveTo(padX + 8, ct);
+    c.lineTo(padX + contentW - 8, ct);
+    c.quadraticCurveTo(padX + contentW, ct, padX + contentW, ct + 8);
+    c.lineTo(padX + contentW, ct + cardH - 6);
+    const teeth = 24;
+    const twStep = contentW / teeth;
+    for (let i = teeth; i >= 0; i--) {
+      const tx = padX + i * twStep;
+      const ty = ct + cardH - (i % 2 === 0 ? 6 : 0);
+      c.lineTo(tx, ty);
+    }
+    c.lineTo(padX, ct + 8);
+    c.quadraticCurveTo(padX, ct, padX + 8, ct);
+    c.closePath();
+    c.fill();
+    c.shadowBlur = 0; c.shadowOffsetY = 0;
+    c.stroke();
+    c.restore();
+
+    // Top Masthead Strip (Newspaper Double Rule)
+    c.font = `800 ${metaFs}px '${font}', sans-serif`;
+    c.fillStyle = '#991b1b';
     c.textAlign = 'left'; c.textBaseline = 'middle';
-    c.fillText((sc.source || 'ঐতিহাসিক দলিল').toUpperCase(), padX + 18, cardTop + 24);
+    c.fillText((sc.source || 'ঐতিহাসিক দলিল').toUpperCase(), padX + 20, ct + 22);
     c.textAlign = 'right';
     c.fillStyle = '#57534e';
-    c.fillText(sc.date || 'আর্কাইভ', padX + contentW - 18, cardTop + 24);
+    c.fillText(sc.date || 'আর্কাইভ', padX + contentW - 20, ct + 22);
     c.strokeStyle = '#1c1917';
-    c.lineWidth = 2;
-    c.beginPath();
-    c.moveTo(padX + 16, cardTop + 40); c.lineTo(padX + contentW - 16, cardTop + 40);
-    c.stroke();
+    c.lineWidth = 2.4;
+    c.beginPath(); c.moveTo(padX + 18, ct + 36); c.lineTo(padX + contentW - 18, ct + 36); c.stroke();
+    c.lineWidth = 1;
+    c.beginPath(); c.moveTo(padX + 18, ct + 40); c.lineTo(padX + contentW - 18, ct + 40); c.stroke();
 
-    // Bold Newspaper Headline
-    let ty = cardTop + 56;
-    const hFs = Math.round(clamp(W * (isPortrait ? 0.054 : 0.032), 20, 42));
+    // Bold Newspaper Headline (generous breathing room below double masthead rule)
+    let ty = ct + 50 + Math.round(hFs * 0.65);
     c.font = `800 ${hFs}px '${font}', sans-serif`;
     c.fillStyle = '#111827';
-    c.textAlign = 'left';
-    const hLines = wrapText(c, sc.title || '', contentW - 36);
+    c.textAlign = 'left'; c.textBaseline = 'middle';
     hLines.forEach((ln) => {
-      c.fillText(ln, padX + 18, ty);
-      ty += hFs * 1.24;
+      c.fillText(ln, padX + 20, ty);
+      ty += hFs * 1.26;
     });
     ty += 8;
 
     // Animated Yellow Highlighter Sweep over Quote/Highlight
-    const hlText = sc.highlight || sc.quote || '';
-    if (hlText) {
-      const qFs = Math.round(clamp(W * (isPortrait ? 0.038 : 0.022), 15, 28));
+    if (qLines.length > 0) {
       c.font = `700 ${qFs}px '${font}', sans-serif`;
-      const qLines = wrapText(c, hlText, contentW - 44);
-      const lineH = qFs * 1.48;
+      const lineH = qFs * 1.50;
       qLines.forEach((ln, li) => {
-        const sweepP = easeOutCubic(clamp((localT - (0.35 + li * 0.35)) / 0.55, 0, 1));
+        const sweepP = easeOutCubic(clamp((localT - (0.30 + li * 0.32)) / 0.50, 0, 1));
         const lw = c.measureText(ln).width;
         if (sweepP > 0.01) {
-          c.fillStyle = 'rgba(250, 204, 21, 0.62)';
-          roundRect(c, padX + 16, ty - qFs * 0.56, (lw + 12) * sweepP, qFs * 1.18, 4);
+          c.fillStyle = 'rgba(250, 204, 21, 0.72)';
+          roundRect(c, padX + 16, ty - qFs * 0.62, (lw + 16) * sweepP, qFs * 1.26, 5);
           c.fill();
         }
         c.fillStyle = '#1c1917';
-        c.fillText(ln, padX + 20, ty);
+        c.fillText(ln, padX + 22, ty);
         ty += lineH;
       });
+      ty += 8;
+    }
+
+    // Optional Newspaper Photo/Video Frame (if user attached media) OR Authentic 2-Column Newsprint Lines + Red Stamp
+    if (hasPhoto) {
+      const availPhotoH = Math.max(84, (ct + cardH - 14) - ty);
+      const drawPhotoH = Math.min(photoH, availPhotoH);
+      if (media.type === 'video' && state.isPlaying && media.el.paused && !state.isExporting) media.el.play().catch(() => {});
+      const px = padX + 20, pw = contentW - 40;
+      c.save();
+      roundRect(c, px, ty, pw, drawPhotoH, 6);
+      c.clip();
+      const el = media.el;
+      const mw = el.videoWidth || el.naturalWidth || 16;
+      const mh = el.videoHeight || el.naturalHeight || 9;
+      const s = Math.max(pw / mw, drawPhotoH / mh);
+      c.drawImage(el, px + (pw - mw * s) / 2, ty + (drawPhotoH - mh * s) / 2, mw * s, mh * s);
+      c.restore();
+      c.strokeStyle = 'rgba(28, 25, 23, 0.5)'; c.lineWidth = 1.6;
+      roundRect(c, px, ty, pw, drawPhotoH, 6); c.stroke();
+    } else if (ty + 34 <= ct + cardH - 12) {
+      // Authentic faint 2-column newsprint article lines so it looks like a real newspaper cutout
+      const colGap = 18;
+      const colW = (contentW - 40 - colGap) / 2;
+      c.fillStyle = 'rgba(120, 105, 85, 0.17)';
+      for (let row = 0; row < 3; row++) {
+        const ly = ty + row * 14;
+        if (ly + 6 > ct + cardH - 14) break;
+        const w1 = row === 2 ? colW * 0.72 : colW;
+        const w2 = row === 2 ? colW * 0.58 : colW * 0.94;
+        roundRect(c, padX + 20, ly, w1, 6, 3); c.fill();
+        roundRect(c, padX + 20 + colW + colGap, ly, w2, 6, 3); c.fill();
+      }
+      // Subtle angled red documentary stamp on bottom-right corner
+      c.save();
+      c.translate(padX + contentW - 76, ct + cardH - 28);
+      c.rotate(-0.14);
+      c.strokeStyle = 'rgba(185, 28, 28, 0.55)';
+      c.lineWidth = 2;
+      roundRect(c, -46, -13, 92, 26, 4); c.stroke();
+      c.font = `800 11px '${font}', sans-serif`;
+      c.fillStyle = 'rgba(185, 28, 28, 0.68)';
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText('ARCHIVE ★', 0, 1);
+      c.restore();
     }
     c.restore();
 
     // 2. Red-String Connected Evidence Pin Cards below
-    const items = Array.isArray(sc.items) ? sc.items : [];
     if (items.length > 0) {
       let iy = cardTop + cardH + 22;
-      const bFs = Math.round(clamp(W * (isPortrait ? 0.034 : 0.020), 14, 24));
       const boxW = contentW * 0.94;
       const bx = (W - boxW) / 2;
 
       items.forEach((it, idx) => {
         const txt = typeof it === 'string' ? it : (it.text || '');
-        const p = easeOutCubic(clamp((localT - (0.9 + idx * 0.45)) / 0.45, 0, 1));
+        const p = easeOutCubic(clamp((localT - (0.75 + idx * 0.40)) / 0.45, 0, 1));
         if (p <= 0.01) return;
         c.save();
         c.globalAlpha *= p;
         c.font = `700 ${bFs}px '${font}', sans-serif`;
-        const lines = wrapText(c, txt, boxW - 46);
-        const ph = Math.max(bFs * 2.1, lines.length * bFs * 1.38 + 18);
-        if (iy + ph <= safeBot + 8) {
-          // Red string connector from previous
+        const lines = wrapText(c, txt, boxW - 50);
+        const ph = Math.max(bFs * 2.2, lines.length * bFs * 1.40 + 18);
+        if (iy + ph <= safeBot + 10) {
           c.strokeStyle = '#dc2626';
-          c.lineWidth = 2.2;
+          c.lineWidth = 2.4;
           c.setLineDash([5, 4]);
           c.beginPath();
-          c.moveTo(W / 2, iy - 16); c.lineTo(W / 2, iy + 4);
+          c.moveTo(W / 2, iy - 18); c.lineTo(W / 2, iy + 4);
           c.stroke();
           c.setLineDash([]);
 
           c.fillStyle = '#fffdf7';
           c.strokeStyle = '#dc2626';
-          c.lineWidth = 1.6;
-          roundRect(c, bx, iy, boxW, ph, 10);
-          c.fill(); c.stroke();
+          c.lineWidth = 1.8;
+          c.shadowColor = 'rgba(15, 23, 42, 0.10)';
+          c.shadowBlur = 10;
+          roundRect(c, bx, iy, boxW, ph, 12);
+          c.fill();
+          c.shadowBlur = 0;
+          c.stroke();
 
-          // Red pushpin dot
           c.fillStyle = '#dc2626';
-          c.beginPath(); c.arc(bx + 18, iy + ph / 2, 5.5, 0, Math.PI * 2); c.fill();
+          c.beginPath(); c.arc(bx + 20, iy + ph / 2, 6, 0, Math.PI * 2); c.fill();
 
           c.fillStyle = '#1f2937';
           c.textAlign = 'left'; c.textBaseline = 'middle';
-          const sy = iy + (ph - lines.length * bFs * 1.38) / 2 + (bFs * 1.38) / 2;
-          lines.forEach((ln, li) => c.fillText(ln, bx + 34, sy + li * bFs * 1.38));
+          const sy = iy + (ph - lines.length * bFs * 1.40) / 2 + (bFs * 1.40) / 2;
+          lines.forEach((ln, li) => c.fillText(ln, bx + 38, sy + li * bFs * 1.40));
         }
         c.restore();
         iy += ph + 16;
@@ -9252,7 +9342,7 @@
       drawBackground(c, W, H, sc.bg || 'studio', th, t, state.settings.cleanMode, lay);
     }
     const media = state.sceneMedia[scIdx];
-    if (media && media.displayMode === 'fullscreen_bg' && media.el) {
+    if (media && media.displayMode === 'fullscreen_bg' && media.el && sc.type !== 'news_doc') {
       if (media.type === 'video' && state.isPlaying && media.el.paused && !state.isExporting) media.el.play().catch(() => {});
       const el = media.el;
       const mw = el.videoWidth || el.naturalWidth || 16;
@@ -9284,7 +9374,7 @@
     } else if (sc.type === 'sketch_explainer') {
       drawSketchExplainerScene(c, W, H, sc, th, t, localT, dur, font);
     } else if (sc.type === 'news_doc') {
-      drawNewsDocScene(c, W, H, sc, th, t, localT, dur, font);
+      drawNewsDocScene(c, W, H, sc, th, t, localT, dur, font, scIdx);
     } else if (sc.type === 'chat_story') {
       drawChatStoryScene(c, W, H, sc, th, t, localT, dur, font);
     } else if (sc.type === 'doodle_story') {
