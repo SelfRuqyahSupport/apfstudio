@@ -2150,6 +2150,60 @@
           }
         ]
       }
+    },
+    {
+      name: '🔴 ডার্ক ব্রেকিং নিউজ (Dark Red)',
+      data: {
+        title: 'ব্রেকিং নিউজ অ্যানালাইসিস', watermark: '', theme: 'midnight_dark', aspect: '9:16',
+        subtitleStyle: 'karaoke_yellow',
+        character: { preset: 'faceless' },
+        scenes: [
+          {
+            duration: 6.0, type: 'news_doc', bg: 'dark_minimal', docTheme: 'dark_breaking',
+            source: 'ব্রেকিং ডেস্ক • লাইভ', date: 'বিশেষ বিশ্লেষণ',
+            title: 'হঠাৎ কেন বদলে গেল পুরো সমীকরণ?',
+            highlight: 'পর্দার আড়ালে ঘটছে বড় কূটনৈতিক পরিবর্তন!',
+            items: ['আন্তর্জাতিক গণমাধ্যমে তোলপাড়', 'বিশ্লেষকদের নতুন সতর্কবার্তা'],
+            subtitle: 'পুরো ঘটনাটা জানতে শেষ পর্যন্ত সাথেই থাকুন।', camera: 'zoom_in', enter: 'fade', sfx: 'whoosh'
+          }
+        ]
+      }
+    },
+    {
+      name: '🔵 সাইবার ইন্টেল (Navy Cyan)',
+      data: {
+        title: 'জিওপলিটিক্স ও টেক রিপোর্ট', watermark: '', theme: 'cosmic_space', aspect: '9:16',
+        subtitleStyle: 'glass_blur',
+        character: { preset: 'faceless' },
+        scenes: [
+          {
+            duration: 6.0, type: 'news_doc', bg: 'blueprint_grid', docTheme: 'cyber_intel',
+            source: 'ইন্টেল রিপোর্ট • ২০২৬', date: 'ডাটা ফাইল',
+            title: 'ভবিষ্যৎ পৃথিবী নিয়ন্ত্রণ করবে কারা?',
+            highlight: 'এআই ও চিপ যুদ্ধে নতুন পরাশক্তির উত্থান!',
+            items: ['ডেটা সেন্টারে বিলিয়ন ডলার বিনিয়োগ', 'বদলে যাচ্ছে বৈশ্বিক অর্থনীতি'],
+            subtitle: 'প্রযুক্তির এই লড়াই আমাদের জীবনেও বড় প্রভাব ফেলবে।', camera: 'zoom_in', enter: 'fade', sfx: 'pop'
+          }
+        ]
+      }
+    },
+    {
+      name: '🟢 রয়্যাল এমারাল্ড ও গোল্ড (History)',
+      data: {
+        title: 'স্বর্ণযুগের ইতিহাস', watermark: '', theme: 'royal_gold', aspect: '9:16',
+        subtitleStyle: 'gold_pill',
+        character: { preset: 'faceless' },
+        scenes: [
+          {
+            duration: 6.0, type: 'news_doc', bg: 'dark_marble', docTheme: 'royal_emerald',
+            source: 'ইতিহাস আর্কাইভ', date: 'স্বর্ণযুগ',
+            title: 'বাগদাদের বাইতুল হিকমাহর অজানা গল্প',
+            highlight: 'যেখান থেকে শুরু হয়েছিল আধুনিক জ্ঞান-বিজ্ঞানের যাত্রা।',
+            items: ['বিশ্বের বৃহত্তম প্রাচীন গ্রন্থাগার', 'মুসলিম বিজ্ঞানীদের যুগান্তকারী আবিষ্কার'],
+            subtitle: 'ইতিহাসের এই গৌরবময় অধ্যায় আমাদের নতুন করে ভাবায়।', camera: 'zoom_in', enter: 'fade', sfx: 'chime'
+          }
+        ]
+      }
     }
   ];
 
@@ -7870,7 +7924,54 @@
     const hasSub = Boolean((sc.subtitle && sc.subtitle.trim()) || (state.srtEntries && state.srtEntries.length > 0));
     const safeBot = isPortrait ? (hasSub ? H * 0.65 : H * 0.78) : (hasSub ? H * 0.75 : H * 0.86);
 
-    // Measure text upfront so the newspaper clipping has ZERO awkward blank space
+    // 5 Documentary Color Presets (explicit sc.docTheme OR auto-detected from sc.bg!)
+    const DOC_PALETTES = {
+      vintage: {
+        cardBg: '#fbf6e8', cardBorder: 'rgba(68, 52, 34, 0.42)', rule: '#1c1917',
+        sourceColor: '#991b1b', dateColor: '#57534e', titleColor: '#111827',
+        hlBg: 'rgba(250, 204, 21, 0.72)', hlText: '#1c1917',
+        filler: 'rgba(120, 105, 85, 0.17)', stamp: 'rgba(185, 28, 28, 0.65)',
+        pinColor: '#dc2626', pinBg: '#fffdf7', pinText: '#1f2937', photoBorder: 'rgba(28, 25, 23, 0.5)'
+      },
+      dark_breaking: {
+        cardBg: 'rgba(15, 23, 42, 0.92)', cardBorder: 'rgba(239, 68, 68, 0.55)', rule: 'rgba(248, 113, 113, 0.55)',
+        sourceColor: '#f87171', dateColor: '#94a3b8', titleColor: '#ffffff',
+        hlBg: 'rgba(220, 38, 38, 0.82)', hlText: '#ffffff',
+        filler: 'rgba(148, 163, 184, 0.16)', stamp: 'rgba(248, 113, 113, 0.72)',
+        pinColor: '#ef4444', pinBg: 'rgba(15, 23, 42, 0.92)', pinText: '#f8fafc', photoBorder: 'rgba(239, 68, 68, 0.55)'
+      },
+      cyber_intel: {
+        cardBg: 'rgba(7, 24, 46, 0.92)', cardBorder: 'rgba(56, 189, 248, 0.52)', rule: 'rgba(56, 189, 248, 0.48)',
+        sourceColor: '#38bdf8', dateColor: '#94a3b8', titleColor: '#f8fafc',
+        hlBg: 'rgba(14, 165, 233, 0.72)', hlText: '#ffffff',
+        filler: 'rgba(56, 189, 248, 0.15)', stamp: 'rgba(56, 189, 248, 0.72)',
+        pinColor: '#22d3ee', pinBg: 'rgba(7, 24, 46, 0.90)', pinText: '#e0f2fe', photoBorder: 'rgba(56, 189, 248, 0.55)'
+      },
+      royal_emerald: {
+        cardBg: 'rgba(4, 35, 31, 0.92)', cardBorder: 'rgba(250, 204, 21, 0.52)', rule: 'rgba(250, 204, 21, 0.45)',
+        sourceColor: '#facc15', dateColor: '#99f6e4', titleColor: '#fefce8',
+        hlBg: 'rgba(217, 119, 6, 0.78)', hlText: '#ffffff',
+        filler: 'rgba(250, 204, 21, 0.14)', stamp: 'rgba(250, 204, 21, 0.72)',
+        pinColor: '#facc15', pinBg: 'rgba(4, 35, 31, 0.92)', pinText: '#fef9c3', photoBorder: 'rgba(250, 204, 21, 0.55)'
+      },
+      noir_gold: {
+        cardBg: 'rgba(18, 18, 22, 0.93)', cardBorder: 'rgba(245, 158, 11, 0.50)', rule: 'rgba(245, 158, 11, 0.42)',
+        sourceColor: '#fbbf24', dateColor: '#a1a1aa', titleColor: '#ffffff',
+        hlBg: 'rgba(245, 158, 11, 0.84)', hlText: '#09090b',
+        filler: 'rgba(251, 191, 36, 0.13)', stamp: 'rgba(251, 191, 36, 0.68)',
+        pinColor: '#f59e0b', pinBg: 'rgba(20, 20, 26, 0.92)', pinText: '#f4f4f5', photoBorder: 'rgba(245, 158, 11, 0.52)'
+      }
+    };
+    const inferDocTheme = (bg) => {
+      if (['dark_minimal', 'neon_split'].includes(bg)) return 'dark_breaking';
+      if (['blueprint_grid', 'dot_grid', 'midnight_navy_glow', 'mosque_sky'].includes(bg)) return 'cyber_intel';
+      if (['islamic_geo', 'lantern_night', 'concentric_bokeh'].includes(bg)) return 'royal_emerald';
+      if (['dark_marble', 'chalk_board', 'starry_sky', 'chat_dark'].includes(bg)) return 'noir_gold';
+      return 'vintage';
+    };
+    const pal = DOC_PALETTES[sc.docTheme] || DOC_PALETTES[inferDocTheme(sc.bg || 'vintage_paper')] || DOC_PALETTES.vintage;
+
+    // Measure text upfront so the documentary card has ZERO awkward blank space
     const metaFs = Math.round(clamp(W * (isPortrait ? 0.028 : 0.016), 12, 19));
     const hFs = Math.round(clamp(W * (isPortrait ? 0.060 : 0.036), 22, 46));
     const qFs = Math.round(clamp(W * (isPortrait ? 0.043 : 0.025), 16, 30));
@@ -7897,25 +7998,23 @@
     const items = Array.isArray(sc.items) ? sc.items : [];
     const bFs = Math.round(clamp(W * (isPortrait ? 0.036 : 0.021), 14, 24));
     const estItemsH = items.length > 0 ? (items.length * (bFs * 2.5 + 14) + 18) : 0;
-    const totalGroupH = rawCardH + estItemsH;
     const availH = safeBot - H * 0.06;
     const cardH = Math.min(rawCardH, Math.max(180, availH - estItemsH));
     const cardTop = Math.max(H * 0.065, H * 0.065 + Math.max(0, (availH - (cardH + estItemsH)) * 0.35));
 
-    // 1. Newspaper Clipped Card with Torn Bottom Edge & Realistic Newsprint Texture
+    // 1. Documentary Clipped Card with Torn Bottom Edge & Theme Palette
     c.save();
     c.globalAlpha *= ent;
     const slideY = (1 - ent) * 16;
     const ct = cardTop + slideY;
 
     c.save();
-    c.fillStyle = '#fbf6e8';
-    c.strokeStyle = 'rgba(68, 52, 34, 0.42)';
+    c.fillStyle = pal.cardBg;
+    c.strokeStyle = pal.cardBorder;
     c.lineWidth = 2;
-    c.shadowColor = 'rgba(28, 20, 12, 0.24)';
-    c.shadowBlur = 20;
+    c.shadowColor = 'rgba(0, 0, 0, 0.28)';
+    c.shadowBlur = 22;
     c.shadowOffsetY = 6;
-    // Torn paper path (straight top/sides, subtle torn zigzag bottom edge)
     c.beginPath();
     c.moveTo(padX + 8, ct);
     c.lineTo(padX + contentW - 8, ct);
@@ -7936,24 +8035,24 @@
     c.stroke();
     c.restore();
 
-    // Top Masthead Strip (Newspaper Double Rule)
+    // Top Masthead Strip (Double Rule)
     c.font = `800 ${metaFs}px '${font}', sans-serif`;
-    c.fillStyle = '#991b1b';
+    c.fillStyle = pal.sourceColor;
     c.textAlign = 'left'; c.textBaseline = 'middle';
     c.fillText((sc.source || 'ঐতিহাসিক দলিল').toUpperCase(), padX + 20, ct + 22);
     c.textAlign = 'right';
-    c.fillStyle = '#57534e';
+    c.fillStyle = pal.dateColor;
     c.fillText(sc.date || 'আর্কাইভ', padX + contentW - 20, ct + 22);
-    c.strokeStyle = '#1c1917';
+    c.strokeStyle = pal.rule;
     c.lineWidth = 2.4;
     c.beginPath(); c.moveTo(padX + 18, ct + 36); c.lineTo(padX + contentW - 18, ct + 36); c.stroke();
     c.lineWidth = 1;
     c.beginPath(); c.moveTo(padX + 18, ct + 40); c.lineTo(padX + contentW - 18, ct + 40); c.stroke();
 
-    // Bold Newspaper Headline (generous breathing room below double masthead rule)
+    // Bold Documentary Headline
     let ty = ct + 50 + Math.round(hFs * 0.65);
     c.font = `800 ${hFs}px '${font}', sans-serif`;
-    c.fillStyle = '#111827';
+    c.fillStyle = pal.titleColor;
     c.textAlign = 'left'; c.textBaseline = 'middle';
     hLines.forEach((ln) => {
       c.fillText(ln, padX + 20, ty);
@@ -7961,7 +8060,7 @@
     });
     ty += 8;
 
-    // Animated Yellow Highlighter Sweep over Quote/Highlight
+    // Animated Highlighter Sweep
     if (qLines.length > 0) {
       c.font = `700 ${qFs}px '${font}', sans-serif`;
       const lineH = qFs * 1.50;
@@ -7969,18 +8068,18 @@
         const sweepP = easeOutCubic(clamp((localT - (0.30 + li * 0.32)) / 0.50, 0, 1));
         const lw = c.measureText(ln).width;
         if (sweepP > 0.01) {
-          c.fillStyle = 'rgba(250, 204, 21, 0.72)';
+          c.fillStyle = pal.hlBg;
           roundRect(c, padX + 16, ty - qFs * 0.62, (lw + 16) * sweepP, qFs * 1.26, 5);
           c.fill();
         }
-        c.fillStyle = '#1c1917';
+        c.fillStyle = pal.hlText;
         c.fillText(ln, padX + 22, ty);
         ty += lineH;
       });
       ty += 8;
     }
 
-    // Optional Newspaper Photo/Video Frame (if user attached media) OR Authentic 2-Column Newsprint Lines + Red Stamp
+    // Optional Photo/Video Frame OR 2-Column Article Lines + Stamp
     if (hasPhoto) {
       const availPhotoH = Math.max(84, (ct + cardH - 14) - ty);
       const drawPhotoH = Math.min(photoH, availPhotoH);
@@ -7995,13 +8094,12 @@
       const s = Math.max(pw / mw, drawPhotoH / mh);
       c.drawImage(el, px + (pw - mw * s) / 2, ty + (drawPhotoH - mh * s) / 2, mw * s, mh * s);
       c.restore();
-      c.strokeStyle = 'rgba(28, 25, 23, 0.5)'; c.lineWidth = 1.6;
+      c.strokeStyle = pal.photoBorder; c.lineWidth = 1.6;
       roundRect(c, px, ty, pw, drawPhotoH, 6); c.stroke();
     } else if (ty + 34 <= ct + cardH - 12) {
-      // Authentic faint 2-column newsprint article lines so it looks like a real newspaper cutout
       const colGap = 18;
       const colW = (contentW - 40 - colGap) / 2;
-      c.fillStyle = 'rgba(120, 105, 85, 0.17)';
+      c.fillStyle = pal.filler;
       for (let row = 0; row < 3; row++) {
         const ly = ty + row * 14;
         if (ly + 6 > ct + cardH - 14) break;
@@ -8010,22 +8108,21 @@
         roundRect(c, padX + 20, ly, w1, 6, 3); c.fill();
         roundRect(c, padX + 20 + colW + colGap, ly, w2, 6, 3); c.fill();
       }
-      // Subtle angled red documentary stamp on bottom-right corner
       c.save();
       c.translate(padX + contentW - 76, ct + cardH - 28);
       c.rotate(-0.14);
-      c.strokeStyle = 'rgba(185, 28, 28, 0.55)';
+      c.strokeStyle = pal.stamp;
       c.lineWidth = 2;
       roundRect(c, -46, -13, 92, 26, 4); c.stroke();
       c.font = `800 11px '${font}', sans-serif`;
-      c.fillStyle = 'rgba(185, 28, 28, 0.68)';
+      c.fillStyle = pal.stamp;
       c.textAlign = 'center'; c.textBaseline = 'middle';
       c.fillText('ARCHIVE ★', 0, 1);
       c.restore();
     }
     c.restore();
 
-    // 2. Red-String Connected Evidence Pin Cards below
+    // 2. Evidence Pin Cards below
     if (items.length > 0) {
       let iy = cardTop + cardH + 22;
       const boxW = contentW * 0.94;
@@ -8041,7 +8138,7 @@
         const lines = wrapText(c, txt, boxW - 50);
         const ph = Math.max(bFs * 2.2, lines.length * bFs * 1.40 + 18);
         if (iy + ph <= safeBot + 10) {
-          c.strokeStyle = '#dc2626';
+          c.strokeStyle = pal.pinColor;
           c.lineWidth = 2.4;
           c.setLineDash([5, 4]);
           c.beginPath();
@@ -8049,20 +8146,20 @@
           c.stroke();
           c.setLineDash([]);
 
-          c.fillStyle = '#fffdf7';
-          c.strokeStyle = '#dc2626';
+          c.fillStyle = pal.pinBg;
+          c.strokeStyle = pal.pinColor;
           c.lineWidth = 1.8;
-          c.shadowColor = 'rgba(15, 23, 42, 0.10)';
+          c.shadowColor = 'rgba(0, 0, 0, 0.16)';
           c.shadowBlur = 10;
           roundRect(c, bx, iy, boxW, ph, 12);
           c.fill();
           c.shadowBlur = 0;
           c.stroke();
 
-          c.fillStyle = '#dc2626';
+          c.fillStyle = pal.pinColor;
           c.beginPath(); c.arc(bx + 20, iy + ph / 2, 6, 0, Math.PI * 2); c.fill();
 
-          c.fillStyle = '#1f2937';
+          c.fillStyle = pal.pinText;
           c.textAlign = 'left'; c.textBaseline = 'middle';
           const sy = iy + (ph - lines.length * bFs * 1.40) / 2 + (bFs * 1.40) / 2;
           lines.forEach((ln, li) => c.fillText(ln, bx + 38, sy + li * bFs * 1.40));
