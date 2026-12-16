@@ -400,7 +400,14 @@
         <!-- TAB 1: SCRIPT & PRESETS -->
         <div id="tab-presets" class="tab-panel space-y-4">
           <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-3 space-y-2.5">
-            <h2 class="text-xs font-bold text-amber-400 uppercase tracking-wider">১-ক্লিক ডেমো প্রিসেট</h2>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-xs font-bold text-amber-400 uppercase tracking-wider">১-ক্লিক ইউনিভার্সাল প্রিসেট</h2>
+              <div class="inline-flex rounded-lg bg-slate-900 border border-slate-700 p-0.5 text-[10px] font-bold">
+                <button id="presetModeStyleBtn" type="button" class="px-2 py-1 rounded-md bg-amber-500 text-slate-950 transition" title="আপনার বর্তমান স্ক্রিপ্ট, সিন, ক্লিপ ও অডিও ঠিক রেখে শুধু স্টাইল ও কালার বসাবে">🎨 স্টাইল বসান</button>
+                <button id="presetModeDemoBtn" type="button" class="px-2 py-1 rounded-md text-slate-300 hover:text-white transition" title="পুরো প্রজেক্ট বদলে ডেমো সিন লোড করবে">📄 ডেমো লোড</button>
+              </div>
+            </div>
+            <p id="presetModeHint" class="text-[10px] text-emerald-400/90 leading-snug">✨ ইউনিভার্সাল মোড চালু: যেকোনো প্রিসেটে ১ ক্লিক করলে আপনার বর্তমান স্ক্রিপ্ট, ক্লিপ ও সাবটাইটেল ঠিক রেখেই স্টাইল ও কালার বদলে যাবে!</p>
             <div id="presetList" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
           </div>
 
@@ -597,6 +604,30 @@
                   <span>মার্ক</span>
                   <input id="scHighlightColor" type="color" value="#fde047" class="w-5 h-5 rounded bg-transparent cursor-pointer border-0" />
                 </label>
+              </div>
+            </div>
+            <div class="grid grid-cols-12 gap-1.5 bg-slate-900/50 border border-slate-800 rounded-lg p-1.5">
+              <div class="col-span-6">
+                <label class="text-[10px] text-amber-300 font-semibold">বামের হেডার (Source)</label>
+                <input id="scSource" type="text" placeholder="যেমন: আলোর পথিক • ২০২৬" class="w-full mt-0.5 bg-slate-900 border border-slate-700 rounded-md px-2 py-1 text-[11px]" />
+              </div>
+              <div class="col-span-6">
+                <label class="text-[10px] text-sky-300 font-semibold">ডানের ট্যাগ (Date / Tag)</label>
+                <input id="scDate" type="text" placeholder="যেমন: বিশেষ রিপোর্ট" class="w-full mt-0.5 bg-slate-900 border border-slate-700 rounded-md px-2 py-1 text-[11px]" />
+              </div>
+              <div class="col-span-12">
+                <label class="text-[10px] text-slate-400">ডকুমেন্টারি কার্ড কালার থিম (news_doc)</label>
+                <select id="scDocTheme" class="w-full mt-0.5 bg-slate-900 border border-slate-700 rounded-md px-2 py-1 text-[11px]">
+                  <option value="">✨ অটো (ব্যাকগ্রাউন্ড অনুযায়ী)</option>
+                  <option value="vintage">📰 ভিনটেজ নিউজপেপার (Cream)</option>
+                  <option value="dark_breaking">🔴 ডার্ক ব্রেকিং নিউজ (Dark Red)</option>
+                  <option value="cyber_intel">🔵 সাইবার ইন্টেল (Navy Cyan)</option>
+                  <option value="royal_emerald">🟢 রয়্যাল এমারাল্ড ও গোল্ড (History)</option>
+                  <option value="noir_gold">🖤 নোয়ার গোল্ড লাক্সারি (Noir Gold)</option>
+                  <option value="royal_purple">🟣 রয়্যাল পার্পল মিস্ট্রি (Violet)</option>
+                  <option value="sunset_amber">🟠 অ্যাম্বার ফায়ার মোটিভেশন (Copper)</option>
+                  <option value="apple_frost">⚪ অ্যাপল ক্লিন টেক (Frost Blue)</option>
+                </select>
               </div>
             </div>
             <div>
@@ -851,7 +882,7 @@
             <h2 class="text-xs font-bold text-amber-400">থিম, ফন্ট ও লেআউট</h2>
             <div class="grid grid-cols-2 gap-2">
               <div>
-                <label class="text-[11px] text-slate-400">কালার থিম (৬টি)</label>
+                <label class="text-[11px] text-slate-400">কালার থিম (৯টি)</label>
                 <select id="themeSelect" class="w-full mt-0.5 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs">
                   <option value="royal_gold">Royal Blue Gold</option>
                   <option value="emerald_islamic">Emerald Islamic</option>
@@ -859,6 +890,9 @@
                   <option value="bronze_mech">Bronze Mechanical</option>
                   <option value="twilight_sunset">Twilight Sunset</option>
                   <option value="teal_medical">Teal Medical</option>
+                  <option value="midnight_dark">Midnight Dark Pro</option>
+                  <option value="minimal_light">Minimal Paper Light</option>
+                  <option value="clean_light">Apple Frost Clean</option>
                 </select>
               </div>
               <div>
@@ -1394,6 +1428,18 @@
     teal_medical: {
       name: 'Teal Medical', bg1: '#082f3a', bg2: '#04161c', accent: '#14b8a6', accent2: '#38bdf8',
       text: '#f0fdfa', muted: '#99f6e4', cardBg: 'rgba(8, 47, 58, 0.86)', cardBorder: 'rgba(20, 184, 166, 0.55)'
+    },
+    midnight_dark: {
+      name: 'Midnight Dark Pro', bg1: '#0f172a', bg2: '#020617', accent: '#ef4444', accent2: '#f59e0b',
+      text: '#f8fafc', muted: '#94a3b8', cardBg: 'rgba(15, 23, 42, 0.90)', cardBorder: 'rgba(239, 68, 68, 0.52)'
+    },
+    minimal_light: {
+      name: 'Minimal Paper Light', bg1: '#f8f5ec', bg2: '#ebe4d1', accent: '#d97706', accent2: '#b91c1c',
+      text: '#1c1917', muted: '#57534e', cardBg: 'rgba(255, 253, 247, 0.92)', cardBorder: 'rgba(120, 113, 108, 0.42)'
+    },
+    clean_light: {
+      name: 'Apple Frost Clean', bg1: '#f8fafc', bg2: '#e2e8f0', accent: '#2563eb', accent2: '#0ea5e9',
+      text: '#0f172a', muted: '#475569', cardBg: 'rgba(255, 255, 255, 0.95)', cardBorder: 'rgba(37, 99, 235, 0.35)'
     }
   };
 
@@ -1580,285 +1626,6 @@
       }
     },
 
-    {
-      name: '★ স্টোরি কার্টুন (মাহফিল ও গ্রাম)',
-      data: {
-        title: 'মায়ের দোয়া ও গ্রামের গল্প',
-        watermark: '',
-        theme: 'royal_gold',
-        aspect: '16:9',
-        storyMode: true,
-        character: { preset: 'waz_speaker', robeColor: '#f8fafc', hatColor: '#f8fafc', skinColor: '#d99b6c', glasses: false },
-        scenes: [
-          {
-            duration: 5.0, type: 'story', bg: 'mahfil_stage',
-            title: '',
-            subtitle: 'দুনিয়ার সব সুখ মায়ের দোয়ার মধ্যেই পাওয়া যায়,',
-            character: { preset: 'waz_speaker', pose: 'waz_mic', expression: 'serious' },
-            camera: 'zoom_in', enter: 'fade', sfx: 'none'
-          },
-          {
-            duration: 5.5, type: 'story', bg: 'mahfil_crowd',
-            title: '',
-            subtitle: 'শোনো বাবা, তোর গানের ব্যাখ্যাটা আজ সবাইকে বলি!',
-            character: { preset: 'elder_gamcha', pose: 'explaining', expression: 'happy' },
-            camera: 'zoom_out', enter: 'fade', sfx: 'none'
-          },
-          {
-            duration: 6.0, type: 'dialogue', bg: 'village_day',
-            title: '',
-            subtitle: 'কাঁদিস না রে বাবা, আপনি তুই আমার নিজের ছেলের মতো!',
-            character: { preset: 'boy_blue', pose: 'sad_crying', expression: 'sad' },
-            keyframes: [
-              { at: 0.0, pose: 'sad_crying', expression: 'sad' },
-              { at: 0.45, pose: 'crying_wipe', expression: 'sad' },
-              { at: 0.78, pose: 'talking', expression: 'happy' }
-            ],
-            rightCharacter: { preset: 'elder_gamcha', pose: 'explaining', expression: 'happy' },
-            rightKeyframes: [
-              { at: 0.0, pose: 'explaining', expression: 'sad' },
-              { at: 0.30, pose: 'pat_head', expression: 'happy' }
-            ],
-            activeSpeaker: 'right',
-            camera: 'zoom_in', enter: 'fade', sfx: 'none'
-          },
-          {
-            duration: 5.5, type: 'dialogue', bg: 'village_rain',
-            title: '',
-            subtitle: 'বৃষ্টির দিনে বৃদ্ধ মহিলা আইয়া ছেলেটার পাশে দাঁড়ালেন।',
-            character: { preset: 'boy_blue', pose: 'crying_wipe', expression: 'sad' },
-            keyframes: [
-              { at: 0.0, pose: 'crying_wipe', expression: 'sad' },
-              { at: 0.60, pose: 'sad_crying', expression: 'sad' }
-            ],
-            rightCharacter: { preset: 'elder_woman_hijab', pose: 'talking', expression: 'sad' },
-            rightKeyframes: [
-              { at: 0.0, pose: 'talking', expression: 'sad' },
-              { at: 0.45, pose: 'comfort_cheek', expression: 'happy' }
-            ],
-            activeSpeaker: 'right',
-            camera: 'pan_right', enter: 'fade', sfx: 'none'
-          },
-          {
-            duration: 6.0, type: 'dialogue', bg: 'night_room',
-            title: '',
-            subtitle: 'মাথায় হাত বুলিয়ে বললেন—না কান্দিস না, আল্লাহ সব দেখছেন।',
-            character: { preset: 'boy_blue', pose: 'crying_wipe', expression: 'sad' },
-            keyframes: [
-              { at: 0.0, pose: 'crying_wipe', expression: 'sad' },
-              { at: 0.55, pose: 'talking', expression: 'happy' }
-            ],
-            rightCharacter: { preset: 'woman_pink_hijab', pose: 'talking', expression: 'sad' },
-            rightKeyframes: [
-              { at: 0.0, pose: 'talking', expression: 'sad' },
-              { at: 0.25, pose: 'comfort_cheek', expression: 'happy' }
-            ],
-            activeSpeaker: 'right',
-            camera: 'zoom_in', enter: 'fade', sfx: 'none'
-          }
-        ]
-      }
-    },
-    {
-      name: 'ইন্ট্রো: ১০ মুসলিম বিজ্ঞানী',
-      data: {
-        title: '১০ জন বিস্ময়কর মুসলিম বিজ্ঞানী',
-        watermark: '',
-        theme: 'royal_gold',
-        aspect: '9:16',
-        character: { preset: 'faceless', robeColor: '#1e3a5f', hatColor: '#d4af37', skinColor: '#e0a97c', glasses: false },
-        scenes: [
-          {
-            duration: 8.5, type: 'hook', bg: 'studio', badge: '১০ পর্বের স্পেশাল সিরিজ',
-            title: 'আধুনিক বিজ্ঞানের আসল ভিত্তি কারা?',
-            subtitle: 'আপনার হাতের স্মার্টফোন, পকেটের ক্যামেরা, আকাশের বিমান কিংবা আধুনিক হাসপাতাল—একবার ভেবে দেখেছেন কি, এর আসল ভিত্তি কারা গড়ে গিয়েছিলেন?',
-            character: { pose: 'thinking', expression: 'curious' }, camera: 'zoom_in', enter: 'pop', sfx: 'whoosh'
-          },
-          {
-            duration: 9.0, type: 'dome', bg: 'mosque',
-            title: 'ইসলামিক স্বর্ণযুগের ১০ বিজ্ঞানী',
-            subtitle: 'আজ থেকে প্রায় এক হাজার বছর আগে, যখন পৃথিবীর বড় অংশ অন্ধকারে ডুবে ছিল, তখন জ্ঞান-বিজ্ঞানের মশাল জ্বালিয়েছিলেন দশজন বিস্ময়কর মুসলিম বিজ্ঞানী।',
-            character: { pose: 'explaining', expression: 'proud' }, camera: 'pan_right', enter: 'slide_up', sfx: 'whoosh'
-          },
-          {
-            duration: 9.5, type: 'list', bg: 'mosque',
-            title: 'পর্ব ১ থেকে ৩: গণিত, চিকিৎসা ও আলো',
-            items: ['আল-খোয়ারিজমি — বীজগণিত ও অ্যালগরিদম', 'ইবনে সিনা — আধুনিক চিকিৎসাবিজ্ঞান', 'ইবনে আল-হাইসাম — ক্যামেরা ও আলোকবিজ্ঞান'],
-            subtitle: 'এই সিরিজে আপনি জানবেন—বীজগণিত ও অ্যালগরিদমের জনক আল-খোয়ারিজমির কথা, আধুনিক চিকিৎসাবিজ্ঞানের পথিকৃৎ ইবনে সিনা, আর ক্যামেরা ও আলোকবিজ্ঞানের জনক ইবনে আল-হাইসামের গল্প।',
-            character: { pose: 'pointing', expression: 'happy' }, camera: 'zoom_in', enter: 'pop', sfx: 'pop'
-          },
-          {
-            duration: 10.0, type: 'list', bg: 'studio',
-            title: 'পর্ব ৪ থেকে ৭: যন্ত্র, উড্ডয়ন ও রসায়ন',
-            items: ['আল-জাজারি — রোবোটিক্স ও যন্ত্রকৌশল', 'আব্বাস ইবনে ফিরনাস — আকাশে ওড়ার পথিকৃৎ', 'আল-জাহরাউই ও জাবির — সার্জারি ও রসায়ন'],
-            subtitle: 'থাকছেন রোবোটিক্সের অগ্রদূত আল-জাজারি, আকাশে ওড়ার প্রথম স্বপ্নদ্রষ্টা আব্বাস ইবনে ফিরনাস, আধুনিক সার্জারির জনক আল-জাহরাউই এবং রসায়ন শাস্ত্রের জনক জাবির ইবনে হাইয়ান।',
-            character: { pose: 'explaining', expression: 'proud' }, camera: 'pan_left', enter: 'slide_up', sfx: 'pop'
-          },
-          {
-            duration: 9.5, type: 'list', bg: 'mosque',
-            title: 'পর্ব ৮ থেকে ১০: মহাকাশ, শিক্ষা ও মানচিত্র',
-            items: ['আল-বিরুনি — পৃথিবীর ব্যাসার্ধ পরিমাপক', 'ফাতিমা আল-ফিহরি — প্রথম বিশ্ববিদ্যালয়', 'আল-ইদ্রিসি — বিশ্ব মানচিত্রের রূপকার'],
-            subtitle: 'আরও জানবেন পৃথিবীর ব্যাসার্ধ পরিমাপক আল-বিরুনি, বিশ্বের প্রথম বিশ্ববিদ্যালয়ের প্রতিষ্ঠাতা ফাতিমা আল-ফিহরি এবং বিশ্ব মানচিত্রের রূপকার আল-ইদ্রিসির অবিশ্বাস্য অবদান!',
-            character: { pose: 'pointing', expression: 'happy' }, camera: 'zoom_out', enter: 'pop', sfx: 'whoosh'
-          },
-          {
-            duration: 7.5, type: 'outro', bg: 'mosque',
-            title: 'পর্ব ১ আসছে: আল-খোয়ারিজমি', cta: 'বাকি সব পর্ব দেখতে ফলো করুন 🔔',
-            subtitle: 'পর্ব ১-এ শুরু হচ্ছে আল-খোয়ারিজমিকে দিয়ে। ইতিহাসের এই হারানো সোনালি অধ্যায় আর বাকি সব পর্ব মিস না করতে—এখনই ফলো দিয়ে সাথেই থাকুন!',
-            character: { pose: 'celebrating', expression: 'happy' }, camera: 'zoom_in', enter: 'fade', sfx: 'chime'
-          }
-        ]
-      }
-    },
-    {
-      name: 'পর্ব ১: আল-খোয়ারিজমি',
-      data: {
-        title: 'পর্ব ১: আল-খোয়ারিজমি',
-        watermark: '',
-        theme: 'royal_gold',
-        aspect: '9:16',
-        character: { preset: 'scholar_turban', robeColor: '#1e3a5f', hatColor: '#d4af37', skinColor: '#e0a97c', glasses: false },
-        scenes: [
-          {
-            voice: [0.0, 6.0], duration: 6.0, type: 'hook', bg: 'studio',
-            title: 'কম্পিউটারের আসল ভিত্তি কার হাতে?',
-            subtitle: 'আজকের স্মার্টফোন, গুগল, কিংবা এ-আই—এর কোনোটিই হয়তো থাকত না, যদি না থাকতেন এক মুসলিম বিজ্ঞানী!',
-            character: { pose: 'thinking', expression: 'curious' }, camera: 'zoom_in', enter: 'pop', sfx: 'whoosh'
-          },
-          {
-            voice: [6.0, 15.0], duration: 9.0, type: 'dome', bg: 'mosque',
-            title: 'বায়তুল হিকমাহ, বাগদাদ',
-            subtitle: 'তিনি মুহাম্মদ ইবনে মুসা আল-খোয়ারিজমি। নবম শতাব্দীতে বাগদাদের বিখ্যাত বায়তুল হিকমাহর প্রধান গণিতবিদ ছিলেন তিনি।',
-            visual: 'dome', character: { pose: 'explaining', expression: 'proud' }, camera: 'pan_right', enter: 'slide_up', sfx: 'whoosh'
-          },
-          {
-            voice: [15.0, 26.0], duration: 11.0, type: 'formula', bg: 'classroom',
-            title: 'বীজগণিত বা অ্যালজেবরার জনক',
-            formula: 'x² + 10x = 39',
-            subtitle: 'তাঁর লেখা ‘আল-জাবর’ গ্রন্থ থেকেই জন্ম নেয় আধুনিক বীজগণিত বা অ্যালজেবরা। অজানা সংখ্যা ‘এক্স’-এর সমাধান করার নিয়ম তিনিই বিশ্বকে শিখিয়েছিলেন।',
-            character: { pose: 'pointing', expression: 'serious' }, camera: 'zoom_in', enter: 'pop', sfx: 'pop'
-          },
-          {
-            voice: [26.0, 36.0], duration: 10.0, type: 'big_number', bg: 'classroom',
-            title: 'শূন্য (০) ও আধুনিক সংখ্যা',
-            number: '0 — 9', label: 'বিশ্বজুড়ে দশমিক সংখ্যার প্রসার',
-            subtitle: 'শুধু তাই নয়, শূন্য এবং আধুনিক দশমিক সংখ্যার ব্যবহার তিনিই বিশ্বজুড়ে জনপ্রিয় করেন। আজকের প্রতিটি হিসাব তাঁরই অবদান।',
-            character: { pose: 'explaining', expression: 'happy' }, camera: 'zoom_out', enter: 'slide_up', sfx: 'pop'
-          },
-          {
-            voice: [36.0, 47.0], duration: 11.0, type: 'list', bg: 'studio',
-            title: 'আল-খোয়ারিজমি → অ্যালগরিদম',
-            items: ['কম্পিউটার প্রোগ্রামিং ও কোড', 'গুগল সার্চ ও ইন্টারনেট', 'আধুনিক আর্টিফিশিয়াল ইন্টেলিজেন্স'],
-            subtitle: 'আর তাঁর নামের ল্যাটিন উচ্চারণ থেকেই এসেছে আজকের সবচেয়ে বড় শব্দ—অ্যালগরিদম। যার ওপর দাঁড়িয়ে আছে কম্পিউটার ও ইন্টারনেট।',
-            character: { pose: 'pointing', expression: 'proud' }, camera: 'zoom_in', enter: 'pop', sfx: 'whoosh'
-          },
-          {
-            voice: [47.0, 54.0], duration: 7.0, type: 'outro', bg: 'mosque',
-            title: 'পর্ব ২-এ আসছে: ইবনে সিনা', cta: 'ফলো ও সাবস্ক্রাইব করুন',
-            subtitle: 'ইতিহাসের এমনই আরও বিস্ময়কর মুসলিম বিজ্ঞানীদের গল্প জানতে, এখনই ফলো দিয়ে পাশে থাকুন!',
-            character: { pose: 'talking', expression: 'happy' }, camera: 'zoom_out', enter: 'fade', sfx: 'chime'
-          }
-        ]
-      }
-    },
-    {
-      name: 'ইসলামিক কুইজ ও টাইমার',
-      data: {
-        title: 'ইসলামিক কুইজ চ্যালেঞ্জ', watermark: '', theme: 'emerald_islamic', aspect: '9:16',
-        character: { preset: 'scholar_cap', robeColor: '#065f46', hatColor: '#f8fafc', skinColor: '#e0a97c', glasses: false },
-        scenes: [
-          {
-            duration: 4.5, type: 'hook', bg: 'mosque', title: '৫ সেকেন্ডে উত্তর দিন!',
-            subtitle: 'দেখি আজকের এই সহজ ইসলামিক কুইজটির সঠিক উত্তর কয়জন দিতে পারেন!',
-            character: { pose: 'explaining', expression: 'happy' }, camera: 'zoom_in', enter: 'pop', sfx: 'whoosh'
-          },
-          {
-            duration: 8.0, type: 'quiz', bg: 'studio', title: 'বিশ্বের প্রথম বিশ্ববিদ্যালয় কোনটি?',
-            options: ['আল-আজহার বিশ্ববিদ্যালয়', 'আল-কারাউইন বিশ্ববিদ্যালয়', 'অক্সফোর্ড বিশ্ববিদ্যালয়', 'নালন্দা বিশ্ববিদ্যালয়'],
-            answerIndex: 1,
-            subtitle: 'সঠিক উত্তরটি কমেন্টে লিখুন! সময় কিন্তু দ্রুত ফুরিয়ে আসছে...',
-            character: { pose: 'thinking', expression: 'curious' }, camera: 'static', enter: 'slide_up', sfx: 'tick'
-          },
-          {
-            duration: 5.5, type: 'outro', bg: 'mosque', title: 'সঠিক উত্তর: আল-কারাউইন!', cta: 'পরের কুইজের জন্য ফলো করুন',
-            subtitle: '৮৫৯ খ্রিস্টাব্দে ফাতিমা আল-ফিহরি মরক্কোর ফেজ শহরে এটি প্রতিষ্ঠা করেন।',
-            character: { pose: 'celebrating', expression: 'proud' }, camera: 'zoom_out', enter: 'pop', sfx: 'chime'
-          }
-        ]
-      }
-    },
-    {
-      name: 'বাচ্চাদের মজার ছড়া',
-      data: {
-        title: 'চাঁদমামা ও তারা', watermark: '', theme: 'twilight_sunset', aspect: '9:16',
-        character: { preset: 'cartoon_kid', robeColor: '#2563eb', hatColor: '#f59e0b', skinColor: '#f1c29b', glasses: false },
-        scenes: [
-          {
-            duration: 5.0, type: 'hook', bg: 'nature', title: 'আয় আয় চাঁদমামা!',
-            subtitle: 'রাতের আকাশে মিটিমিটি তারা, চাঁদমামা হাসে যেন মনোহরা!',
-            character: { pose: 'celebrating', expression: 'happy' }, camera: 'pan_right', enter: 'pop', sfx: 'chime'
-          },
-          {
-            duration: 6.0, type: 'quote', bg: 'nature', title: 'ছোট্ট সোনার ছড়া',
-            quote: '“ভোরের পাখি ডাকে মিষ্টি সুরে, চলো পড়ি বই আনন্দে ভরে!”', author: 'ছোটদের আসর',
-            subtitle: 'প্রতিদিন সকালে উঠে সুন্দর করে পড়াশোনা করলে সবাই ভালোবাসে।',
-            character: { pose: 'walking', expression: 'happy' }, camera: 'zoom_in', enter: 'slide_up', sfx: 'pop'
-          },
-          {
-            duration: 4.5, type: 'outro', bg: 'nature', title: 'আবার দেখা হবে!', cta: 'লাইক ও শেয়ার করুন',
-            subtitle: 'মজার মজার আরও ছড়া শুনতে আমাদের সাথেই থাকো!',
-            character: { pose: 'talking', expression: 'happy' }, camera: 'zoom_out', enter: 'fade', sfx: 'chime'
-          }
-        ]
-      }
-    },
-    {
-      name: 'হাদিস ও অনুপ্রেরণা',
-      data: {
-        title: 'দৈনিক অনুপ্রেরণা', watermark: '', theme: 'royal_gold', aspect: '9:16',
-        character: { preset: 'elder_wise', robeColor: '#334155', hatColor: '#e2e8f0', skinColor: '#d9a074', glasses: true },
-        scenes: [
-          {
-            duration: 6.0, type: 'quote', bg: 'mosque', title: 'সর্বোত্তম মানুষ কে?',
-            quote: '“তোমাদের মধ্যে সেই ব্যক্তি সর্বোত্তম, যে মানুষের সবচেয়ে বেশি উপকার করে।”', author: 'আল-হাদিস',
-            subtitle: 'প্রতিদিন অন্তত একটি ভালো কাজের মাধ্যমে অন্যের মুখে হাসি ফোটানোর চেষ্টা করুন।',
-            character: { pose: 'explaining', expression: 'proud' }, camera: 'zoom_in', enter: 'fade', sfx: 'chime'
-          },
-          {
-            duration: 5.5, type: 'outro', bg: 'mosque', title: 'ভালো কথা ছড়িয়ে দিন', cta: 'শেয়ার করে সদকায়ে জারিয়া করুন',
-            subtitle: 'আল্লাহ আমাদের সবাইকে উত্তম চরিত্রের অধিকারী হওয়ার তাওফিক দিন। আমিন।',
-            character: { pose: 'talking', expression: 'happy' }, camera: 'zoom_out', enter: 'pop', sfx: 'whoosh'
-          }
-        ]
-      }
-    },
-    {
-      name: 'টেক ও AI ফ্যাক্টস',
-      data: {
-        title: 'AI বিপ্লব ২০২৬', watermark: '', theme: 'cosmic_space', aspect: '9:16',
-        character: { preset: 'tech_hoodie', robeColor: '#4f46e5', hatColor: '#38bdf8', skinColor: '#e0a97c', glasses: true },
-        scenes: [
-          {
-            duration: 5.5, type: 'chart', bg: 'studio', title: 'AI ব্যবহারের বিস্ময়কর গতি',
-            bars: [{ label: '২০২২', val: 25 }, { label: '২০২৪', val: 62 }, { label: '২০২৬', val: 95 }],
-            subtitle: 'মাত্র কয়েক বছরেই কৃত্রিম বুদ্ধিমত্তা মানুষের কাজের ধরন পুরোপুরি বদলে দিয়েছে!',
-            character: { pose: 'pointing', expression: 'surprised' }, camera: 'zoom_in', enter: 'pop', sfx: 'whoosh'
-          },
-          {
-            duration: 6.0, type: 'compare', bg: 'studio', title: 'আগে বনাম এখন',
-            leftTitle: 'আগে (ম্যানুয়াল)', leftText: 'একটি ভিডিও বানাতে ঘণ্টার পর ঘণ্টা সময় লাগত',
-            rightTitle: 'এখন (AI স্টুডিও)', rightText: 'কয়েক মিনিটেই স্ক্রিপ্ট, ভয়েস ও অ্যানিমেশন রেডি!',
-            subtitle: 'সঠিক টুল ব্যবহার করলে আপনিও একা একটি পূর্ণাঙ্গ প্রোডাকশন স্টুডিও চালাতে পারবেন।',
-            character: { pose: 'explaining', expression: 'happy' }, camera: 'pan_left', enter: 'slide_up', sfx: 'pop'
-          },
-          {
-            duration: 4.5, type: 'outro', bg: 'studio', title: 'টেক আপডেট পেতে ফলো করুন', cta: '2DFStudio সাবস্ক্রাইব করুন',
-            subtitle: 'ভবিষ্যতের প্রযুক্তি জানতে এখনই আমাদের সাথে যুক্ত হোন!',
-            character: { pose: 'celebrating', expression: 'proud' }, camera: 'zoom_out', enter: 'fade', sfx: 'chime'
-          }
-        ]
-      }
-    },
     {
       name: '🕌 সিলুয়েট এক্সপ্লেইনার (Hadis1M)',
       data: {
@@ -2201,6 +1968,78 @@
             highlight: 'যেখান থেকে শুরু হয়েছিল আধুনিক জ্ঞান-বিজ্ঞানের যাত্রা।',
             items: ['বিশ্বের বৃহত্তম প্রাচীন গ্রন্থাগার', 'মুসলিম বিজ্ঞানীদের যুগান্তকারী আবিষ্কার'],
             subtitle: 'ইতিহাসের এই গৌরবময় অধ্যায় আমাদের নতুন করে ভাবায়।', camera: 'zoom_in', enter: 'fade', sfx: 'chime'
+          }
+        ]
+      }
+    },
+    {
+      name: '🖤 নোয়ার গোল্ড লাক্সারি (Noir Gold)',
+      data: {
+        title: 'ফাইন্যান্স ও বিলিয়নিয়ার সিক্রেট', watermark: '', theme: 'royal_gold', aspect: '9:16',
+        subtitleStyle: 'gold_pill',
+        character: { preset: 'faceless' },
+        scenes: [
+          {
+            duration: 6.0, type: 'news_doc', bg: 'dark_marble', docTheme: 'noir_gold',
+            source: 'ফাইন্যান্স ডেস্ক • ২০২৬', date: 'স্পেশাল ফাইল',
+            title: 'ধনীরা কীভাবে তাদের সম্পদ দ্বিগুণ করে?',
+            highlight: 'সাধারণ মানুষ যে ৩টি নিয়ম কখনোই জানে না!',
+            items: ['কম্পাউন্ডিং ও অ্যাসেট বিল্ডিং', 'স্মার্ট রিস্ক ম্যানেজমেন্ট'],
+            subtitle: 'অর্থনীতির এই সহজ সূত্রটা জানলে আপনার দৃষ্টিভঙ্গি বদলে যাবে।', camera: 'zoom_in', enter: 'fade', sfx: 'whoosh'
+          }
+        ]
+      }
+    },
+    {
+      name: '🟣 রয়্যাল পার্পল মিস্ট্রি (Violet)',
+      data: {
+        title: 'অজানা রহস্য ও সাইকোলজি', watermark: '', theme: 'cosmic_space', aspect: '9:16',
+        subtitleStyle: 'glass_blur',
+        character: { preset: 'faceless' },
+        scenes: [
+          {
+            duration: 6.0, type: 'news_doc', bg: 'velvet_bokeh', docTheme: 'royal_purple',
+            source: 'মিস্ট্রি ফাইল • ২০২৬', date: 'রহস্য বিশ্লেষণ',
+            title: 'মানুষের মস্তিষ্ক কীভাবে আমাদের ধোঁকা দেয়?',
+            highlight: 'সাইকোলজির এই ফ্যাক্টটি আপনাকে চমকে দেবে!',
+            items: ['অবচেতন মনের অদৃশ্য প্রভাব', 'সিদ্ধান্ত নেওয়ার গোপন কৌশল'],
+            subtitle: 'নিজেকে বুঝতে হলে এই সাইকোলজি ট্রিকসগুলো জানা জরুরি।', camera: 'zoom_in', enter: 'fade', sfx: 'pop'
+          }
+        ]
+      }
+    },
+    {
+      name: '🟠 অ্যাম্বার ফায়ার মোটিভেশন (Copper)',
+      data: {
+        title: 'সফলতার মাইন্ডসেট', watermark: '', theme: 'midnight_dark', aspect: '9:16',
+        subtitleStyle: 'karaoke_gold',
+        character: { preset: 'faceless' },
+        scenes: [
+          {
+            duration: 6.0, type: 'news_doc', bg: 'minimal_slate', docTheme: 'sunset_amber',
+            source: 'মাইন্ডসেট রিপোর্ট', date: 'দৈনিক অনুপ্রেরণা',
+            title: 'প্রতিদিন ১% উন্নতি আপনাকে কোথায় নেবে?',
+            highlight: 'ধারাবাহিকতাই প্রতিভাকে হারিয়ে দেয়!',
+            items: ['ছোট অভ্যাসের বিশাল ফলাফল', 'আলস্য কাটিয়ে ফোকাস ধরে রাখা'],
+            subtitle: 'আজকের ছোট্ট পদক্ষেপই আগামীর বড় সাফল্য তৈরি করে।', camera: 'zoom_in', enter: 'fade', sfx: 'whoosh'
+          }
+        ]
+      }
+    },
+    {
+      name: '⚪ অ্যাপল ক্লিন টেক (Frost Blue)',
+      data: {
+        title: 'মডার্ন টেক ও এআই আপডেট', watermark: '', theme: 'clean_light', aspect: '9:16',
+        subtitleStyle: 'karaoke_yellow',
+        character: { preset: 'faceless' },
+        scenes: [
+          {
+            duration: 6.0, type: 'news_doc', bg: 'cream_card', docTheme: 'apple_frost',
+            source: 'টেক ইনসাইট • ২০২৬', date: 'এআই ব্রিফ',
+            title: 'নতুন এআই টুলস কীভাবে কাজ সহজ করছে?',
+            highlight: 'ঘণ্টার কাজ এখন শেষ হচ্ছে মাত্র কয়েক মিনিটে!',
+            items: ['অটোমেশন ও স্মার্ট ওয়ার্কফ্লো', 'ভবিষ্যতের স্কিল ডেভেলপমেন্ট'],
+            subtitle: 'সময়ের সাথে তাল মেলাতে হলে আধুনিক প্রযুক্তি শিখতেই হবে।', camera: 'zoom_in', enter: 'fade', sfx: 'chime'
           }
         ]
       }
@@ -7960,6 +7799,27 @@
         hlBg: 'rgba(245, 158, 11, 0.84)', hlText: '#09090b',
         filler: 'rgba(251, 191, 36, 0.13)', stamp: 'rgba(251, 191, 36, 0.68)',
         pinColor: '#f59e0b', pinBg: 'rgba(20, 20, 26, 0.92)', pinText: '#f4f4f5', photoBorder: 'rgba(245, 158, 11, 0.52)'
+      },
+      royal_purple: {
+        cardBg: 'rgba(21, 10, 41, 0.93)', cardBorder: 'rgba(192, 132, 252, 0.52)', rule: 'rgba(192, 132, 252, 0.45)',
+        sourceColor: '#d8b4fe', dateColor: '#c4b5fd', titleColor: '#faf5ff',
+        hlBg: 'rgba(147, 51, 234, 0.82)', hlText: '#ffffff',
+        filler: 'rgba(192, 132, 252, 0.14)', stamp: 'rgba(216, 180, 254, 0.72)',
+        pinColor: '#c084fc', pinBg: 'rgba(24, 12, 46, 0.92)', pinText: '#f3e8ff', photoBorder: 'rgba(192, 132, 252, 0.55)'
+      },
+      sunset_amber: {
+        cardBg: 'rgba(31, 17, 8, 0.93)', cardBorder: 'rgba(251, 146, 60, 0.54)', rule: 'rgba(251, 146, 60, 0.46)',
+        sourceColor: '#fb923c', dateColor: '#fdba74', titleColor: '#fff7ed',
+        hlBg: 'rgba(234, 88, 12, 0.84)', hlText: '#ffffff',
+        filler: 'rgba(251, 146, 60, 0.14)', stamp: 'rgba(251, 146, 60, 0.72)',
+        pinColor: '#f97316', pinBg: 'rgba(34, 18, 9, 0.92)', pinText: '#ffedd5', photoBorder: 'rgba(251, 146, 60, 0.55)'
+      },
+      apple_frost: {
+        cardBg: 'rgba(255, 255, 255, 0.96)', cardBorder: 'rgba(37, 99, 235, 0.34)', rule: 'rgba(15, 23, 42, 0.22)',
+        sourceColor: '#2563eb', dateColor: '#64748b', titleColor: '#0f172a',
+        hlBg: 'rgba(37, 99, 235, 0.88)', hlText: '#ffffff',
+        filler: 'rgba(100, 116, 139, 0.14)', stamp: 'rgba(37, 99, 235, 0.65)',
+        pinColor: '#2563eb', pinBg: 'rgba(248, 250, 252, 0.96)', pinText: '#0f172a', photoBorder: 'rgba(37, 99, 235, 0.38)'
       }
     };
     const inferDocTheme = (bg) => {
@@ -7967,6 +7827,9 @@
       if (['blueprint_grid', 'dot_grid', 'midnight_navy_glow', 'mosque_sky'].includes(bg)) return 'cyber_intel';
       if (['islamic_geo', 'lantern_night', 'concentric_bokeh'].includes(bg)) return 'royal_emerald';
       if (['dark_marble', 'chalk_board', 'starry_sky', 'chat_dark'].includes(bg)) return 'noir_gold';
+      if (['velvet_bokeh', 'aurora_mesh'].includes(bg)) return 'royal_purple';
+      if (['sunset_dawn', 'sandstone_arch', 'minimal_slate'].includes(bg)) return 'sunset_amber';
+      if (['cream_card', 'whiteboard_paper'].includes(bg)) return 'apple_frost';
       return 'vintage';
     };
     const pal = DOC_PALETTES[sc.docTheme] || DOC_PALETTES[inferDocTheme(sc.bg || 'vintage_paper')] || DOC_PALETTES.vintage;
@@ -10639,6 +10502,9 @@
     $('scType').value = sc.type || 'hook';
     $('scBg').value = sc.bg || 'studio';
     $('scTitle').value = sc.title || '';
+    if ($('scSource')) $('scSource').value = sc.source || '';
+    if ($('scDate')) $('scDate').value = sc.date || '';
+    if ($('scDocTheme')) $('scDocTheme').value = sc.docTheme || '';
     if ($('scTitleStyle')) $('scTitleStyle').value = sc.titleStyle || state.project?.titleStyle || 'green_box';
     if ($('scTitleColor')) $('scTitleColor').value = sc.titleColor || state.project?.titleColor || '#ffffff';
     if ($('scHighlightColor')) $('scHighlightColor').value = sc.highlightColor || state.project?.highlightColor || '#fde047';
@@ -10812,7 +10678,32 @@
       };
     });
 
-    // Presets
+    // Universal 1-Click Presets (Apply Style to Current Video OR Load Full Demo)
+    let presetApplyMode = 'style';
+    const updatePresetModeUi = () => {
+      const styleBtn = $('presetModeStyleBtn');
+      const demoBtn = $('presetModeDemoBtn');
+      const hint = $('presetModeHint');
+      if (!styleBtn || !demoBtn) return;
+      if (presetApplyMode === 'style') {
+        styleBtn.className = 'px-2 py-1 rounded-md bg-amber-500 text-slate-950 transition';
+        demoBtn.className = 'px-2 py-1 rounded-md text-slate-300 hover:text-white transition';
+        if (hint) {
+          hint.className = 'text-[10px] text-emerald-400/90 leading-snug';
+          hint.textContent = '✨ ইউনিভার্সাল মোড চালু: যেকোনো প্রিসেটে ১ ক্লিক করলে আপনার বর্তমান স্ক্রিপ্ট, ক্লিপ ও সাবটাইটেল ঠিক রেখেই স্টাইল ও কালার বদলে যাবে!';
+        }
+      } else {
+        demoBtn.className = 'px-2 py-1 rounded-md bg-sky-500 text-slate-950 transition';
+        styleBtn.className = 'px-2 py-1 rounded-md text-slate-300 hover:text-white transition';
+        if (hint) {
+          hint.className = 'text-[10px] text-sky-300/90 leading-snug';
+          hint.textContent = '📄 ডেমো মোড চালু: প্রিসেটে ক্লিক করলে নতুন ডেমো সিন লোড হবে (আগের সিন বদলে যাবে)।';
+        }
+      }
+    };
+    if ($('presetModeStyleBtn')) $('presetModeStyleBtn').onclick = () => { presetApplyMode = 'style'; updatePresetModeUi(); };
+    if ($('presetModeDemoBtn')) $('presetModeDemoBtn').onclick = () => { presetApplyMode = 'demo'; updatePresetModeUi(); };
+
     const pList = $('presetList');
     PRESETS.forEach((pr, idx) => {
       const b = document.createElement('button');
@@ -10820,14 +10711,41 @@
       b.textContent = `${idx + 1}. ${pr.name}`;
       b.onclick = () => {
         stopPlayback();
-        state.project = JSON.parse(JSON.stringify(pr.data));
-        state.selectedSceneIdx = 0;
-        state.currentTime = 0;
-        normalizeScenes();
-        syncAllUi();
-        drawPreviewNow();
-        autoSaveWorkspace();
-        showToast(`প্রিসেট লোড হয়েছে: ${pr.name}`);
+        const hasExistingScenes = Array.isArray(state.project?.scenes) && state.project.scenes.length > 0;
+        if (presetApplyMode === 'style' && hasExistingScenes) {
+          const srcProj = pr.data || {};
+          const refSc = (srcProj.scenes && srcProj.scenes[0]) ? srcProj.scenes[0] : {};
+          if (srcProj.theme) state.project.theme = srcProj.theme;
+          if (srcProj.subtitleStyle) {
+            state.project.subtitleStyle = srcProj.subtitleStyle;
+            state.settings.subStyle = srcProj.subtitleStyle;
+          }
+          const universalTypes = new Set(['news_doc', 'whiteboard_board', 'waqt_explainer', 'sketch_explainer', 'chat_story', 'doodle_story', 'ayah_scroll', 'vs_split', 'kinetic_text']);
+          state.project.scenes.forEach((sc) => {
+            if (refSc.bg) sc.bg = refSc.bg;
+            if (refSc.docTheme) {
+              sc.type = 'news_doc';
+              sc.docTheme = refSc.docTheme;
+            } else {
+              delete sc.docTheme;
+              if (refSc.type && universalTypes.has(refSc.type)) sc.type = refSc.type;
+            }
+          });
+          normalizeScenes();
+          syncAllUi();
+          drawPreviewNow();
+          autoSaveWorkspace();
+          showToast(`🎨 স্টাইল অ্যাপ্লাই হয়েছে (আপনার স্ক্রিপ্ট ও ক্লিপ ঠিক আছে): ${pr.name}`);
+        } else {
+          state.project = JSON.parse(JSON.stringify(pr.data));
+          state.selectedSceneIdx = 0;
+          state.currentTime = 0;
+          normalizeScenes();
+          syncAllUi();
+          drawPreviewNow();
+          autoSaveWorkspace();
+          showToast(`📄 ডেমো প্রিসেট লোড হয়েছে: ${pr.name}`);
+        }
       };
       pList.appendChild(b);
     });
@@ -11002,6 +10920,18 @@
       sc.type = $('scType').value;
       sc.bg = $('scBg').value;
       sc.title = $('scTitle').value;
+      if ($('scSource')) {
+        const srcVal = $('scSource').value.trim();
+        if (srcVal) sc.source = srcVal; else delete sc.source;
+      }
+      if ($('scDate')) {
+        const dtVal = $('scDate').value.trim();
+        if (dtVal) sc.date = dtVal; else delete sc.date;
+      }
+      if ($('scDocTheme')) {
+        const thVal = $('scDocTheme').value;
+        if (thVal) sc.docTheme = thVal; else delete sc.docTheme;
+      }
       if ($('scTitleStyle')) sc.titleStyle = $('scTitleStyle').value;
       if ($('scTitleColor')) sc.titleColor = $('scTitleColor').value;
       if ($('scHighlightColor')) sc.highlightColor = $('scHighlightColor').value;
@@ -11040,7 +10970,7 @@
       pushHistory();
       normalizeScenes(); renderSceneList(); pushHistory(); syncJsonEditor(); drawPreviewNow(); autoSaveWorkspace();
     };
-    ['scType', 'scBg', 'scTitle', 'scTitleStyle', 'scTitleColor', 'scHighlightColor', 'scSubtitle', 'scPose', 'scExpr', 'scMidPose', 'scEndExpr', 'scTransition', 'scWeather', 'scAmbient', 'scProp', 'scSubEn', 'scArabic', 'scDuration', 'scCamera', 'scEnter', 'scSfx', 'scExtra'].forEach((id) => {
+    ['scType', 'scBg', 'scTitle', 'scSource', 'scDate', 'scDocTheme', 'scTitleStyle', 'scTitleColor', 'scHighlightColor', 'scSubtitle', 'scPose', 'scExpr', 'scMidPose', 'scEndExpr', 'scTransition', 'scWeather', 'scAmbient', 'scProp', 'scSubEn', 'scArabic', 'scDuration', 'scCamera', 'scEnter', 'scSfx', 'scExtra'].forEach((id) => {
       $(id).oninput = updateActiveScene;
     });
 
