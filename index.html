@@ -7407,48 +7407,65 @@
       c.fillStyle = '#111827'; c.textAlign = 'center'; c.textBaseline = 'middle';
       c.fillText(sc.title || '', px + pw / 2, py + ph * 0.14);
 
-      // 3-Step Grey-Hatched Staircase
-      const sx = px + pw * 0.08, sy = py + ph * 0.78, sw = pw * 0.84, sh = ph * 0.36;
-      const stW = sw / 3;
+      // Dynamic 3-Step or 4-Step Grey-Hatched Staircase
+      const labels = Array.isArray(sc.stepLabels) ? sc.stepLabels : ['চিন্তা', 'সমাধান'];
+      const stepCount = labels.length >= 4 ? 4 : 3;
+      const sx = px + pw * 0.07, sy = py + ph * 0.82, sw = pw * 0.86, sh = ph * 0.40;
+      const stW = sw / stepCount;
+      const drawStairsPath = () => {
+        c.beginPath();
+        c.moveTo(sx, sy);
+        for (let si = 0; si < stepCount; si++) {
+          const stepH = sh * ((si + 1) / stepCount);
+          c.lineTo(sx + stW * si, sy - stepH);
+          c.lineTo(sx + stW * (si + 1), sy - stepH);
+        }
+        c.lineTo(sx + sw, sy);
+        c.closePath();
+      };
       c.save();
       c.fillStyle = '#e5e7eb';
-      c.beginPath();
-      c.moveTo(sx, sy);
-      c.lineTo(sx, sy - sh * 0.35);
-      c.lineTo(sx + stW, sy - sh * 0.35);
-      c.lineTo(sx + stW, sy - sh * 0.68);
-      c.lineTo(sx + stW * 2, sy - sh * 0.68);
-      c.lineTo(sx + stW * 2, sy - sh);
-      c.lineTo(sx + sw, sy - sh);
-      c.lineTo(sx + sw, sy);
-      c.closePath();
+      drawStairsPath();
       c.fill(); c.clip();
       drawHatchedFill(c, sx, sy - sh, sw, sh, 'rgba(100, 116, 139, 0.36)', 8);
       c.restore();
       c.strokeStyle = '#111827'; c.lineWidth = 2.4;
-      c.beginPath();
-      c.moveTo(sx, sy); c.lineTo(sx, sy - sh * 0.35); c.lineTo(sx + stW, sy - sh * 0.35);
-      c.lineTo(sx + stW, sy - sh * 0.68); c.lineTo(sx + stW * 2, sy - sh * 0.68);
-      c.lineTo(sx + stW * 2, sy - sh); c.lineTo(sx + sw, sy - sh); c.lineTo(sx + sw, sy); c.closePath();
+      drawStairsPath();
       c.stroke();
 
-      drawWbStickFigure(c, sx + stW * 0.35, sy - sh * 0.35, ph * 0.24, 'happy', easeOutCubic(clamp((localP - 0.15) / 0.25, 0, 1)));
+      drawWbStickFigure(c, sx + stW * 0.42, sy - sh * (1 / stepCount), ph * 0.22, 'happy', easeOutCubic(clamp((localP - 0.12) / 0.22, 0, 1)));
       // Rising dashed arrow
-      const arrP = easeOutCubic(clamp((localP - 0.30) / 0.35, 0, 1));
+      const arrP = easeOutCubic(clamp((localP - 0.26) / 0.34, 0, 1));
       if (arrP > 0.02) {
-        c.strokeStyle = '#111827'; c.lineWidth = 2.4; c.setLineDash([7, 6]);
+        c.strokeStyle = '#111827'; c.lineWidth = 2.2; c.setLineDash([7, 6]);
         c.beginPath();
-        c.moveTo(sx + stW * 0.75, sy - sh * 0.45);
-        c.lineTo(sx + stW * (0.75 + 1.55 * arrP), sy - sh * (0.45 + 0.72 * arrP));
+        const x0 = sx + stW * 0.75, y0 = sy - sh * (1 / stepCount) - 8;
+        const x1 = sx + sw - stW * 0.22, y1 = sy - sh - 10;
+        c.moveTo(x0, y0);
+        c.lineTo(x0 + (x1 - x0) * arrP, y0 + (y1 - y0) * arrP);
         c.stroke();
         c.setLineDash([]);
       }
-      const labels = Array.isArray(sc.stepLabels) ? sc.stepLabels : ['চিন্তা', 'সমাধান'];
-      const lFs = Math.round(clamp(pw * 0.044, 15, 24));
+      const lFs = Math.round(clamp(pw * (stepCount >= 4 ? 0.038 : 0.044), 13, 22));
       c.font = `800 ${lFs}px '${font}', sans-serif`;
-      c.fillStyle = '#111827';
-      if (labels[0] && localP > 0.38) c.fillText(labels[0], sx + stW * 1.45, sy - sh * 0.78);
-      if (labels[1] && localP > 0.55) c.fillText(labels[1], sx + stW * 2.45, sy - sh * 1.10);
+      if (stepCount >= 4) {
+        labels.slice(0, 4).forEach((lbl, li) => {
+          if (lbl && localP > 0.28 + li * 0.12) {
+            const lx = sx + stW * (li + 0.52);
+            const ly = sy - sh * ((li + 1) / stepCount) - (li === 0 ? ph * 0.25 : 18);
+            c.fillStyle = li === 3 ? '#b91c1c' : '#111827';
+            c.fillText(lbl, lx, ly);
+          }
+        });
+      } else {
+        c.fillStyle = '#111827';
+        if (labels[0] && localP > 0.35) c.fillText(labels[0], sx + stW * 1.48, sy - sh * 0.68 - 16);
+        if (labels[1] && localP > 0.50) c.fillText(labels[1], sx + stW * 2.48, sy - sh - 16);
+        if (labels[2] && localP > 0.62) {
+          c.fillStyle = '#b91c1c';
+          c.fillText(labels[2], sx + stW * 2.50, sy - sh - 16 - lFs * 1.25);
+        }
+      }
       if (sc.highlight && localP > 0.68) {
         const hw = c.measureText(sc.highlight).width + 24;
         c.fillStyle = 'rgba(250, 204, 21, 0.78)';
