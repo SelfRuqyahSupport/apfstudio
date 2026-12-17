@@ -7729,14 +7729,17 @@
 
     // Camera target for a given whiteboard scene index
     const hasSub = Boolean((sc.subtitle && sc.subtitle.trim()) || (state.srtEntries && state.srtEntries.length > 0));
-    const viewCenterY = isPortrait ? (hasSub ? H * 0.40 : H * 0.46) : (hasSub ? H * 0.43 : H * 0.49);
+    const hasOverviewCta = Boolean(isOverview && sc.title);
+    const viewCenterY = isOverview
+      ? (isPortrait ? (hasSub ? H * 0.31 : (hasOverviewCta ? H * 0.38 : H * 0.44)) : (hasSub ? H * 0.36 : H * 0.44))
+      : (isPortrait ? (hasSub ? H * 0.40 : H * 0.46) : (hasSub ? H * 0.43 : H * 0.49));
 
     const getCamForScene = (targetIdx) => {
       const targetSc = allScenes[targetIdx];
       if (targetSc && targetSc.boardRole === 'overview') {
-        const fitW = (W * 0.92) / boardW;
-        const fitH = (H * (isPortrait ? 0.64 : 0.72)) / boardH;
-        return { cx: minX + boardW / 2, cy: minY + boardH / 2, zoom: Math.min(fitW, fitH, 0.85) };
+        const fitW = (W * 0.90) / boardW;
+        const fitH = (H * (isPortrait ? (hasSub ? 0.47 : 0.60) : (hasSub ? 0.56 : 0.68))) / boardH;
+        return { cx: minX + boardW / 2, cy: minY + boardH / 2, zoom: Math.min(fitW, fitH, 0.80) };
       }
       const node = boardNodes.find((n) => n.sIdx === targetIdx) || boardNodes[0];
       return node ? { cx: node.x + node.w / 2, cy: node.y + node.h / 2, zoom: 1.0 } : { cx: panelW / 2, cy: panelH / 2, zoom: 1.0 };
@@ -7803,7 +7806,7 @@
       const padY = Math.round(fs * 0.42);
       const boxW = Math.min(W * 0.88, maxLineW + padX * 2);
       const boxH = lines.length * lineH + padY * 2;
-      const ty = isPortrait ? (hasSub ? H * 0.62 : H * 0.80) : (hasSub ? H * 0.72 : H * 0.86);
+      const ty = isPortrait ? (hasSub ? H * 0.615 : H * 0.79) : (hasSub ? H * 0.71 : H * 0.86);
       const boxTop = ty - boxH / 2;
 
       c.shadowColor = 'rgba(0, 0, 0, 0.22)';
