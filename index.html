@@ -7434,8 +7434,11 @@
       c.stroke();
 
       drawWbStickFigure(c, sx + stW * 0.42, sy - sh * (1 / stepCount), ph * 0.22, 'happy', easeOutCubic(clamp((localP - 0.12) / 0.22, 0, 1)));
-      // Rising dashed arrow (snappy voice-synced timing)
-      const arrP = easeOutCubic(clamp((localP - 0.14) / 0.30, 0, 1));
+      const lFs = Math.round(clamp(pw * (stepCount >= 4 ? 0.038 : 0.044), 13, 22));
+      const stepAt = Array.isArray(sc.stepAt) ? sc.stepAt : null;
+      const arrStart = (stepAt && typeof stepAt[1] === 'number') ? Math.max(0.08, stepAt[1] - 0.04) : 0.28;
+      const arrEnd = (stepAt && typeof stepAt[stepCount - 1] === 'number') ? stepAt[stepCount - 1] + 0.03 : 0.48;
+      const arrP = easeOutCubic(clamp((localP - arrStart) / Math.max(0.08, arrEnd - arrStart), 0, 1));
       if (arrP > 0.02) {
         c.strokeStyle = '#111827'; c.lineWidth = 2.2; c.setLineDash([7, 6]);
         c.beginPath();
@@ -7446,11 +7449,9 @@
         c.stroke();
         c.setLineDash([]);
       }
-      const lFs = Math.round(clamp(pw * (stepCount >= 4 ? 0.038 : 0.044), 13, 22));
       c.font = `800 ${lFs}px '${font}', sans-serif`;
-      const stepAt = Array.isArray(sc.stepAt) ? sc.stepAt : null;
       if (stepCount >= 4) {
-        const defAt4 = [0.16, 0.34, 0.41, 0.47];
+        const defAt4 = [0.06, 0.34, 0.40, 0.46];
         labels.slice(0, 4).forEach((lbl, li) => {
           const thr = (stepAt && typeof stepAt[li] === 'number') ? stepAt[li] : defAt4[li];
           if (lbl && localP >= thr) {
@@ -7470,12 +7471,24 @@
           c.fillText(labels[2], sx + stW * 2.50, sy - sh - 16 - lFs * 1.25);
         }
       }
-      if (sc.highlight && localP >= 0.54) {
-        const hw = c.measureText(sc.highlight).width + 24;
-        c.fillStyle = 'rgba(250, 204, 21, 0.78)';
-        roundRect(c, px + pw / 2 - hw / 2, py + ph * 0.24, hw, lFs * 1.45, 8); c.fill();
+      // Show top yellow highlight headline right from the start (no missing headline!)
+      if (sc.highlight && localP >= 0.04) {
+        const hp = easeOutCubic(clamp((localP - 0.04) / 0.12, 0, 1));
+        c.save();
+        c.globalAlpha *= hp;
+        let hFs = lFs;
+        c.font = `800 ${hFs}px '${font}', sans-serif`;
+        while (c.measureText(sc.highlight).width > pw * 0.86 && hFs > 11) {
+          hFs -= 1;
+          c.font = `800 ${hFs}px '${font}', sans-serif`;
+        }
+        const hw = Math.min(pw * 0.92, c.measureText(sc.highlight).width + 26);
+        const hy = py + ph * 0.22;
+        c.fillStyle = 'rgba(250, 204, 21, 0.88)';
+        roundRect(c, px + pw / 2 - hw / 2, hy, hw, hFs * 1.56, 8); c.fill();
         c.fillStyle = '#111827';
-        c.fillText(sc.highlight, px + pw / 2, py + ph * 0.24 + lFs * 0.74);
+        c.fillText(sc.highlight, px + pw / 2, hy + hFs * 0.80);
+        c.restore();
       }
       c.restore();
       return;
