@@ -7434,8 +7434,8 @@
       c.stroke();
 
       drawWbStickFigure(c, sx + stW * 0.42, sy - sh * (1 / stepCount), ph * 0.22, 'happy', easeOutCubic(clamp((localP - 0.12) / 0.22, 0, 1)));
-      // Rising dashed arrow
-      const arrP = easeOutCubic(clamp((localP - 0.26) / 0.34, 0, 1));
+      // Rising dashed arrow (snappy voice-synced timing)
+      const arrP = easeOutCubic(clamp((localP - 0.14) / 0.30, 0, 1));
       if (arrP > 0.02) {
         c.strokeStyle = '#111827'; c.lineWidth = 2.2; c.setLineDash([7, 6]);
         c.beginPath();
@@ -7448,9 +7448,12 @@
       }
       const lFs = Math.round(clamp(pw * (stepCount >= 4 ? 0.038 : 0.044), 13, 22));
       c.font = `800 ${lFs}px '${font}', sans-serif`;
+      const stepAt = Array.isArray(sc.stepAt) ? sc.stepAt : null;
       if (stepCount >= 4) {
+        const defAt4 = [0.16, 0.34, 0.41, 0.47];
         labels.slice(0, 4).forEach((lbl, li) => {
-          if (lbl && localP > 0.28 + li * 0.12) {
+          const thr = (stepAt && typeof stepAt[li] === 'number') ? stepAt[li] : defAt4[li];
+          if (lbl && localP >= thr) {
             const lx = sx + stW * (li + 0.52);
             const ly = sy - sh * ((li + 1) / stepCount) - (li === 0 ? ph * 0.25 : 18);
             c.fillStyle = li === 3 ? '#b91c1c' : '#111827';
@@ -7458,15 +7461,16 @@
           }
         });
       } else {
+        const defAt3 = [0.22, 0.38, 0.50];
         c.fillStyle = '#111827';
-        if (labels[0] && localP > 0.35) c.fillText(labels[0], sx + stW * 1.48, sy - sh * 0.68 - 16);
-        if (labels[1] && localP > 0.50) c.fillText(labels[1], sx + stW * 2.48, sy - sh - 16);
-        if (labels[2] && localP > 0.62) {
+        if (labels[0] && localP >= ((stepAt && typeof stepAt[0] === 'number') ? stepAt[0] : defAt3[0])) c.fillText(labels[0], sx + stW * 1.48, sy - sh * 0.68 - 16);
+        if (labels[1] && localP >= ((stepAt && typeof stepAt[1] === 'number') ? stepAt[1] : defAt3[1])) c.fillText(labels[1], sx + stW * 2.48, sy - sh - 16);
+        if (labels[2] && localP >= ((stepAt && typeof stepAt[2] === 'number') ? stepAt[2] : defAt3[2])) {
           c.fillStyle = '#b91c1c';
           c.fillText(labels[2], sx + stW * 2.50, sy - sh - 16 - lFs * 1.25);
         }
       }
-      if (sc.highlight && localP > 0.68) {
+      if (sc.highlight && localP >= 0.54) {
         const hw = c.measureText(sc.highlight).width + 24;
         c.fillStyle = 'rgba(250, 204, 21, 0.78)';
         roundRect(c, px + pw / 2 - hw / 2, py + ph * 0.24, hw, lFs * 1.45, 8); c.fill();
@@ -7620,7 +7624,7 @@
       const iFs = Math.round(clamp(pw * 0.042, 14, 24));
       c.font = `700 ${iFs}px '${font}', sans-serif`;
       items.forEach((it, idx) => {
-        const ip = easeOutCubic(clamp((localP - (0.22 + idx * 0.18)) / 0.22, 0, 1));
+        const ip = easeOutCubic(clamp((localP - (0.10 + idx * 0.22)) / 0.16, 0, 1));
         if (ip <= 0.01) return;
         const obj = typeof it === 'string' ? { text: it } : it;
         const txt = obj.text || '';
