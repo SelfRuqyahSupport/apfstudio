@@ -7451,7 +7451,7 @@
       }
       c.font = `800 ${lFs}px '${font}', sans-serif`;
       if (stepCount >= 4) {
-        const defAt4 = [0.06, 0.34, 0.40, 0.46];
+        const defAt4 = [0.04, 0.26, 0.31, 0.36];
         labels.slice(0, 4).forEach((lbl, li) => {
           const thr = (stepAt && typeof stepAt[li] === 'number') ? stepAt[li] : defAt4[li];
           if (lbl && localP >= thr) {
@@ -7688,7 +7688,7 @@
     const panelW = isPortrait ? W * 0.90 : W * 0.76;
     const panelH = isPortrait ? H * 0.54 : H * 0.66;
     const gapX = panelW * 0.14;
-    const gapY = panelH * 0.18;
+    const gapY = isPortrait ? panelH * 0.38 : panelH * 0.26;
 
     // Assign each whiteboard_board scene (except 'overview') a 2-column infinite board coordinate
     const boardNodes = [];
