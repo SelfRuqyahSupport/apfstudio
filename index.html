@@ -566,6 +566,10 @@
                 <option value="tin_house">🏠 গ্রামের টিনের ঘর (v9.0)</option>
                 <option value="parallax_night">🌙 প্যারালাক্স রাতের রাস্তা (v9.0)</option>
                 <option value="blueprint_grid">★ blueprint_grid (সায়েন্স ব্লুপ্রিন্ট ও গ্রিড)</option>
+                <option value="radar_paper">🗺️ radar_paper (রাডার ও ক্রসহেয়ার পেপার / RC)</option>
+                <option value="red_splash_grid">🎨 red_splash_grid (হোয়াইট গ্রিড + লাল স্প্রে / RC)</option>
+                <option value="warm_olive_film">🎞️ warm_olive_film (ওয়ার্ম অলিভ ফিল্ম গ্রেড / RC)</option>
+                <option value="teal_moody_broll">🎬 teal_moody_broll (টিল মুডি ডকুমেন্টারি / RC)</option>
                   <option value="aurora_mesh">★ aurora_mesh (অরোরা মেশ গ্রেডিয়েন্ট)</option>
                   <option value="velvet_bokeh">★ velvet_bokeh (রয়েল ভেলভেট ও বোকেহ)</option>
                   <option value="sandstone_arch">★ sandstone_arch (স্যান্ডস্টোন টেক্সচার)</option>
@@ -631,6 +635,11 @@
                   <option value="royal_purple">🟣 রয়্যাল পার্পল মিস্ট্রি (Violet)</option>
                   <option value="sunset_amber">🟠 অ্যাম্বার ফায়ার মোটিভেশন (Copper)</option>
                   <option value="apple_frost">⚪ অ্যাপল ক্লিন টেক (Frost Blue)</option>
+                  <option value="editorial_red">📰 এডিটোরিয়াল রেড পেপার (RC Quote)</option>
+                  <option value="crimson_duotone">🔴 ক্রিমসন ডুওটোন আর্কাইভ (RC Red-Black)</option>
+                  <option value="halftone_yellow">✂️ হাফটোন ক্লিপিং ও হলুদ বার (RC Clip)</option>
+                  <option value="olive_archive">🫒 ওয়ার্ম অলিভ ডকুমেন্টারি (RC Film)</option>
+                  <option value="red_splash_collage">🎨 হোয়াইট গ্রিড রেড স্প্ল্যাশ (RC Collage)</option>
                 </select>
               </div>
             </div>
@@ -710,6 +719,8 @@
                   <option value="slide_up">slide_up</option>
                   <option value="fade">fade</option>
                   <option value="typing">typing</option>
+                  <option value="dip_to_white">dip_to_white (সাদা ফ্ল্যাশ / RC)</option>
+                  <option value="red_blur_flash">red_blur_flash (লালচে-ব্লার ট্রানজিশন / RC)</option>
                 </select>
               </div>
               <div>
@@ -886,7 +897,7 @@
             <h2 class="text-xs font-bold text-amber-400">থিম, ফন্ট ও লেআউট</h2>
             <div class="grid grid-cols-2 gap-2">
               <div>
-                <label class="text-[11px] text-slate-400">কালার থিম (৯টি)</label>
+                <label class="text-[11px] text-slate-400">কালার থিম (১১টি)</label>
                 <select id="themeSelect" class="w-full mt-0.5 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs">
                   <option value="royal_gold">Royal Blue Gold</option>
                   <option value="emerald_islamic">Emerald Islamic</option>
@@ -897,6 +908,8 @@
                   <option value="midnight_dark">Midnight Dark Pro</option>
                   <option value="minimal_light">Minimal Paper Light</option>
                   <option value="clean_light">Apple Frost Clean</option>
+                  <option value="editorial_crimson">Editorial Crimson Doc</option>
+                  <option value="warm_olive_doc">Warm Olive Film Doc</option>
                 </select>
               </div>
               <div>
@@ -1444,6 +1457,14 @@
     clean_light: {
       name: 'Apple Frost Clean', bg1: '#f8fafc', bg2: '#e2e8f0', accent: '#2563eb', accent2: '#0ea5e9',
       text: '#0f172a', muted: '#475569', cardBg: 'rgba(255, 255, 255, 0.95)', cardBorder: 'rgba(37, 99, 235, 0.35)'
+    },
+    editorial_crimson: {
+      name: 'Editorial Crimson Doc', bg1: '#18181b', bg2: '#09090b', accent: '#dc2626', accent2: '#facc15',
+      text: '#f8fafc', muted: '#a1a1aa', cardBg: 'rgba(24, 24, 27, 0.92)', cardBorder: 'rgba(220, 38, 38, 0.58)'
+    },
+    warm_olive_doc: {
+      name: 'Warm Olive Film Doc', bg1: '#24271e', bg2: '#11130e', accent: '#ef4444', accent2: '#d6c7a1',
+      text: '#f7f5ee', muted: '#b8b5a4', cardBg: 'rgba(28, 31, 24, 0.92)', cardBorder: 'rgba(214, 199, 161, 0.45)'
     }
   };
 
@@ -2044,6 +2065,226 @@
             highlight: 'ঘণ্টার কাজ এখন শেষ হচ্ছে মাত্র কয়েক মিনিটে!',
             items: ['অটোমেশন ও স্মার্ট ওয়ার্কফ্লো', 'ভবিষ্যতের স্কিল ডেভেলপমেন্ট'],
             subtitle: 'সময়ের সাথে তাল মেলাতে হলে আধুনিক প্রযুক্তি শিখতেই হবে।', camera: 'zoom_in', enter: 'fade', sfx: 'chime'
+          }
+        ]
+      }
+    },
+    {
+      name: '📰 এডিটোরিয়াল রেড কোট কার্ড (RC Style)',
+      data: {
+        title: 'এডিটোরিয়াল ফ্যাক্ট চেক ও কোট কার্ড', watermark: '', theme: 'minimal_light', aspect: '9:16',
+        subtitleStyle: 'tape_note',
+        character: { preset: 'faceless' },
+        scenes: [
+          {
+            duration: 5.5, type: 'news_doc', bg: 'cream_card', docTheme: 'editorial_red',
+            source: 'ফ্যাক্ট-চেক ডেস্ক • বিশেষ কার্ড', date: 'বাস্তবতা',
+            title: 'ঘটনার পেছনের আসল সত্যটা কী ছিল?',
+            highlight: 'তথ্য-প্রমাণ যা বলছে, তা অনেকেই জানেন না!',
+            items: ['আসল নথি ও বক্তব্যের তুলনা', 'যাচাইকৃত তথ্য ও প্রেক্ষাপট'],
+            subtitle: 'শুধু শিরোনাম নয়—পেছনের পুরো বাস্তবতা জানা জরুরি।', camera: 'zoom_in', enter: 'fade', sfx: 'whoosh'
+          }
+        ]
+      }
+    },
+    {
+      name: '🔴 লাল-কালো ডুওটোন আর্কাইভ (RC Duotone)',
+      data: {
+        title: 'ডুওটোন ইনভেস্টিগেটিভ ডকুমেন্টারি', watermark: '', theme: 'editorial_crimson', aspect: '9:16',
+        subtitleStyle: 'karaoke_yellow',
+        character: { preset: 'faceless' },
+        scenes: [
+          {
+            duration: 5.5, type: 'news_doc', bg: 'dark_minimal', docTheme: 'crimson_duotone',
+            source: 'আর্কাইভ ফাইল • ইতিহাস', date: 'ডুওটোন',
+            title: 'স্বাধীনতার পর থেকে যে অধ্যায় চাপা পড়ে ছিল',
+            highlight: 'ইতিহাসের পাতায় লুকানো সেই অজানা দলিল!',
+            items: ['দুর্লভ আর্কাইভাল ফুটেজ ও রেকর্ড', 'সময়ের ব্যবধানে বদলে যাওয়া বয়ান'],
+            subtitle: 'ইতিহাস কখনো মুছে যায় না—সময় হলেই সত্য সামনে আসে।', camera: 'zoom_in', enter: 'fade', sfx: 'pop'
+          }
+        ]
+      }
+    },
+    {
+      name: '✂️ হাফটোন ক্লিপিং ও হলুদ বার (RC Clip)',
+      data: {
+        title: 'নিউজপেপার ক্লিপিং হাইলাইটার', watermark: '', theme: 'minimal_light', aspect: '9:16',
+        subtitleStyle: 'cream_card',
+        character: { preset: 'faceless' },
+        scenes: [
+          {
+            duration: 5.5, type: 'news_doc', bg: 'vintage_paper', docTheme: 'halftone_yellow',
+            source: 'দৈনিক আর্কাইভ • ক্লিপিং', date: 'প্রমাণপত্র',
+            title: 'পুরোনো পত্রিকার সেই এক লাইনই বদলে দিল সব!',
+            highlight: 'হলুদ হাইলাইটেড এই তথ্যটিই মূল প্রমাণ!',
+            items: ['অফ-হোয়াইট নিউজপ্রিন্ট ক্লিপিং স্টাইল', 'তথ্যভিত্তিক রিভিল ও রেফারেন্স'],
+            subtitle: 'একটি মাত্র যাচাইকৃত সূত্রই পুরো গল্প পরিষ্কার করে দেয়।', camera: 'zoom_in', enter: 'fade', sfx: 'chime'
+          }
+        ]
+      }
+    },
+    {
+      name: '🎬 সিনেম্যাটিক টিল বি-রোল ও চ্যাপ্টার (RC Teal)',
+      data: {
+        title: 'সিনেম্যাটিক টিল ডকুমেন্টারি ও চ্যাপ্টার মার্ক', watermark: '', theme: 'teal_medical', aspect: '9:16',
+        subtitleStyle: 'glass_blur',
+        character: { preset: 'faceless' },
+        scenes: [
+          {
+            duration: 4.5, type: 'kinetic_text', bg: 'dark_minimal',
+            title: '[[০১]] — ভেবে দেখার সময় কি ফুরিয়ে গেছে?',
+            subtitle: 'বিশাল আসমান ও জমিনের সামনে আমাদের অবস্থান কতটা ক্ষুদ্র!',
+            camera: 'zoom_in', enter: 'fade', sfx: 'whoosh'
+          },
+          {
+            duration: 5.5, type: 'kinetic_text', bg: 'dark_minimal',
+            title: 'নীরব শহরের বুকে [[একটি কঠিন প্রশ্ন]]',
+            subtitle: 'এরপরেও কি আমরা উদাসীন হয়েই থাকবো?',
+            camera: 'zoom_out', enter: 'fade', sfx: 'chime'
+          }
+        ]
+      }
+    },
+    {
+      name: '💬 সোশ্যাল কমেন্ট কোলাজ (RC Social)',
+      data: {
+        title: 'ভাইরাল কমেন্ট ও জনমত কোলাজ', watermark: '', theme: 'midnight_dark', aspect: '9:16',
+        subtitleStyle: 'karaoke_yellow',
+        character: { preset: 'faceless' },
+        scenes: [
+          {
+            duration: 6.5, type: 'chat_story', bg: 'chat_dark',
+            contactName: 'ভাইরাল জনমত • কমেন্ট বক্স',
+            statusText: 'লাইভ আলোচনা চলছে',
+            notification: 'নতুন মন্তব্য এসেছে',
+            messages: [
+              { from: 'left', text: 'এই বিষয়টা নিয়ে আগে কেউ এত স্পষ্ট করে বলেনি!', time: '৯:৪০ PM' },
+              { from: 'right', text: 'আসল তথ্যটা জানার পর চোখ খুলে গেল।', time: '৯:৪১ PM' },
+              { from: 'left', text: 'সবাইকে সচেতন করা এখন সময়ের দাবি।', time: '৯:৪২ PM' }
+            ],
+            subtitle: 'সাধারণ মানুষের কমেন্টেই ফুটে ওঠে আসল বাস্তবতা।',
+            camera: 'static', enter: 'fade', sfx: 'pop'
+          }
+        ]
+      }
+    },
+    {
+      name: '🗺️ রাডার ও ক্রসহেয়ার বাংলাদেশ ম্যাপ (RC Map)',
+      data: {
+        title: 'রাডার জিও-ইন্টেল ও ম্যাপ রিপোর্ট', watermark: '', theme: 'minimal_light', aspect: '9:16',
+        subtitleStyle: 'tape_note',
+        character: { preset: 'faceless' },
+        scenes: [
+          {
+            duration: 5.5, type: 'geo_map', bg: 'radar_paper', camera: 'static', enter: 'dip_to_white', sfx: 'whoosh',
+            title: '[[বাংলাদেশ]] ও আন্তর্জাতিক সমীকরণ',
+            subtitle: 'মানচিত্রের এই একটি বিন্দুই পুরো অঞ্চলের কৌশলগত কেন্দ্র।',
+            geoMap: {
+              fromView: { x: 0.65, y: 0.44, zoom: 1.4 }, toView: { x: 0.67, y: 0.45, zoom: 2.1 },
+              highlights: [
+                { code: 'BD', color: '#dc2626', label: 'বাংলাদেশ', pin: true, labelOffset: [-10, 26] },
+                { code: 'IN', color: '#334155', label: 'দক্ষিণ এশিয়া', pin: false, labelOffset: [-28, 12] }
+              ],
+              routes: [
+                { from: 'BD', to: 'DE', color: '#dc2626', icon: '📡', at: 0.25 }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      name: '🎨 হোয়াইট গ্রিড ও লাল স্প্রে কোলাজ (RC Splash)',
+      data: {
+        title: 'লাল স্প্রে ফ্যাক্ট-চেক কোলাজ', watermark: '', theme: 'minimal_light', aspect: '9:16',
+        subtitleStyle: 'tape_note',
+        character: { preset: 'faceless' },
+        scenes: [
+          {
+            duration: 5.5, type: 'news_doc', bg: 'red_splash_grid', docTheme: 'red_splash_collage',
+            source: 'অনুসন্ধানী গ্রিড • ফ্যাক্ট ফাইল', date: 'স্পটলাইট',
+            title: 'সাদা-কালো ছবির আড়ালে লাল দাগের ইতিহাস!',
+            highlight: 'যে তথ্যগুলো ইচ্ছে করেই আড়াল করা হয়েছিল!',
+            items: ['গ্রিড কোলাজ ও প্রমাণপত্র বিশ্লেষণ', 'সরাসরি উৎস ও তারিখ যাচাই'],
+            subtitle: 'প্রতিটি তথ্যের পেছনেই থাকে আরেকটি অজানা অধ্যায়।',
+            camera: 'zoom_in', enter: 'red_blur_flash', sfx: 'boom'
+          }
+        ]
+      }
+    },
+    {
+      name: '✨ বোল্ড ব্লক + নিয়ন ব্লু স্ক্রিপ্ট (RC Neon)',
+      data: {
+        title: 'হাইব্রিড নিয়ন ব্লু ওপেনিং হুক', watermark: '', theme: 'cosmic_space', aspect: '9:16',
+        subtitleStyle: 'glass_blur',
+        character: { preset: 'faceless' },
+        scenes: [
+          {
+            duration: 4.5, type: 'kinetic_text', bg: 'teal_moody_broll',
+            title: 'একটি [[নতুন সকাল]] — কিন্তু বাস্তবতা কতটা ভিন্ন?',
+            subtitle: 'আন্তর্জাতিক প্রেক্ষাপটে বদলে যাচ্ছে চেনা দৃশ্যপট।',
+            camera: 'zoom_in', enter: 'dip_to_white', sfx: 'chime'
+          }
+        ]
+      }
+    },
+    {
+      name: '🎞️ ওয়ার্ম অলিভ সেরিফ ডকুমেন্টারি (RC Olive)',
+      data: {
+        title: 'ওয়ার্ম অলিভ ফিল্ম ও আর্কাইভ স্টোরি', watermark: '', theme: 'warm_olive_doc', aspect: '9:16',
+        subtitleStyle: 'glass_blur',
+        character: { preset: 'faceless' },
+        scenes: [
+          {
+            duration: 6.0, type: 'news_doc', bg: 'warm_olive_film', docTheme: 'olive_archive',
+            source: 'আর্কাইভ ডায়েরি • অ্যাঙ্কর পয়েন্ট', date: 'ডকুমেন্টারি',
+            title: 'পুরোনো বইয়ের পাতায় লেখা এক অজানা অধ্যায়',
+            highlight: 'সময় বদলালেও ইতিহাসের শিক্ষা কখনো পুরোনো হয় না!',
+            items: ['ওয়ার্ম অলিভ সিনেম্যাটিক ফিল্ম গ্রেডিং', 'গভীর স্টোরিটেলিং ও ভাবগম্ভীর আবহ'],
+            subtitle: 'ইতিহাস আমাদের মনে করিয়ে দেয়, নীরবতার মূল্য কতটা বড়।',
+            camera: 'zoom_in', enter: 'fade', sfx: 'whoosh'
+          }
+        ]
+      }
+    },
+    {
+      name: '⚡ রেড-ব্লার চ্যাপ্টার ব্রেক (RC Chapter)',
+      data: {
+        title: 'সিনেম্যাটিক চ্যাপ্টার ও রেড-ব্লার ট্রানজিশন', watermark: '', theme: 'editorial_crimson', aspect: '9:16',
+        subtitleStyle: 'glass_blur',
+        character: { preset: 'faceless' },
+        scenes: [
+          {
+            duration: 3.5, type: 'kinetic_text', bg: 'teal_moody_broll',
+            title: '[[১৩]] — সেই অজানা মোড়',
+            subtitle: 'এখান থেকেই বদলে গিয়েছিল পুরো গল্পের গতিপথ।',
+            camera: 'zoom_in', enter: 'red_blur_flash', sfx: 'boom'
+          },
+          {
+            duration: 4.5, type: 'kinetic_text', bg: 'teal_moody_broll',
+            title: '[[১৪]] — এখনো কি সময় ফুরিয়ে যায়নি?',
+            subtitle: 'একবার থেমে নিজেকেই প্রশ্ন করে দেখুন।',
+            camera: 'zoom_out', enter: 'dip_to_white', sfx: 'whoosh'
+          }
+        ]
+      }
+    },
+    {
+      name: '📊 ফ্যাক্ট বনাম গুজব VS স্প্লিট (RC Fact VS)',
+      data: {
+        title: 'গুজব বনাম যাচাইকৃত বাস্তবতা', watermark: '', theme: 'editorial_crimson', aspect: '9:16',
+        subtitleStyle: 'karaoke_yellow',
+        character: { preset: 'faceless' },
+        scenes: [
+          {
+            duration: 6.0, type: 'vs_split', bg: 'neon_split',
+            title: 'প্রচারণা বনাম বাস্তব প্রমাণ',
+            leftTitle: '❌ ভাইরাল দাবি',
+            leftItems: ['অর্ধসত্য ক্লিপ ও শিরোনাম', 'কোনো নির্ভরযোগ্য সূত্র নেই', 'আবেগ তাড়িত ব্যাখ্যা'],
+            rightTitle: '✅ যাচাইকৃত সত্য',
+            rightItems: ['মূল ডকুমেন্ট ও পুরো ফুটেজ', 'একাধিক আন্তর্জাতিক রেফারেন্স', 'তথ্য-উপাত্ত ভিত্তিক বিশ্লেষণ'],
+            subtitle: 'শেয়ার করার আগে অন্তত একবার আসল তথ্য যাচাই করুন।',
+            camera: 'static', enter: 'dip_to_white', sfx: 'pop'
           }
         ]
       }
@@ -5236,6 +5477,94 @@
       return true;
     }
 
+    if (activeBg === 'radar_paper') {
+      const g = c.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#f3f4f6'); g.addColorStop(1, '#e5e7eb');
+      c.fillStyle = g; c.fillRect(0, 0, W, H);
+      c.save();
+      // Subtle editorial grid
+      c.strokeStyle = 'rgba(15, 23, 42, 0.055)'; c.lineWidth = 1;
+      const step = Math.max(36, Math.round(W * 0.055));
+      for (let x = 0; x < W; x += step) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); }
+      for (let y = 0; y < H; y += step) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+      // Concentric radar rings + precision crosshair
+      const rcx = W * 0.5, rcy = H * 0.46;
+      c.strokeStyle = 'rgba(15, 23, 42, 0.11)'; c.lineWidth = 1.4;
+      for (let r = 1; r <= 4; r++) {
+        c.beginPath(); c.arc(rcx, rcy, W * 0.14 * r, 0, Math.PI * 2); c.stroke();
+      }
+      c.beginPath(); c.moveTo(0, rcy); c.lineTo(W, rcy); c.moveTo(rcx, 0); c.lineTo(rcx, H); c.stroke();
+      // Animated subtle radar sweep & crimson target pulse
+      const ang = (t * 0.65) % (Math.PI * 2);
+      c.strokeStyle = 'rgba(220, 38, 38, 0.28)'; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(rcx, rcy); c.lineTo(rcx + Math.cos(ang) * W * 0.56, rcy + Math.sin(ang) * W * 0.56); c.stroke();
+      const pulse = 8 + Math.sin(t * 4) * 4;
+      c.fillStyle = 'rgba(220, 38, 38, 0.22)';
+      c.beginPath(); c.arc(rcx, rcy, pulse * 2.2, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#dc2626';
+      c.beginPath(); c.arc(rcx, rcy, 5, 0, Math.PI * 2); c.fill();
+      c.restore();
+      return true;
+    }
+
+    if (activeBg === 'red_splash_grid') {
+      c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H);
+      c.save();
+      c.strokeStyle = 'rgba(15, 23, 42, 0.07)'; c.lineWidth = 1;
+      const step = Math.max(32, Math.round(W * 0.05));
+      for (let x = 0; x < W; x += step) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); }
+      for (let y = 0; y < H; y += step) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+      // Artistic crimson spray-splash clusters at opposite corners
+      const clusters = [[W * 0.14, H * 0.12], [W * 0.86, H * 0.82]];
+      clusters.forEach(([sx, sy], ci) => {
+        for (let i = 0; i < 28; i++) {
+          const a = (i * 2.39996 + ci * 1.2);
+          const dist = ((i * 37 + 19) % 100) / 100 * W * 0.22;
+          const rad = (i < 5 ? 18 : 3 + (i % 7)) * (W / 1080);
+          c.fillStyle = i % 3 === 0 ? 'rgba(220, 38, 38, 0.22)' : 'rgba(185, 28, 28, 0.14)';
+          c.beginPath(); c.arc(sx + Math.cos(a) * dist, sy + Math.sin(a) * dist, rad, 0, Math.PI * 2); c.fill();
+        }
+      });
+      c.restore();
+      return true;
+    }
+
+    if (activeBg === 'warm_olive_film') {
+      const g = c.createRadialGradient(W * 0.5, H * 0.42, W * 0.05, W * 0.5, H * 0.5, Math.max(W, H) * 0.78);
+      g.addColorStop(0, '#32362a'); g.addColorStop(0.55, '#1e2119'); g.addColorStop(1, '#0e100c');
+      c.fillStyle = g; c.fillRect(0, 0, W, H);
+      c.save();
+      c.fillStyle = 'rgba(214, 199, 161, 0.04)';
+      for (let i = 0; i < 120; i++) {
+        const px = ((i * 193.7 + Math.floor(t * 12) * 17) % 1000) / 1000 * W;
+        const py = ((i * 131.3 + Math.floor(t * 12) * 31) % 1000) / 1000 * H;
+        c.fillRect(px, py, 2, 2);
+      }
+      c.restore();
+      return true;
+    }
+
+    if (activeBg === 'teal_moody_broll') {
+      const g = c.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#071318'); g.addColorStop(0.55, '#0f2730'); g.addColorStop(0.85, '#16282e'); g.addColorStop(1, '#1d1c19');
+      c.fillStyle = g; c.fillRect(0, 0, W, H);
+      c.save();
+      // Subtle atmospheric headlight / twilight horizon bokeh
+      const bokeh = [
+        [W * 0.24, H * 0.74, W * 0.16, 'rgba(251, 191, 36, 0.10)'],
+        [W * 0.76, H * 0.68, W * 0.20, 'rgba(239, 68, 68, 0.09)'],
+        [W * 0.50, H * 0.30, W * 0.28, 'rgba(56, 189, 248, 0.07)']
+      ];
+      bokeh.forEach(([bx, by, br, col], idx) => {
+        const dx = Math.sin(t * 0.5 + idx) * 14;
+        const bg = c.createRadialGradient(bx + dx, by, 2, bx + dx, by, br);
+        bg.addColorStop(0, col); bg.addColorStop(1, 'rgba(0,0,0,0)');
+        c.fillStyle = bg; c.fillRect(0, 0, W, H);
+      });
+      c.restore();
+      return true;
+    }
+
     if (activeBg === 'vintage_paper') {
       const g = c.createRadialGradient(W * 0.5, H * 0.45, Math.min(W, H) * 0.08, W * 0.5, H * 0.5, Math.max(W, H) * 0.78);
       g.addColorStop(0, '#f4ebd7');
@@ -7895,6 +8224,41 @@
         hlBg: 'rgba(37, 99, 235, 0.88)', hlText: '#ffffff',
         filler: 'rgba(100, 116, 139, 0.14)', stamp: 'rgba(37, 99, 235, 0.65)',
         pinColor: '#2563eb', pinBg: 'rgba(248, 250, 252, 0.96)', pinText: '#0f172a', photoBorder: 'rgba(37, 99, 235, 0.38)'
+      },
+      editorial_red: {
+        cardBg: '#f1f3f5', cardBorder: 'rgba(17, 24, 39, 0.36)', rule: '#dc2626',
+        sourceColor: '#dc2626', dateColor: '#374151', titleColor: '#09090b',
+        hlBg: '#111827', hlText: '#ffffff',
+        filler: 'rgba(17, 24, 39, 0.12)', stamp: 'rgba(220, 38, 38, 0.78)',
+        pinColor: '#dc2626', pinBg: '#ffffff', pinText: '#111827', photoBorder: '#111827'
+      },
+      crimson_duotone: {
+        cardBg: 'rgba(28, 5, 8, 0.95)', cardBorder: 'rgba(220, 38, 38, 0.68)', rule: 'rgba(239, 68, 68, 0.65)',
+        sourceColor: '#f87171', dateColor: '#fca5a5', titleColor: '#ffffff',
+        hlBg: 'rgba(220, 38, 38, 0.92)', hlText: '#ffffff',
+        filler: 'rgba(239, 68, 68, 0.18)', stamp: 'rgba(255, 255, 255, 0.62)',
+        pinColor: '#ef4444', pinBg: 'rgba(18, 3, 5, 0.94)', pinText: '#fef2f2', photoBorder: 'rgba(239, 68, 68, 0.72)'
+      },
+      halftone_yellow: {
+        cardBg: '#f8f7f2', cardBorder: 'rgba(24, 24, 27, 0.38)', rule: '#18181b',
+        sourceColor: '#18181b', dateColor: '#52525b', titleColor: '#09090b',
+        hlBg: 'rgba(253, 224, 71, 0.95)', hlText: '#09090b',
+        filler: 'rgba(24, 24, 27, 0.13)', stamp: 'rgba(24, 24, 27, 0.65)',
+        pinColor: '#ca8a04', pinBg: '#ffffff', pinText: '#18181b', photoBorder: 'rgba(24, 24, 27, 0.55)'
+      },
+      olive_archive: {
+        cardBg: 'rgba(30, 33, 25, 0.94)', cardBorder: 'rgba(214, 199, 161, 0.45)', rule: 'rgba(214, 199, 161, 0.45)',
+        sourceColor: '#d6c7a1', dateColor: '#a3a08e', titleColor: '#faf8f2',
+        hlBg: 'rgba(185, 28, 28, 0.86)', hlText: '#ffffff',
+        filler: 'rgba(214, 199, 161, 0.14)', stamp: 'rgba(214, 199, 161, 0.68)',
+        pinColor: '#ef4444', pinBg: 'rgba(24, 26, 20, 0.94)', pinText: '#f5f3eb', photoBorder: 'rgba(214, 199, 161, 0.52)'
+      },
+      red_splash_collage: {
+        cardBg: 'rgba(255, 255, 255, 0.97)', cardBorder: 'rgba(17, 24, 39, 0.45)', rule: '#dc2626',
+        sourceColor: '#dc2626', dateColor: '#334155', titleColor: '#09090b',
+        hlBg: 'rgba(220, 38, 38, 0.92)', hlText: '#ffffff',
+        filler: 'rgba(15, 23, 42, 0.11)', stamp: 'rgba(220, 38, 38, 0.78)',
+        pinColor: '#dc2626', pinBg: '#f8fafc', pinText: '#0f172a', photoBorder: '#09090b'
       }
     };
     const inferDocTheme = (bg) => {
@@ -7904,6 +8268,10 @@
       if (['dark_marble', 'chalk_board', 'starry_sky', 'chat_dark'].includes(bg)) return 'noir_gold';
       if (['velvet_bokeh', 'aurora_mesh'].includes(bg)) return 'royal_purple';
       if (['sunset_dawn', 'sandstone_arch', 'minimal_slate'].includes(bg)) return 'sunset_amber';
+      if (bg === 'warm_olive_film') return 'olive_archive';
+      if (bg === 'red_splash_grid') return 'red_splash_collage';
+      if (bg === 'radar_paper') return 'editorial_red';
+      if (bg === 'teal_moody_broll') return 'dark_breaking';
       if (['cream_card', 'whiteboard_paper'].includes(bg)) return 'apple_frost';
       return 'vintage';
     };
@@ -9490,7 +9858,7 @@
       const chunkStr = chunkWords.join(' ');
       const lines = wrapText(c, chunkStr, sb.w - 24);
       const st = sc.subtitleStyle || state.project.subtitleStyle || state.settings.subStyle || 'karaoke_gold';
-      const lightBgsSub = ['cream_card', 'whiteboard_paper', 'paper_sketch', 'vintage_paper']; const isLightBgSub = lightBgsSub.includes(sc.bg) || (sc.bgSwitch && (localT / Math.max(0.1, dur)) >= sc.bgSwitch.at && lightBgsSub.includes(sc.bgSwitch.bg));
+      const lightBgsSub = ['cream_card', 'whiteboard_paper', 'paper_sketch', 'vintage_paper', 'radar_paper', 'red_splash_grid']; const isLightBgSub = lightBgsSub.includes(sc.bg) || (sc.bgSwitch && (localT / Math.max(0.1, dur)) >= sc.bgSwitch.at && lightBgsSub.includes(sc.bgSwitch.bg));
       const handledV9Sub = drawViralSubtitleV9(c, W, H, sb, subText, st, th, font, subLocalT, subDur, aspect, isLightBgSub, t);
       if (!handledV9Sub) {
 
@@ -9571,6 +9939,24 @@
       c.fillStyle = th.accent2;
       c.textAlign = 'left'; c.textBaseline = 'middle';
       c.fillText(state.project.watermark, wp.x + 9, wp.y);
+    }
+
+    // Cinematic RealityCheck BD entry flash transitions (dip_to_white & red_blur_flash)
+    if (sc.enter === 'dip_to_white' && localT < 0.36) {
+      const fp = 1 - (localT / 0.36);
+      c.save();
+      c.fillStyle = `rgba(248, 250, 252, ${(fp * fp * 0.92).toFixed(3)})`;
+      c.fillRect(0, 0, W, H);
+      c.restore();
+    } else if (sc.enter === 'red_blur_flash' && localT < 0.45) {
+      const fp = 1 - (localT / 0.45);
+      c.save();
+      const rg = c.createRadialGradient(W * 0.5, H * 0.5, W * 0.05, W * 0.5, H * 0.5, Math.max(W, H) * 0.72);
+      rg.addColorStop(0, `rgba(185, 28, 28, ${(fp * 0.78).toFixed(3)})`);
+      rg.addColorStop(1, `rgba(45, 6, 10, ${(fp * 0.92).toFixed(3)})`);
+      c.fillStyle = rg;
+      c.fillRect(0, 0, W, H);
+      c.restore();
     }
 
     c.restore();
@@ -11438,7 +11824,7 @@
     };
 
     // AI Skill Prompt & Notes (Copy / Save / Reset)
-    /*__2DF_SKILL_START__*/const DEFAULT_AI_SKILL = "---\nname: alorpothik-2dfstudio-producer\ndescription: Produce 9:16 and 16:9 short-form and explainer video content (voice scripts, 100% synced 2DFStudio v9.0 JSON including Universal Infinite Whiteboard Camera-Pan with 4-step voice-synced stairs, Hadis1M Mosque Silhouette, Kidspare Hand-Drawn Sketch, Documentary Newspaper Highlighter with 8 docTheme palettes & in-card video clips, Chat Story, Stick-Figure Doodle, Arabic-Bangla Calligraphy Scroll, and VS Split/Ranking models, SRT subtitles, thumbnails, and captions) for the Alorpothik (আলোর পথিক) brand on Facebook Reels, YouTube Shorts, and TikTok.\n---\n# Alorpothik 2DFStudio v9.0 Producer\n\nCreate complete 9:16 short-form and 16:9 explainer video packages (`project.json`, `subtitles.srt`, `intro.png`, captions) for 2DFStudio v9.0 (`apfstudio.vercel.app` / `astudio-inky.vercel.app`).\n\n## Defaults & Rules\n- `aspect`: `\"9:16\"` (or `\"16:9\"`), `watermark`: `\"\"` (always empty), `storyMode`: `false`.\n- **9 Pro Themes**: `royal_gold`, `emerald_islamic`, `cosmic_space`, `bronze_mech`, `twilight_sunset`, `teal_medical`, `midnight_dark`, `minimal_light`, `clean_light`.\n- **3-Second Viral Hook**: Split opening into punchy `2.5-3.5s` curiosity-gap beats (`hook` -> `title_banner`) with `sfx` (`whoosh`, `pop`, `chime`).\n- When MP3 is provided, detect pauses via `ffmpeg silencedetect` (`-34dB`, `d=0.22`), lock scene start times to `silence_end`, and package 1-click `.zip` (`project.json` + `subtitles.srt` + `1.png..N.png` or muted H.264 `1.mp4..N.mp4` + `intro.png`).\n\n## 8 Dedicated Universal Viral Models (`character: { \"preset\": \"faceless\" }`)\n1. **Universal Infinite Whiteboard (`whiteboard_board` + `whiteboard_paper`, `theme: \"minimal_light\"`, `subtitleStyle: \"tape_note\"`, `camera: \"static\"`)**: `boardRole`: `hook` | `stairs` (dynamic 3 or 4 steps via `stepLabels` + exact voice-synced `stepAt: [0.04, 0.26, 0.31, 0.36]` + immediate top `highlight`) | `title_banner` | `card` (`ribbon`, `figure`, `speech`, `items`, `flowIcons`, `flow`, `highlight`) | `overview` (auto-wrapped concise CTA `title`).\n2. **Documentary Newspaper Highlighter (`news_doc`)**: `source`, `date`, `title`, `highlight`, `items`, framed in-card photo/video clip (`1.mp4..N.mp4`), and **8 `docTheme` palettes**: `vintage`, `dark_breaking`, `cyber_intel`, `royal_emerald`, `noir_gold`, `royal_purple`, `sunset_amber`, `apple_frost`.\n3. **Hadis1M Mosque Silhouette (`waqt_explainer` + `mosque_sky`)**: `skyMood`, `badge`, `icon`, `title`, `meaningLabel`, `meaning`, `gridCards`, `highlight`, `items`, `timelineSteps`, `activeStep`.\n4. **Kidspare Hand-Drawn Sketch (`sketch_explainer` + `paper_sketch`, `subtitleStyle: \"cream_card\"`)**: `sketchScene`, `badge`, `title`, `titleAccent`, `items`.\n5. **Chat & Notification Story (`chat_story` + `chat_dark`)**: `contactName`, `statusText`, `notification`, `messages`.\n6. **Stick-Figure Doodle (`doodle_story` + `chalk_board`)**: `mood`, `title`, `speech`, `items`.\n7. **Arabic-Bangla Calligraphy Scroll (`ayah_scroll` + `lantern_night`)**: `badge`, `arabic`, `translation`, `reference`.\n8. **VS Split & Ranking (`vs_split` + `neon_split`)**: `title`, `leftTitle`, `leftItems`, `rightTitle`, `rightItems` OR `ranks`.\n";/*__2DF_SKILL_END__*/
+    /*__2DF_SKILL_START__*/const DEFAULT_AI_SKILL = "---\nname: alorpothik-2dfstudio-producer\ndescription: Produce 9:16 and 16:9 short-form and explainer video content (voice scripts, 100% synced 2DFStudio v9.0 JSON including Universal Infinite Whiteboard Camera-Pan with 4-step voice-synced stairs, Hadis1M Mosque Silhouette, Kidspare Hand-Drawn Sketch, Documentary Newspaper Highlighter with 8 docTheme palettes & in-card video clips, Chat Story, Stick-Figure Doodle, Arabic-Bangla Calligraphy Scroll, and VS Split/Ranking models, SRT subtitles, thumbnails, and captions) for the Alorpothik (আলোর পথিক) brand on Facebook Reels, YouTube Shorts, and TikTok.\n---\n# Alorpothik 2DFStudio v9.0 Producer\n\nCreate complete 9:16 short-form and 16:9 explainer video packages (`project.json`, `subtitles.srt`, `intro.png`, captions) for 2DFStudio v9.0 (`apfstudio.vercel.app` / `astudio-inky.vercel.app`).\n\n## Defaults & Rules\n- `aspect`: `\"9:16\"` (or `\"16:9\"`), `watermark`: `\"\"` (always empty), `storyMode`: `false`.\n- **11 Pro Themes**: `royal_gold`, `emerald_islamic`, `cosmic_space`, `bronze_mech`, `twilight_sunset`, `teal_medical`, `midnight_dark`, `minimal_light`, `clean_light`, `editorial_crimson`, `warm_olive_doc`.\n- **3-Second Viral Hook**: Split opening into punchy `2.5-3.5s` curiosity-gap beats (`hook` -> `title_banner`) with `sfx` (`whoosh`, `pop`, `chime`).\n- When MP3 is provided, detect pauses via `ffmpeg silencedetect` (`-34dB`, `d=0.22`), lock scene start times to `silence_end`, and package 1-click `.zip` (`project.json` + `subtitles.srt` + `1.png..N.png` or muted H.264 `1.mp4..N.mp4` + `intro.png`).\n\n## 8 Dedicated Universal Viral Models (`character: { \"preset\": \"faceless\" }`)\n1. **Universal Infinite Whiteboard (`whiteboard_board` + `whiteboard_paper`, `theme: \"minimal_light\"`, `subtitleStyle: \"tape_note\"`, `camera: \"static\"`)**: `boardRole`: `hook` | `stairs` (dynamic 3 or 4 steps via `stepLabels` + exact voice-synced `stepAt: [0.04, 0.26, 0.31, 0.36]` + immediate top `highlight`) | `title_banner` | `card` (`ribbon`, `figure`, `speech`, `items`, `flowIcons`, `flow`, `highlight`) | `overview` (auto-wrapped concise CTA `title`).\n2. **Documentary Newspaper Highlighter (`news_doc`)**: `source`, `date`, `title`, `highlight`, `items`, framed in-card photo/video clip (`1.mp4..N.mp4`), and **13 `docTheme` palettes**: `vintage`, `dark_breaking`, `cyber_intel`, `royal_emerald`, `noir_gold`, `royal_purple`, `sunset_amber`, `apple_frost`, `editorial_red`, `crimson_duotone`, `halftone_yellow`, `olive_archive`, `red_splash_collage`.\n3. **Hadis1M Mosque Silhouette (`waqt_explainer` + `mosque_sky`)**: `skyMood`, `badge`, `icon`, `title`, `meaningLabel`, `meaning`, `gridCards`, `highlight`, `items`, `timelineSteps`, `activeStep`.\n4. **Kidspare Hand-Drawn Sketch (`sketch_explainer` + `paper_sketch`, `subtitleStyle: \"cream_card\"`)**: `sketchScene`, `badge`, `title`, `titleAccent`, `items`.\n5. **Chat & Notification Story (`chat_story` + `chat_dark`)**: `contactName`, `statusText`, `notification`, `messages`.\n6. **Stick-Figure Doodle (`doodle_story` + `chalk_board`)**: `mood`, `title`, `speech`, `items`.\n7. **Arabic-Bangla Calligraphy Scroll (`ayah_scroll` + `lantern_night`)**: `badge`, `arabic`, `translation`, `reference`.\n8. **VS Split & Ranking (`vs_split` + `neon_split`)**: `title`, `leftTitle`, `leftItems`, `rightTitle`, `rightItems` OR `ranks`.\n";/*__2DF_SKILL_END__*/
 
     if ($('aiSkillTextarea')) {
       const ADMIN_PIN_SHA256 = '158a323a7ba44870f23d96f1516dd70aa48e9a72db4ebb026b0a89e212a208ab';
