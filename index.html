@@ -490,6 +490,14 @@
                   <option value="chat_story">💬 chat_story (চ্যাট ও নোটিফিকেশন স্টোরি)</option>
                   <option value="doodle_story">🕺 doodle_story (স্টিক-ফিগার ও ডুডল স্টোরি)</option>
                   <option value="ayah_scroll">🌙 ayah_scroll (আরবি-বাংলা ক্যালিগ্রাফি স্ক্রল)</option>
+                  <option value="quran_recite">📖 quran_recite (কুরআন তিলাওয়াত / An Nafee)</option>
+                  <option value="paper_cutout">✂️ paper_cutout (টর্ন পেপার ও স্পটলাইট কাটআউট)</option>
+                  <option value="podcast_frame">🎙️ podcast_frame (পডকাস্ট ও স্টিকি-নোট ফ্রেম)</option>
+                  <option value="polaroid_notebook">📓 polaroid_notebook (পোলারয়েড নোটবুক ও অর্থ কার্ড)</option>
+                  <option value="apple_notes">📱 apple_notes (অ্যাপল নোটস চেকলিস্ট)</option>
+                  <option value="tweet_card">🐦 tweet_card (ভাইরাল টুইট / এক্স কোট কার্ড)</option>
+                  <option value="timeline_scroll">⏳ timeline_scroll (হিস্টোরিক্যাল টাইমলাইন)</option>
+                  <option value="dark_quote">🧠 dark_quote (ডার্ক সাইকোলজি মিনিমাল কোট)</option>
                   <option value="vs_split">⚡ vs_split (VS স্প্লিট-স্ক্রিন ও র‍্যাংকিং)</option>
                   <option value="kinetic_text">kinetic_text (কাইনেটিক টেক্সট v9.0)</option>
                   <option value="actors_stage">actors_stage (অ্যাক্টর স্টেজ v9.0)</option>
@@ -570,6 +578,13 @@
                 <option value="red_splash_grid">🎨 red_splash_grid (হোয়াইট গ্রিড + লাল স্প্রে / RC)</option>
                 <option value="warm_olive_film">🎞️ warm_olive_film (ওয়ার্ম অলিভ ফিল্ম গ্রেড / RC)</option>
                 <option value="teal_moody_broll">🎬 teal_moody_broll (টিল মুডি ডকুমেন্টারি / RC)</option>
+                <option value="misty_meadow">🌿 misty_meadow (কুয়াশাচ্ছন্ন ভোর ও ফুলের মাঠ / An Nafee)</option>
+                <option value="twilight_horizon">🌅 twilight_horizon (গোধূলির পাহাড় ও আকাশ / An Nafee)</option>
+                <option value="rain_glass">🌧️ rain_glass (বৃষ্টির কাচ ও শান্ত রাত / Quran)</option>
+                <option value="mystic_noor">🌙 mystic_noor (মিস্টিক রাত ও ভাসমান নূর / Quran)</option>
+                <option value="navy_kraft">🌌 navy_kraft (নেভি ক্রাফট ও তারাভরা পেপার)</option>
+                <option value="grey_kraft">📄 grey_kraft (গ্রে ক্রাফট টেক্সচার পেপার)</option>
+                <option value="lined_notebook">📓 lined_notebook (রুল করা নোটবুক পেপার)</option>
                   <option value="aurora_mesh">★ aurora_mesh (অরোরা মেশ গ্রেডিয়েন্ট)</option>
                   <option value="velvet_bokeh">★ velvet_bokeh (রয়েল ভেলভেট ও বোকেহ)</option>
                   <option value="sandstone_arch">★ sandstone_arch (স্যান্ডস্টোন টেক্সচার)</option>
@@ -2285,6 +2300,274 @@
             rightItems: ['মূল ডকুমেন্ট ও পুরো ফুটেজ', 'একাধিক আন্তর্জাতিক রেফারেন্স', 'তথ্য-উপাত্ত ভিত্তিক বিশ্লেষণ'],
             subtitle: 'শেয়ার করার আগে অন্তত একবার আসল তথ্য যাচাই করুন।',
             camera: 'static', enter: 'dip_to_white', sfx: 'pop'
+          }
+        ]
+      }
+    },
+    {
+      name: '🌿 An Nafee মিনিমাল নেচার তিলাওয়াত (Quran)',
+      data: {
+        title: 'আয়াতুল কুরসি — মিনিমাল নেচার তিলাওয়াত', watermark: '', theme: 'midnight_dark', aspect: '9:16',
+        subtitleStyle: 'glass_blur',
+        character: { preset: 'faceless' },
+        scenes: [
+          {
+            duration: 4.5, type: 'quran_recite', bg: 'misty_meadow', reciteStyle: 'an_nafee',
+            reciterLabel: 'তিলাওয়াত:', reciter: 'আইয়ুব মুসআব',
+            arabic: 'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ',
+            translation: 'আল্লাহ, তিনি ছাড়া কোনো সত্য ইলাহ নেই।',
+            surahArabic: 'سُورَةُ الْبَقَرَةِ', reference: 'সূরা আল বাক্বারাহ | আয়াত ২৫৫',
+            camera: 'zoom_in', enter: 'fade'
+          },
+          {
+            duration: 4.5, type: 'quran_recite', bg: 'misty_meadow', reciteStyle: 'an_nafee',
+            reciterLabel: 'তিলাওয়াত:', reciter: 'আইয়ুব মুসআব',
+            arabic: 'الْحَيُّ الْقَيُّومُ',
+            translation: 'তিনি চিরঞ্জীব, সর্বসত্তার ধারক।',
+            surahArabic: 'سُورَةُ الْبَقَرَةِ', reference: 'সূরা আল বাক্বারাহ | আয়াত ২৫৫',
+            camera: 'zoom_out', enter: 'fade'
+          },
+          {
+            duration: 5.5, type: 'quran_recite', bg: 'twilight_horizon', reciteStyle: 'an_nafee',
+            reciterLabel: 'তিলাওয়াত:', reciter: 'আইয়ুব মুসআব',
+            arabic: 'لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ',
+            translation: 'তাঁকে তন্দ্রাও স্পর্শ করতে পারে না, নিদ্রাও নয়।',
+            surahArabic: 'سُورَةُ الْبَقَرَةِ', reference: 'সূরা আল বাক্বারাহ | আয়াত ২৫৫',
+            camera: 'zoom_in', enter: 'fade'
+          }
+        ]
+      }
+    },
+    {
+      name: '🌧️ রেইন গ্লাস ও শান্ত রাতের তিলাওয়াত (Quran)',
+      data: {
+        title: 'শান্ত রাত ও বৃষ্টির আবহে কুরআন তিলাওয়াত', watermark: '', theme: 'teal_medical', aspect: '9:16',
+        subtitleStyle: 'glass_blur',
+        character: { preset: 'faceless' },
+        scenes: [
+          {
+            duration: 5.5, type: 'quran_recite', bg: 'rain_glass', reciteStyle: 'rain_calm',
+            reciterLabel: 'তিলাওয়াত:', reciter: 'মিশারি রশিদ আল-আফাসি',
+            arabic: 'فَإِنَّ مَعَ الْعُسْرِ يُسْرًا',
+            translation: 'নিশ্চয়ই কষ্টের সাথেই স্বস্তি রয়েছে।',
+            surahArabic: 'سُورَةُ الشَّرْحِ', reference: 'সূরা আশ-শারহ | আয়াত ৫',
+            camera: 'zoom_in', enter: 'fade'
+          },
+          {
+            duration: 5.5, type: 'quran_recite', bg: 'rain_glass', reciteStyle: 'rain_calm',
+            reciterLabel: 'তিলাওয়াত:', reciter: 'মিশারি রশিদ আল-আফাসি',
+            arabic: 'إِنَّ مَعَ الْعُسْرِ يُسْرًا',
+            translation: 'অবশ্যই কষ্টের সাথেই রয়েছে স্বস্তি।',
+            surahArabic: 'سُورَةُ الشَّرْحِ', reference: 'সূরা আশ-শারহ | আয়াত ৬',
+            camera: 'zoom_out', enter: 'fade'
+          }
+        ]
+      }
+    },
+    {
+      name: '🌙 মিস্টিক নাইট ও গোল্ড গ্লো তিলাওয়াত (Quran)',
+      data: {
+        title: 'নূরের রাত ও সোনালি ক্যালিগ্রাফি তিলাওয়াত', watermark: '', theme: 'royal_gold', aspect: '9:16',
+        subtitleStyle: 'glass_blur',
+        character: { preset: 'faceless' },
+        scenes: [
+          {
+            duration: 6.0, type: 'quran_recite', bg: 'mystic_noor', reciteStyle: 'mystic_gold',
+            reciterLabel: 'তিলাওয়াত:', reciter: 'শাইখ ইয়াসির আল-দোসারি',
+            arabic: 'فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ',
+            translation: 'অতএব, তোমরা তোমাদের রবের কোন কোন অনুগ্রহকে অস্বীকার করবে?',
+            surahArabic: 'سُورَةُ الرَّحْمَٰنِ', reference: 'সূরা আর-রাহমান | আয়াত ১৩',
+            camera: 'zoom_in', enter: 'fade'
+          }
+        ]
+      }
+    },
+    {
+      name: '🕌 পান্না-সবুজ ও মুসহাফ তিলাওয়াত (Quran)',
+      data: {
+        title: 'ক্লাসিক এমারাল্ড মুসহাফ তিলাওয়াত', watermark: '', theme: 'emerald_islamic', aspect: '9:16',
+        subtitleStyle: 'glass_blur',
+        character: { preset: 'faceless' },
+        scenes: [
+          {
+            duration: 6.0, type: 'quran_recite', bg: 'islamic_geo', reciteStyle: 'emerald_mushaf',
+            reciterLabel: 'তিলাওয়াত:', reciter: 'শাইখ আবদুর রহমান আস-সুদাইস',
+            arabic: 'إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ',
+            translation: 'আমরা কেবল আপনারই ইবাদত করি এবং কেবল আপনারই সাহায্য প্রার্থনা করি।',
+            surahArabic: 'سُورَةُ الْفَاتِحَةِ', reference: 'সূরা আল-ফাতিহা | আয়াত ৫',
+            camera: 'zoom_in', enter: 'fade'
+          }
+        ]
+      }
+    },
+    {
+      name: '✂️ টর্ন পেপার কাটআউট এক্সপ্লেইনার (Cutout)',
+      data: {
+        title: 'টর্ন পেপার ও ক্রাফট কাটআউট এক্সপ্লেইনার', watermark: '', theme: 'midnight_dark', aspect: '9:16',
+        subtitleStyle: 'karaoke_yellow',
+        character: { preset: 'faceless' },
+        scenes: [
+          {
+            duration: 4.5, type: 'paper_cutout', bg: 'navy_kraft', bannerColor: 'red', cutoutWidget: 'pills',
+            title: 'এক সাথে দুইটি বড় সুযোগ!',
+            pills: ['মূল কারণ', 'সঠিক সমাধান'],
+            subtitle: 'যেকোনো টপিকে পিল ও টর্ন পেপার কাটআউট স্টাইল।',
+            camera: 'static', enter: 'fade', sfx: 'pop'
+          },
+          {
+            duration: 4.5, type: 'paper_cutout', bg: 'grey_kraft', bannerColor: 'dark', cutoutWidget: 'checklist',
+            title: 'ভিডিওটা এখনই সেভ করুন',
+            items: ['প্রথম করণীয় মনে রাখুন', 'দ্বিতীয় ধাপ আজই শুরু করুন'],
+            subtitle: 'গুরুত্বপূর্ণ পয়েন্টগুলো চেকলিস্ট কার্ডে সুন্দরভাবে দেখান।',
+            camera: 'static', enter: 'fade', sfx: 'chime'
+          },
+          {
+            duration: 4.5, type: 'paper_cutout', bg: 'grey_kraft', bannerColor: 'blue', cutoutWidget: 'numbers',
+            title: 'মনে রাখার ৫টি সেরা নিয়ম',
+            highlight: 'গুরুত্বপূর্ণ ৫টি ধাপ',
+            items: ['১', '২', '৩', '৪', '৫'],
+            subtitle: 'সংখ্যা দিয়ে লিস্ট বা ধাপগুলো দারুণভাবে উপস্থাপন করুন।',
+            camera: 'static', enter: 'fade', sfx: 'whoosh'
+          }
+        ]
+      }
+    },
+    {
+      name: '🌙 স্পটলাইট ও স্ট্যাকড পেপার হুক (Spotlight)',
+      data: {
+        title: 'স্পটলাইট কাটআউট ও স্ট্যাকড পেপার হুক', watermark: '', theme: 'midnight_dark', aspect: '9:16',
+        subtitleStyle: 'karaoke_yellow',
+        character: { preset: 'faceless' },
+        scenes: [
+          {
+            duration: 4.5, type: 'paper_cutout', bg: 'navy_kraft', spotlight: true, cutoutWidget: 'spotlight_stack',
+            title: 'একটাও সুযোগ হারাবেন না',
+            highlight: 'আজ থেকেই শুরু করুন!',
+            subtitle: 'রিমাইন্ডার, দোয়া বা মোটিভেশনাল হুকের জন্য দারুণ স্পটলাইট স্টাইল।',
+            camera: 'static', enter: 'fade', sfx: 'chime'
+          }
+        ]
+      }
+    },
+    {
+      name: '🎙️ পডকাস্ট ও স্টিকি-নোট ফ্রেম (Podcast)',
+      data: {
+        title: 'পডকাস্ট ক্লিপ ও এডিটোরিয়াল স্টিকি-নোট', watermark: '', theme: 'minimal_light', aspect: '9:16',
+        subtitleStyle: 'tape_note',
+        character: { preset: 'faceless' },
+        scenes: [
+          {
+            duration: 6.0, type: 'podcast_frame', bg: 'cream_card',
+            source: 'আইডিয়া ডিকোডেড', date: 'পর্ব ০১ • বিশ্লেষণ', badge: 'বিশেষ ক্লিপ',
+            title: 'আমাদের জীবন এত এলোমেলো কেন?',
+            highlight: 'ভালো অভ্যাস আপলোড, ভালো ফল ডাউনলোড',
+            speaker: 'বক্তার নাম এখানে',
+            translation: 'যেকোনো পডকাস্ট, ইন্টারভিউ বা আলোচনার ক্লিপে দারুণ এডিটোরিয়াল লুক।',
+            camera: 'static', enter: 'fade', sfx: 'whoosh'
+          }
+        ]
+      }
+    },
+    {
+      name: '📓 পোলারয়েড নোটবুক ও অর্থ কার্ড (Polaroid)',
+      data: {
+        title: 'পোলারয়েড ফ্রেম ও উচ্চারণ-অর্থ নোটবুক', watermark: '', theme: 'minimal_light', aspect: '9:16',
+        subtitleStyle: 'cream_card',
+        character: { preset: 'faceless' },
+        scenes: [
+          {
+            duration: 6.0, type: 'polaroid_notebook', bg: 'lined_notebook',
+            badge: 'পড়াশোনা ও পরীক্ষার আগে — জ্ঞান ও বুঝের দোয়া',
+            highlight: 'এখানে আপনার ভিডিও বা ছবি বসান',
+            arabic: 'اللَّهُمَّ زِدْنِي عِلْمًا وَفَهْمًا',
+            pronunciationLabel: 'উচ্চারণ: ',
+            pronunciation: 'আল্লাহুম্মা যিদনী ইলমান ওয়া ফাহমা',
+            meaningLabel: 'অর্থ: ',
+            meaning: 'হে আল্লাহ, আমার ইলম ও বুঝ বাড়িয়ে দিন।',
+            camera: 'static', enter: 'fade', sfx: 'chime'
+          }
+        ]
+      }
+    },
+    {
+      name: '📱 অ্যাপল নোটস চেকলিস্ট (Apple Notes)',
+      data: {
+        title: 'অ্যাপল নোটস ডেইলি হ্যাবিট চেকলিস্ট', watermark: '', theme: 'minimal_light', aspect: '9:16',
+        subtitleStyle: 'tape_note',
+        character: { preset: 'faceless' },
+        scenes: [
+          {
+            duration: 6.0, type: 'apple_notes', bg: 'cream_card',
+            date: 'আজ, সকাল ৯:৩০',
+            title: 'সফল মানুষের ৫টি নীরব অভ্যাস',
+            items: [
+              'দিনের প্রথম ১ ঘণ্টা মোবাইল দূরে রাখা',
+              'কথা বলার চেয়ে শোনার অভ্যাস বাড়ানো',
+              'প্রতিদিন অন্তত ৩০ মিনিট নতুন কিছু শেখা',
+              'অজুহাত না দিয়ে সমাধানের পথ খোঁজা'
+            ],
+            highlight: 'সেভ করে রাখুন — প্রতিদিন মিলিয়ে দেখুন!',
+            subtitle: 'ছোট ছোট অভ্যাসই একদিন বড় পরিবর্তন আনে।',
+            camera: 'static', enter: 'fade', sfx: 'pop'
+          }
+        ]
+      }
+    },
+    {
+      name: '🐦 ভাইরাল টুইট / এক্স কোট কার্ড (Tweet)',
+      data: {
+        title: 'ভাইরাল টুইট ও লাইফ লেসন কার্ড', watermark: '', theme: 'midnight_dark', aspect: '9:16',
+        subtitleStyle: 'glass_blur',
+        character: { preset: 'faceless' },
+        scenes: [
+          {
+            duration: 5.5, type: 'tweet_card', bg: 'dark_minimal',
+            source: 'আলোর পথিক', badge: '@alorpothik_bd', date: 'রাত ১০:১৫  •  বিশেষ ভাবনা',
+            title: 'মানুষ কখনো সময়ের অভাবে বদলায় না—মানুষ বদলায় অগ্রাধিকার বদলে গেলে।',
+            highlight: 'যার কাছে আপনি গুরুত্বপূর্ণ, সে ব্যস্ততার মাঝেও সময় বের করবে।',
+            subtitle: 'আপনি কি একমত? কমেন্টে জানিয়ে দিন।',
+            camera: 'static', enter: 'fade', sfx: 'chime'
+          }
+        ]
+      }
+    },
+    {
+      name: '⏳ হিস্টোরিক্যাল টাইমলাইন (Timeline)',
+      data: {
+        title: 'ইতিহাসের স্বর্ণযুগ টাইমলাইন', watermark: '', theme: 'royal_gold', aspect: '9:16',
+        subtitleStyle: 'karaoke_yellow',
+        character: { preset: 'faceless' },
+        scenes: [
+          {
+            duration: 6.5, type: 'timeline_scroll', bg: 'dark_marble',
+            badge: 'ইতিহাসের পাতা থেকে',
+            title: 'মুসলিম বিজ্ঞানের ৪টি যুগান্তকারী মাইলফলক',
+            events: [
+              { year: '৭৫০ খ্রি.', title: 'বায়তুল হিকমাহ', sub: 'বিশ্বের বৃহত্তম জ্ঞান ও গবেষণাকেন্দ্র' },
+              { year: '৮২০ খ্রি.', title: 'আল-খোয়ারিজমি', sub: 'বীজগণিত ও অ্যালগরিদমের জনক' },
+              { year: '১০২১ খ্রি.', title: 'ইবনে আল-হাইসাম', sub: 'আধুনিক আলোকবিজ্ঞান ও ক্যামেরা তত্ত্ব' },
+              { year: '১২৫৮ খ্রি.', title: 'ইতিহাসের শিক্ষা', sub: 'যে জ্ঞান আজও আধুনিক সভ্যতার ভিত্তি' }
+            ],
+            subtitle: 'ইতিহাসের প্রতিটি ধাপেই লুকিয়ে আছে অনুপ্রেরণার গল্প।',
+            camera: 'static', enter: 'fade', sfx: 'whoosh'
+          }
+        ]
+      }
+    },
+    {
+      name: '🧠 ডার্ক সাইকোলজি মিনিমাল কোট (Dark Quote)',
+      data: {
+        title: 'ডার্ক সাইকোলজি ও গভীর বাস্তবতা', watermark: '', theme: 'editorial_crimson', aspect: '9:16',
+        subtitleStyle: 'glass_blur',
+        character: { preset: 'faceless' },
+        scenes: [
+          {
+            duration: 5.5, type: 'dark_quote', bg: 'dark_minimal',
+            badge: 'সাইকোলজি ফ্যাক্ট  •  ০১',
+            title: 'যে মানুষ সবচেয়ে বেশি হাসে এবং অন্যদের সান্ত্বনা দেয়—',
+            highlight: 'ভেতরে ভেতরে সেই মানুষটাই সবচেয়ে বেশি একা!',
+            subtitle: 'কখনো কখনো কাছের মানুষদেরও একটু খোঁজ নেওয়া জরুরি।',
+            camera: 'zoom_in', enter: 'red_blur_flash', sfx: 'boom'
           }
         ]
       }
@@ -5565,6 +5848,204 @@
       return true;
     }
 
+    if (activeBg === 'misty_meadow') {
+      const g = c.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#1c241d'); g.addColorStop(0.28, '#5a6353');
+      g.addColorStop(0.48, '#a6a18c'); g.addColorStop(0.70, '#2a3322'); g.addColorStop(1, '#090d08');
+      c.fillStyle = g; c.fillRect(0, 0, W, H);
+      c.save();
+      // Soft misty dawn sun glow
+      const sg = c.createRadialGradient(W * 0.52, H * 0.36, W * 0.02, W * 0.52, H * 0.36, W * 0.62);
+      sg.addColorStop(0, 'rgba(255, 244, 214, 0.42)'); sg.addColorStop(0.55, 'rgba(218, 214, 192, 0.16)'); sg.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = sg; c.fillRect(0, 0, W, H);
+      // Distant tree & ridge silhouettes
+      c.fillStyle = 'rgba(22, 30, 22, 0.55)';
+      c.beginPath(); c.moveTo(0, H * 0.46);
+      for (let x = 0; x <= W; x += W / 18) {
+        const h = Math.sin(x * 0.012 + 0.5) * H * 0.04 + Math.cos(x * 0.03) * H * 0.02;
+        c.lineTo(x, H * 0.43 - Math.abs(h));
+      }
+      c.lineTo(W, H); c.lineTo(0, H); c.closePath(); c.fill();
+      // Drifting soft morning mist bands
+      for (let m = 0; m < 3; m++) {
+        const mx = ((t * (12 + m * 5) + m * 320) % (W * 1.6)) - W * 0.3;
+        const mg = c.createRadialGradient(mx, H * (0.44 + m * 0.07), 10, mx, H * (0.44 + m * 0.07), W * 0.48);
+        mg.addColorStop(0, 'rgba(240, 238, 224, 0.22)'); mg.addColorStop(1, 'rgba(240, 238, 224, 0)');
+        c.fillStyle = mg; c.fillRect(0, H * 0.25, W, H * 0.45);
+      }
+      // Gentle swaying wildflower meadow bokeh in lower third
+      for (let i = 0; i < 42; i++) {
+        const fx = ((i * 97.3 + 23) % 100) / 100 * W;
+        const fy = H * 0.62 + ((i * 53.7) % 36) / 100 * H;
+        const sway = Math.sin(t * 1.1 + i * 0.8) * 6;
+        const fr = 2.5 + (i % 5) * 1.8;
+        c.fillStyle = i % 3 === 0 ? 'rgba(255, 252, 235, 0.48)' : 'rgba(235, 238, 210, 0.28)';
+        c.beginPath(); c.arc(fx + sway, fy, fr, 0, Math.PI * 2); c.fill();
+      }
+      c.restore();
+      return true;
+    }
+
+    if (activeBg === 'twilight_horizon') {
+      const g = c.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#090c18'); g.addColorStop(0.24, '#24233b');
+      g.addColorStop(0.42, '#694e61'); g.addColorStop(0.52, '#c8926f');
+      g.addColorStop(0.60, '#1c1f24'); g.addColorStop(1, '#05070a');
+      c.fillStyle = g; c.fillRect(0, 0, W, H);
+      c.save();
+      // Subtle dusk stars in upper sky
+      for (let i = 0; i < 36; i++) {
+        const sx = ((i * 137.5) % 100) / 100 * W;
+        const sy = ((i * 71.3) % 28) / 100 * H;
+        const a = 0.25 + 0.35 * Math.abs(Math.sin(t * 1.2 + i));
+        c.fillStyle = `rgba(255, 250, 240, ${a.toFixed(2)})`;
+        c.beginPath(); c.arc(sx, sy, 1.3 + (i % 2) * 0.7, 0, Math.PI * 2); c.fill();
+      }
+      // Mountain ridge silhouette
+      c.fillStyle = '#0c0f14';
+      c.beginPath(); c.moveTo(0, H * 0.56);
+      c.quadraticCurveTo(W * 0.25, H * 0.51, W * 0.52, H * 0.55);
+      c.quadraticCurveTo(W * 0.78, H * 0.49, W, H * 0.54);
+      c.lineTo(W, H); c.lineTo(0, H); c.closePath(); c.fill();
+      // Foreground twilight wildflowers
+      for (let i = 0; i < 34; i++) {
+        const fx = ((i * 89.1 + 11) % 100) / 100 * W;
+        const fy = H * 0.64 + ((i * 47.9) % 34) / 100 * H;
+        const sway = Math.sin(t * 1.0 + i) * 5;
+        c.fillStyle = i % 2 === 0 ? 'rgba(253, 224, 150, 0.35)' : 'rgba(216, 180, 254, 0.26)';
+        c.beginPath(); c.arc(fx + sway, fy, 2.2 + (i % 4) * 1.4, 0, Math.PI * 2); c.fill();
+      }
+      c.restore();
+      return true;
+    }
+
+    if (activeBg === 'rain_glass') {
+      const g = c.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#071018'); g.addColorStop(0.5, '#0e1f2b'); g.addColorStop(1, '#050b10');
+      c.fillStyle = g; c.fillRect(0, 0, W, H);
+      c.save();
+      // Blurred warm street bokeh behind rainy window
+      const lights = [
+        [W * 0.22, H * 0.30, W * 0.14, 'rgba(251, 191, 36, 0.14)'],
+        [W * 0.78, H * 0.42, W * 0.18, 'rgba(56, 189, 248, 0.12)'],
+        [W * 0.35, H * 0.72, W * 0.16, 'rgba(248, 113, 113, 0.10)'],
+        [W * 0.70, H * 0.78, W * 0.15, 'rgba(253, 224, 71, 0.11)']
+      ];
+      lights.forEach(([lx, ly, lr, col]) => {
+        const lg = c.createRadialGradient(lx, ly, 2, lx, ly, lr);
+        lg.addColorStop(0, col); lg.addColorStop(1, 'rgba(0,0,0,0)');
+        c.fillStyle = lg; c.fillRect(0, 0, W, H);
+      });
+      // Animated diagonal rain streaks
+      c.strokeStyle = 'rgba(203, 213, 225, 0.16)'; c.lineWidth = 1.3;
+      for (let i = 0; i < 65; i++) {
+        const rx = ((i * 73.1) % 100) / 100 * W;
+        const ry = (((i * 41.7) / 100 * H) + t * (280 + (i % 5) * 60)) % (H + 80) - 40;
+        const rlen = 24 + (i % 4) * 14;
+        c.beginPath(); c.moveTo(rx, ry); c.lineTo(rx - 5, ry + rlen); c.stroke();
+      }
+      // Glistening droplets sliding slowly down the glass
+      for (let i = 0; i < 24; i++) {
+        const dx = ((i * 113.7 + 19) % 94 + 3) / 100 * W;
+        const dy = (((i * 83.3) / 100 * H) + t * (18 + (i % 4) * 9)) % H;
+        const dr = 2.5 + (i % 4) * 1.4;
+        c.fillStyle = 'rgba(226, 232, 240, 0.28)';
+        c.beginPath(); c.ellipse(dx, dy, dr * 0.8, dr * 1.25, 0, 0, Math.PI * 2); c.fill();
+      }
+      c.restore();
+      return true;
+    }
+
+    if (activeBg === 'mystic_noor') {
+      const g = c.createRadialGradient(W * 0.5, H * 0.38, W * 0.05, W * 0.5, H * 0.5, Math.max(W, H) * 0.8);
+      g.addColorStop(0, '#142038'); g.addColorStop(0.55, '#09101f'); g.addColorStop(1, '#03060d');
+      c.fillStyle = g; c.fillRect(0, 0, W, H);
+      c.save();
+      // Subtle twinkling stars
+      for (let i = 0; i < 60; i++) {
+        const sx = ((i * 157.3) % 100) / 100 * W;
+        const sy = ((i * 89.7) % 100) / 100 * H;
+        const a = 0.15 + 0.45 * Math.abs(Math.sin(t * 1.3 + i * 0.7));
+        c.fillStyle = `rgba(254, 243, 199, ${a.toFixed(2)})`;
+        c.beginPath(); c.arc(sx, sy, 1.1 + (i % 3) * 0.5, 0, Math.PI * 2); c.fill();
+      }
+      // Slow drifting golden noor particles
+      for (let i = 0; i < 22; i++) {
+        const px = ((i * 91.7) % 90 + 5) / 100 * W + Math.sin(t * 0.6 + i) * 18;
+        const py = H - ((((i * 63.1) / 100 * H) + t * (14 + (i % 4) * 5)) % (H + 40));
+        const pr = 3 + (i % 4) * 2.2;
+        const pg = c.createRadialGradient(px, py, 0, px, py, pr * 3);
+        pg.addColorStop(0, 'rgba(253, 224, 71, 0.45)'); pg.addColorStop(1, 'rgba(253, 224, 71, 0)');
+        c.fillStyle = pg; c.beginPath(); c.arc(px, py, pr * 3, 0, Math.PI * 2); c.fill();
+      }
+      c.restore();
+      return true;
+    }
+
+    if (activeBg === 'navy_kraft') {
+      const g = c.createRadialGradient(W * 0.5, H * 0.42, W * 0.05, W * 0.5, H * 0.5, Math.max(W, H) * 0.85);
+      g.addColorStop(0, '#233554'); g.addColorStop(0.6, '#18263f'); g.addColorStop(1, '#101a2d');
+      c.fillStyle = g; c.fillRect(0, 0, W, H);
+      c.save();
+      // Subtle kraft paper grain
+      c.fillStyle = 'rgba(255, 255, 255, 0.032)';
+      for (let i = 0; i < 220; i++) {
+        const gx = ((i * 173.1 + 17) % 1000) / 1000 * W;
+        const gy = ((i * 119.7 + 31) % 1000) / 1000 * H;
+        c.fillRect(gx, gy, 2, 2);
+      }
+      // Subtle 4-point twinkling stars
+      for (let i = 0; i < 28; i++) {
+        const sx = ((i * 137.5 + 11) % 94 + 3) / 100 * W;
+        const sy = ((i * 89.3 + 7) % 86 + 5) / 100 * H;
+        const a = 0.25 + 0.55 * Math.abs(Math.sin(t * 1.4 + i));
+        const sr = 2 + (i % 3) * 1.3;
+        c.fillStyle = `rgba(255, 252, 235, ${a.toFixed(2)})`;
+        c.beginPath();
+        c.moveTo(sx, sy - sr * 1.6); c.lineTo(sx + sr * 0.45, sy - sr * 0.45);
+        c.lineTo(sx + sr * 1.6, sy); c.lineTo(sx + sr * 0.45, sy + sr * 0.45);
+        c.lineTo(sx, sy + sr * 1.6); c.lineTo(sx - sr * 0.45, sy + sr * 0.45);
+        c.lineTo(sx - sr * 1.6, sy); c.lineTo(sx - sr * 0.45, sy - sr * 0.45);
+        c.closePath(); c.fill();
+      }
+      c.restore();
+      return true;
+    }
+
+    if (activeBg === 'grey_kraft') {
+      const g = c.createRadialGradient(W * 0.5, H * 0.45, W * 0.05, W * 0.5, H * 0.5, Math.max(W, H) * 0.8);
+      g.addColorStop(0, '#c6c1b7'); g.addColorStop(1, '#ada79c');
+      c.fillStyle = g; c.fillRect(0, 0, W, H);
+      c.save();
+      for (let i = 0; i < 260; i++) {
+        const gx = ((i * 191.3 + 23) % 1000) / 1000 * W;
+        const gy = ((i * 127.9 + 41) % 1000) / 1000 * H;
+        c.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.06)' : 'rgba(28,25,23,0.055)';
+        c.fillRect(gx, gy, 2.5, 2.5);
+      }
+      c.restore();
+      return true;
+    }
+
+    if (activeBg === 'lined_notebook') {
+      c.fillStyle = '#f6f2e8'; c.fillRect(0, 0, W, H);
+      c.save();
+      const lineStep = Math.max(28, Math.round(H * 0.026));
+      c.strokeStyle = 'rgba(148, 138, 120, 0.22)'; c.lineWidth = 1.1;
+      for (let y = lineStep; y < H; y += lineStep) {
+        c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke();
+      }
+      // Subtle paper grain
+      c.fillStyle = 'rgba(120, 105, 85, 0.03)';
+      for (let i = 0; i < 150; i++) {
+        const gx = ((i * 167.3) % 1000) / 1000 * W;
+        const gy = ((i * 109.7) % 1000) / 1000 * H;
+        c.fillRect(gx, gy, 2, 2);
+      }
+      c.restore();
+      return true;
+    }
+
     if (activeBg === 'vintage_paper') {
       const g = c.createRadialGradient(W * 0.5, H * 0.45, Math.min(W, H) * 0.08, W * 0.5, H * 0.5, Math.max(W, H) * 0.78);
       g.addColorStop(0, '#f4ebd7');
@@ -8720,6 +9201,1070 @@
     }
   }
 
+  function drawAppleNotesScene(c, W, H, sc, th, t, localT, dur, font) {
+    const fade = easeOutCubic(clamp(localT / 0.35, 0, 1));
+    const pad = Math.round(W * 0.065);
+    c.save();
+
+    // Clean iOS Notes paper sheet
+    c.fillStyle = '#fcfbf7';
+    c.fillRect(0, 0, W, H);
+    // Subtle top iOS status/nav bar
+    const navY = H * 0.095;
+    const navFs = Math.round(clamp(W * 0.036, 15, 32));
+    c.fillStyle = '#d97706';
+    c.font = `700 ${navFs}px '${font}', sans-serif`;
+    c.textAlign = 'left'; c.textBaseline = 'middle';
+    c.fillText('‹  নোটস', pad, navY);
+
+    c.fillStyle = '#9ca3af';
+    c.font = `600 ${Math.round(navFs * 0.78)}px '${font}', sans-serif`;
+    c.textAlign = 'center';
+    c.fillText(sc.date || 'আজ, সকাল ৯:৩০', W * 0.5, navY);
+
+    // Subtle divider under nav
+    c.strokeStyle = 'rgba(15, 23, 42, 0.08)'; c.lineWidth = 1.4;
+    c.beginPath(); c.moveTo(pad, navY + H * 0.032); c.lineTo(W - pad, navY + H * 0.032); c.stroke();
+
+    // Bold Note Title
+    let curY = navY + H * 0.075;
+    const titleFs = Math.round(clamp(W * 0.062, 22, 58));
+    c.font = `800 ${titleFs}px '${font}', sans-serif`;
+    c.fillStyle = '#111827'; c.textAlign = 'left'; c.textBaseline = 'top';
+    const tLines = wrapText(c, sc.title || 'দৈনন্দিন চেকলিস্ট', W - pad * 2);
+    c.globalAlpha = fade;
+    tLines.forEach((ln) => { c.fillText(ln, pad, curY); curY += titleFs * 1.28; });
+
+    // Amber accent underline
+    c.fillStyle = '#f59e0b';
+    roundRect(c, pad, curY + 6, W * 0.22, 6, 3); c.fill();
+    curY += H * 0.045;
+
+    // Animated iOS Checklist Items
+    const items = Array.isArray(sc.items) && sc.items.length ? sc.items : ['প্রথম অভ্যাস শুরু করুন', 'অপ্রয়োজনীয় ডিস্ট্র্যাকশন বন্ধ করুন', 'প্রতিদিন ধারাবাহিকতা বজায় রাখুন'];
+    const iFs = Math.round(clamp(W * 0.042, 16, 38));
+    const stepDur = Math.max(0.55, (dur * 0.78) / Math.max(1, items.length));
+
+    items.slice(0, 6).forEach((txt, idx) => {
+      const itemStart = 0.25 + idx * stepDur;
+      const pShow = easeOutCubic(clamp((localT - itemStart) / 0.35, 0, 1));
+      const checked = localT >= itemStart + 0.22;
+      if (pShow <= 0) return;
+
+      c.save();
+      c.globalAlpha = pShow;
+      c.translate(0, (1 - pShow) * 14);
+
+      const cr = Math.round(iFs * 0.44);
+      const cx = pad + cr + 2;
+      const cy = curY + iFs * 0.62;
+
+      if (checked) {
+        c.fillStyle = '#f59e0b';
+        c.beginPath(); c.arc(cx, cy, cr, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = '#ffffff'; c.lineWidth = 3.2; c.lineCap = 'round'; c.lineJoin = 'round';
+        c.beginPath();
+        c.moveTo(cx - cr * 0.42, cy + 1);
+        c.lineTo(cx - cr * 0.1, cy + cr * 0.38);
+        c.lineTo(cx + cr * 0.46, cy - cr * 0.32);
+        c.stroke();
+      } else {
+        c.strokeStyle = '#d1d5db'; c.lineWidth = 2.6;
+        c.beginPath(); c.arc(cx, cy, cr, 0, Math.PI * 2); c.stroke();
+      }
+
+      c.font = `600 ${iFs}px '${font}', sans-serif`;
+      c.fillStyle = '#1f2937'; c.textAlign = 'left'; c.textBaseline = 'top';
+      const lines = wrapText(c, txt, W - pad * 2 - cr * 2 - 22);
+      lines.forEach((ln, li) => {
+        c.fillText(ln, pad + cr * 2 + 20, curY + li * (iFs * 1.35));
+      });
+      curY += Math.max(iFs * 1.6, lines.length * (iFs * 1.35) + 18);
+
+      // Hairline divider between rows
+      c.strokeStyle = 'rgba(15, 23, 42, 0.06)'; c.lineWidth = 1;
+      c.beginPath(); c.moveTo(pad + cr * 2 + 20, curY - 6); c.lineTo(W - pad, curY - 6); c.stroke();
+      c.restore();
+    });
+
+    if (sc.highlight) {
+      const hY = Math.min(H * 0.76, curY + 26);
+      c.save();
+      c.fillStyle = 'rgba(254, 243, 199, 0.92)';
+      roundRect(c, pad, hY, W - pad * 2, H * 0.068, 14); c.fill();
+      c.strokeStyle = 'rgba(217, 119, 6, 0.45)'; c.lineWidth = 1.6; c.stroke();
+      c.fillStyle = '#92400e';
+      c.font = `700 ${Math.round(clamp(W * 0.036, 15, 32))}px '${font}', sans-serif`;
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText(sc.highlight, W * 0.5, hY + H * 0.034);
+      c.restore();
+    }
+    c.restore();
+  }
+
+  function drawTweetCardScene(c, W, H, sc, th, t, localT, dur, font) {
+    const ent = easeOutBack(clamp(localT / 0.5, 0, 1));
+    const fade = easeOutCubic(clamp(localT / 0.35, 0, 1));
+    const isLight = ['cream_card', 'whiteboard_paper', 'minimal_light'].includes(sc.bg);
+    const cardW = W * 0.88;
+    const pad = Math.round(cardW * 0.065);
+    const qFs = Math.round(clamp(W * 0.048, 18, 44));
+    const hFs = Math.round(clamp(W * 0.042, 16, 38));
+
+    c.save();
+    c.font = `700 ${qFs}px '${font}', sans-serif`;
+    const qLines = wrapText(c, sc.title || sc.subtitle || 'একটি সুন্দর কথা আপনার পুরো দিন বদলে দিতে পারে।', cardW - pad * 2);
+    c.font = `700 ${hFs}px '${font}', sans-serif`;
+    const hLines = sc.highlight ? wrapText(c, sc.highlight, cardW - pad * 2) : [];
+
+    const headH = 86;
+    const bodyH = qLines.length * (qFs * 1.42) + (hLines.length ? hLines.length * (hFs * 1.38) + 20 : 0);
+    const footH = 74;
+    const cardH = headH + bodyH + footH + pad * 2;
+    const cx = W * 0.5, cy = H * 0.46;
+
+    c.globalAlpha = fade;
+    c.translate(cx, cy);
+    c.scale(0.92 + 0.08 * ent, 0.92 + 0.08 * ent);
+
+    // Card surface
+    c.shadowColor = isLight ? 'rgba(15,23,42,0.16)' : 'rgba(0,0,0,0.55)';
+    c.shadowBlur = 28; c.shadowOffsetY = 12;
+    c.fillStyle = isLight ? '#ffffff' : '#0f1419';
+    roundRect(c, -cardW / 2, -cardH / 2, cardW, cardH, 24); c.fill();
+    c.shadowColor = 'transparent';
+    c.strokeStyle = isLight ? 'rgba(15,23,42,0.12)' : 'rgba(148,163,184,0.22)';
+    c.lineWidth = 1.6; c.stroke();
+
+    const x0 = -cardW / 2 + pad;
+    let y0 = -cardH / 2 + pad;
+
+    // Avatar monogram + Name + Blue Verified Tick + Handle
+    const avR = 28;
+    const ag = c.createLinearGradient(x0, y0, x0 + avR * 2, y0 + avR * 2);
+    ag.addColorStop(0, '#0ea5e9'); ag.addColorStop(1, '#2563eb');
+    c.fillStyle = ag;
+    c.beginPath(); c.arc(x0 + avR, y0 + avR, avR, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#ffffff';
+    c.font = `800 24px '${font}', sans-serif`;
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    const author = sc.source || 'আলোর পথিক';
+    c.fillText(author.trim().slice(0, 1), x0 + avR, y0 + avR + 1);
+
+    const nx = x0 + avR * 2 + 16;
+    const nameFs = Math.round(clamp(W * 0.036, 15, 30));
+    c.font = `800 ${nameFs}px '${font}', sans-serif`;
+    c.fillStyle = isLight ? '#0f172a' : '#f8fafc';
+    c.textAlign = 'left'; c.textBaseline = 'top';
+    c.fillText(author, nx, y0 + 2);
+    const nw = c.measureText(author).width;
+
+    // Verified blue checkmark badge
+    const vx = nx + nw + 16, vy = y0 + nameFs * 0.55;
+    c.fillStyle = '#1d9bf0';
+    c.beginPath(); c.arc(vx, vy, 11, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = '#ffffff'; c.lineWidth = 2.4; c.lineCap = 'round'; c.lineJoin = 'round';
+    c.beginPath(); c.moveTo(vx - 4.5, vy); c.lineTo(vx - 1, vy + 3.5); c.lineTo(vx + 5, vy - 3.5); c.stroke();
+
+    c.fillStyle = '#64748b';
+    c.font = `600 ${Math.round(nameFs * 0.78)}px 'Inter', sans-serif`;
+    c.fillText(sc.badge || '@alorpothik_bd', nx, y0 + nameFs + 6);
+
+    // Quote Body
+    y0 += headH;
+    c.font = `700 ${qFs}px '${font}', sans-serif`;
+    c.fillStyle = isLight ? '#0f172a' : '#f8fafc';
+    c.textAlign = 'left'; c.textBaseline = 'top';
+    qLines.forEach((ln) => { c.fillText(ln, x0, y0); y0 += qFs * 1.42; });
+
+    if (hLines.length) {
+      y0 += 14;
+      c.font = `700 ${hFs}px '${font}', sans-serif`;
+      c.fillStyle = isLight ? '#2563eb' : '#38bdf8';
+      hLines.forEach((ln) => { c.fillText(ln, x0, y0); y0 += hFs * 1.38; });
+    }
+
+    // Divider + Footer timestamp & engagement metrics
+    y0 += 18;
+    c.strokeStyle = isLight ? 'rgba(15,23,42,0.10)' : 'rgba(148,163,184,0.18)';
+    c.lineWidth = 1.2;
+    c.beginPath(); c.moveTo(x0, y0); c.lineTo(cardW / 2 - pad, y0); c.stroke();
+
+    const mFs = Math.round(clamp(W * 0.028, 12, 24));
+    c.font = `600 ${mFs}px '${font}', sans-serif`;
+    c.fillStyle = '#64748b';
+    c.fillText(sc.date || 'রাত ১০:১৫  •  বিশেষ ভাবনা', x0, y0 + 16);
+    c.fillStyle = isLight ? '#475569' : '#94a3b8';
+    c.fillText('♡ ১২.৪K    ↻ ৪.২K    🔖 ৮.৯K', x0, y0 + 16 + mFs * 1.45);
+    c.restore();
+  }
+
+  function drawTimelineScrollScene(c, W, H, sc, th, t, localT, dur, font) {
+    const fade = easeOutCubic(clamp(localT / 0.4, 0, 1));
+    const pad = Math.round(W * 0.07);
+    const events = Array.isArray(sc.events) && sc.events.length ? sc.events : [
+      { year: '৭৫০ খ্রি.', title: 'স্বর্ণযুগের সূচনা', sub: 'জ্ঞান-বিজ্ঞানের নতুন অধ্যায়' },
+      { year: '৮২০ খ্রি.', title: 'আল-খোয়ারিজমি', sub: 'বীজগণিত ও অ্যালগরিদম আবিষ্কার' },
+      { year: '১০২১ খ্রি.', title: 'ইবনে আল-হাইসাম', sub: 'আধুনিক আলোকবিজ্ঞান ও ক্যামেরা' },
+      { year: '১২৫৮ খ্রি.', title: 'ইতিহাসের মোড়', sub: 'যে জ্ঞান আজও পৃথিবীকে পথ দেখায়' }
+    ];
+
+    c.save();
+    // Top Header Title
+    const topY = H * 0.11;
+    const tFs = Math.round(clamp(W * 0.056, 20, 52));
+    c.globalAlpha = fade;
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.font = `800 ${tFs}px '${font}', sans-serif`;
+    c.fillStyle = '#ffffff';
+    c.fillText(sc.title || 'ইতিহাসের টাইমলাইন', W * 0.5, topY);
+    if (sc.badge) {
+      c.fillStyle = th.accent2 || '#facc15';
+      c.font = `700 ${Math.round(tFs * 0.52)}px '${font}', sans-serif`;
+      c.fillText(sc.badge, W * 0.5, topY - tFs * 0.85);
+    }
+
+    // Vertical Glowing Timeline Axis
+    const axisX = pad + W * 0.06;
+    const startY = H * 0.21;
+    const endY = H * 0.74;
+    const count = Math.min(events.length, 4);
+    const span = count > 1 ? (endY - startY) / (count - 1) : 0;
+    const lineProg = easeOutCubic(clamp(localT / (dur * 0.75), 0, 1));
+
+    // Base faint track
+    c.strokeStyle = 'rgba(148, 163, 184, 0.24)'; c.lineWidth = 4; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(axisX, startY); c.lineTo(axisX, endY); c.stroke();
+
+    // Animated gold glowing line
+    c.strokeStyle = th.accent || '#f59e0b';
+    c.shadowColor = th.accent || '#f59e0b'; c.shadowBlur = 12;
+    c.beginPath(); c.moveTo(axisX, startY); c.lineTo(axisX, startY + (endY - startY) * lineProg); c.stroke();
+    c.shadowBlur = 0;
+
+    // Staggered Milestone Cards
+    const cardX = axisX + W * 0.075;
+    const cardW = W - cardX - pad;
+    const yFs = Math.round(clamp(W * 0.032, 13, 28));
+    const hFs = Math.round(clamp(W * 0.042, 16, 36));
+    const sFs = Math.round(clamp(W * 0.030, 12, 26));
+
+    events.slice(0, 4).forEach((ev, i) => {
+      const evStart = 0.2 + i * ((dur * 0.68) / Math.max(1, count));
+      const p = easeOutCubic(clamp((localT - evStart) / 0.42, 0, 1));
+      const ny = startY + i * span;
+
+      // Node dot
+      c.save();
+      const pulse = p > 0.8 ? 1 + 0.14 * Math.sin(t * 4 + i) : 1;
+      c.fillStyle = p > 0 ? (th.accent || '#f59e0b') : '#334155';
+      c.beginPath(); c.arc(axisX, ny, 10 * pulse, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#ffffff';
+      c.beginPath(); c.arc(axisX, ny, 4.5, 0, Math.PI * 2); c.fill();
+
+      if (p > 0) {
+        c.globalAlpha = p;
+        c.translate((1 - p) * 24, 0);
+        const ch = Math.min(span * 0.78 || 120, H * 0.125);
+        c.fillStyle = 'rgba(15, 23, 42, 0.88)';
+        roundRect(c, cardX, ny - ch / 2, cardW, ch, 16); c.fill();
+        c.strokeStyle = 'rgba(245, 158, 11, 0.45)'; c.lineWidth = 1.6; c.stroke();
+
+        // Year pill
+        c.textAlign = 'left'; c.textBaseline = 'middle';
+        c.fillStyle = '#fbbf24';
+        c.font = `800 ${yFs}px '${font}', sans-serif`;
+        c.fillText(ev.year || '', cardX + 18, ny - ch * 0.24);
+
+        c.fillStyle = '#ffffff';
+        c.font = `800 ${hFs}px '${font}', sans-serif`;
+        c.fillText(ev.title || '', cardX + 18, ny + ch * 0.06);
+
+        if (ev.sub) {
+          c.fillStyle = '#cbd5e1';
+          c.font = `600 ${sFs}px '${font}', sans-serif`;
+          c.fillText(ev.sub, cardX + 18, ny + ch * 0.32);
+        }
+      }
+      c.restore();
+    });
+    c.restore();
+  }
+
+  function drawDarkQuoteScene(c, W, H, sc, th, t, localT, dur, font) {
+    const fade = easeOutCubic(clamp(localT / 0.55, 0, 1));
+    const drift = (1 - fade) * 14;
+    c.save();
+
+    // Deep pitch-black minimal vignette with subtle breathing radial aura
+    const pulse = 0.14 + 0.05 * Math.sin(t * 2.2);
+    const g = c.createRadialGradient(W * 0.5, H * 0.48, W * 0.02, W * 0.5, H * 0.48, W * 0.65);
+    g.addColorStop(0, `rgba(220, 38, 38, ${pulse.toFixed(3)})`);
+    g.addColorStop(0.55, 'rgba(3, 5, 10, 0.72)');
+    g.addColorStop(1, 'rgba(2, 3, 6, 0.94)');
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+
+    // Top subtle minimal category tag
+    if (sc.badge) {
+      const bFs = Math.round(clamp(W * 0.030, 12, 26));
+      c.save();
+      c.globalAlpha = fade * 0.85;
+      c.fillStyle = '#f87171';
+      c.font = `700 ${bFs}px '${font}', sans-serif`;
+      c.fillText(sc.badge, W * 0.5, H * 0.25);
+      // Thin accent line below tag
+      c.fillStyle = 'rgba(248, 113, 113, 0.55)';
+      roundRect(c, W * 0.5 - 32, H * 0.272, 64, 3, 2); c.fill();
+      c.restore();
+    }
+
+    // Center massive minimal quote
+    const qFs = Math.round(clamp(W * 0.068, 24, 64));
+    const hFs = Math.round(clamp(W * 0.072, 26, 68));
+    const maxW = W * 0.84;
+
+    c.font = `800 ${qFs}px 'Noto Serif Bengali', '${font}', serif`;
+    const qLines = wrapText(c, sc.title || 'নীরবতা অনেক সময় সবচেয়ে বড় উত্তর।', maxW);
+    c.font = `800 ${hFs}px 'Noto Serif Bengali', '${font}', serif`;
+    const hLines = sc.highlight ? wrapText(c, sc.highlight, maxW) : [];
+
+    const totalH = qLines.length * (qFs * 1.38) + (hLines.length ? hLines.length * (hFs * 1.36) + 28 : 0);
+    let cy = H * 0.48 - totalH / 2 + drift;
+
+    c.save();
+    c.globalAlpha = fade;
+    c.font = `800 ${qFs}px 'Noto Serif Bengali', '${font}', serif`;
+    c.fillStyle = '#f8fafc';
+    c.shadowColor = 'rgba(0,0,0,0.85)'; c.shadowBlur = 16;
+    qLines.forEach((ln) => { c.fillText(ln, W * 0.5, cy + qFs * 0.65); cy += qFs * 1.38; });
+
+    if (hLines.length) {
+      cy += 22;
+      const hFade = easeOutCubic(clamp((localT - 0.35) / 0.5, 0, 1));
+      c.globalAlpha = hFade;
+      c.font = `800 ${hFs}px 'Noto Serif Bengali', '${font}', serif`;
+      c.fillStyle = '#facc15';
+      c.shadowColor = 'rgba(250, 204, 21, 0.45)'; c.shadowBlur = 22;
+      hLines.forEach((ln) => { c.fillText(ln, W * 0.5, cy + hFs * 0.65); cy += hFs * 1.36; });
+    }
+    c.restore();
+
+    // Sleek animated progress/pulse bar at bottom safe zone
+    const barW = W * 0.36;
+    const barY = H * 0.72;
+    const prog = clamp(localT / Math.max(0.1, dur), 0, 1);
+    c.fillStyle = 'rgba(255, 255, 255, 0.14)';
+    roundRect(c, W * 0.5 - barW / 2, barY, barW, 4, 2); c.fill();
+    c.fillStyle = '#ef4444';
+    roundRect(c, W * 0.5 - barW / 2, barY, barW * prog, 4, 2); c.fill();
+
+    c.restore();
+  }
+
+  function drawTornPaperBanner(c, cx, cy, w, h, fillCol, borderCol, tiltRad) {
+    c.save();
+    c.translate(cx, cy);
+    c.rotate(tiltRad || 0);
+    c.shadowColor = 'rgba(0,0,0,0.34)';
+    c.shadowBlur = 16;
+    c.shadowOffsetY = 7;
+    const x0 = -w / 2, y0 = -h / 2;
+    const teeth = Math.max(10, Math.round(h / 10));
+    c.beginPath();
+    c.moveTo(x0, y0);
+    c.lineTo(x0 + w, y0);
+    for (let i = 0; i <= teeth; i++) {
+      const ty = y0 + (i / teeth) * h;
+      const dx = (i % 2 === 0 ? 4 : -3);
+      c.lineTo(x0 + w + dx, ty);
+    }
+    c.lineTo(x0, y0 + h);
+    for (let i = teeth; i >= 0; i--) {
+      const ty = y0 + (i / teeth) * h;
+      const dx = (i % 2 === 0 ? -4 : 3);
+      c.lineTo(x0 + dx, ty);
+    }
+    c.closePath();
+    c.fillStyle = fillCol;
+    c.fill();
+    if (borderCol) {
+      c.shadowColor = 'transparent';
+      c.strokeStyle = borderCol;
+      c.lineWidth = 3;
+      c.stroke();
+    }
+    c.restore();
+  }
+
+  function drawPaperCutoutScene(c, W, H, sc, th, t, localT, dur, font) {
+    const isPortrait = H > W;
+    const ent = easeOutBack(clamp(localT / 0.55, 0, 1));
+    const fade = easeOutCubic(clamp(localT / 0.35, 0, 1));
+    const widget = sc.cutoutWidget || 'pills';
+    const bColMap = {
+      yellow: { bg: '#d4ac37', text: '#111827', accent: '#991b1b', border: null },
+      red:    { bg: '#8f241e', text: '#ffffff', accent: '#fde047', border: '#e5e7eb' },
+      dark:   { bg: '#262626', text: '#ffffff', accent: '#eab308', border: null },
+      blue:   { bg: '#3f5a78', text: '#ffffff', accent: '#facc15', border: null }
+    };
+    const bStyle = bColMap[sc.bannerColor || 'yellow'] || bColMap.yellow;
+
+    c.save();
+
+    // Optional overhead theatrical spotlight beam (for Spotlight Cutout style)
+    if (sc.spotlight || widget === 'spotlight_stack') {
+      c.save();
+      const beamG = c.createLinearGradient(W * 0.5, 0, W * 0.5, H * 0.65);
+      beamG.addColorStop(0, 'rgba(255, 250, 220, 0.34)');
+      beamG.addColorStop(0.55, 'rgba(255, 250, 220, 0.10)');
+      beamG.addColorStop(1, 'rgba(255, 250, 220, 0)');
+      c.fillStyle = beamG;
+      c.beginPath();
+      c.moveTo(W * 0.38, 0); c.lineTo(W * 0.62, 0);
+      c.lineTo(W * 0.88, H * 0.68); c.lineTo(W * 0.12, H * 0.68);
+      c.closePath(); c.fill();
+      // Overhead lamp fixture trapezoid
+      c.fillStyle = '#475569';
+      c.beginPath();
+      c.moveTo(W * 0.40, 0); c.lineTo(W * 0.60, 0);
+      c.lineTo(W * 0.66, H * 0.065); c.lineTo(W * 0.34, H * 0.065);
+      c.closePath(); c.fill();
+      c.restore();
+    }
+
+    // 1. Spotlight Stacked Torn Strips Mode
+    if (widget === 'spotlight_stack') {
+      // Minimal glowing crescent + star icon above strips
+      const iconY = H * 0.25;
+      const bob = Math.sin(t * 2.2) * 5;
+      c.save();
+      c.translate(W * 0.5, iconY + bob);
+      c.shadowColor = 'rgba(250, 204, 21, 0.45)'; c.shadowBlur = 18;
+      c.fillStyle = '#e6c563';
+      c.beginPath(); c.arc(0, 0, W * 0.085, 0.25 * Math.PI, 1.75 * Math.PI, false);
+      c.arc(W * 0.036, -W * 0.012, W * 0.068, 1.68 * Math.PI, 0.32 * Math.PI, true);
+      c.closePath(); c.fill();
+      // Small star
+      c.fillStyle = '#fef08a';
+      const sx = W * 0.11, sy = -W * 0.04, sr = W * 0.028;
+      c.beginPath();
+      c.moveTo(sx, sy - sr); c.lineTo(sx + sr * 0.3, sy - sr * 0.3);
+      c.lineTo(sx + sr, sy); c.lineTo(sx + sr * 0.3, sy + sr * 0.3);
+      c.lineTo(sx, sy + sr); c.lineTo(sx - sr * 0.3, sy + sr * 0.3);
+      c.lineTo(sx - sr, sy); c.lineTo(sx - sr * 0.3, sy - sr * 0.3);
+      c.closePath(); c.fill();
+      c.restore();
+
+      // Primary yellow torn strip
+      const bw = W * 0.78, bh = H * 0.085;
+      c.save();
+      c.globalAlpha = fade;
+      drawTornPaperBanner(c, W * 0.5, H * 0.47, bw * (0.9 + 0.1 * ent), bh, '#d4ac37', null, 0.025);
+      const tFs = Math.round(clamp(W * 0.068, 22, 62));
+      c.font = `800 ${tFs}px '${font}', sans-serif`;
+      c.fillStyle = '#111827'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.save(); c.translate(W * 0.5, H * 0.47); c.rotate(0.025);
+      c.fillText(sc.title || 'মূল শিরোনাম', 0, 2);
+      c.restore();
+
+      // Secondary red torn strip below if highlight exists
+      if (sc.highlight) {
+        const subEnt = easeOutBack(clamp((localT - 0.25) / 0.5, 0, 1));
+        c.globalAlpha = clamp((localT - 0.2) / 0.3, 0, 1);
+        drawTornPaperBanner(c, W * 0.46, H * 0.575, bw * 0.72 * (0.9 + 0.1 * subEnt), bh * 0.88, '#991b1b', null, -0.02);
+        c.font = `800 ${Math.round(tFs * 0.82)}px '${font}', sans-serif`;
+        c.fillStyle = '#ffffff';
+        c.save(); c.translate(W * 0.46, H * 0.575); c.rotate(-0.02);
+        c.fillText(sc.highlight, 0, 2);
+        c.restore();
+      }
+      c.restore();
+      c.restore();
+      return;
+    }
+
+    // 2. Standard Torn Paper Top Banner (for pills / checklist / numbers / circle)
+    const bw = W * (isPortrait ? 0.84 : 0.72);
+    const titleFs = Math.round(clamp(W * (isPortrait ? 0.058 : 0.036), 20, 56));
+    c.font = `800 ${titleFs}px '${font}', sans-serif`;
+    const tLines = wrapText(c, sc.title || '', bw - 48);
+    const bh = Math.max(H * 0.085, tLines.length * (titleFs * 1.32) + 34);
+    const by = H * (isPortrait ? 0.21 : 0.20);
+    const tilt = sc.bannerColor === 'red' ? -0.02 : 0.014;
+
+    c.save();
+    c.globalAlpha = fade;
+    drawTornPaperBanner(c, W * 0.5, by, bw * (0.92 + 0.08 * ent), bh, bStyle.bg, bStyle.border, tilt);
+    c.translate(W * 0.5, by); c.rotate(tilt);
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    const lh = titleFs * 1.28;
+    const ty0 = -((tLines.length - 1) * lh) / 2;
+    tLines.forEach((ln, idx) => {
+      c.fillStyle = idx === tLines.length - 1 && tLines.length > 1 ? bStyle.accent : bStyle.text;
+      c.fillText(ln, 0, ty0 + idx * lh);
+    });
+    c.restore();
+
+    // 3. Center Cutout Widget Area (around H * 0.52)
+    const midY = H * 0.52;
+    if (widget === 'pills') {
+      const pills = Array.isArray(sc.pills) && sc.pills.length ? sc.pills : (sc.items || ['পয়েন্ট ১', 'পয়েন্ট ২']);
+      const pCount = Math.min(pills.length, 2);
+      const pw = W * 0.39, ph = H * 0.056, pGap = W * 0.04;
+      const startX = W * 0.5 - (pCount * pw + (pCount - 1) * pGap) / 2;
+      const pFs = Math.round(clamp(W * 0.032, 13, 28));
+      pills.slice(0, 2).forEach((txt, i) => {
+        const pAnim = easeOutBack(clamp((localT - 0.22 - i * 0.18) / 0.45, 0, 1));
+        const px = startX + i * (pw + pGap);
+        c.save();
+        c.globalAlpha = clamp((localT - 0.18 - i * 0.18) / 0.3, 0, 1);
+        c.translate(px + pw / 2, midY); c.scale(0.85 + 0.15 * pAnim, 0.85 + 0.15 * pAnim);
+        c.shadowColor = 'rgba(0,0,0,0.28)'; c.shadowBlur = 10; c.shadowOffsetY = 4;
+        c.fillStyle = i === 0 ? '#f8fafc' : '#b91c1c';
+        roundRect(c, -pw / 2, -ph / 2, pw, ph, ph / 2); c.fill();
+        c.shadowColor = 'transparent';
+        c.strokeStyle = i === 0 ? '#1e293b' : '#fecaca'; c.lineWidth = 2; c.stroke();
+        c.fillStyle = i === 0 ? '#0f172a' : '#ffffff';
+        c.font = `700 ${pFs}px '${font}', sans-serif`;
+        c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillText(txt, 0, 1);
+        c.restore();
+      });
+    } else if (widget === 'checklist') {
+      const items = Array.isArray(sc.items) && sc.items.length ? sc.items : ['প্রথম ধাপ সম্পন্ন করুন', 'দ্বিতীয় ধাপ মনে রাখুন'];
+      const cw = W * 0.68, ch = H * 0.062, cGap = H * 0.022;
+      const y0 = midY - ((items.length - 1) * (ch + cGap)) / 2;
+      const cFs = Math.round(clamp(W * 0.036, 14, 30));
+      items.slice(0, 4).forEach((txt, i) => {
+        const pAnim = easeOutCubic(clamp((localT - 0.2 - i * 0.22) / 0.4, 0, 1));
+        const cy = y0 + i * (ch + cGap);
+        c.save();
+        c.globalAlpha = pAnim;
+        c.translate(0, (1 - pAnim) * 18);
+        c.shadowColor = 'rgba(0,0,0,0.18)'; c.shadowBlur = 8; c.shadowOffsetY = 3;
+        c.fillStyle = '#ffffff';
+        roundRect(c, (W - cw) / 2, cy - ch / 2, cw, ch, 12); c.fill();
+        c.shadowColor = 'transparent';
+        c.strokeStyle = '#334155'; c.lineWidth = 1.6; c.stroke();
+        // Crimson checkbox
+        const bx = (W - cw) / 2 + 18, bs = ch * 0.56;
+        c.fillStyle = '#b91c1c';
+        roundRect(c, bx, cy - bs / 2, bs, bs, 6); c.fill();
+        c.strokeStyle = '#ffffff'; c.lineWidth = 3; c.lineCap = 'round'; c.lineJoin = 'round';
+        c.beginPath();
+        c.moveTo(bx + bs * 0.22, cy); c.lineTo(bx + bs * 0.44, cy + bs * 0.22); c.lineTo(bx + bs * 0.78, cy - bs * 0.22);
+        c.stroke();
+        c.fillStyle = '#111827';
+        c.font = `700 ${cFs}px '${font}', sans-serif`;
+        c.textAlign = 'left'; c.textBaseline = 'middle';
+        c.fillText(txt, bx + bs + 18, cy + 1);
+        c.restore();
+      });
+    } else if (widget === 'numbers') {
+      // Optional white header pill above numbered red badges
+      if (sc.highlight) {
+        const hw = W * 0.54, hh = H * 0.056;
+        c.save();
+        c.fillStyle = '#ffffff';
+        roundRect(c, (W - hw) / 2, midY - H * 0.085, hw, hh, 12); c.fill();
+        c.strokeStyle = '#334155'; c.lineWidth = 1.6; c.stroke();
+        c.fillStyle = '#111827';
+        c.font = `700 ${Math.round(clamp(W * 0.036, 14, 30))}px '${font}', sans-serif`;
+        c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillText(sc.highlight, W * 0.5, midY - H * 0.085 + hh / 2 + 1);
+        c.restore();
+      }
+      const nums = Array.isArray(sc.items) && sc.items.length ? sc.items : ['১', '২', '৩', '৪', '৫'];
+      const nCount = Math.min(nums.length, 5);
+      const tileW = W * 0.125, tileH = tileW * 1.15, nGap = W * 0.025;
+      const sx = W * 0.5 - (nCount * tileW + (nCount - 1) * nGap) / 2;
+      nums.slice(0, 5).forEach((lbl, i) => {
+        const pAnim = easeOutBack(clamp((localT - 0.25 - i * 0.14) / 0.4, 0, 1));
+        const tx = sx + i * (tileW + nGap);
+        c.save();
+        c.globalAlpha = clamp((localT - 0.2 - i * 0.14) / 0.25, 0, 1);
+        c.translate(tx + tileW / 2, midY + H * 0.035);
+        c.scale(0.8 + 0.2 * pAnim, 0.8 + 0.2 * pAnim);
+        c.fillStyle = '#b91c1c';
+        roundRect(c, -tileW / 2, -tileH / 2, tileW, tileH, 10); c.fill();
+        c.strokeStyle = '#7f1d1d'; c.lineWidth = 2; c.stroke();
+        c.fillStyle = '#ffffff';
+        c.font = `800 ${Math.round(clamp(W * 0.048, 18, 42))}px '${font}', sans-serif`;
+        c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillText(lbl, 0, 2);
+        c.restore();
+      });
+    } else if (widget === 'circle') {
+      const r = W * 0.22;
+      c.save();
+      c.globalAlpha = fade;
+      c.strokeStyle = 'rgba(185, 28, 28, 0.45)'; c.lineWidth = 2.2;
+      c.beginPath(); c.arc(W * 0.5, midY, r, 0, Math.PI * 2); c.stroke();
+      // Small crimson top badge on circle
+      if (sc.badge) {
+        c.fillStyle = '#b91c1c';
+        c.beginPath(); c.arc(W * 0.5, midY - r, W * 0.048, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#ffffff';
+        c.font = `800 ${Math.round(clamp(W * 0.034, 14, 28))}px '${font}', sans-serif`;
+        c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillText(sc.badge, W * 0.5, midY - r + 1);
+      }
+      c.fillStyle = '#991b1b';
+      c.font = `800 ${Math.round(clamp(W * 0.088, 30, 78))}px 'Amiri', '${font}', serif`;
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText(sc.highlight || 'মূল পয়েন্ট', W * 0.5, midY - H * 0.01);
+      if (sc.circleLabel) {
+        c.fillStyle = '#1f2937';
+        c.font = `700 ${Math.round(clamp(W * 0.038, 15, 32))}px '${font}', sans-serif`;
+        c.fillText(sc.circleLabel, W * 0.5, midY + H * 0.07);
+      }
+      c.restore();
+    }
+
+    c.restore();
+  }
+
+  function drawPodcastFrameScene(c, W, H, sc, th, t, localT, dur, font, scIdx) {
+    const isPortrait = H > W;
+    const fade = easeOutCubic(clamp(localT / 0.45, 0, 1));
+    const pad = Math.round(W * 0.045);
+
+    c.save();
+    // 1. Minimalist Top Editorial Header Bar
+    const hdrY = H * 0.055;
+    c.save();
+    c.fillStyle = '#7f1d1d';
+    c.font = `800 ${Math.round(clamp(W * 0.048, 18, 42))}px '${font}', sans-serif`;
+    c.textAlign = 'left'; c.textBaseline = 'middle';
+    c.fillText(sc.source || 'সিরিজ ডিকোডেড', pad, hdrY);
+    if (sc.date) {
+      c.fillStyle = '#64748b';
+      c.font = `600 ${Math.round(clamp(W * 0.026, 11, 22))}px '${font}', sans-serif`;
+      c.fillText(sc.date, pad, hdrY + H * 0.026);
+    }
+    if (sc.badge) {
+      const bFs = Math.round(clamp(W * 0.026, 11, 22));
+      c.font = `700 ${bFs}px '${font}', sans-serif`;
+      const bw = c.measureText(sc.badge).width + 28;
+      c.fillStyle = '#ffffff';
+      roundRect(c, W - pad - bw, hdrY - 16, bw, 36, 10); c.fill();
+      c.strokeStyle = 'rgba(15, 23, 42, 0.16)'; c.lineWidth = 1.2; c.stroke();
+      c.fillStyle = '#1e293b'; c.textAlign = 'center';
+      c.fillText(sc.badge, W - pad - bw / 2, hdrY + 2);
+    }
+    c.strokeStyle = 'rgba(15, 23, 42, 0.12)'; c.lineWidth = 1.2;
+    c.beginPath(); c.moveTo(pad, hdrY + H * 0.042); c.lineTo(W - pad, hdrY + H * 0.042); c.stroke();
+    c.restore();
+
+    // 2. Floating Tilted Sticky-Note Insight Card (top third)
+    if (sc.title) {
+      const noteW = W * 0.84;
+      const noteFs = Math.round(clamp(W * 0.046, 18, 42));
+      c.font = `800 ${noteFs}px '${font}', sans-serif`;
+      const nLines = wrapText(c, sc.title, noteW - 44);
+      const subNoteFs = Math.round(clamp(W * 0.032, 13, 28));
+      const noteH = nLines.length * (noteFs * 1.32) + (sc.highlight ? subNoteFs * 1.8 : 0) + 42;
+      const ny = H * 0.21;
+      const tilt = -0.028;
+
+      c.save();
+      c.globalAlpha = fade;
+      c.translate(W * 0.5, ny); c.rotate(tilt);
+      c.shadowColor = 'rgba(0,0,0,0.14)'; c.shadowBlur = 18; c.shadowOffsetY = 8;
+      c.fillStyle = sc.noteBg || '#fdf8e6';
+      roundRect(c, -noteW / 2, -noteH / 2, noteW, noteH, 10); c.fill();
+      c.shadowColor = 'transparent';
+      c.strokeStyle = 'rgba(180, 160, 120, 0.35)'; c.lineWidth = 1.2; c.stroke();
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      let ty = -noteH / 2 + 26 + noteFs * 0.55;
+      c.fillStyle = '#881337';
+      c.font = `800 ${noteFs}px '${font}', sans-serif`;
+      nLines.forEach((ln) => { c.fillText(ln, 0, ty); ty += noteFs * 1.3; });
+      if (sc.highlight) {
+        c.fillStyle = '#334155';
+        c.font = `700 ${subNoteFs}px '${font}', sans-serif`;
+        c.fillText(sc.highlight, 0, ty + 8);
+      }
+      c.restore();
+    }
+
+    // 3. Center Framed Speaker / Media Window (H * 0.34 to H * 0.67)
+    const fx = pad, fy = H * 0.34, fw = W - pad * 2, fh = H * 0.33;
+    const media = state.sceneMedia[scIdx];
+    c.save();
+    roundRect(c, fx, fy, fw, fh, 18);
+    c.fillStyle = '#18181b';
+    c.fill();
+    c.save();
+    c.clip();
+    if (media && media.el) {
+      const el = media.el;
+      const mw = el.videoWidth || el.naturalWidth || 16;
+      const mh = el.videoHeight || el.naturalHeight || 9;
+      const s = Math.max(fw / mw, fh / mh);
+      c.drawImage(el, fx + (fw - mw * s) / 2, fy + (fh - mh * s) / 2, mw * s, mh * s);
+    } else {
+      // Sleek animated podcast waveform visual when no video clip is uploaded
+      const wg = c.createLinearGradient(fx, fy, fx + fw, fy + fh);
+      wg.addColorStop(0, '#1e293b'); wg.addColorStop(1, '#0f172a');
+      c.fillStyle = wg; c.fillRect(fx, fy, fw, fh);
+      const bars = 26, bw = (fw * 0.72) / bars;
+      for (let i = 0; i < bars; i++) {
+        const bh = (0.18 + 0.55 * Math.abs(Math.sin(t * 3.8 + i * 0.55))) * fh * 0.42;
+        c.fillStyle = i % 3 === 0 ? '#f59e0b' : 'rgba(248, 250, 252, 0.78)';
+        roundRect(c, fx + fw * 0.14 + i * bw + 3, fy + fh * 0.5 - bh / 2, Math.max(3, bw - 6), bh, 4);
+        c.fill();
+      }
+    }
+    c.restore();
+    c.strokeStyle = 'rgba(15, 23, 42, 0.18)'; c.lineWidth = 1.5;
+    roundRect(c, fx, fy, fw, fh, 18); c.stroke();
+
+    // Floating white speaker name pill centered on bottom edge of frame
+    if (sc.speaker) {
+      const sFs = Math.round(clamp(W * 0.028, 12, 24));
+      c.font = `700 ${sFs}px '${font}', sans-serif`;
+      const sw = c.measureText(sc.speaker).width + 32;
+      c.shadowColor = 'rgba(0,0,0,0.22)'; c.shadowBlur = 10; c.shadowOffsetY = 3;
+      c.fillStyle = '#ffffff';
+      roundRect(c, W * 0.5 - sw / 2, fy + fh - 18, sw, 36, 18); c.fill();
+      c.shadowColor = 'transparent';
+      c.fillStyle = '#0f172a'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText(sc.speaker, W * 0.5, fy + fh);
+    }
+    c.restore();
+
+    // 4. Lower Cream Quote / Arabic + Bengali Translation Stage
+    if (sc.arabic || sc.translation) {
+      const ly = H * 0.75;
+      c.save();
+      c.globalAlpha = fade;
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      let cy = ly;
+      if (sc.arabic) {
+        const aFs = Math.round(clamp(W * 0.046, 18, 42));
+        c.font = `700 ${aFs}px 'Amiri', serif`;
+        c.fillStyle = '#1e293b';
+        c.direction = 'rtl';
+        const al = wrapText(c, sc.arabic, W * 0.84);
+        al.forEach((ln) => { c.fillText(ln, W * 0.5, cy); cy += aFs * 1.45; });
+        c.direction = 'ltr';
+        cy += 8;
+      }
+      if (sc.translation) {
+        const bFs = Math.round(clamp(W * 0.036, 15, 32));
+        c.font = `700 ${bFs}px '${font}', sans-serif`;
+        c.fillStyle = '#334155';
+        const bl = wrapText(c, sc.translation, W * 0.84);
+        bl.forEach((ln) => { c.fillText(ln, W * 0.5, cy); cy += bFs * 1.38; });
+      }
+      c.restore();
+    }
+
+    c.restore();
+  }
+
+  function drawPolaroidNotebookScene(c, W, H, sc, th, t, localT, dur, font, scIdx) {
+    const fade = easeOutCubic(clamp(localT / 0.45, 0, 1));
+    c.save();
+
+    // 1. Top Bright Yellow Highlighter Pill Tag
+    if (sc.badge || sc.title) {
+      const tag = sc.badge || sc.title;
+      const tFs = Math.round(clamp(W * 0.034, 13, 30));
+      c.font = `700 ${tFs}px '${font}', sans-serif`;
+      const tw = Math.min(W * 0.86, c.measureText(tag).width + 44);
+      const thH = tFs * 1.9;
+      c.save();
+      c.fillStyle = '#facc15';
+      roundRect(c, (W - tw) / 2, H * 0.115, tw, thH, 8); c.fill();
+      c.fillStyle = '#111827'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText(tag, W * 0.5, H * 0.115 + thH / 2 + 1);
+      c.restore();
+    }
+
+    // 2. Center White-Bordered Polaroid Frame (H * 0.19 to H * 0.58)
+    const pw = W * 0.84, ph = H * 0.39;
+    const px = (W - pw) / 2, py = H * 0.185;
+    const border = Math.round(W * 0.024);
+    const botBorder = Math.round(H * 0.042);
+
+    c.save();
+    c.shadowColor = 'rgba(0, 0, 0, 0.22)'; c.shadowBlur = 22; c.shadowOffsetY = 10;
+    c.fillStyle = '#ffffff';
+    roundRect(c, px, py, pw, ph, 6); c.fill();
+    c.shadowColor = 'transparent';
+
+    const ix = px + border, iy = py + border, iw = pw - border * 2, ih = ph - border - botBorder;
+    const media = state.sceneMedia[scIdx];
+    c.save();
+    c.beginPath(); c.rect(ix, iy, iw, ih); c.clip();
+    if (media && media.el) {
+      const el = media.el;
+      const mw = el.videoWidth || el.naturalWidth || 16;
+      const mh = el.videoHeight || el.naturalHeight || 9;
+      const s = Math.max(iw / mw, ih / mh);
+      c.drawImage(el, ix + (iw - mw * s) / 2, iy + (ih - mh * s) / 2, mw * s, mh * s);
+    } else {
+      const pg = c.createLinearGradient(ix, iy, ix + iw, iy + ih);
+      pg.addColorStop(0, '#1e293b'); pg.addColorStop(1, '#334155');
+      c.fillStyle = pg; c.fillRect(ix, iy, iw, ih);
+      c.fillStyle = 'rgba(255, 255, 255, 0.88)';
+      c.font = `700 ${Math.round(clamp(W * 0.044, 18, 40))}px '${font}', sans-serif`;
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText(sc.highlight || 'এখানে আপনার ভিডিও / ছবি বসান', ix + iw / 2, iy + ih / 2);
+    }
+    c.restore();
+    c.restore();
+
+    // 3. Structured Study / Dua / Quote Block Directly on Lined Notebook Paper
+    let cy = py + ph + H * 0.055;
+    c.save();
+    c.globalAlpha = fade;
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+
+    if (sc.arabic) {
+      const aFs = Math.round(clamp(W * 0.062, 22, 58));
+      c.font = `700 ${aFs}px 'Amiri', 'Traditional Arabic', serif`;
+      c.fillStyle = '#111827';
+      c.direction = 'rtl';
+      const al = wrapText(c, sc.arabic, W * 0.86);
+      al.forEach((ln) => { c.fillText(ln, W * 0.5, cy); cy += aFs * 1.4; });
+      c.direction = 'ltr';
+      cy += 10;
+    }
+
+    const rowFs = Math.round(clamp(W * 0.038, 15, 34));
+    if (sc.pronunciation) {
+      c.font = `700 ${rowFs}px '${font}', sans-serif`;
+      const pLines = wrapText(c, (sc.pronunciationLabel || 'উচ্চারণ: ') + sc.pronunciation, W * 0.84);
+      pLines.forEach((ln, idx) => {
+        if (idx === 0 && ln.includes(':')) {
+          const [lbl, rest] = ln.split(/:(.+)/);
+          const lblStr = lbl + ':';
+          const tot = c.measureText(ln).width;
+          const lw = c.measureText(lblStr).width;
+          const x0 = W * 0.5 - tot / 2;
+          c.textAlign = 'left';
+          c.fillStyle = '#b91c1c'; c.fillText(lblStr, x0, cy);
+          c.fillStyle = '#1f2937'; c.fillText(rest || '', x0 + lw, cy);
+          c.textAlign = 'center';
+        } else {
+          c.fillStyle = '#1f2937'; c.fillText(ln, W * 0.5, cy);
+        }
+        cy += rowFs * 1.38;
+      });
+      cy += 6;
+    }
+
+    if (sc.meaning || sc.translation) {
+      const mTxt = sc.meaning || sc.translation;
+      c.font = `700 ${rowFs}px '${font}', sans-serif`;
+      const mLines = wrapText(c, (sc.meaningLabel || 'অর্থ: ') + mTxt, W * 0.84);
+      mLines.forEach((ln, idx) => {
+        if (idx === 0 && ln.includes(':')) {
+          const [lbl, rest] = ln.split(/:(.+)/);
+          const lblStr = lbl + ':';
+          const tot = c.measureText(ln).width;
+          const lw = c.measureText(lblStr).width;
+          const x0 = W * 0.5 - tot / 2;
+          c.textAlign = 'left';
+          c.fillStyle = '#b91c1c'; c.fillText(lblStr, x0, cy);
+          c.fillStyle = '#1f2937'; c.fillText(rest || '', x0 + lw, cy);
+          c.textAlign = 'center';
+        } else {
+          c.fillStyle = '#1f2937'; c.fillText(ln, W * 0.5, cy);
+        }
+        cy += rowFs * 1.38;
+      });
+    }
+    c.restore();
+
+    c.restore();
+  }
+
+  function drawQuranReciteScene(c, W, H, sc, th, t, localT, dur, font) {
+    const isPortrait = H > W;
+    const style = sc.reciteStyle || 'an_nafee';
+    const fadeIn = easeOutCubic(clamp(localT / 0.65, 0, 1));
+    const fadeOut = dur > 1.2 ? clamp((dur - localT) / 0.35, 0, 1) : 1;
+    const visAlpha = fadeIn * fadeOut;
+    const driftY = (1 - fadeIn) * 10;
+
+    c.save();
+
+    // 1. Soft Center Radial Vignette (NO heavy card/box — preserves full-bleed serene nature!)
+    const vig = c.createRadialGradient(W * 0.5, H * 0.48, W * 0.04, W * 0.5, H * 0.48, Math.max(W, H) * 0.68);
+    if (style === 'emerald_mushaf') {
+      vig.addColorStop(0, 'rgba(4, 34, 28, 0.72)');
+      vig.addColorStop(0.65, 'rgba(3, 24, 20, 0.55)');
+      vig.addColorStop(1, 'rgba(2, 12, 10, 0.82)');
+    } else {
+      vig.addColorStop(0, 'rgba(4, 8, 12, 0.52)');
+      vig.addColorStop(0.55, 'rgba(4, 8, 12, 0.28)');
+      vig.addColorStop(1, 'rgba(2, 5, 10, 0.62)');
+    }
+    c.fillStyle = vig;
+    c.fillRect(0, 0, W, H);
+
+    // Optional refined double-hairline Mushaf frame ONLY for emerald_mushaf style
+    if (style === 'emerald_mushaf') {
+      const pad = Math.round(W * 0.055);
+      c.save();
+      c.strokeStyle = 'rgba(250, 204, 21, 0.42)';
+      c.lineWidth = 1.6;
+      roundRect(c, pad, H * 0.075, W - pad * 2, H * 0.74, 22);
+      c.stroke();
+      c.strokeStyle = 'rgba(250, 204, 21, 0.20)';
+      c.lineWidth = 1;
+      roundRect(c, pad + 7, H * 0.075 + 7, W - (pad + 7) * 2, H * 0.74 - 14, 17);
+      c.stroke();
+      c.restore();
+    }
+
+    // 2. Top Reciter Header (like An Nafee: tiny "তিলাওয়াত:" + crisp reciter name)
+    const reciter = sc.reciter || sc.badge || '';
+    if (reciter) {
+      const topY = H * (isPortrait ? 0.125 : 0.12);
+      const lblFs = Math.round(clamp(W * (isPortrait ? 0.028 : 0.017), 12, 26));
+      const nameFs = Math.round(clamp(W * (isPortrait ? 0.044 : 0.028), 16, 44));
+      c.save();
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.shadowColor = 'rgba(0,0,0,0.75)';
+      c.shadowBlur = 12;
+      c.fillStyle = 'rgba(241, 245, 249, 0.85)';
+      c.font = `500 ${lblFs}px '${font}', 'Noto Serif Bengali', serif`;
+      c.fillText(sc.reciterLabel || 'তিলাওয়াত:', W * 0.5, topY);
+      c.fillStyle = style === 'mystic_gold' ? '#fef08a' : '#ffffff';
+      c.font = `700 ${nameFs}px 'Noto Serif Bengali', '${font}', serif`;
+      c.fillText(reciter, W * 0.5, topY + nameFs * 1.05);
+      c.restore();
+    }
+
+    // 3. Center Floating Hero Typography (Uthmani Arabic Ayah + Serene Bengali Translation)
+    const arText = sc.arabic || '';
+    const bnText = sc.translation || sc.subtitle || '';
+    const arFs = Math.round(clamp(W * (isPortrait ? 0.068 : 0.044), 24, 72));
+    const bnFs = Math.round(clamp(W * (isPortrait ? 0.044 : 0.028), 16, 44));
+    const maxW = W * (isPortrait ? 0.86 : 0.76);
+
+    c.save();
+    c.globalAlpha *= visAlpha;
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+
+    // Measure Arabic + Bengali block to center perfectly around H * 0.48
+    c.font = `700 ${arFs}px 'Amiri', 'Scheherazade New', 'Traditional Arabic', serif`;
+    const arLines = arText ? wrapText(c, arText, maxW) : [];
+    const arLH = arFs * 1.48;
+
+    c.font = `600 ${bnFs}px 'Noto Serif Bengali', '${font}', serif`;
+    const bnLines = bnText ? wrapText(c, bnText, maxW) : [];
+    const bnLH = bnFs * 1.38;
+
+    const gap = arLines.length && bnLines.length ? Math.round(bnFs * 0.65) : 0;
+    const totalH = arLines.length * arLH + gap + bnLines.length * bnLH;
+    let curY = H * (isPortrait ? 0.485 : 0.48) - totalH / 2 + driftY;
+
+    // Draw Arabic Ayah
+    if (arLines.length) {
+      c.font = `700 ${arFs}px 'Amiri', 'Scheherazade New', 'Traditional Arabic', serif`;
+      c.direction = 'rtl';
+      if (style === 'mystic_gold' || style === 'emerald_mushaf') {
+        c.shadowColor = 'rgba(250, 204, 21, 0.55)';
+        c.shadowBlur = 22;
+        c.fillStyle = style === 'mystic_gold' ? '#fef9c3' : '#fde68a';
+      } else {
+        c.shadowColor = 'rgba(0, 0, 0, 0.88)';
+        c.shadowBlur = 18;
+        c.fillStyle = '#ffffff';
+      }
+      arLines.forEach((ln) => {
+        c.fillText(ln, W * 0.5, curY + arLH / 2);
+        curY += arLH;
+      });
+      c.direction = 'ltr';
+      curY += gap;
+    }
+
+    // Draw Bengali Translation (gentle staggered fade)
+    if (bnLines.length) {
+      const bnFade = easeOutCubic(clamp((localT - 0.14) / 0.55, 0, 1)) * fadeOut;
+      c.globalAlpha = bnFade;
+      c.font = `600 ${bnFs}px 'Noto Serif Bengali', '${font}', serif`;
+      c.shadowColor = 'rgba(0, 0, 0, 0.90)';
+      c.shadowBlur = 14;
+      c.fillStyle = style === 'rain_calm' ? '#e2e8f0' : '#f8fafc';
+      bnLines.forEach((ln) => {
+        c.fillText(ln, W * 0.5, curY + bnLH / 2);
+        curY += bnLH;
+      });
+    }
+    c.restore();
+
+    // 4. Bottom Symmetrical Footer (Safely above Shorts/Reels UI at ~69% height)
+    const surahAr = sc.surahArabic || '';
+    const refBn = sc.reference || '';
+    const brandTag = sc.brandTag || '';
+    if (surahAr || refBn || brandTag) {
+      const footY = H * (isPortrait ? 0.695 : 0.78);
+      const surahFs = Math.round(clamp(W * (isPortrait ? 0.048 : 0.030), 18, 48));
+      const refFs = Math.round(clamp(W * (isPortrait ? 0.025 : 0.015), 11, 24));
+      c.save();
+      c.shadowColor = 'rgba(0, 0, 0, 0.85)';
+      c.shadowBlur = 10;
+      c.textBaseline = 'middle';
+
+      if (brandTag && (surahAr || refBn)) {
+        // Dual symmetrical An Nafee footer with center vertical hairline divider
+        c.strokeStyle = 'rgba(255, 255, 255, 0.42)';
+        c.lineWidth = 1.4;
+        c.beginPath();
+        c.moveTo(W * 0.5, footY - surahFs * 0.65);
+        c.lineTo(W * 0.5, footY + refFs * 1.45);
+        c.stroke();
+
+        // Left: Brand Tag
+        c.textAlign = 'right';
+        c.fillStyle = 'rgba(255, 255, 255, 0.92)';
+        c.font = `700 ${Math.round(surahFs * 0.78)}px 'Noto Serif Bengali', '${font}', serif`;
+        c.fillText(brandTag, W * 0.46, footY + refFs * 0.35);
+
+        // Right: Surah Arabic + Bengali reference
+        c.textAlign = 'left';
+        if (surahAr) {
+          c.fillStyle = style === 'mystic_gold' ? '#fde68a' : '#ffffff';
+          c.font = `700 ${surahFs}px 'Amiri', 'Scheherazade New', serif`;
+          c.fillText(surahAr, W * 0.54, footY);
+        }
+        if (refBn) {
+          c.fillStyle = 'rgba(226, 232, 240, 0.88)';
+          c.font = `600 ${refFs}px '${font}', sans-serif`;
+          c.fillText(refBn, W * 0.54, footY + surahFs * 0.78);
+        }
+      } else {
+        // Clean centered Surah Calligraphy + Bengali Reference
+        c.textAlign = 'center';
+        if (surahAr) {
+          c.fillStyle = style === 'mystic_gold' ? '#fde68a' : '#ffffff';
+          c.font = `700 ${surahFs}px 'Amiri', 'Scheherazade New', serif`;
+          c.fillText(surahAr, W * 0.5, footY);
+        }
+        if (refBn) {
+          c.fillStyle = 'rgba(226, 232, 240, 0.90)';
+          c.font = `600 ${refFs}px '${font}', sans-serif`;
+          c.fillText(refBn, W * 0.5, footY + (surahAr ? surahFs * 0.82 : 0));
+        }
+      }
+      c.restore();
+    }
+
+    c.restore();
+  }
+
   function drawAyahScrollScene(c, W, H, sc, th, t, localT, dur, font) {
     const isPortrait = H > W;
     const padX = W * (isPortrait ? 0.07 : 0.10);
@@ -9693,7 +11238,7 @@
         if (hit) { subText = hit.text; subLocalT = Math.max(0, srtT - hit.start); subDur = Math.max(0.1, hit.end - hit.start); }
         else subText = '';
       }
-      if (subText) {
+      if (subText && !['quran_recite', 'polaroid_notebook'].includes(sc.type)) {
         const subScale = (state.settings.subSize || 100) / 100;
         const fs = Math.round(clamp(H * 0.052 * subScale, 15, 34));
         c.font = `700 ${fs}px '${font}', sans-serif`;
@@ -9745,7 +11290,7 @@
       drawBackground(c, W, H, sc.bg || 'studio', th, t, state.settings.cleanMode, lay);
     }
     const media = state.sceneMedia[scIdx];
-    if (media && media.displayMode === 'fullscreen_bg' && media.el && sc.type !== 'news_doc') {
+    if (media && media.displayMode === 'fullscreen_bg' && media.el && !['news_doc', 'podcast_frame', 'polaroid_notebook', 'apple_notes', 'tweet_card'].includes(sc.type)) {
       if (media.type === 'video' && state.isPlaying && media.el.paused && !state.isExporting) media.el.play().catch(() => {});
       const el = media.el;
       const mw = el.videoWidth || el.naturalWidth || 16;
@@ -9784,6 +11329,22 @@
       drawDoodleStoryScene(c, W, H, sc, th, t, localT, dur, font);
     } else if (sc.type === 'ayah_scroll') {
       drawAyahScrollScene(c, W, H, sc, th, t, localT, dur, font);
+    } else if (sc.type === 'quran_recite') {
+      drawQuranReciteScene(c, W, H, sc, th, t, localT, dur, font);
+    } else if (sc.type === 'paper_cutout') {
+      drawPaperCutoutScene(c, W, H, sc, th, t, localT, dur, font);
+    } else if (sc.type === 'podcast_frame') {
+      drawPodcastFrameScene(c, W, H, sc, th, t, localT, dur, font, scIdx);
+    } else if (sc.type === 'polaroid_notebook') {
+      drawPolaroidNotebookScene(c, W, H, sc, th, t, localT, dur, font, scIdx);
+    } else if (sc.type === 'apple_notes') {
+      drawAppleNotesScene(c, W, H, sc, th, t, localT, dur, font);
+    } else if (sc.type === 'tweet_card') {
+      drawTweetCardScene(c, W, H, sc, th, t, localT, dur, font);
+    } else if (sc.type === 'timeline_scroll') {
+      drawTimelineScrollScene(c, W, H, sc, th, t, localT, dur, font);
+    } else if (sc.type === 'dark_quote') {
+      drawDarkQuoteScene(c, W, H, sc, th, t, localT, dur, font);
     } else if (sc.type === 'vs_split') {
       drawVsSplitScene(c, W, H, sc, th, t, localT, dur, font);
     } else {
@@ -9818,7 +11379,7 @@
     const cKf = evaluateKeyframes(sc.keyframes, sc.character?.pose || 'explaining', sc.character?.expression || 'happy', localT, dur, prevSc?.character?.pose || null);
     const prevPose = cKf.fromPose;
     const poseBlend = cKf.blend;
-    if (lay.charBox && !['whiteboard_board', 'waqt_explainer', 'sketch_explainer', 'news_doc', 'chat_story', 'doodle_story', 'ayah_scroll', 'vs_split'].includes(sc.type)) {
+    if (lay.charBox && !['whiteboard_board', 'waqt_explainer', 'sketch_explainer', 'news_doc', 'chat_story', 'doodle_story', 'ayah_scroll', 'quran_recite', 'paper_cutout', 'podcast_frame', 'polaroid_notebook', 'apple_notes', 'tweet_card', 'timeline_scroll', 'dark_quote', 'vs_split'].includes(sc.type)) {
       if (sc.type === 'dialogue') {
         const halfW = lay.charBox.w * 0.48;
         const leftBox = { x: lay.charBox.x, y: lay.charBox.y, w: halfW, h: lay.charBox.h };
@@ -9858,7 +11419,7 @@
       const chunkStr = chunkWords.join(' ');
       const lines = wrapText(c, chunkStr, sb.w - 24);
       const st = sc.subtitleStyle || state.project.subtitleStyle || state.settings.subStyle || 'karaoke_gold';
-      const lightBgsSub = ['cream_card', 'whiteboard_paper', 'paper_sketch', 'vintage_paper', 'radar_paper', 'red_splash_grid']; const isLightBgSub = lightBgsSub.includes(sc.bg) || (sc.bgSwitch && (localT / Math.max(0.1, dur)) >= sc.bgSwitch.at && lightBgsSub.includes(sc.bgSwitch.bg));
+      const lightBgsSub = ['cream_card', 'whiteboard_paper', 'paper_sketch', 'vintage_paper', 'radar_paper', 'red_splash_grid', 'grey_kraft', 'lined_notebook']; const isLightBgSub = lightBgsSub.includes(sc.bg) || (sc.bgSwitch && (localT / Math.max(0.1, dur)) >= sc.bgSwitch.at && lightBgsSub.includes(sc.bgSwitch.bg));
       const handledV9Sub = drawViralSubtitleV9(c, W, H, sb, subText, st, th, font, subLocalT, subDur, aspect, isLightBgSub, t);
       if (!handledV9Sub) {
 
@@ -11182,15 +12743,21 @@
             state.project.subtitleStyle = srcProj.subtitleStyle;
             state.settings.subStyle = srcProj.subtitleStyle;
           }
-          const universalTypes = new Set(['news_doc', 'whiteboard_board', 'waqt_explainer', 'sketch_explainer', 'chat_story', 'doodle_story', 'ayah_scroll', 'vs_split', 'kinetic_text']);
+          const universalTypes = new Set(['news_doc', 'whiteboard_board', 'waqt_explainer', 'sketch_explainer', 'chat_story', 'doodle_story', 'ayah_scroll', 'quran_recite', 'paper_cutout', 'podcast_frame', 'polaroid_notebook', 'apple_notes', 'tweet_card', 'timeline_scroll', 'dark_quote', 'vs_split', 'kinetic_text']);
           state.project.scenes.forEach((sc) => {
             if (refSc.bg) sc.bg = refSc.bg;
+            if (refSc.enter && ['dip_to_white', 'red_blur_flash'].includes(refSc.enter)) sc.enter = refSc.enter;
             if (refSc.docTheme) {
               sc.type = 'news_doc';
               sc.docTheme = refSc.docTheme;
+              delete sc.reciteStyle; delete sc.spotlight;
             } else {
               delete sc.docTheme;
               if (refSc.type && universalTypes.has(refSc.type)) sc.type = refSc.type;
+              if (refSc.reciteStyle) sc.reciteStyle = refSc.reciteStyle; else delete sc.reciteStyle;
+              if (refSc.bannerColor) sc.bannerColor = refSc.bannerColor;
+              if (refSc.spotlight) sc.spotlight = true; else delete sc.spotlight;
+              if (refSc.cutoutWidget && !sc.cutoutWidget) sc.cutoutWidget = refSc.cutoutWidget;
             }
           });
           normalizeScenes();
@@ -11824,7 +13391,7 @@
     };
 
     // AI Skill Prompt & Notes (Copy / Save / Reset)
-    /*__2DF_SKILL_START__*/const DEFAULT_AI_SKILL = "---\nname: alorpothik-2dfstudio-producer\ndescription: Produce 9:16 and 16:9 short-form and explainer video content (voice scripts, 100% synced 2DFStudio v9.0 JSON including Universal Infinite Whiteboard Camera-Pan with 4-step voice-synced stairs, Hadis1M Mosque Silhouette, Kidspare Hand-Drawn Sketch, Documentary Newspaper Highlighter with 8 docTheme palettes & in-card video clips, Chat Story, Stick-Figure Doodle, Arabic-Bangla Calligraphy Scroll, and VS Split/Ranking models, SRT subtitles, thumbnails, and captions) for the Alorpothik (আলোর পথিক) brand on Facebook Reels, YouTube Shorts, and TikTok.\n---\n# Alorpothik 2DFStudio v9.0 Producer\n\nCreate complete 9:16 short-form and 16:9 explainer video packages (`project.json`, `subtitles.srt`, `intro.png`, captions) for 2DFStudio v9.0 (`apfstudio.vercel.app` / `astudio-inky.vercel.app`).\n\n## Defaults & Rules\n- `aspect`: `\"9:16\"` (or `\"16:9\"`), `watermark`: `\"\"` (always empty), `storyMode`: `false`.\n- **11 Pro Themes**: `royal_gold`, `emerald_islamic`, `cosmic_space`, `bronze_mech`, `twilight_sunset`, `teal_medical`, `midnight_dark`, `minimal_light`, `clean_light`, `editorial_crimson`, `warm_olive_doc`.\n- **3-Second Viral Hook**: Split opening into punchy `2.5-3.5s` curiosity-gap beats (`hook` -> `title_banner`) with `sfx` (`whoosh`, `pop`, `chime`).\n- When MP3 is provided, detect pauses via `ffmpeg silencedetect` (`-34dB`, `d=0.22`), lock scene start times to `silence_end`, and package 1-click `.zip` (`project.json` + `subtitles.srt` + `1.png..N.png` or muted H.264 `1.mp4..N.mp4` + `intro.png`).\n\n## 8 Dedicated Universal Viral Models (`character: { \"preset\": \"faceless\" }`)\n1. **Universal Infinite Whiteboard (`whiteboard_board` + `whiteboard_paper`, `theme: \"minimal_light\"`, `subtitleStyle: \"tape_note\"`, `camera: \"static\"`)**: `boardRole`: `hook` | `stairs` (dynamic 3 or 4 steps via `stepLabels` + exact voice-synced `stepAt: [0.04, 0.26, 0.31, 0.36]` + immediate top `highlight`) | `title_banner` | `card` (`ribbon`, `figure`, `speech`, `items`, `flowIcons`, `flow`, `highlight`) | `overview` (auto-wrapped concise CTA `title`).\n2. **Documentary Newspaper Highlighter (`news_doc`)**: `source`, `date`, `title`, `highlight`, `items`, framed in-card photo/video clip (`1.mp4..N.mp4`), and **13 `docTheme` palettes**: `vintage`, `dark_breaking`, `cyber_intel`, `royal_emerald`, `noir_gold`, `royal_purple`, `sunset_amber`, `apple_frost`, `editorial_red`, `crimson_duotone`, `halftone_yellow`, `olive_archive`, `red_splash_collage`.\n3. **Hadis1M Mosque Silhouette (`waqt_explainer` + `mosque_sky`)**: `skyMood`, `badge`, `icon`, `title`, `meaningLabel`, `meaning`, `gridCards`, `highlight`, `items`, `timelineSteps`, `activeStep`.\n4. **Kidspare Hand-Drawn Sketch (`sketch_explainer` + `paper_sketch`, `subtitleStyle: \"cream_card\"`)**: `sketchScene`, `badge`, `title`, `titleAccent`, `items`.\n5. **Chat & Notification Story (`chat_story` + `chat_dark`)**: `contactName`, `statusText`, `notification`, `messages`.\n6. **Stick-Figure Doodle (`doodle_story` + `chalk_board`)**: `mood`, `title`, `speech`, `items`.\n7. **Arabic-Bangla Calligraphy Scroll (`ayah_scroll` + `lantern_night`)**: `badge`, `arabic`, `translation`, `reference`.\n8. **VS Split & Ranking (`vs_split` + `neon_split`)**: `title`, `leftTitle`, `leftItems`, `rightTitle`, `rightItems` OR `ranks`.\n";/*__2DF_SKILL_END__*/
+    /*__2DF_SKILL_START__*/const DEFAULT_AI_SKILL = "---\nname: alorpothik-2dfstudio-producer\ndescription: Produce 9:16 and 16:9 short-form and explainer video content (voice scripts, 100% synced 2DFStudio v9.0 JSON including Universal Infinite Whiteboard Camera-Pan with 4-step voice-synced stairs, Hadis1M Mosque Silhouette, Kidspare Hand-Drawn Sketch, Documentary Newspaper Highlighter with 8 docTheme palettes & in-card video clips, Chat Story, Stick-Figure Doodle, Arabic-Bangla Calligraphy Scroll, and VS Split/Ranking models, SRT subtitles, thumbnails, and captions) for the Alorpothik (আলোর পথিক) brand on Facebook Reels, YouTube Shorts, and TikTok.\n---\n# Alorpothik 2DFStudio v9.0 Producer\n\nCreate complete 9:16 short-form and 16:9 explainer video packages (`project.json`, `subtitles.srt`, `intro.png`, captions) for 2DFStudio v9.0 (`apfstudio.vercel.app`).\n\n## Defaults & Rules\n- `aspect`: `\"9:16\"` (or `\"16:9\"`), `watermark`: `\"\"` (always empty), `storyMode`: `false`.\n- **11 Pro Themes**: `royal_gold`, `emerald_islamic`, `cosmic_space`, `bronze_mech`, `twilight_sunset`, `teal_medical`, `midnight_dark`, `minimal_light`, `clean_light`, `editorial_crimson`, `warm_olive_doc`.\n- **3-Second Viral Hook**: Split opening into punchy `2.5-3.5s` curiosity-gap beats (`hook` -> `title_banner`) with `sfx` (`whoosh`, `pop`, `chime`).\n- When MP3 is provided, detect pauses via `ffmpeg silencedetect` (`-34dB`, `d=0.22`), lock scene start times to `silence_end`, and package 1-click `.zip` (`project.json` + `subtitles.srt` + `1.png..N.png` or muted H.264 `1.mp4..N.mp4` + `intro.png`).\n\n## 8 Dedicated Universal Viral Models (`character: { \"preset\": \"faceless\" }`)\n1. **Universal Infinite Whiteboard (`whiteboard_board` + `whiteboard_paper`, `theme: \"minimal_light\"`, `subtitleStyle: \"tape_note\"`, `camera: \"static\"`)**: `boardRole`: `hook` | `stairs` (dynamic 3 or 4 steps via `stepLabels` + exact voice-synced `stepAt: [0.04, 0.26, 0.31, 0.36]` + immediate top `highlight`) | `title_banner` | `card` (`ribbon`, `figure`, `speech`, `items`, `flowIcons`, `flow`, `highlight`) | `overview` (auto-wrapped concise CTA `title`).\n2. **Documentary Newspaper Highlighter (`news_doc`)**: `source`, `date`, `title`, `highlight`, `items`, framed in-card photo/video clip (`1.mp4..N.mp4`), and **13 `docTheme` palettes**: `vintage`, `dark_breaking`, `cyber_intel`, `royal_emerald`, `noir_gold`, `royal_purple`, `sunset_amber`, `apple_frost`, `editorial_red`, `crimson_duotone`, `halftone_yellow`, `olive_archive`, `red_splash_collage`.\n3. **Hadis1M Mosque Silhouette (`waqt_explainer` + `mosque_sky`)**: `skyMood`, `badge`, `icon`, `title`, `meaningLabel`, `meaning`, `gridCards`, `highlight`, `items`, `timelineSteps`, `activeStep`.\n4. **Kidspare Hand-Drawn Sketch (`sketch_explainer` + `paper_sketch`, `subtitleStyle: \"cream_card\"`)**: `sketchScene`, `badge`, `title`, `titleAccent`, `items`.\n5. **Chat & Notification Story (`chat_story` + `chat_dark`)**: `contactName`, `statusText`, `notification`, `messages`.\n6. **Stick-Figure Doodle (`doodle_story` + `chalk_board`)**: `mood`, `title`, `speech`, `items`.\n7. **Arabic-Bangla Calligraphy Scroll (`ayah_scroll` + `lantern_night`)**: `badge`, `arabic`, `translation`, `reference`.\n8. **VS Split & Ranking (`vs_split` + `neon_split`)**: `title`, `leftTitle`, `leftItems`, `rightTitle`, `rightItems` OR `ranks`.\n";/*__2DF_SKILL_END__*/
 
     if ($('aiSkillTextarea')) {
       const ADMIN_PIN_SHA256 = '158a323a7ba44870f23d96f1516dd70aa48e9a72db4ebb026b0a89e212a208ab';
