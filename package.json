@@ -1,10 +1,12 @@
 {
   "name": "apfstudio-scheduler",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
-  "description": "2DFStudio v9.0 companion multi-platform auto-scheduler for Vercel (FB, YT, TikTok, IG)",
+  "description": "2DFStudio v9.0 companion multi-platform auto-scheduler (Supabase DB + Cloudflare R2 / Supabase Storage)",
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.709.0",
+    "@aws-sdk/s3-request-presigner": "^3.709.0",
     "@supabase/supabase-js": "^2.49.1"
   }
 }
