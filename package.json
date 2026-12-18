@@ -1,0 +1,10 @@
+{
+  "name": "apfstudio-scheduler",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "2DFStudio v9.0 companion multi-platform auto-scheduler for Vercel (FB, YT, TikTok, IG)",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1"
+  }
+}

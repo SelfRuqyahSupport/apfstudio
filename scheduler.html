@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>2DFStudio Scheduler — ৪ প্ল্যাটফর্ম অটো-পাবলিশার</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+  :root {
+    --bg: #0b0d13;
+    --panel: #131722;
+    --panel2: #191f2e;
+    --line: rgba(255,255,255,0.09);
+    --text: #eef1f7;
+    --muted: #9aa4b8;
+    --gold: #f5b942;
+    --gold-dim: rgba(245,185,66,0.14);
+    --green: #22c55e;
+    --red: #ef4444;
+    --fb: #1877f2;
+    --yt: #ff0033;
+    --tt: #00f2ea;
+    --ig: #e1306c;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at top right, rgba(245,185,66,0.08), transparent 40%), var(--bg);
+    color: var(--text);
+    font-family: "Hind Siliguri", system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+  }
+  a { color: var(--gold); text-decoration: none; }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 22px;
+    background: rgba(11,13,19,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo-badge {
+    width: 40px; height: 40px; border-radius: 11px;
+    background: linear-gradient(135deg, #f5b942, #c97f10);
+    color: #111; font-weight: 800; font-size: 16px;
+    display: grid; place-items: center;
+    box-shadow: 0 6px 20px rgba(245,185,66,0.28);
+  }
+  .brand h1 { margin: 0; font-size: 18px; line-height: 1.15; font-weight: 700; }
+  .brand p { margin: 0; font-size: 12px; color: var(--muted); }
+  .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; padding: 6px 12px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--panel); color: var(--muted);
+  }
+  .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+  .pill.live .dot { background: var(--green); box-shadow: 0 0 8px var(--green); }
+  .btn {
+    border: 1px solid var(--line); background: var(--panel2); color: var(--text);
+    padding: 8px 14px; border-radius: 10px; font-family: inherit;
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    transition: transform .12s ease, border-color .12s ease, background .12s ease;
+    display: inline-flex; align-items: center; gap: 7px;
+  }
+  .btn:hover { border-color: rgba(245,185,66,0.5); background: #20283b; }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary {
+    background: linear-gradient(135deg, #f5b942, #d98c12);
+    color: #111; border: none; font-weight: 700;
+    box-shadow: 0 8px 22px rgba(245,185,66,0.22);
+  }
+  .btn-primary:hover { filter: brightness(1.06); background: linear-gradient(135deg, #f8c65e, #e29922); }
+  .btn-danger { color: #fca5a5; border-color: rgba(239,68,68,0.3); }
+  .btn-danger:hover { background: rgba(239,68,68,0.12); border-color: rgba(239,68,68,0.6); }
+
+  main {
+    max-width: 1380px; margin: 0 auto; padding: 20px;
+    display: grid; grid-template-columns: 380px 1fr; gap: 20px;
+  }
+  @media (max-width: 1024px) {
+    main { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 16px;
+  }
+  .card h2 {
+    margin: 0 0 10px 0; font-size: 15px; font-weight: 700;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .stack { display: flex; flex-direction: column; gap: 16px; }
+
+  .dropzone {
+    border: 2px dashed rgba(245,185,66,0.42);
+    background: rgba(245,185,66,0.05);
+    border-radius: 12px; padding: 18px 14px; text-align: center;
+    cursor: pointer; transition: all .15s ease;
+  }
+  .dropzone.drag { background: rgba(245,185,66,0.14); border-color: var(--gold); transform: scale(1.01); }
+  .dropzone .big { font-size: 28px; margin-bottom: 4px; }
+  .dropzone .title { font-size: 14px; font-weight: 700; color: var(--text); }
+  .dropzone .sub { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+  .dropzone input { display: none; }
+
+  .dropzone.secondary {
+    border-color: rgba(255,255,255,0.16); background: rgba(255,255,255,0.02);
+    padding: 12px;
+  }
+  .detected-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px;
+  }
+  .status-chip {
+    background: var(--panel2); border: 1px solid var(--line);
+    border-radius: 9px; padding: 7px 10px; font-size: 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  }
+  .status-chip.ok { border-color: rgba(34,197,94,0.45); background: rgba(34,197,94,0.08); color: #bbf7d0; }
+
+  .preview-wrap {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px;
+  }
+  .media-box {
+    background: #07090e; border: 1px solid var(--line); border-radius: 10px;
+    aspect-ratio: 9 / 16; max-height: 220px; width: 100%; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; font-size: 11px; color: var(--muted); text-align: center;
+  }
+  .media-box video, .media-box img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .media-label {
+    position: absolute; bottom: 6px; left: 6px; right: 6px;
+    background: rgba(0,0,0,0.72); border-radius: 6px; padding: 3px 6px;
+    font-size: 10px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .quality-box {
+    margin-top: 10px; padding: 9px 11px; border-radius: 10px; font-size: 12px;
+    border: 1px solid var(--line); background: var(--panel2); color: var(--muted);
+    line-height: 1.45;
+  }
+  .quality-box.good { border-color: rgba(34,197,94,0.45); background: rgba(34,197,94,0.08); color: #dcfce7; }
+  .quality-box.warn { border-color: rgba(245,185,66,0.45); background: rgba(245,185,66,0.08); color: #fef3c7; }
+
+  .tabs {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px;
+  }
+  @media (max-width: 640px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
+  .tab {
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 12px;
+    padding: 10px 12px; cursor: pointer; text-align: left; color: var(--text);
+    font-family: inherit; transition: all .14s ease;
+    display: flex; flex-direction: column; gap: 3px;
+  }
+  .tab.active { border-color: var(--gold); background: var(--gold-dim); }
+  .tab-top { display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 700; }
+  .tab-brand { font-size: 11px; color: var(--muted); }
+  .badge-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+  .platform-pane { display: none; }
+  .platform-pane.active { display: block; }
+  .form-row { margin-bottom: 12px; }
+  .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 640px) { .form-grid-2 { grid-template-columns: 1fr; } }
+  label {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px; font-weight: 600; color: #d3d9e6; margin-bottom: 5px;
+  }
+  label span.hint { font-weight: 400; color: var(--muted); font-size: 11px; }
+  input[type="text"], input[type="datetime-local"], input[type="url"], select, textarea {
+    width: 100%; background: #0d1018; border: 1px solid var(--line);
+    border-radius: 10px; color: var(--text); padding: 9px 11px;
+    font-family: inherit; font-size: 13px; outline: none;
+    transition: border-color .14s ease;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+  textarea { resize: vertical; min-height: 92px; line-height: 1.5; }
+
+  .switch-row {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--panel2); border: 1px solid var(--line);
+    border-radius: 10px; padding: 9px 12px; margin-bottom: 12px;
+    font-size: 13px;
+  }
+  .slots { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+  .slot-btn {
+    border: 1px solid var(--line); background: var(--panel2); color: var(--text);
+    padding: 6px 11px; border-radius: 999px; font-family: inherit; font-size: 12px;
+    cursor: pointer;
+  }
+  .slot-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+  .master-box {
+    background: rgba(245,185,66,0.05); border: 1px solid rgba(245,185,66,0.25);
+    border-radius: 12px; padding: 12px; margin-bottom: 14px;
+  }
+  .action-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    flex-wrap: wrap; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line);
+  }
+
+  .queue-list { display: flex; flex-direction: column; gap: 10px; }
+  .queue-item {
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+    flex-wrap: wrap;
+  }
+  .queue-meta h3 { margin: 0 0 4px 0; font-size: 14px; }
+  .queue-meta p { margin: 0; font-size: 12px; color: var(--muted); }
+  .mini-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px; }
+  .mini-tag {
+    font-size: 11px; padding: 2px 8px; border-radius: 999px;
+    background: rgba(255,255,255,0.06); border: 1px solid var(--line);
+  }
+  .mini-tag.fb { border-color: rgba(24,119,242,0.5); color: #93c5fd; }
+  .mini-tag.yt { border-color: rgba(255,0,51,0.5); color: #fca5a5; }
+  .mini-tag.tt { border-color: rgba(0,242,234,0.45); color: #99f6e4; }
+  .mini-tag.ig { border-color: rgba(225,48,108,0.5); color: #f9a8d4; }
+  .mini-tag.status-scheduled { background: rgba(245,185,66,0.12); color: var(--gold); border-color: rgba(245,185,66,0.4); }
+  .mini-tag.status-published { background: rgba(34,197,94,0.12); color: #86efac; border-color: rgba(34,197,94,0.4); }
+  .mini-tag.status-local_draft { background: rgba(148,163,184,0.12); color: #cbd5e1; }
+
+  .toast {
+    position: fixed; right: 20px; bottom: 20px; z-index: 99;
+    background: #171d2c; border: 1px solid rgba(245,185,66,0.55);
+    color: var(--text); padding: 11px 16px; border-radius: 12px;
+    font-size: 13px; box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    opacity: 0; transform: translateY(10px); pointer-events: none;
+    transition: all .18s ease; max-width: 360px;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+  .empty-state {
+    text-align: center; padding: 24px 12px; color: var(--muted); font-size: 13px;
+    border: 1px dashed var(--line); border-radius: 12px;
+  }
+  .conn-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+  @media (max-width: 640px) { .conn-grid { grid-template-columns: repeat(2, 1fr); } }
+  .conn-card {
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 8px 10px; font-size: 12px; display: flex; align-items: center; justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo-badge">2D</div>
+    <div>
+      <h1>2DFStudio অটো-শিডিউলার</h1>
+      <p>ZIP অটো-ফিলাপ • অরিজিনাল 1080×1920 কোয়ালিটি • ৪ প্ল্যাটফর্ম ব্র্যান্ড স্প্লিট</p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <input type="password" id="adminPinInput" placeholder="Admin PIN" style="width:110px;padding:6px 10px;font-size:12px;border-radius:999px;" title="Vercel ADMIN_PIN (সেট করা থাকলে এখানে বসাও)" />
+    <span class="pill" id="backendPill"><span class="dot"></span><span id="backendStatusText">মোড যাচাই হচ্ছে...</span></span>
+    <button class="btn" id="btnSampleZip" type="button">⬇️ স্যাম্পল ZIP ডাউনলোড</button>
+    <a class="btn" href="./index.html">← 2DFStudio v9.0</a>
+  </div>
+</header>
+
+<main>
+  <!-- Left Column: ZIP Auto-fill & Original Media -->
+  <div class="stack">
+    <section class="card">
+      <h2>
+        <span>১. ZIP অটো-ফিলাপ</span>
+        <span style="font-size:11px;color:var(--gold);font-weight:600;">1-Click</span>
+      </h2>
+      <label class="dropzone" id="zipDrop">
+        <input type="file" id="zipInput" accept=".zip,application/zip" />
+        <div class="big">📦</div>
+        <div class="title">পোস্ট প্যাক `.zip` এখানে ছাড়ো বা ক্লিক করো</div>
+        <div class="sub">ভেতরে থাকা <strong>metadata.json</strong> / <strong>captions.txt</strong>, <strong>intro.png</strong> ও <strong>video.mp4</strong> সব নিজে থেকেই বসে যাবে</div>
+      </label>
+
+      <div class="detected-grid">
+        <div class="status-chip" id="chipMeta"><span>metadata.json</span><span id="chipMetaVal">—</span></div>
+        <div class="status-chip" id="chipCap"><span>captions.txt</span><span id="chipCapVal">—</span></div>
+        <div class="status-chip" id="chipThumb"><span>intro / thumb</span><span id="chipThumbVal">—</span></div>
+        <div class="status-chip" id="chipVideo"><span>video.mp4</span><span id="chipVideoVal">—</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span>২. অরিজিনাল ভিডিও ও থাম্বনেইল</span></h2>
+      <label class="dropzone secondary" id="mp4Drop">
+        <input type="file" id="mp4Input" accept="video/mp4,video/quicktime,video/*" />
+        <div class="title" style="font-size:13px;">🎬 আলাদাভাবে 1080×1920 MP4 বাছাই করো</div>
+        <div class="sub">কোনো রি-কম্প্রেশন ছাড়াই অরিজিনাল ফাইল সরাসরি আপলোড হবে</div>
+      </label>
+
+      <div class="preview-wrap">
+        <div class="media-box" id="videoPreviewBox">
+          <span>ভিডিও প্রিভিউ নেই</span>
+        </div>
+        <div class="media-box" id="thumbPreviewBox">
+          <span>থাম্বনেইল প্রিভিউ নেই</span>
+        </div>
+      </div>
+
+      <div style="margin-top:8px;">
+        <label class="dropzone secondary" style="padding:8px 10px;">
+          <input type="file" id="thumbInput" accept="image/png,image/jpeg,image/webp" />
+          <span style="font-size:12px;color:#d3d9e6;">🖼️ কাস্টম থাম্বনেইল / কভার বদলাও (intro.png)</span>
+        </label>
+      </div>
+
+      <div class="quality-box" id="qualityBox">
+        ভিডিও যুক্ত করলে এখানে রেজোলিউশন, FPS অনুপাত ও ফাইল সাইজ দেখাবে।
+      </div>
+    </section>
+  </div>
+
+  <!-- Right Column: Platform Tabs, Schedule & Queue -->
+  <div class="stack">
+    <section class="card">
+      <h2>
+        <span>৩. ৪টি প্ল্যাটফর্মের ক্যাপশন, ডেসক্রিপশন ও ট্যাগ</span>
+        <button class="btn" id="btnExportJson" type="button" style="padding:5px 10px;font-size:12px;">JSON সেভ</button>
+      </h2>
+
+      <div class="conn-grid" id="connGrid">
+        <div class="conn-card"><span>Facebook</span><span id="connFb" style="color:var(--muted);">⚪ API পেন্ডিং</span></div>
+        <div class="conn-card"><span>YouTube</span><span id="connYt" style="color:var(--muted);">⚪ API পেন্ডিং</span></div>
+        <div class="conn-card"><span>TikTok</span><span id="connTt" style="color:var(--muted);">⚪ API পেন্ডিং</span></div>
+        <div class="conn-card"><span>Instagram</span><span id="connIg" style="color:var(--muted);">⚪ API পেন্ডিং</span></div>
+      </div>
+
+      <div class="master-box">
+        <div class="form-grid-2" style="align-items:end;">
+          <div>
+            <label>মাস্টার ক্যাপশন / হুক <span class="hint">একবারে সব প্ল্যাটফর্মে বসাতে</span></label>
+            <input type="text" id="masterText" placeholder="যেমন: ইসলামী স্বর্ণযুগের এই বিজ্ঞানী কীভাবে আধুনিক যুক্তিবিদ্যাকে বদলে দিলেন?" />
+          </div>
+          <div style="display:flex;gap:8px;">
+            <input type="text" id="masterTags" placeholder="#ইতিহাস #জ্ঞান #MuslimScientists" />
+            <button class="btn" id="btnApplyMaster" type="button" style="white-space:nowrap;">সবগুলোতে বসাও</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="fb" type="button">
+          <div class="tab-top"><span><span class="badge-dot" style="background:var(--fb);"></span> Facebook</span><span id="tabStateFb">✓</span></div>
+          <div class="tab-brand">ব্র্যান্ড: আলোর পথিক (Alorpothik)</div>
+        </button>
+        <button class="tab" data-tab="yt" type="button">
+          <div class="tab-top"><span><span class="badge-dot" style="background:var(--yt);"></span> YouTube</span><span id="tabStateYt">✓</span></div>
+          <div class="tab-brand">ব্র্যান্ড: আলোর দাস্তান (Alor Dastan)</div>
+        </button>
+        <button class="tab" data-tab="tt" type="button">
+          <div class="tab-top"><span><span class="badge-dot" style="background:var(--tt);"></span> TikTok</span><span id="tabStateTt">✓</span></div>
+          <div class="tab-brand">ব্র্যান্ড: আলোর দাস্তান (Alor Dastan)</div>
+        </button>
+        <button class="tab" data-tab="ig" type="button">
+          <div class="tab-top"><span><span class="badge-dot" style="background:var(--ig);"></span> Instagram</span><span id="tabStateIg">✓</span></div>
+          <div class="tab-brand">ব্র্যান্ড: আলোর দাস্তান (Alor Dastan)</div>
+        </button>
+      </div>
+
+      <!-- Facebook Pane -->
+      <div class="platform-pane active" id="pane-fb">
+        <div class="switch-row">
+          <span><strong>Facebook Reels</strong>-এ পোস্ট করো (ব্র্যান্ড: <strong>আলোর পথিক / Alorpothik</strong>)</span>
+          <input type="checkbox" id="fbEnabled" checked />
+        </div>
+        <div class="form-row">
+          <label>ক্যাপশন <span class="hint" id="fbCount">0 অক্ষর</span></label>
+          <textarea id="fbCaption" placeholder="Facebook Reels-এর ক্যাপশন..."></textarea>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label>হ্যাশট্যাগ / ট্যাগ</label>
+            <input type="text" id="fbTags" placeholder="#Alorpothik #আলোরপথিক #ইতিহাস" />
+          </div>
+          <div class="form-row">
+            <label>আলাদা সময় (ঐচ্ছিক)</label>
+            <input type="datetime-local" id="fbTime" />
+          </div>
+        </div>
+      </div>
+
+      <!-- YouTube Pane -->
+      <div class="platform-pane" id="pane-yt">
+        <div class="switch-row">
+          <span><strong>YouTube Shorts</strong>-এ পোস্ট করো (ব্র্যান্ড: <strong>আলোর দাস্তান / Alor Dastan</strong>)</span>
+          <input type="checkbox" id="ytEnabled" checked />
+        </div>
+        <div class="form-row">
+          <label>ভিডিও Title <span class="hint" id="ytTitleCount">0 / 100</span></label>
+          <input type="text" id="ytTitle" maxlength="100" placeholder="আকর্ষণীয় Shorts টাইটেল... #shorts" />
+        </div>
+        <div class="form-row">
+          <label>বিস্তারিত Description</label>
+          <textarea id="ytDesc" placeholder="YouTube Shorts-এর পূর্ণ ডেসক্রিপশন..."></textarea>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label>Tags (কমা দিয়ে আলাদা)</label>
+            <input type="text" id="ytTags" placeholder="Alor Dastan, Muslim Scientists, History Shorts" />
+          </div>
+          <div class="form-row">
+            <label>Category ও Privacy</label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <select id="ytCategory">
+                <option value="27">Education (27)</option>
+                <option value="22">People &amp; Blogs (22)</option>
+                <option value="24">Entertainment (24)</option>
+                <option value="28">Science &amp; Tech (28)</option>
+              </select>
+              <select id="ytPrivacy">
+                <option value="public">Public</option>
+                <option value="unlisted">Unlisted</option>
+                <option value="private">Private</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="form-row">
+          <label>আলাদা সময় (ঐচ্ছিক)</label>
+          <input type="datetime-local" id="ytTime" />
+        </div>
+      </div>
+
+      <!-- TikTok Pane -->
+      <div class="platform-pane" id="pane-tt">
+        <div class="switch-row">
+          <span><strong>TikTok</strong>-এ পোস্ট করো (ব্র্যান্ড: <strong>আলোর দাস্তান / Alor Dastan</strong>)</span>
+          <input type="checkbox" id="ttEnabled" checked />
+        </div>
+        <div class="form-row">
+          <label>TikTok ক্যাপশন <span class="hint" id="ttCount">0 / 2200</span></label>
+          <textarea id="ttCaption" maxlength="2200" placeholder="TikTok ক্যাপশন..."></textarea>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label>হ্যাশট্যাগ</label>
+            <input type="text" id="ttTags" placeholder="#AlorDastan #আলোরদাস্তান #fyp" />
+          </div>
+          <div class="form-row">
+            <label>পোস্ট মোড</label>
+            <select id="ttPrivacy">
+              <option value="SELF_ONLY">Draft / Inbox (অডিট ছাড়াই চালু)</option>
+              <option value="PUBLIC_TO_EVERYONE">Direct Public (TikTok Audit পর)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <label>আলাদা সময় (ঐচ্ছিক)</label>
+          <input type="datetime-local" id="ttTime" />
+        </div>
+      </div>
+
+      <!-- Instagram Pane -->
+      <div class="platform-pane" id="pane-ig">
+        <div class="switch-row">
+          <span><strong>Instagram Reels</strong>-এ পোস্ট করো (ব্র্যান্ড: <strong>আলোর দাস্তান / Alor Dastan</strong>)</span>
+          <input type="checkbox" id="igEnabled" checked />
+        </div>
+        <div class="form-row">
+          <label>Instagram ক্যাপশন <span class="hint" id="igCount">0 / 2200</span></label>
+          <textarea id="igCaption" maxlength="2200" placeholder="Instagram Reels ক্যাপশন..."></textarea>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label>হ্যাশট্যাগ</label>
+            <input type="text" id="igTags" placeholder="#AlorDastan #ReelsBangla #IslamicHistory" />
+          </div>
+          <div class="form-row">
+            <label>আলাদা সময় (ঐচ্ছিক)</label>
+            <input type="datetime-local" id="igTime" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Schedule & Submit -->
+      <div style="margin-top:10px;padding:12px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;">
+        <div class="form-grid-2">
+          <div>
+            <label>মূল শিডিউল তারিখ ও সময় <span class="hint">GMT+6 (বাংলাদেশ সময়)</span></label>
+            <input type="datetime-local" id="scheduleAt" />
+          </div>
+          <div>
+            <label>পোস্ট টাইটেল / ইন্টারনাল নাম</label>
+            <input type="text" id="projectTitle" placeholder="যেমন: পর্ব ৫১ — ইবনে রুশদ" />
+          </div>
+        </div>
+        <div class="slots">
+          <span style="font-size:12px;color:var(--muted);align-self:center;">স্মার্ট স্পেসড স্লট:</span>
+          <button class="slot-btn" type="button" data-slot="09:00">সকাল ৯:০০</button>
+          <button class="slot-btn" type="button" data-slot="15:30">বিকেল ৩:৩০</button>
+          <button class="slot-btn" type="button" data-slot="21:00">রাত ৯:০০</button>
+          <button class="slot-btn" type="button" id="btnNextDay">+১ দিন</button>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <div style="font-size:12px;color:var(--muted);" id="uploadHint">
+          ব্যাকএন্ড কানেক্ট থাকলে সরাসরি R2/Supabase-এ অরিজিনাল MP4 আপলোড হয়ে শিডিউল হবে।
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" id="btnClearForm" type="button">রিসেট</button>
+          <button class="btn btn-primary" id="btnSchedule" type="button">📅 শিডিউল কিউতে যোগ করো</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span>৪. শিডিউল কিউ (<span id="queueCount">0</span>)</span>
+        <button class="btn" id="btnRefreshQueue" type="button" style="padding:5px 10px;font-size:12px;">↻ রিফ্রেশ</button>
+      </h2>
+      <div id="queueContainer" class="queue-list">
+        <div class="empty-state">এখনও কোনো পোস্ট শিডিউল করা হয়নি। বাম পাশে `.zip` ফাইল ছেড়ে শুরু করো।</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const LS_KEY = 'apfstudio_scheduler_queue_v1';
+const PIN_KEY = 'apfstudio_admin_pin_v1';
+function getAdminHeaders(extra = {}) {
+  const pin = ($('adminPinInput')?.value || localStorage.getItem(PIN_KEY) || '').trim();
+  return pin ? { ...extra, 'x-admin-pin': pin } : { ...extra };
+}
+const state = {
+  backendLive: false,
+  videoFile: null,
+  videoUrl: null,
+  videoMeta: null,
+  thumbFile: null,
+  thumbUrl: null,
+  metaJson: null,
+};
+
+const $ = (id) => document.getElementById(id);
+
+function showToast(msg) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window.__toastT);
+  window.__toastT = setTimeout(() => el.classList.remove('show'), 3600);
+}
+
+function setChip(chipId, valId, text, ok) {
+  const chip = $(chipId);
+  $(valId).textContent = text;
+  chip.classList.toggle('ok', !!ok);
+}
+
+function pad(n) { return String(n).padStart(2, '0'); }
+function toLocalInputValue(date) {
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
+function initDefaultSchedule() {
+  const d = new Date();
+  d.setHours(21, 0, 0, 0);
+  if (d < new Date()) d.setDate(d.getDate() + 1);
+  $('scheduleAt').value = toLocalInputValue(d);
+}
+
+// Tabs
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const t = btn.dataset.tab;
+    document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b === btn));
+    document.querySelectorAll('.platform-pane').forEach(p => p.classList.toggle('active', p.id === `pane-${t}`));
+  });
+});
+
+function syncTabChecks() {
+  $('tabStateFb').textContent = $('fbEnabled').checked ? '✓' : '—';
+  $('tabStateYt').textContent = $('ytEnabled').checked ? '✓' : '—';
+  $('tabStateTt').textContent = $('ttEnabled').checked ? '✓' : '—';
+  $('tabStateIg').textContent = $('igEnabled').checked ? '✓' : '—';
+}
+['fbEnabled', 'ytEnabled', 'ttEnabled', 'igEnabled'].forEach(id => $(id).addEventListener('change', syncTabChecks));
+
+function syncCounters() {
+  $('fbCount').textContent = `${$('fbCaption').value.length} অক্ষর`;
+  $('ytTitleCount').textContent = `${$('ytTitle').value.length} / 100`;
+  $('ttCount').textContent = `${$('ttCaption').value.length} / 2200`;
+  $('igCount').textContent = `${$('igCaption').value.length} / 2200`;
+}
+['fbCaption', 'ytTitle', 'ttCaption', 'igCaption'].forEach(id => $(id).addEventListener('input', syncCounters));
+
+// Smart spaced slot buttons
+document.querySelectorAll('.slot-btn[data-slot]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const [hh, mm] = btn.dataset.slot.split(':').map(Number);
+    const cur = $('scheduleAt').value ? new Date($('scheduleAt').value) : new Date();
+    cur.setHours(hh, mm, 0, 0);
+    $('scheduleAt').value = toLocalInputValue(cur);
+    showToast(`শিডিউল সময় সেট হয়েছে: ${btn.textContent}`);
+  });
+});
+$('btnNextDay').addEventListener('click', () => {
+  const cur = $('scheduleAt').value ? new Date($('scheduleAt').value) : new Date();
+  cur.setDate(cur.getDate() + 1);
+  $('scheduleAt').value = toLocalInputValue(cur);
+});
+
+// Master apply
+$('btnApplyMaster').addEventListener('click', () => {
+  const text = $('masterText').value.trim();
+  const tags = $('masterTags').value.trim();
+  if (!text && !tags) return showToast('আগে মাস্টার ক্যাপশন বা ট্যাগ লেখো।');
+  if (text) {
+    $('fbCaption').value = text;
+    $('ytTitle').value = text.slice(0, 90) + (text.includes('#shorts') ? '' : ' #shorts');
+    $('ytDesc').value = text;
+    $('ttCaption').value = text;
+    $('igCaption').value = text;
+  }
+  if (tags) {
+    $('fbTags').value = tags;
+    $('ytTags').value = tags.replace(/#/g, '').split(/\s+/).filter(Boolean).join(', ');
+    $('ttTags').value = tags;
+    $('igTags').value = tags;
+  }
+  syncCounters();
+  showToast('৪টি প্ল্যাটফর্মেই মাস্টার টেক্সট বসে গেছে!');
+});
+
+// Media preview helpers
+function attachVideoFile(file, labelName) {
+  if (state.videoUrl) URL.revokeObjectURL(state.videoUrl);
+  state.videoFile = file;
+  state.videoUrl = URL.createObjectURL(file);
+  const box = $('videoPreviewBox');
+  box.innerHTML = `<video src="${state.videoUrl}" controls muted playsinline></video><div class="media-label">${labelName || file.name}</div>`;
+  const v = box.querySelector('video');
+  v.addEventListener('loadedmetadata', () => {
+    const w = v.videoWidth, h = v.videoHeight, dur = v.duration || 0;
+    const mb = (file.size / (1024 * 1024)).toFixed(2);
+    state.videoMeta = { width: w, height: h, duration: Number(dur.toFixed(2)), sizeMB: Number(mb), name: file.name };
+    const isFullHDVertical = w >= 1080 && h >= 1920;
+    const q = $('qualityBox');
+    q.className = 'quality-box ' + (isFullHDVertical ? 'good' : 'warn');
+    q.innerHTML = `${isFullHDVertical ? '✅ অরিজিনাল ফুল HD (9:16)' : 'ℹ️ রেজোলিউশন যাচাই করো'}: <strong>${w}×${h}</strong> • <strong>${dur.toFixed(1)}s</strong> • <strong>${mb} MB</strong><br>কোনো রি-কম্প্রেশন ছাড়াই সরাসরি API-তে যাবে।`;
+  });
+  setChip('chipVideo', 'chipVideoVal', `${(file.size / (1024 * 1024)).toFixed(1)} MB`, true);
+}
+
+function attachThumbFile(file, labelName) {
+  if (state.thumbUrl) URL.revokeObjectURL(state.thumbUrl);
+  state.thumbFile = file;
+  state.thumbUrl = URL.createObjectURL(file);
+  $('thumbPreviewBox').innerHTML = `<img src="${state.thumbUrl}" alt="Thumbnail" /><div class="media-label">${labelName || file.name}</div>`;
+  setChip('chipThumb', 'chipThumbVal', 'রেডি ✓', true);
+}
+
+$('mp4Input').addEventListener('change', (e) => {
+  if (e.target.files[0]) {
+    attachVideoFile(e.target.files[0]);
+    showToast('অরিজিনাল ভিডিও যুক্ত হয়েছে!');
+  }
+});
+$('thumbInput').addEventListener('change', (e) => {
+  if (e.target.files[0]) {
+    attachThumbFile(e.target.files[0]);
+    showToast('কাস্টম থাম্বনেইল যুক্ত হয়েছে!');
+  }
+});
+
+// Auto-fill from metadata.json
+function applyMetadataObject(meta) {
+  state.metaJson = meta;
+  if (meta.title) $('projectTitle').value = meta.title;
+  if (meta.schedule_at) {
+    const parsed = new Date(meta.schedule_at);
+    if (!isNaN(parsed.getTime())) $('scheduleAt').value = toLocalInputValue(parsed);
+  }
+  const fb = meta.facebook || meta.fb || {};
+  if (typeof fb.enabled === 'boolean') $('fbEnabled').checked = fb.enabled;
+  if (fb.caption) $('fbCaption').value = fb.caption;
+  if (fb.tags || fb.hashtags) $('fbTags').value = Array.isArray(fb.tags) ? fb.tags.join(' ') : (fb.tags || fb.hashtags);
+  if (fb.schedule_at) {
+    const d = new Date(fb.schedule_at);
+    if (!isNaN(d.getTime())) $('fbTime').value = toLocalInputValue(d);
+  }
+
+  const yt = meta.youtube || meta.yt || {};
+  if (typeof yt.enabled === 'boolean') $('ytEnabled').checked = yt.enabled;
+  if (yt.title) $('ytTitle').value = yt.title.slice(0, 100);
+  if (yt.description) $('ytDesc').value = yt.description;
+  if (yt.tags) $('ytTags').value = Array.isArray(yt.tags) ? yt.tags.join(', ') : yt.tags;
+  if (yt.categoryId) $('ytCategory').value = String(yt.categoryId);
+  if (yt.privacy) $('ytPrivacy').value = yt.privacy;
+  if (yt.schedule_at) {
+    const d = new Date(yt.schedule_at);
+    if (!isNaN(d.getTime())) $('ytTime').value = toLocalInputValue(d);
+  }
+
+  const tt = meta.tiktok || meta.tt || {};
+  if (typeof tt.enabled === 'boolean') $('ttEnabled').checked = tt.enabled;
+  if (tt.caption) $('ttCaption').value = tt.caption;
+  if (tt.tags || tt.hashtags) $('ttTags').value = Array.isArray(tt.tags) ? tt.tags.join(' ') : (tt.tags || tt.hashtags);
+  if (tt.privacy) $('ttPrivacy').value = tt.privacy;
+  if (tt.schedule_at) {
+    const d = new Date(tt.schedule_at);
+    if (!isNaN(d.getTime())) $('ttTime').value = toLocalInputValue(d);
+  }
+
+  const ig = meta.instagram || meta.ig || {};
+  if (typeof ig.enabled === 'boolean') $('igEnabled').checked = ig.enabled;
+  if (ig.caption) $('igCaption').value = ig.caption;
+  if (ig.tags || ig.hashtags) $('igTags').value = Array.isArray(ig.tags) ? ig.tags.join(' ') : (ig.tags || ig.hashtags);
+  if (ig.schedule_at) {
+    const d = new Date(ig.schedule_at);
+    if (!isNaN(d.getTime())) $('igTime').value = toLocalInputValue(d);
+  }
+
+  syncTabChecks();
+  syncCounters();
+}
+
+// Smart fallback parser for captions.txt
+function parseCaptionsTxt(raw) {
+  const sections = { fb: '', yt: '', tt: '', ig: '' };
+  const lines = raw.split(/\r?\n/);
+  let cur = 'fb';
+  for (const line of lines) {
+    const low = line.toLowerCase();
+    if (/^\s*[#=*\[\s]*(facebook|ফেসবুক|fb reels?)/i.test(low)) { cur = 'fb'; continue; }
+    if (/^\s*[#=*\[\s]*(youtube|ইউটিউব|yt shorts?)/i.test(low)) { cur = 'yt'; continue; }
+    if (/^\s*[#=*\[\s]*(tiktok|টিকটক)/i.test(low)) { cur = 'tt'; continue; }
+    if (/^\s*[#=*\[\s]*(instagram|ইনস্টাগ্রাম|ig reels?)/i.test(low)) { cur = 'ig'; continue; }
+    sections[cur] += line + '\n';
+  }
+  const clean = s => s.trim();
+  const extractTags = s => (s.match(/#[\p{L}\p{N}_]+/gu) || []).join(' ');
+
+  if (clean(sections.fb)) {
+    $('fbCaption').value = clean(sections.fb);
+    if (extractTags(sections.fb)) $('fbTags').value = extractTags(sections.fb);
+  }
+  if (clean(sections.yt)) {
+    const ytLines = clean(sections.yt).split('\n').filter(Boolean);
+    const titleLine = ytLines.find(l => /^title\s*[:：]/i.test(l));
+    $('ytTitle').value = (titleLine ? titleLine.replace(/^title\s*[:：]\s*/i, '') : ytLines[0]).slice(0, 100);
+    $('ytDesc').value = clean(sections.yt);
+    const tagLine = ytLines.find(l => /^tags?\s*[:：]/i.test(l));
+    if (tagLine) $('ytTags').value = tagLine.replace(/^tags?\s*[:：]\s*/i, '').trim();
+    else if (extractTags(sections.yt)) $('ytTags').value = extractTags(sections.yt).replace(/#/g, '').split(/\s+/).join(', ');
+  }
+  if (clean(sections.tt)) {
+    $('ttCaption').value = clean(sections.tt);
+    if (extractTags(sections.tt)) $('ttTags').value = extractTags(sections.tt);
+  }
+  if (clean(sections.ig)) {
+    $('igCaption').value = clean(sections.ig);
+    if (extractTags(sections.ig)) $('igTags').value = extractTags(sections.ig);
+  }
+  syncCounters();
+}
+
+// ZIP handler
+async function handleZipFile(file) {
+  if (!window.JSZip) return showToast('JSZip লোড হয়নি — ইন্টারনেট কানেকশন যাচাই করো।');
+  try {
+    const zip = await JSZip.loadAsync(file);
+    const names = Object.keys(zip.files).filter(n => !zip.files[n].dir && !n.includes('__MACOSX/'));
+    let filled = false;
+
+    const metaName = names.find(n => /(^|\/)metadata\.json$/i.test(n));
+    if (metaName) {
+      const txt = await zip.files[metaName].async('text');
+      const obj = JSON.parse(txt);
+      applyMetadataObject(obj);
+      setChip('chipMeta', 'chipMetaVal', 'পাওয়া গেছে ✓', true);
+      filled = true;
+    } else {
+      setChip('chipMeta', 'chipMetaVal', 'নেই', false);
+    }
+
+    const capName = names.find(n => /(^|\/)captions\.txt$/i.test(n));
+    if (capName) {
+      const txt = await zip.files[capName].async('text');
+      if (!metaName) parseCaptionsTxt(txt);
+      setChip('chipCap', 'chipCapVal', metaName ? 'ব্যাকআপ ✓' : 'অটো-ফিল ✓', true);
+      filled = true;
+    } else {
+      setChip('chipCap', 'chipCapVal', 'নেই', false);
+    }
+
+    const thumbName = names.find(n => /(^|\/)(intro|thumb|thumbnail|cover)\.(png|jpe?g|webp)$/i.test(n));
+    if (thumbName) {
+      const blob = await zip.files[thumbName].async('blob');
+      const mime = thumbName.toLowerCase().endsWith('.png') ? 'image/png' : 'image/jpeg';
+      attachThumbFile(new File([blob], thumbName.split('/').pop(), { type: mime }), thumbName.split('/').pop());
+    } else {
+      setChip('chipThumb', 'chipThumbVal', 'নেই', false);
+    }
+
+    const vidName = names.find(n => /(^|\/)(video|final|export|reel|short).*\.mp4$/i.test(n)) || names.find(n => /\.mp4$/i.test(n));
+    if (vidName) {
+      const blob = await zip.files[vidName].async('blob');
+      attachVideoFile(new File([blob], vidName.split('/').pop(), { type: 'video/mp4' }), vidName.split('/').pop());
+    } else {
+      setChip('chipVideo', 'chipVideoVal', 'আলাদা দাও', false);
+    }
+
+    if (!$('projectTitle').value) {
+      $('projectTitle').value = file.name.replace(/\.zip$/i, '');
+    }
+    showToast(filled ? 'ZIP থেকে সব প্ল্যাটফর্মের ক্যাপশন ও ট্যাগ অটো-ফিলাপ হয়েছে!' : 'ZIP লোড হয়েছে, তবে metadata.json বা captions.txt পাওয়া যায়নি।');
+  } catch (err) {
+    console.error(err);
+    showToast('ZIP পড়তে সমস্যা হয়েছে: ' + (err.message || err));
+  }
+}
+
+const zipDrop = $('zipDrop');
+$('zipInput').addEventListener('change', (e) => { if (e.target.files[0]) handleZipFile(e.target.files[0]); });
+['dragenter', 'dragover'].forEach(evt => {
+  zipDrop.addEventListener(evt, (e) => { e.preventDefault(); zipDrop.classList.add('drag'); });
+});
+['dragleave', 'drop'].forEach(evt => {
+  zipDrop.addEventListener(evt, (e) => { e.preventDefault(); zipDrop.classList.remove('drag'); });
+});
+zipDrop.addEventListener('drop', (e) => {
+  const f = e.dataTransfer.files[0];
+  if (f && f.name.toLowerCase().endsWith('.zip')) handleZipFile(f);
+  else showToast('একটি .zip ফাইল ড্রপ করো।');
+});
+
+function buildPayload() {
+  const baseSchedule = $('scheduleAt').value ? new Date($('scheduleAt').value).toISOString() : new Date().toISOString();
+  return {
+    title: $('projectTitle').value.trim() || 'শিরোনামহীন পোস্ট',
+    schedule_at: baseSchedule,
+    video_meta: state.videoMeta || null,
+    facebook: {
+      brand: 'Alorpothik',
+      enabled: $('fbEnabled').checked,
+      caption: $('fbCaption').value.trim(),
+      tags: $('fbTags').value.trim(),
+      schedule_at: $('fbTime').value ? new Date($('fbTime').value).toISOString() : baseSchedule,
+    },
+    youtube: {
+      brand: 'Alor Dastan',
+      enabled: $('ytEnabled').checked,
+      title: $('ytTitle').value.trim(),
+      description: $('ytDesc').value.trim(),
+      tags: $('ytTags').value.split(',').map(s => s.trim()).filter(Boolean),
+      categoryId: $('ytCategory').value,
+      privacy: $('ytPrivacy').value,
+      schedule_at: $('ytTime').value ? new Date($('ytTime').value).toISOString() : baseSchedule,
+    },
+    tiktok: {
+      brand: 'Alor Dastan',
+      enabled: $('ttEnabled').checked,
+      caption: $('ttCaption').value.trim(),
+      tags: $('ttTags').value.trim(),
+      privacy: $('ttPrivacy').value,
+      schedule_at: $('ttTime').value ? new Date($('ttTime').value).toISOString() : baseSchedule,
+    },
+    instagram: {
+      brand: 'Alor Dastan',
+      enabled: $('igEnabled').checked,
+      caption: $('igCaption').value.trim(),
+      tags: $('igTags').value.trim(),
+      schedule_at: $('igTime').value ? new Date($('igTime').value).toISOString() : baseSchedule,
+    },
+  };
+}
+
+// Download sample ZIP
+$('btnSampleZip').addEventListener('click', async () => {
+  if (!window.JSZip) return showToast('JSZip লোড হয়নি।');
+  const sampleMeta = {
+    title: 'পর্ব ৫১ — ইবনে রুশদ (স্যাম্পল)',
+    schedule_at: new Date($('scheduleAt').value || Date.now()).toISOString(),
+    facebook: {
+      brand: 'Alorpothik',
+      enabled: true,
+      caption: 'ইসলামী স্বর্ণযুগের এই দার্শনিক ও চিকিৎসকের লেখা শত শত বছর ইউরোপের বিশ্ববিদ্যালয়ে পড়ানো হয়েছে। জানতে চোখ রাখুন পরের পর্বে।',
+      tags: '#Alorpothik #আলোরপথিক #ইবনে_রুশদ #ইসলামী_স্বর্ণযুগ',
+    },
+    youtube: {
+      brand: 'Alor Dastan',
+      enabled: true,
+      title: 'ইবনে রুশদ কে ছিলেন? ইতিহাস বদলে দেওয়া জ্ঞানীর গল্প #shorts',
+      description: 'কর্ডোবার মহান দার্শনিক, বিচারপতি ও চিকিৎসক ইবনে রুশদ (Averroes)-এর সত্য ইতিহাস।\n\nচ্যানেল: আলোর দাস্তান (Alor Dastan)\n#shorts #AlorDastan #IbnRushd',
+      tags: ['Alor Dastan', 'Ibn Rushd', 'Averroes', 'Muslim Scientists', 'Bangla History Shorts'],
+      categoryId: '27',
+      privacy: 'public',
+    },
+    tiktok: {
+      brand: 'Alor Dastan',
+      enabled: true,
+      caption: 'ইউরোপ তাঁকে চিনত Averroes নামে—কে ছিলেন কর্ডোবার এই মনীষী?',
+      tags: '#AlorDastan #আলোরদাস্তান #ইবনে_রুশদ #history #fyp',
+      privacy: 'SELF_ONLY',
+    },
+    instagram: {
+      brand: 'Alor Dastan',
+      enabled: true,
+      caption: 'ইতিহাস বদলে দেওয়া এক মনীষী: ইবনে রুশদ। পরের পর্ব দেখতে ফলো দিয়ে পাশে থাকুন।',
+      tags: '#AlorDastan #ReelsBangla #IslamicGoldenAge #IbnRushd',
+    },
+  };
+  const zip = new JSZip();
+  zip.file('metadata.json', JSON.stringify(sampleMeta, null, 2));
+  zip.file('captions.txt',
+    `=== FACEBOOK (Alorpothik) ===\n${sampleMeta.facebook.caption}\n${sampleMeta.facebook.tags}\n\n` +
+    `=== YOUTUBE (Alor Dastan) ===\nTitle: ${sampleMeta.youtube.title}\n${sampleMeta.youtube.description}\nTags: ${sampleMeta.youtube.tags.join(', ')}\n\n` +
+    `=== TIKTOK (Alor Dastan) ===\n${sampleMeta.tiktok.caption}\n${sampleMeta.tiktok.tags}\n\n` +
+    `=== INSTAGRAM (Alor Dastan) ===\n${sampleMeta.instagram.caption}\n${sampleMeta.instagram.tags}\n`
+  );
+  const blob = await zip.generateAsync({ type: 'blob' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'sample_apfstudio_post_pack.zip'; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast('স্যাম্পল ZIP ডাউনলোড হয়েছে—এটা আবার ড্রপ করে টেস্ট করতে পারো!');
+});
+
+$('btnExportJson').addEventListener('click', () => {
+  const payload = buildPayload();
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'metadata.json'; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast('metadata.json ডাউনলোড হয়েছে!');
+});
+
+$('btnClearForm').addEventListener('click', () => {
+  ['masterText','masterTags','projectTitle','fbCaption','fbTags','fbTime','ytTitle','ytDesc','ytTags','ytTime','ttCaption','ttTags','ttTime','igCaption','igTags','igTime']
+    .forEach(id => { $(id).value = ''; });
+  if (state.videoUrl) URL.revokeObjectURL(state.videoUrl);
+  if (state.thumbUrl) URL.revokeObjectURL(state.thumbUrl);
+  state.videoFile = null;
+  state.videoUrl = null;
+  state.videoMeta = null;
+  state.thumbFile = null;
+  state.thumbUrl = null;
+  state.metaJson = null;
+  ['zipInput','mp4Input','thumbInput'].forEach(id => { $(id).value = ''; });
+  $('videoPreviewBox').innerHTML = '<span>ভিডিও প্রিভিউ নেই</span>';
+  $('thumbPreviewBox').innerHTML = '<span>থাম্বনেইল প্রিভিউ নেই</span>';
+  const q = $('qualityBox');
+  q.className = 'quality-box';
+  q.textContent = 'ভিডিও যুক্ত করলে এখানে রেজোলিউশন, FPS অনুপাত ও ফাইল সাইজ দেখাবে।';
+  setChip('chipMeta', 'chipMetaVal', '—', false);
+  setChip('chipCap', 'chipCapVal', '—', false);
+  setChip('chipThumb', 'chipThumbVal', '—', false);
+  setChip('chipVideo', 'chipVideoVal', '—', false);
+  ['fbEnabled','ytEnabled','ttEnabled','igEnabled'].forEach(id => { $(id).checked = true; });
+  initDefaultSchedule();
+  syncTabChecks();
+  syncCounters();
+  showToast('ফর্ম, প্রিভিউ ও সিলেক্ট করা ফাইল সব পরিষ্কার হয়েছে।');
+});
+
+// Queue Management
+function getLocalQueue() {
+  try { return JSON.parse(localStorage.getItem(LS_KEY) || '[]'); } catch { return []; }
+}
+function saveLocalQueue(list) {
+  localStorage.setItem(LS_KEY, JSON.stringify(list));
+}
+
+function renderQueue(items) {
+  $('queueCount').textContent = String(items.length);
+  const box = $('queueContainer');
+  if (!items.length) {
+    box.innerHTML = `<div class="empty-state">এখনও কোনো পোস্ট শিডিউল করা হয়নি। বাম পাশে <strong>.zip</strong> ফাইল ছেড়ে শুরু করো।</div>`;
+    return;
+  }
+  box.innerHTML = items.map(item => {
+    const dt = new Date(item.schedule_at || item.created_at || Date.now());
+    const formatted = dt.toLocaleString('bn-BD', { dateStyle: 'medium', timeStyle: 'short' });
+    const status = item.status || 'local_draft';
+    const statusLabel = status === 'published' ? 'পাবলিশড ✓' : status === 'scheduled' ? 'শিডিউল্ড (API)' : 'লোকাল ড্রাফট';
+    const platforms = [];
+    if (item.facebook?.enabled) platforms.push('<span class="mini-tag fb">FB: আলোর পথিক</span>');
+    if (item.youtube?.enabled) platforms.push('<span class="mini-tag yt">YT: আলোর দাস্তান</span>');
+    if (item.tiktok?.enabled) platforms.push('<span class="mini-tag tt">TikTok</span>');
+    if (item.instagram?.enabled) platforms.push('<span class="mini-tag ig">Instagram</span>');
+    return `
+      <div class="queue-item">
+        <div class="queue-meta">
+          <h3>${escapeHtml(item.title || 'শিরোনামহীন পোস্ট')}</h3>
+          <p>সময়: ${formatted}${item.video_meta ? ` • ${item.video_meta.width}×${item.video_meta.height} (${item.video_meta.sizeMB} MB)` : ''}</p>
+          <div class="mini-tags">
+            <span class="mini-tag status-${status}">${statusLabel}</span>
+            ${platforms.join('')}
+          </div>
+        </div>
+        <button class="btn btn-danger" type="button" onclick="deleteQueueItem('${item.id}')">মুছুন</button>
+      </div>
+    `;
+  }).join('');
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+}
+
+window.deleteQueueItem = async function(id) {
+  if (state.backendLive) {
+    try {
+      await fetch(`/api/queue?id=${encodeURIComponent(id)}`, { method: 'DELETE', headers: getAdminHeaders() });
+      await loadQueue();
+      showToast('শিডিউল কিউ থেকে মুছে ফেলা হয়েছে।');
+      return;
+    } catch {}
+  }
+  const next = getLocalQueue().filter(x => x.id !== id);
+  saveLocalQueue(next);
+  renderQueue(next);
+  showToast('লোকাল কিউ থেকে মুছে ফেলা হয়েছে।');
+};
+
+async function loadQueue() {
+  if (state.backendLive) {
+    try {
+      const res = await fetch('/api/queue', { headers: getAdminHeaders() });
+      if (res.ok) {
+        const data = await res.json();
+        renderQueue(data.items || []);
+        return;
+      }
+    } catch {}
+  }
+  renderQueue(getLocalQueue());
+}
+
+$('btnRefreshQueue').addEventListener('click', loadQueue);
+
+async function uploadDirectIfNeeded(file, kind) {
+  const res = await fetch('/api/upload-url', {
+    method: 'POST',
+    headers: getAdminHeaders({ 'Content-Type': 'application/json' }),
+    body: JSON.stringify({ fileName: file.name, contentType: file.type || 'application/octet-stream', kind }),
+  });
+  if (!res.ok) throw new Error('Signed upload URL পাওয়া যায়নি');
+  const data = await res.json();
+  if (!data.signedUrl) throw new Error(data.error || 'স্টোরেজ কনফিগার করা হয়নি');
+  const putRes = await fetch(data.signedUrl, {
+    method: 'PUT',
+    headers: { 'Content-Type': file.type || 'application/octet-stream' },
+    body: file,
+  });
+  if (!putRes.ok) throw new Error('অরিজিনাল ফাইল আপলোড ব্যর্থ হয়েছে');
+  return data.publicUrl;
+}
+
+$('btnSchedule').addEventListener('click', async () => {
+  const payload = buildPayload();
+  if (!payload.facebook.enabled && !payload.youtube.enabled && !payload.tiktok.enabled && !payload.instagram.enabled) {
+    return showToast('অন্তত একটি প্ল্যাটফর্ম চালু রাখো।');
+  }
+  const btn = $('btnSchedule');
+  btn.disabled = true;
+  try {
+    if (state.backendLive) {
+      if (!state.videoFile) {
+        showToast('আগে একটি অরিজিনাল 1080×1920 MP4 ভিডিও যুক্ত করো।');
+        btn.disabled = false;
+        return;
+      }
+      if (state.videoFile) {
+        showToast('অরিজিনাল MP4 আপলোড হচ্ছে (জিরো কম্প্রেশন)...');
+        payload.video_url = await uploadDirectIfNeeded(state.videoFile, 'video');
+      }
+      if (state.thumbFile) {
+        payload.thumb_url = await uploadDirectIfNeeded(state.thumbFile, 'thumb');
+      }
+      const res = await fetch('/api/schedule', {
+        method: 'POST',
+        headers: getAdminHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify(payload),
+      });
+      const out = await res.json();
+      if (!res.ok) throw new Error(out.error || 'শিডিউল সেভ ব্যর্থ');
+      showToast('✅ ক্লাউড কিউতে শিডিউল হয়েছে—নির্ধারিত সময়ে অটো পোস্ট হবে!');
+      await loadQueue();
+    } else {
+      const local = getLocalQueue();
+      local.unshift({
+        id: 'local_' + Date.now(),
+        status: 'local_draft',
+        created_at: new Date().toISOString(),
+        ...payload,
+      });
+      saveLocalQueue(local);
+      renderQueue(local);
+      showToast('লোকাল ড্রাফট হিসেবে সেভ হয়েছে (Vercel API যুক্ত হলে অটো পোস্ট হবে)।');
+    }
+  } catch (err) {
+    showToast('সমস্যা হয়েছে: ' + (err.message || err));
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+async function checkHealth() {
+  try {
+    const res = await fetch('/api/health');
+    if (!res.ok) throw new Error('offline');
+    const h = await res.json();
+    state.backendLive = !!h.storage_ready && !!h.database_ready;
+    $('backendPill').classList.toggle('live', state.backendLive);
+    $('backendStatusText').textContent = state.backendLive ? 'ক্লাউড API লাইভ' : 'ড্রাফট মোড (env বাকি)';
+    const setConn = (id, ok) => {
+      $(id).textContent = ok ? '🟢 কানেক্টেড' : '⚪ API পেন্ডিং';
+      $(id).style.color = ok ? '#86efac' : 'var(--muted)';
+    };
+    setConn('connFb', h.platforms?.facebook);
+    setConn('connYt', h.platforms?.youtube);
+    setConn('connTt', h.platforms?.tiktok);
+    setConn('connIg', h.platforms?.instagram);
+  } catch {
+    state.backendLive = false;
+    $('backendStatusText').textContent = 'প্রিভিউ মোড (লোকাল কিউ)';
+  }
+  await loadQueue();
+}
+
+initDefaultSchedule();
+syncTabChecks();
+syncCounters();
+if ($('adminPinInput')) {
+  $('adminPinInput').value = localStorage.getItem(PIN_KEY) || '';
+  $('adminPinInput').addEventListener('change', (e) => {
+    localStorage.setItem(PIN_KEY, e.target.value.trim());
+    showToast('Admin PIN লোকাল ব্রাউজারে সেভ হয়েছে।');
+    loadQueue();
+  });
+}
+checkHealth();
+</script>
+</body>
+</html>
