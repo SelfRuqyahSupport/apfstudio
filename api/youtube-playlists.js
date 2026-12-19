@@ -24,8 +24,8 @@ export default async function handler(req, res) {
     if (ytRes.status === 403) {
       return res.status(200).json({
         ok: false,
-        needsScope: true,
-        error: 'Playlist লোড করতে OAuth Playground-এ https://www.googleapis.com/auth/youtube স্কোপ দিয়ে নতুন YT_REFRESH_TOKEN নিতে হবে।',
+        needsScope: false,
+        error: data.error?.message || `Google 403 error`,
       });
     }
 
