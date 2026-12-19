@@ -436,11 +436,12 @@
         <div class="media-box" id="thumbPreviewBox"><span>থাম্বনেইল প্রিভিউ নেই</span></div>
       </div>
 
-      <div style="margin-top:8px;">
-        <label class="dropzone secondary" style="padding:8px 10px;">
+      <div style="margin-top:8px;display:flex;gap:6px;align-items:stretch;">
+        <label class="dropzone secondary" style="padding:7px 10px;flex:1;">
           <input type="file" id="thumbInput" accept="image/png,image/jpeg,image/webp" />
-          <span style="font-size:12px;color:#dbe2ef;">🖼️ কাস্টম থাম্বনেইল / কভার বদলান (intro.png)</span>
+          <span style="font-size:12px;color:#dbe2ef;">🖼️ আলাদা থাম্বনেইল দিন (ঐচ্ছিক)</span>
         </label>
+        <button class="btn btn-sm" id="btnRecaptureThumb" type="button" title="ভিডিওর প্রথম ০.০৫ সেকেন্ড থেকে থাম্বনেইল নিন">🎯 0.05s ফ্রেম</button>
       </div>
 
       <div class="quality-box" id="qualityBox">
@@ -792,6 +793,7 @@ const state = {
   videoMeta: null,
   thumbFile: null,
   thumbUrl: null,
+  thumbManual: false,
   metaJson: null,
   queueItems: [],
   pendingDeleteItem: null,
@@ -1102,6 +1104,59 @@ function setChip(chipId, valId, text, ok) {
   $(chipId).classList.toggle('ok', !!ok);
 }
 
+function captureFrameFromVideoUrl(videoUrl, seekSec = 0.05) {
+  return new Promise((resolve, reject) => {
+    const tmp = document.createElement('video');
+    tmp.muted = true;
+    tmp.playsInline = true;
+    tmp.preload = 'auto';
+    tmp.src = videoUrl;
+    let done = false;
+    const finish = (err, file) => {
+      if (done) return;
+      done = true;
+      tmp.src = '';
+      if (err) reject(err);
+      else resolve(file);
+    };
+    tmp.addEventListener('loadeddata', () => {
+      const target = Math.min(seekSec, Math.max(0, (tmp.duration || 0.2) - 0.02));
+      try { tmp.currentTime = target; } catch { finish(new Error('seek failed')); }
+    }, { once: true });
+    tmp.addEventListener('seeked', () => {
+      try {
+        const w = tmp.videoWidth || 1080;
+        const h = tmp.videoHeight || 1920;
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(tmp, 0, 0, w, h);
+        canvas.toBlob((blob) => {
+          if (!blob) return finish(new Error('thumbnail blob empty'));
+          finish(null, new File([blob], 'auto_intro_thumb.jpg', { type: 'image/jpeg' }));
+        }, 'image/jpeg', 0.92);
+      } catch (e) { finish(e); }
+    }, { once: true });
+    tmp.addEventListener('error', () => finish(new Error('video frame load error')), { once: true });
+    setTimeout(() => finish(new Error('frame capture timeout')), 6000);
+  });
+}
+
+async function autoCaptureThumbFromCurrentVideo(force = false) {
+  if (!state.videoUrl) {
+    if (force) showToast('আগে একটি MP4 ভিডিও বাছাই করুন।');
+    return;
+  }
+  if (state.thumbManual && !force) return;
+  try {
+    const thumbFile = await captureFrameFromVideoUrl(state.videoUrl, 0.05);
+    attachThumbFile(thumbFile, 'অটো (0.05s ফ্রেম)', false);
+    setChip('chipThumb', 'chipThumbVal', 'অটো 0.05s ✓', true);
+    if (force) showToast('🎯 ভিডিওর প্রথম ০.০৫ সেকেন্ড থেকে থাম্বনেইল নেওয়া হয়েছে!');
+  } catch {}
+}
+
 function attachVideoFile(file, labelName) {
   if (state.videoUrl) URL.revokeObjectURL(state.videoUrl);
   state.videoFile = file;
@@ -1117,24 +1172,28 @@ function attachVideoFile(file, labelName) {
     const q = $('qualityBox');
     q.className = 'quality-box ' + (isFullHDVertical ? 'good' : 'warn');
     q.innerHTML = `${isFullHDVertical ? '✅ অরিজিনাল ফুল HD (9:16)' : 'ℹ️ রেজোলিউশন যাচাই করুন'}: <strong>${w}×${h}</strong> • <strong>${dur.toFixed(1)}s</strong> • <strong>${mb} MB</strong><br>কোনো রি-কম্প্রেশন ছাড়াই সরাসরি আপলোড হবে।`;
+    // Auto-extract 0.05s intro thumbnail so user never needs to upload thumbnail separately
+    autoCaptureThumbFromCurrentVideo(false);
   });
   setChip('chipVideo', 'chipVideoVal', `${(file.size / (1024 * 1024)).toFixed(1)} MB`, true);
 }
 
-function attachThumbFile(file, labelName) {
+function attachThumbFile(file, labelName, isManual = true) {
   if (state.thumbUrl) URL.revokeObjectURL(state.thumbUrl);
   state.thumbFile = file;
   state.thumbUrl = URL.createObjectURL(file);
+  state.thumbManual = isManual;
   $('thumbPreviewBox').innerHTML = `<img src="${state.thumbUrl}" alt="Thumbnail" /><div class="media-label">${escapeHtml(labelName || file.name)}</div>`;
-  setChip('chipThumb', 'chipThumbVal', 'রেডি ✓', true);
+  setChip('chipThumb', 'chipThumbVal', isManual ? 'রেডি ✓' : 'অটো 0.05s ✓', true);
 }
 
 $('mp4Input').addEventListener('change', (e) => {
-  if (e.target.files[0]) { attachVideoFile(e.target.files[0]); showToast('অরিজিনাল ভিডিও যুক্ত হয়েছে!'); }
+  if (e.target.files[0]) { attachVideoFile(e.target.files[0]); showToast('অরিজিনাল ভিডিও যুক্ত হয়েছে — ০.০৫s থাম্বনেইল অটো নেওয়া হচ্ছে!'); }
 });
 $('thumbInput').addEventListener('change', (e) => {
-  if (e.target.files[0]) { attachThumbFile(e.target.files[0]); showToast('কাস্টম থাম্বনেইল যুক্ত হয়েছে!'); }
+  if (e.target.files[0]) { attachThumbFile(e.target.files[0], e.target.files[0].name, true); showToast('কাস্টম থাম্বনেইল যুক্ত হয়েছে!'); }
 });
+$('btnRecaptureThumb').addEventListener('click', () => autoCaptureThumbFromCurrentVideo(true));
 
 function applyMetadataObject(meta) {
   state.metaJson = meta;
@@ -1378,6 +1437,7 @@ $('btnClearForm').addEventListener('click', () => {
   if (state.videoUrl) URL.revokeObjectURL(state.videoUrl);
   if (state.thumbUrl) URL.revokeObjectURL(state.thumbUrl);
   state.videoFile = state.videoUrl = state.videoMeta = state.thumbFile = state.thumbUrl = state.metaJson = null;
+  state.thumbManual = false;
   ['zipInput','mp4Input','thumbInput'].forEach(id => { $(id).value = ''; });
   $('videoPreviewBox').innerHTML = '<span>ভিডিও প্রিভিউ নেই</span>';
   $('thumbPreviewBox').innerHTML = '<span>থাম্বনেইল প্রিভিউ নেই</span>';
