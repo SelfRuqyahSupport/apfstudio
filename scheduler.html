@@ -611,9 +611,14 @@
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
               <select id="ytCategory">
                 <option value="27">Education (27)</option>
-                <option value="22">People &amp; Blogs (22)</option>
                 <option value="24">Entertainment (24)</option>
+                <option value="23">Comedy (23)</option>
+                <option value="25">News &amp; Politics (25)</option>
+                <option value="1">Film &amp; Animation (1)</option>
+                <option value="22">People &amp; Blogs (22)</option>
                 <option value="28">Science &amp; Tech (28)</option>
+                <option value="26">Howto &amp; Style (26)</option>
+                <option value="29">Nonprofits &amp; Activism (29)</option>
               </select>
               <select id="ytPrivacy">
                 <option value="public">Public</option>
@@ -621,6 +626,15 @@
                 <option value="private">Private</option>
               </select>
             </div>
+          </div>
+        </div>
+        <div class="form-row">
+          <label>YouTube Playlist (ঐচ্ছিক) <span class="hint" id="ytPlaylistHint">আনলক থাকলে অটো লোড হবে</span></label>
+          <div style="display:flex;gap:8px;">
+            <select id="ytPlaylist" style="flex:1;">
+              <option value="">— কোনো Playlist নয় —</option>
+            </select>
+            <button class="btn btn-sm" id="btnLoadPlaylists" type="button" style="white-space:nowrap;">↻ লোড</button>
           </div>
         </div>
       </div>
@@ -834,9 +848,14 @@ function touchPinActivity() {
     sessionStorage.setItem(SESSION_EXP_KEY, '0');
   }
 }
+function normalizePin(raw) {
+  const bn = '০১২৩৪৫৬৭৮৯';
+  return String(raw || '').trim().replace(/[০-৯]/g, (d) => String(bn.indexOf(d)));
+}
 function setActivePin(pin, mins) {
+  const cleanPin = normalizePin(pin);
   localStorage.setItem(AUTOLOCK_MINS_KEY, String(mins));
-  sessionStorage.setItem(SESSION_PIN_KEY, pin.trim());
+  sessionStorage.setItem(SESSION_PIN_KEY, cleanPin);
   if (mins > 0) {
     sessionStorage.setItem(SESSION_EXP_KEY, String(Date.now() + mins * 60 * 1000));
   } else {
@@ -854,7 +873,8 @@ function lockPin(isAuto = false) {
   }
 }
 function getAdminHeaders(extra = {}, explicitPin = null) {
-  const pin = (explicitPin !== null ? explicitPin : getActivePin()).trim();
+  const pin = normalizePin(explicitPin !== null ? explicitPin : getActivePin());
+  if (/[^\x00-\xFF]/.test(pin)) return { ...extra };
   return pin ? { ...extra, 'x-admin-pin': pin } : { ...extra };
 }
 function updatePinUi() {
@@ -907,13 +927,15 @@ $('btnLockNow').addEventListener('click', () => {
 $('pinModalInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('btnSavePin').click(); });
 $('deletePinInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('btnConfirmDelete').click(); });
 $('btnSavePin').addEventListener('click', async () => {
-  const pin = $('pinModalInput').value.trim() || getActivePin();
+  const pin = normalizePin($('pinModalInput').value) || getActivePin();
   const mins = Number($('autoLockSelect').value);
   if (!pin) return showToast('আগে আপনার Admin PIN লিখুন।');
+  if (/[^\x00-\xFF]/.test(pin)) return showToast('❌ PIN শুধু ইংরেজি সংখ্যা বা অক্ষরে দিন।');
   setActivePin(pin, mins);
   $('pinModal').classList.remove('open');
   showToast(mins > 0 ? `🔓 আনলক হয়েছে (${mins} মিনিট অটো-লক চালু)।` : '🔓 এই সেশনের জন্য আনলক হয়েছে।');
   await loadQueue();
+  loadYouTubePlaylists(false);
 });
 
 /* ==================== DATE & BANGLA PREVIEW HELPERS ==================== */
@@ -1226,6 +1248,7 @@ function applyMetadataObject(meta) {
   if (yt.tags) $('ytTags').value = Array.isArray(yt.tags) ? yt.tags.join(', ') : yt.tags;
   if (yt.categoryId) $('ytCategory').value = String(yt.categoryId);
   if (yt.privacy) $('ytPrivacy').value = yt.privacy;
+  if (yt.playlistId) $('ytPlaylist').value = yt.playlistId;
   setPlatTime(yt, 'ytTime');
 
   const tt = meta.tiktok || meta.tt || {};
@@ -1357,6 +1380,7 @@ function buildPayload() {
       tags: $('ytTags').value.split(',').map(s => s.trim()).filter(Boolean),
       categoryId: $('ytCategory').value,
       privacy: $('ytPrivacy').value,
+      playlistId: $('ytPlaylist').value || '',
       schedule_at: resolvePlatformSchedule('ytTime', baseSchedule),
     },
     tiktok: {
@@ -1447,6 +1471,7 @@ $('btnClearForm').addEventListener('click', () => {
   setChip('chipCap', 'chipCapVal', '—', false);
   setChip('chipThumb', 'chipThumbVal', '—', false);
   setChip('chipVideo', 'chipVideoVal', '—', false);
+  if ($('ytPlaylist')) $('ytPlaylist').value = '';
   setScheduleMode('common');
   initDefaultSchedule();
   syncTabChecks();
@@ -1835,7 +1860,49 @@ async function checkHealth() {
   }
   updatePinUi();
   await loadQueue();
+  if (state.backendLive && state.connectedPlatforms.youtube && getActivePin()) {
+    loadYouTubePlaylists(false);
+  }
 }
+
+async function loadYouTubePlaylists(showFeedback = true) {
+  if (!state.backendLive) return;
+  if (!getActivePin()) {
+    if (showFeedback) { $('btnPinModal').click(); showToast('🔒 Playlist লোড করতে আগে Admin PIN দিন।'); }
+    return;
+  }
+  const hint = $('ytPlaylistHint');
+  const sel = $('ytPlaylist');
+  const prevVal = sel.value;
+  hint.textContent = 'লোড হচ্ছে...';
+  try {
+    const res = await fetch('/api/youtube-playlists', { headers: getAdminHeaders() });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 401) {
+      hint.textContent = 'Admin PIN দিন';
+      return;
+    }
+    if (data.needsScope) {
+      hint.textContent = '⚠️ YouTube স্কোপ আপডেট লাগবে';
+      if (showFeedback) showToast('⚠️ Playlist-এর জন্য OAuth-এ youtube স্কোপসহ নতুন Refresh Token লাগবে।');
+      return;
+    }
+    if (!res.ok || !data.ok) {
+      hint.textContent = 'লোড ব্যর্থ';
+      if (showFeedback) showToast('❌ ' + (data.error || 'Playlist লোড হয়নি'));
+      return;
+    }
+    const list = data.playlists || [];
+    sel.innerHTML = '<option value="">— কোনো Playlist নয় —</option>' +
+      list.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.title)} (${p.count})</option>`).join('');
+    if (prevVal) sel.value = prevVal;
+    hint.textContent = `${list.length}টি Playlist পাওয়া গেছে ✓`;
+    if (showFeedback) showToast(`✅ ${list.length}টি YouTube Playlist লোড হয়েছে!`);
+  } catch {
+    hint.textContent = 'নেটওয়ার্ক এরর';
+  }
+}
+$('btnLoadPlaylists').addEventListener('click', () => loadYouTubePlaylists(true));
 
 initDefaultSchedule();
 syncTabChecks();
