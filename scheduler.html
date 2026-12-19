@@ -10,164 +10,258 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <style>
   :root {
-    --bg: #0b0d13;
-    --panel: #131722;
-    --panel2: #191f2e;
+    color-scheme: dark;
+    --bg: #090c12;
+    --panel: #111622;
+    --panel2: #171e2e;
+    --panel3: #1e2639;
     --line: rgba(255,255,255,0.09);
-    --text: #eef1f7;
-    --muted: #9aa4b8;
+    --line-strong: rgba(255,255,255,0.16);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
     --gold: #f5b942;
-    --gold-dim: rgba(245,185,66,0.14);
+    --gold-dim: rgba(245,185,66,0.13);
     --green: #22c55e;
+    --amber: #f59e0b;
     --red: #ef4444;
-    --fb: #1877f2;
-    --yt: #ff0033;
-    --tt: #00f2ea;
-    --ig: #e1306c;
+    --fb: #3b82f6;
+    --yt: #ff2e4c;
+    --tt: #00e5dd;
+    --ig: #ec4899;
     --radius: 14px;
   }
   * { box-sizing: border-box; }
   html, body {
-    margin: 0;
-    padding: 0;
-    background: radial-gradient(circle at top right, rgba(245,185,66,0.08), transparent 40%), var(--bg);
+    margin: 0; padding: 0;
+    background:
+      radial-gradient(circle at 85% 0%, rgba(245,185,66,0.08), transparent 36%),
+      radial-gradient(circle at 10% 20%, rgba(59,130,246,0.05), transparent 32%),
+      var(--bg);
     color: var(--text);
     font-family: "Hind Siliguri", system-ui, -apple-system, sans-serif;
     min-height: 100vh;
   }
   a { color: var(--gold); text-decoration: none; }
+
+  /* Header */
   header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 14px 22px;
-    background: rgba(11,13,19,0.88);
-    backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 22px;
+    background: rgba(9,12,18,0.9);
+    backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--line);
-    position: sticky;
-    top: 0;
-    z-index: 30;
-    flex-wrap: wrap;
+    position: sticky; top: 0; z-index: 40; flex-wrap: wrap;
   }
   .brand { display: flex; align-items: center; gap: 12px; }
   .logo-badge {
-    width: 40px; height: 40px; border-radius: 11px;
+    width: 38px; height: 38px; border-radius: 11px;
     background: linear-gradient(135deg, #f5b942, #c97f10);
-    color: #111; font-weight: 800; font-size: 16px;
+    color: #0b0d13; font-weight: 800; font-size: 15px;
     display: grid; place-items: center;
-    box-shadow: 0 6px 20px rgba(245,185,66,0.28);
+    box-shadow: 0 6px 20px rgba(245,185,66,0.26);
   }
-  .brand h1 { margin: 0; font-size: 18px; line-height: 1.15; font-weight: 700; }
+  .brand h1 { margin: 0; font-size: 17px; line-height: 1.15; font-weight: 700; }
   .brand p { margin: 0; font-size: 12px; color: var(--muted); }
   .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
   .pill {
-    display: inline-flex; align-items: center; gap: 6px;
-    font-size: 12px; padding: 6px 12px; border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px;
     border: 1px solid var(--line); background: var(--panel); color: var(--muted);
   }
   .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+  .pill.live { color: #bbf7d0; border-color: rgba(34,197,94,0.35); background: rgba(34,197,94,0.08); }
   .pill.live .dot { background: var(--green); box-shadow: 0 0 8px var(--green); }
+
+  .pin-btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 6px 12px; border-radius: 999px; font-family: inherit;
+    font-size: 12px; font-weight: 600; cursor: pointer;
+    border: 1px solid rgba(245,185,66,0.4);
+    background: rgba(245,185,66,0.1); color: #fde68a;
+    transition: all .14s ease;
+  }
+  .pin-btn.unlocked {
+    border-color: rgba(34,197,94,0.45);
+    background: rgba(34,197,94,0.1); color: #86efac;
+  }
+  .pin-btn:hover { filter: brightness(1.1); }
+
   .btn {
     border: 1px solid var(--line); background: var(--panel2); color: var(--text);
     padding: 8px 14px; border-radius: 10px; font-family: inherit;
     font-size: 13px; font-weight: 600; cursor: pointer;
-    transition: transform .12s ease, border-color .12s ease, background .12s ease;
-    display: inline-flex; align-items: center; gap: 7px;
+    transition: transform .12s ease, border-color .14s ease, background .14s ease;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
   }
-  .btn:hover { border-color: rgba(245,185,66,0.5); background: #20283b; }
+  .btn:hover { border-color: rgba(245,185,66,0.5); background: var(--panel3); }
   .btn:active { transform: scale(0.98); }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
   .btn-primary {
     background: linear-gradient(135deg, #f5b942, #d98c12);
-    color: #111; border: none; font-weight: 700;
+    color: #0b0d13; border: none; font-weight: 700;
     box-shadow: 0 8px 22px rgba(245,185,66,0.22);
   }
-  .btn-primary:hover { filter: brightness(1.06); background: linear-gradient(135deg, #f8c65e, #e29922); }
-  .btn-danger { color: #fca5a5; border-color: rgba(239,68,68,0.3); }
-  .btn-danger:hover { background: rgba(239,68,68,0.12); border-color: rgba(239,68,68,0.6); }
+  .btn-primary:hover { filter: brightness(1.07); background: linear-gradient(135deg, #f8c65e, #e29922); }
+  .btn-danger { color: #fca5a5; border-color: rgba(239,68,68,0.35); background: rgba(239,68,68,0.06); }
+  .btn-danger:hover { background: rgba(239,68,68,0.16); border-color: rgba(239,68,68,0.65); }
 
+  /* Layout */
   main {
-    max-width: 1380px; margin: 0 auto; padding: 20px;
-    display: grid; grid-template-columns: 380px 1fr; gap: 20px;
+    max-width: 1400px; margin: 0 auto; padding: 18px 20px 36px;
+    display: grid; grid-template-columns: 370px 1fr; gap: 18px; align-items: start;
   }
-  @media (max-width: 1024px) {
-    main { grid-template-columns: 1fr; }
-  }
+  @media (max-width: 1024px) { main { grid-template-columns: 1fr; } }
+  .stack { display: flex; flex-direction: column; gap: 16px; }
+  .left-sticky { position: sticky; top: 76px; }
+  @media (max-width: 1024px) { .left-sticky { position: static; } }
+
   .card {
     background: var(--panel); border: 1px solid var(--line);
     border-radius: var(--radius); padding: 16px;
   }
   .card h2 {
-    margin: 0 0 10px 0; font-size: 15px; font-weight: 700;
+    margin: 0 0 12px 0; font-size: 15px; font-weight: 700;
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
   }
-  .stack { display: flex; flex-direction: column; gap: 16px; }
+  .step-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border-radius: 7px; margin-right: 7px;
+    background: var(--gold-dim); color: var(--gold); font-size: 12px; font-weight: 700;
+  }
 
+  /* Dropzones & Media */
   .dropzone {
-    border: 2px dashed rgba(245,185,66,0.42);
-    background: rgba(245,185,66,0.05);
-    border-radius: 12px; padding: 18px 14px; text-align: center;
-    cursor: pointer; transition: all .15s ease;
+    display: block; border: 2px dashed rgba(245,185,66,0.42);
+    background: rgba(245,185,66,0.045); border-radius: 12px;
+    padding: 16px 14px; text-align: center; cursor: pointer;
+    transition: all .15s ease;
   }
   .dropzone.drag { background: rgba(245,185,66,0.14); border-color: var(--gold); transform: scale(1.01); }
-  .dropzone .big { font-size: 28px; margin-bottom: 4px; }
+  .dropzone .big { font-size: 26px; margin-bottom: 4px; }
   .dropzone .title { font-size: 14px; font-weight: 700; color: var(--text); }
   .dropzone .sub { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
   .dropzone input { display: none; }
-
   .dropzone.secondary {
-    border-color: rgba(255,255,255,0.16); background: rgba(255,255,255,0.02);
-    padding: 12px;
+    border-color: var(--line-strong); background: rgba(255,255,255,0.02); padding: 11px;
   }
-  .detected-grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px;
-  }
+
+  .detected-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
   .status-chip {
     background: var(--panel2); border: 1px solid var(--line);
-    border-radius: 9px; padding: 7px 10px; font-size: 12px;
+    border-radius: 9px; padding: 6px 10px; font-size: 12px;
     display: flex; align-items: center; justify-content: space-between; gap: 6px;
   }
   .status-chip.ok { border-color: rgba(34,197,94,0.45); background: rgba(34,197,94,0.08); color: #bbf7d0; }
 
-  .preview-wrap {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px;
-  }
+  .preview-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
   .media-box {
-    background: #07090e; border: 1px solid var(--line); border-radius: 10px;
-    aspect-ratio: 9 / 16; max-height: 220px; width: 100%; overflow: hidden;
+    background: #06080d; border: 1px solid var(--line); border-radius: 10px;
+    aspect-ratio: 9 / 16; max-height: 210px; width: 100%; overflow: hidden;
     display: flex; align-items: center; justify-content: center;
-    position: relative; font-size: 11px; color: var(--muted); text-align: center;
+    position: relative; font-size: 11px; color: var(--muted); text-align: center; padding: 8px;
   }
-  .media-box video, .media-box img {
-    width: 100%; height: 100%; object-fit: cover; display: block;
-  }
+  .media-box video, .media-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .media-label {
     position: absolute; bottom: 6px; left: 6px; right: 6px;
-    background: rgba(0,0,0,0.72); border-radius: 6px; padding: 3px 6px;
+    background: rgba(0,0,0,0.75); border-radius: 6px; padding: 3px 6px;
     font-size: 10px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .quality-box {
     margin-top: 10px; padding: 9px 11px; border-radius: 10px; font-size: 12px;
-    border: 1px solid var(--line); background: var(--panel2); color: var(--muted);
-    line-height: 1.45;
+    border: 1px solid var(--line); background: var(--panel2); color: var(--muted); line-height: 1.45;
   }
   .quality-box.good { border-color: rgba(34,197,94,0.45); background: rgba(34,197,94,0.08); color: #dcfce7; }
   .quality-box.warn { border-color: rgba(245,185,66,0.45); background: rgba(245,185,66,0.08); color: #fef3c7; }
 
-  .tabs {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px;
+  /* Connection Bar */
+  .conn-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+  @media (max-width: 640px) { .conn-grid { grid-template-columns: repeat(2, 1fr); } }
+  .conn-card {
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 8px 11px; font-size: 12px; display: flex; align-items: center; justify-content: space-between;
   }
+
+  /* Segmented Mode Switch */
+  .seg-wrap {
+    display: inline-flex; background: #0a0d14; border: 1px solid var(--line);
+    border-radius: 10px; padding: 3px; gap: 3px;
+  }
+  .seg-btn {
+    border: none; background: transparent; color: var(--muted);
+    padding: 6px 12px; border-radius: 7px; font-family: inherit;
+    font-size: 12px; font-weight: 600; cursor: pointer; transition: all .14s ease;
+  }
+  .seg-btn.active {
+    background: var(--gold); color: #0b0d13; font-weight: 700;
+  }
+
+  /* Schedule Box */
+  .schedule-box {
+    background: linear-gradient(180deg, rgba(245,185,66,0.06), rgba(23,30,46,0.6));
+    border: 1px solid rgba(245,185,66,0.28);
+    border-radius: 12px; padding: 14px; margin-bottom: 16px;
+  }
+  .schedule-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; margin-bottom: 12px;
+  }
+  .time-preview {
+    margin-top: 8px; padding: 7px 11px; border-radius: 9px; font-size: 12px;
+    background: rgba(15,23,42,0.75); border: 1px solid var(--line);
+    color: #cbd5e1; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
+  .time-preview.past { border-color: rgba(245,158,11,0.5); background: rgba(245,158,11,0.1); color: #fde68a; }
+  .time-preview.future { border-color: rgba(34,197,94,0.35); background: rgba(34,197,94,0.07); color: #bbf7d0; }
+
+  .custom-times-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px;
+  }
+  @media (max-width: 640px) { .custom-times-grid { grid-template-columns: 1fr; } }
+  .ctime-card {
+    background: #0d111a; border: 1px solid var(--line); border-radius: 10px; padding: 10px;
+  }
+  .ctime-card .mini-prev { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+  .slots { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; }
+  .slot-btn {
+    border: 1px solid var(--line-strong); background: var(--panel2); color: var(--text);
+    padding: 5px 11px; border-radius: 999px; font-family: inherit; font-size: 12px; cursor: pointer;
+    transition: all .12s ease;
+  }
+  .slot-btn:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-dim); }
+
+  /* Collapsible Master Box */
+  .master-toggle {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 100%; background: var(--panel2); border: 1px solid var(--line);
+    border-radius: 10px; padding: 8px 12px; color: var(--muted);
+    font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+    margin-bottom: 12px;
+  }
+  .master-toggle:hover { color: var(--text); border-color: rgba(245,185,66,0.35); }
+  .master-box {
+    display: none; background: rgba(245,185,66,0.05);
+    border: 1px solid rgba(245,185,66,0.25);
+    border-radius: 12px; padding: 12px; margin-bottom: 14px;
+  }
+  .master-box.open { display: block; }
+
+  /* Platform Tabs & Forms */
+  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
   @media (max-width: 640px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
   .tab {
-    background: var(--panel2); border: 1px solid var(--line); border-radius: 12px;
-    padding: 10px 12px; cursor: pointer; text-align: left; color: var(--text);
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 11px;
+    padding: 9px 11px; cursor: pointer; text-align: left; color: var(--text);
     font-family: inherit; transition: all .14s ease;
     display: flex; flex-direction: column; gap: 3px;
   }
   .tab.active { border-color: var(--gold); background: var(--gold-dim); }
+  .tab.disabled-api { opacity: 0.68; }
   .tab-top { display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 700; }
   .tab-brand { font-size: 11px; color: var(--muted); }
-  .badge-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .badge-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 4px; }
 
   .platform-pane { display: none; }
   .platform-pane.active { display: block; }
@@ -176,81 +270,114 @@
   @media (max-width: 640px) { .form-grid-2 { grid-template-columns: 1fr; } }
   label {
     display: flex; align-items: center; justify-content: space-between;
-    font-size: 12px; font-weight: 600; color: #d3d9e6; margin-bottom: 5px;
+    font-size: 12px; font-weight: 600; color: #dbe2ef; margin-bottom: 5px;
   }
   label span.hint { font-weight: 400; color: var(--muted); font-size: 11px; }
-  input[type="text"], input[type="datetime-local"], input[type="url"], select, textarea {
-    width: 100%; background: #0d1018; border: 1px solid var(--line);
+  input[type="text"], input[type="password"], input[type="datetime-local"], input[type="url"], select, textarea {
+    width: 100%; background: #0c1018; border: 1px solid var(--line-strong);
     border-radius: 10px; color: var(--text); padding: 9px 11px;
     font-family: inherit; font-size: 13px; outline: none;
     transition: border-color .14s ease;
   }
   input:focus, select:focus, textarea:focus { border-color: var(--gold); }
-  textarea { resize: vertical; min-height: 92px; line-height: 1.5; }
+  textarea { resize: vertical; min-height: 90px; line-height: 1.5; }
 
   .switch-row {
     display: flex; align-items: center; justify-content: space-between;
     background: var(--panel2); border: 1px solid var(--line);
-    border-radius: 10px; padding: 9px 12px; margin-bottom: 12px;
-    font-size: 13px;
+    border-radius: 10px; padding: 9px 12px; margin-bottom: 12px; font-size: 13px;
   }
-  .slots { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
-  .slot-btn {
-    border: 1px solid var(--line); background: var(--panel2); color: var(--text);
-    padding: 6px 11px; border-radius: 999px; font-family: inherit; font-size: 12px;
-    cursor: pointer;
-  }
-  .slot-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .switch-row input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--gold); cursor: pointer; }
 
-  .master-box {
-    background: rgba(245,185,66,0.05); border: 1px solid rgba(245,185,66,0.25);
-    border-radius: 12px; padding: 12px; margin-bottom: 14px;
+  /* Progress Bar & Action Bar */
+  .progress-wrap {
+    display: none; margin-top: 12px; background: #0c1018;
+    border: 1px solid rgba(245,185,66,0.35); border-radius: 10px; padding: 10px 12px;
   }
+  .progress-wrap.show { display: block; }
+  .progress-top {
+    display: flex; justify-content: space-between; font-size: 12px;
+    color: #fde68a; margin-bottom: 6px; font-weight: 600;
+  }
+  .progress-track {
+    height: 8px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, #f5b942, #22c55e);
+    border-radius: 999px; transition: width .15s linear;
+  }
+
   .action-bar {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
     flex-wrap: wrap; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line);
   }
 
+  /* Queue List */
   .queue-list { display: flex; flex-direction: column; gap: 10px; }
   .queue-item {
     background: var(--panel2); border: 1px solid var(--line); border-radius: 12px;
-    padding: 12px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
-    flex-wrap: wrap;
+    padding: 13px; display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap;
   }
-  .queue-meta h3 { margin: 0 0 4px 0; font-size: 14px; }
+  .queue-meta { flex: 1; min-width: 240px; }
+  .queue-meta h3 { margin: 0 0 4px 0; font-size: 14px; font-weight: 700; }
   .queue-meta p { margin: 0; font-size: 12px; color: var(--muted); }
-  .mini-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px; }
+  .queue-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+
+  .mini-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
   .mini-tag {
-    font-size: 11px; padding: 2px 8px; border-radius: 999px;
-    background: rgba(255,255,255,0.06); border: 1px solid var(--line);
+    font-size: 11px; padding: 3px 9px; border-radius: 999px;
+    background: rgba(255,255,255,0.05); border: 1px solid var(--line);
   }
-  .mini-tag.fb { border-color: rgba(24,119,242,0.5); color: #93c5fd; }
-  .mini-tag.yt { border-color: rgba(255,0,51,0.5); color: #fca5a5; }
-  .mini-tag.tt { border-color: rgba(0,242,234,0.45); color: #99f6e4; }
-  .mini-tag.ig { border-color: rgba(225,48,108,0.5); color: #f9a8d4; }
-  .mini-tag.status-scheduled { background: rgba(245,185,66,0.12); color: var(--gold); border-color: rgba(245,185,66,0.4); }
-  .mini-tag.status-published { background: rgba(34,197,94,0.12); color: #86efac; border-color: rgba(34,197,94,0.4); }
+  .mini-tag.fb { border-color: rgba(59,130,246,0.5); color: #93c5fd; }
+  .mini-tag.yt { border-color: rgba(255,46,76,0.5); color: #fca5a5; }
+  .mini-tag.tt { border-color: rgba(0,229,221,0.45); color: #99f6e4; }
+  .mini-tag.ig { border-color: rgba(236,72,153,0.5); color: #f9a8d4; }
+  .mini-tag.status-scheduled { background: rgba(245,185,66,0.12); color: var(--gold); border-color: rgba(245,185,66,0.45); }
+  .mini-tag.status-published { background: rgba(34,197,94,0.12); color: #86efac; border-color: rgba(34,197,94,0.45); }
+  .mini-tag.status-partial { background: rgba(245,158,11,0.14); color: #fcd34d; border-color: rgba(245,158,11,0.5); }
+  .mini-tag.status-failed { background: rgba(239,68,68,0.14); color: #fca5a5; border-color: rgba(239,68,68,0.5); }
   .mini-tag.status-local_draft { background: rgba(148,163,184,0.12); color: #cbd5e1; }
 
+  .err-box {
+    margin-top: 8px; padding: 7px 10px; border-radius: 8px;
+    background: rgba(239,68,68,0.09); border: 1px solid rgba(239,68,68,0.32);
+    font-size: 11px; color: #fecaca; line-height: 1.45;
+  }
+  .empty-state {
+    text-align: center; padding: 26px 12px; color: var(--muted); font-size: 13px;
+    border: 1px dashed var(--line-strong); border-radius: 12px;
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(4,6,10,0.78); backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    width: 100%; max-width: 460px; background: var(--panel);
+    border: 1px solid var(--line-strong); border-radius: 16px; padding: 18px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+  }
+  .modal h3 { margin: 0 0 6px 0; font-size: 16px; }
+  .modal p.sub { margin: 0 0 14px 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .modal-footer {
+    display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px;
+  }
+
+  /* Toast */
   .toast {
-    position: fixed; right: 20px; bottom: 20px; z-index: 99;
-    background: #171d2c; border: 1px solid rgba(245,185,66,0.55);
+    position: fixed; right: 20px; bottom: 20px; z-index: 120;
+    background: #171e2e; border: 1px solid rgba(245,185,66,0.55);
     color: var(--text); padding: 11px 16px; border-radius: 12px;
-    font-size: 13px; box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    font-size: 13px; box-shadow: 0 12px 30px rgba(0,0,0,0.5);
     opacity: 0; transform: translateY(10px); pointer-events: none;
-    transition: all .18s ease; max-width: 360px;
+    transition: all .18s ease; max-width: 380px;
   }
   .toast.show { opacity: 1; transform: translateY(0); }
-  .empty-state {
-    text-align: center; padding: 24px 12px; color: var(--muted); font-size: 13px;
-    border: 1px dashed var(--line); border-radius: 12px;
-  }
-  .conn-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
-  @media (max-width: 640px) { .conn-grid { grid-template-columns: repeat(2, 1fr); } }
-  .conn-card {
-    background: var(--panel2); border: 1px solid var(--line); border-radius: 10px;
-    padding: 8px 10px; font-size: 12px; display: flex; align-items: center; justify-content: space-between;
-  }
 </style>
 </head>
 <body>
@@ -259,30 +386,33 @@
     <div class="logo-badge">2D</div>
     <div>
       <h1>2DFStudio অটো-শিডিউলার</h1>
-      <p>ZIP অটো-ফিলাপ • অরিজিনাল 1080×1920 কোয়ালিটি • ৪ প্ল্যাটফর্ম ব্র্যান্ড স্প্লিট</p>
+      <p>ZIP অটো-ফিলাপ • অরিজিনাল 1080×1920 • আলোর দাস্তান (৪ প্ল্যাটফর্ম)</p>
     </div>
   </div>
   <div class="header-actions">
-    <input type="password" id="adminPinInput" placeholder="Admin PIN" style="width:110px;padding:6px 10px;font-size:12px;border-radius:999px;" title="Vercel ADMIN_PIN (সেট করা থাকলে এখানে বসাও)" />
     <span class="pill" id="backendPill"><span class="dot"></span><span id="backendStatusText">মোড যাচাই হচ্ছে...</span></span>
-    <button class="btn" id="btnSampleZip" type="button">⬇️ স্যাম্পল ZIP ডাউনলোড</button>
-    <a class="btn" href="./index.html">← 2DFStudio v9.0</a>
+    <button class="pin-btn" id="btnPinModal" type="button" title="Admin PIN ও অটো-লক সেটিংস">
+      <span id="pinBtnIcon">🔒</span>
+      <span id="pinBtnText">Admin লকড</span>
+    </button>
+    <button class="btn btn-sm" id="btnSampleZip" type="button">⬇️ স্যাম্পল ZIP</button>
+    <a class="btn btn-sm" href="./index.html">← 2DFStudio</a>
   </div>
 </header>
 
 <main>
   <!-- Left Column: ZIP Auto-fill & Original Media -->
-  <div class="stack">
+  <div class="stack left-sticky">
     <section class="card">
       <h2>
-        <span>১. ZIP অটো-ফিলাপ</span>
+        <span><span class="step-badge">১</span>ZIP অটো-ফিলাপ</span>
         <span style="font-size:11px;color:var(--gold);font-weight:600;">1-Click</span>
       </h2>
       <label class="dropzone" id="zipDrop">
         <input type="file" id="zipInput" accept=".zip,application/zip" />
         <div class="big">📦</div>
-        <div class="title">পোস্ট প্যাক `.zip` এখানে ছাড়ো বা ক্লিক করো</div>
-        <div class="sub">ভেতরে থাকা <strong>metadata.json</strong> / <strong>captions.txt</strong>, <strong>intro.png</strong> ও <strong>video.mp4</strong> সব নিজে থেকেই বসে যাবে</div>
+        <div class="title">পোস্ট প্যাক `.zip` এখানে ছাড়ুন বা ক্লিক করুন</div>
+        <div class="sub"><strong>metadata.json</strong> / <strong>captions.txt</strong>, <strong>intro.png</strong> ও <strong>video.mp4</strong> নিজে থেকেই বসে যাবে</div>
       </label>
 
       <div class="detected-grid">
@@ -294,108 +424,172 @@
     </section>
 
     <section class="card">
-      <h2><span>২. অরিজিনাল ভিডিও ও থাম্বনেইল</span></h2>
+      <h2><span><span class="step-badge">২</span>অরিজিনাল ভিডিও ও থাম্বনেইল</span></h2>
       <label class="dropzone secondary" id="mp4Drop">
         <input type="file" id="mp4Input" accept="video/mp4,video/quicktime,video/*" />
-        <div class="title" style="font-size:13px;">🎬 আলাদাভাবে 1080×1920 MP4 বাছাই করো</div>
-        <div class="sub">কোনো রি-কম্প্রেশন ছাড়াই অরিজিনাল ফাইল সরাসরি আপলোড হবে</div>
+        <div class="title" style="font-size:13px;">🎬 1080×1920 MP4 বাছাই করুন</div>
+        <div class="sub">কোনো রি-কম্প্রেশন ছাড়াই অরিজিনাল ফাইল R2-তে আপলোড হবে</div>
       </label>
 
       <div class="preview-wrap">
-        <div class="media-box" id="videoPreviewBox">
-          <span>ভিডিও প্রিভিউ নেই</span>
-        </div>
-        <div class="media-box" id="thumbPreviewBox">
-          <span>থাম্বনেইল প্রিভিউ নেই</span>
-        </div>
+        <div class="media-box" id="videoPreviewBox"><span>ভিডিও প্রিভিউ নেই</span></div>
+        <div class="media-box" id="thumbPreviewBox"><span>থাম্বনেইল প্রিভিউ নেই</span></div>
       </div>
 
       <div style="margin-top:8px;">
         <label class="dropzone secondary" style="padding:8px 10px;">
           <input type="file" id="thumbInput" accept="image/png,image/jpeg,image/webp" />
-          <span style="font-size:12px;color:#d3d9e6;">🖼️ কাস্টম থাম্বনেইল / কভার বদলাও (intro.png)</span>
+          <span style="font-size:12px;color:#dbe2ef;">🖼️ কাস্টম থাম্বনেইল / কভার বদলান (intro.png)</span>
         </label>
       </div>
 
       <div class="quality-box" id="qualityBox">
-        ভিডিও যুক্ত করলে এখানে রেজোলিউশন, FPS অনুপাত ও ফাইল সাইজ দেখাবে।
+        ভিডিও যুক্ত করলে এখানে রেজোলিউশন, সময় ও ফাইল সাইজ দেখাবে।
       </div>
     </section>
   </div>
 
-  <!-- Right Column: Platform Tabs, Schedule & Queue -->
+  <!-- Right Column: Schedule, Platform Captions & Queue -->
   <div class="stack">
     <section class="card">
       <h2>
-        <span>৩. ৪টি প্ল্যাটফর্মের ক্যাপশন, ডেসক্রিপশন ও ট্যাগ</span>
-        <button class="btn" id="btnExportJson" type="button" style="padding:5px 10px;font-size:12px;">JSON সেভ</button>
+        <span><span class="step-badge">৩</span>শিডিউল সময় ও ৪ প্ল্যাটফর্ম কনফিগারেশন</span>
+        <button class="btn btn-sm" id="btnExportJson" type="button">JSON সেভ</button>
       </h2>
 
+      <!-- Live Connection Status -->
       <div class="conn-grid" id="connGrid">
-        <div class="conn-card"><span>Facebook</span><span id="connFb" style="color:var(--muted);">⚪ API পেন্ডিং</span></div>
-        <div class="conn-card"><span>YouTube</span><span id="connYt" style="color:var(--muted);">⚪ API পেন্ডিং</span></div>
-        <div class="conn-card"><span>TikTok</span><span id="connTt" style="color:var(--muted);">⚪ API পেন্ডিং</span></div>
-        <div class="conn-card"><span>Instagram</span><span id="connIg" style="color:var(--muted);">⚪ API পেন্ডিং</span></div>
+        <div class="conn-card"><span>Facebook</span><span id="connFb" style="color:var(--muted);">⚪ যাচাই হচ্ছে</span></div>
+        <div class="conn-card"><span>YouTube</span><span id="connYt" style="color:var(--muted);">⚪ যাচাই হচ্ছে</span></div>
+        <div class="conn-card"><span>TikTok</span><span id="connTt" style="color:var(--muted);">⚪ যাচাই হচ্ছে</span></div>
+        <div class="conn-card"><span>Instagram</span><span id="connIg" style="color:var(--muted);">⚪ যাচাই হচ্ছে</span></div>
       </div>
 
-      <div class="master-box">
+      <!-- Schedule & Timing Control Box (Prominent & Clear 2-Mode Switch) -->
+      <div class="schedule-box">
+        <div class="schedule-head">
+          <div style="font-size:13px;font-weight:700;color:#fde68a;">⏰ প্রকাশের সময় (বাংলাদেশ সময় GMT+6)</div>
+          <div class="seg-wrap" role="tablist">
+            <button class="seg-btn active" id="modeCommonBtn" type="button">সবার জন্য এক সময়</button>
+            <button class="seg-btn" id="modeCustomBtn" type="button">আলাদা আলাদা সময়</button>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <label>পোস্ট টাইটেল / ইন্টারনাল নাম</label>
+            <input type="text" id="projectTitle" placeholder="যেমন: পর্ব ৫১ — ইবনে রুশদ" />
+          </div>
+          <div id="commonTimeWrap">
+            <label>মূল শিডিউল তারিখ ও সময় <span class="hint">সব চালু প্ল্যাটফর্মে</span></label>
+            <input type="datetime-local" id="scheduleAt" />
+          </div>
+        </div>
+
+        <!-- Live Bangla AM/PM + Countdown Preview -->
+        <div class="time-preview" id="commonTimePreview">সময় নির্বাচন করুন...</div>
+
+        <!-- Per-Platform Custom Times Panel -->
+        <div id="customTimesWrap" style="display:none;">
+          <div class="custom-times-grid">
+            <div class="ctime-card">
+              <label><span style="color:#93c5fd;">● Facebook Reels</span></label>
+              <input type="datetime-local" id="fbTime" />
+              <div class="mini-prev" id="fbTimePrev">—</div>
+            </div>
+            <div class="ctime-card">
+              <label><span style="color:#fca5a5;">● YouTube Shorts</span></label>
+              <input type="datetime-local" id="ytTime" />
+              <div class="mini-prev" id="ytTimePrev">—</div>
+            </div>
+            <div class="ctime-card">
+              <label><span style="color:#99f6e4;">● TikTok</span></label>
+              <input type="datetime-local" id="ttTime" />
+              <div class="mini-prev" id="ttTimePrev">—</div>
+            </div>
+            <div class="ctime-card">
+              <label><span style="color:#f9a8d4;">● Instagram Reels</span></label>
+              <input type="datetime-local" id="igTime" />
+              <div class="mini-prev" id="igTimePrev">—</div>
+            </div>
+          </div>
+          <div class="slots">
+            <span style="font-size:12px;color:var(--muted);">অটো-গ্যাপ (একে একে পোস্ট):</span>
+            <button class="slot-btn" type="button" data-stagger="30">+৩০ মি. গ্যাপ</button>
+            <button class="slot-btn" type="button" data-stagger="60">+১ ঘণ্টা গ্যাপ</button>
+            <button class="slot-btn" type="button" id="btnCopyCommonToAll">মূল সময় সবগুলোতে বসান</button>
+          </div>
+        </div>
+
+        <!-- Quick Smart Slots -->
+        <div class="slots">
+          <span style="font-size:12px;color:var(--muted);">দ্রুত স্লট:</span>
+          <button class="slot-btn" type="button" id="btnNowSlot">⚡ এখনই (টেস্ট)</button>
+          <button class="slot-btn" type="button" data-slot="09:00">সকাল ৯:০০</button>
+          <button class="slot-btn" type="button" data-slot="15:30">বিকেল ৩:৩০</button>
+          <button class="slot-btn" type="button" data-slot="21:00">রাত ৯:০০</button>
+          <button class="slot-btn" type="button" id="btnNextDay">+১ দিন</button>
+        </div>
+      </div>
+
+      <!-- Collapsible Master Caption (tucked away when using ZIP) -->
+      <button class="master-toggle" id="btnToggleMaster" type="button">
+        <span>⚡ মাস্টার ক্যাপশন / ট্যাগ (একবারে সব প্ল্যাটফর্মে বসাতে চাইলে খুলুন)</span>
+        <span id="masterToggleArrow">▼</span>
+      </button>
+      <div class="master-box" id="masterBox">
         <div class="form-grid-2" style="align-items:end;">
           <div>
-            <label>মাস্টার ক্যাপশন / হুক <span class="hint">একবারে সব প্ল্যাটফর্মে বসাতে</span></label>
+            <label>মাস্টার ক্যাপশন / হুক</label>
             <input type="text" id="masterText" placeholder="যেমন: ইসলামী স্বর্ণযুগের এই বিজ্ঞানী কীভাবে আধুনিক যুক্তিবিদ্যাকে বদলে দিলেন?" />
           </div>
           <div style="display:flex;gap:8px;">
-            <input type="text" id="masterTags" placeholder="#ইতিহাস #জ্ঞান #MuslimScientists" />
-            <button class="btn" id="btnApplyMaster" type="button" style="white-space:nowrap;">সবগুলোতে বসাও</button>
+            <input type="text" id="masterTags" placeholder="#AlorDastan #আলোরদাস্তান #ইতিহাস" />
+            <button class="btn" id="btnApplyMaster" type="button" style="white-space:nowrap;">সবগুলোতে বসান</button>
           </div>
         </div>
       </div>
 
+      <!-- Platform Tabs -->
       <div class="tabs">
-        <button class="tab active" data-tab="fb" type="button">
-          <div class="tab-top"><span><span class="badge-dot" style="background:var(--fb);"></span> Facebook</span><span id="tabStateFb">✓</span></div>
-          <div class="tab-brand">ব্র্যান্ড: আলোর পথিক (Alorpothik)</div>
+        <button class="tab active" data-tab="fb" id="tabBtnFb" type="button">
+          <div class="tab-top"><span><span class="badge-dot" style="background:var(--fb);"></span>Facebook</span><span id="tabStateFb">✓</span></div>
+          <div class="tab-brand">ব্র্যান্ড: আলোর দাস্তান</div>
         </button>
-        <button class="tab" data-tab="yt" type="button">
-          <div class="tab-top"><span><span class="badge-dot" style="background:var(--yt);"></span> YouTube</span><span id="tabStateYt">✓</span></div>
-          <div class="tab-brand">ব্র্যান্ড: আলোর দাস্তান (Alor Dastan)</div>
+        <button class="tab" data-tab="yt" id="tabBtnYt" type="button">
+          <div class="tab-top"><span><span class="badge-dot" style="background:var(--yt);"></span>YouTube</span><span id="tabStateYt">✓</span></div>
+          <div class="tab-brand">ব্র্যান্ড: আলোর দাস্তান</div>
         </button>
-        <button class="tab" data-tab="tt" type="button">
-          <div class="tab-top"><span><span class="badge-dot" style="background:var(--tt);"></span> TikTok</span><span id="tabStateTt">✓</span></div>
-          <div class="tab-brand">ব্র্যান্ড: আলোর দাস্তান (Alor Dastan)</div>
+        <button class="tab" data-tab="tt" id="tabBtnTt" type="button">
+          <div class="tab-top"><span><span class="badge-dot" style="background:var(--tt);"></span>TikTok</span><span id="tabStateTt">✓</span></div>
+          <div class="tab-brand">ব্র্যান্ড: আলোর দাস্তান</div>
         </button>
-        <button class="tab" data-tab="ig" type="button">
-          <div class="tab-top"><span><span class="badge-dot" style="background:var(--ig);"></span> Instagram</span><span id="tabStateIg">✓</span></div>
-          <div class="tab-brand">ব্র্যান্ড: আলোর দাস্তান (Alor Dastan)</div>
+        <button class="tab" data-tab="ig" id="tabBtnIg" type="button">
+          <div class="tab-top"><span><span class="badge-dot" style="background:var(--ig);"></span>Instagram</span><span id="tabStateIg">✓</span></div>
+          <div class="tab-brand">ব্র্যান্ড: আলোর দাস্তান</div>
         </button>
       </div>
 
       <!-- Facebook Pane -->
       <div class="platform-pane active" id="pane-fb">
         <div class="switch-row">
-          <span><strong>Facebook Reels</strong>-এ পোস্ট করো (ব্র্যান্ড: <strong>আলোর পথিক / Alorpothik</strong>)</span>
+          <span><strong>Facebook Reels</strong>-এ পোস্ট করুন (ব্র্যান্ড: <strong>আলোর দাস্তান / Alor Dastan</strong>)</span>
           <input type="checkbox" id="fbEnabled" checked />
         </div>
         <div class="form-row">
           <label>ক্যাপশন <span class="hint" id="fbCount">0 অক্ষর</span></label>
           <textarea id="fbCaption" placeholder="Facebook Reels-এর ক্যাপশন..."></textarea>
         </div>
-        <div class="form-grid-2">
-          <div class="form-row">
-            <label>হ্যাশট্যাগ / ট্যাগ</label>
-            <input type="text" id="fbTags" placeholder="#Alorpothik #আলোরপথিক #ইতিহাস" />
-          </div>
-          <div class="form-row">
-            <label>আলাদা সময় (ঐচ্ছিক)</label>
-            <input type="datetime-local" id="fbTime" />
-          </div>
+        <div class="form-row">
+          <label>হ্যাশট্যাগ / ট্যাগ</label>
+          <input type="text" id="fbTags" placeholder="#AlorDastan #আলোরদাস্তান #ইতিহাস" />
         </div>
       </div>
 
       <!-- YouTube Pane -->
       <div class="platform-pane" id="pane-yt">
         <div class="switch-row">
-          <span><strong>YouTube Shorts</strong>-এ পোস্ট করো (ব্র্যান্ড: <strong>আলোর দাস্তান / Alor Dastan</strong>)</span>
+          <span><strong>YouTube Shorts</strong>-এ পোস্ট করুন (ব্র্যান্ড: <strong>আলোর দাস্তান / Alor Dastan</strong>)</span>
           <input type="checkbox" id="ytEnabled" checked />
         </div>
         <div class="form-row">
@@ -428,16 +622,12 @@
             </div>
           </div>
         </div>
-        <div class="form-row">
-          <label>আলাদা সময় (ঐচ্ছিক)</label>
-          <input type="datetime-local" id="ytTime" />
-        </div>
       </div>
 
       <!-- TikTok Pane -->
       <div class="platform-pane" id="pane-tt">
         <div class="switch-row">
-          <span><strong>TikTok</strong>-এ পোস্ট করো (ব্র্যান্ড: <strong>আলোর দাস্তান / Alor Dastan</strong>)</span>
+          <span><strong>TikTok</strong>-এ পোস্ট করুন (ব্র্যান্ড: <strong>আলোর দাস্তান / Alor Dastan</strong>)</span>
           <input type="checkbox" id="ttEnabled" checked />
         </div>
         <div class="form-row">
@@ -457,126 +647,410 @@
             </select>
           </div>
         </div>
-        <div class="form-row">
-          <label>আলাদা সময় (ঐচ্ছিক)</label>
-          <input type="datetime-local" id="ttTime" />
-        </div>
       </div>
 
       <!-- Instagram Pane -->
       <div class="platform-pane" id="pane-ig">
         <div class="switch-row">
-          <span><strong>Instagram Reels</strong>-এ পোস্ট করো (ব্র্যান্ড: <strong>আলোর দাস্তান / Alor Dastan</strong>)</span>
+          <span><strong>Instagram Reels</strong>-এ পোস্ট করুন (ব্র্যান্ড: <strong>আলোর দাস্তান / Alor Dastan</strong>)</span>
           <input type="checkbox" id="igEnabled" checked />
         </div>
         <div class="form-row">
           <label>Instagram ক্যাপশন <span class="hint" id="igCount">0 / 2200</span></label>
           <textarea id="igCaption" maxlength="2200" placeholder="Instagram Reels ক্যাপশন..."></textarea>
         </div>
-        <div class="form-grid-2">
-          <div class="form-row">
-            <label>হ্যাশট্যাগ</label>
-            <input type="text" id="igTags" placeholder="#AlorDastan #ReelsBangla #IslamicHistory" />
-          </div>
-          <div class="form-row">
-            <label>আলাদা সময় (ঐচ্ছিক)</label>
-            <input type="datetime-local" id="igTime" />
-          </div>
+        <div class="form-row">
+          <label>হ্যাশট্যাগ</label>
+          <input type="text" id="igTags" placeholder="#AlorDastan #ReelsBangla #IslamicHistory" />
         </div>
       </div>
 
-      <!-- Schedule & Submit -->
-      <div style="margin-top:10px;padding:12px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;">
-        <div class="form-grid-2">
-          <div>
-            <label>মূল শিডিউল তারিখ ও সময় <span class="hint">GMT+6 (বাংলাদেশ সময়)</span></label>
-            <input type="datetime-local" id="scheduleAt" />
-          </div>
-          <div>
-            <label>পোস্ট টাইটেল / ইন্টারনাল নাম</label>
-            <input type="text" id="projectTitle" placeholder="যেমন: পর্ব ৫১ — ইবনে রুশদ" />
-          </div>
+      <!-- Live Upload Progress Bar -->
+      <div class="progress-wrap" id="uploadProgressWrap">
+        <div class="progress-top">
+          <span id="uploadProgressLabel">অরিজিনাল MP4 আপলোড হচ্ছে...</span>
+          <span id="uploadProgressPct">0%</span>
         </div>
-        <div class="slots">
-          <span style="font-size:12px;color:var(--muted);align-self:center;">স্মার্ট স্পেসড স্লট:</span>
-          <button class="slot-btn" type="button" data-slot="09:00">সকাল ৯:০০</button>
-          <button class="slot-btn" type="button" data-slot="15:30">বিকেল ৩:৩০</button>
-          <button class="slot-btn" type="button" data-slot="21:00">রাত ৯:০০</button>
-          <button class="slot-btn" type="button" id="btnNextDay">+১ দিন</button>
-        </div>
+        <div class="progress-track"><div class="progress-fill" id="uploadProgressFill"></div></div>
       </div>
 
       <div class="action-bar">
         <div style="font-size:12px;color:var(--muted);" id="uploadHint">
-          ব্যাকএন্ড কানেক্ট থাকলে সরাসরি R2/Supabase-এ অরিজিনাল MP4 আপলোড হয়ে শিডিউল হবে।
+          অরিজিনাল MP4 সরাসরি Cloudflare R2-তে আপলোড হয়ে শিডিউল হবে।
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn" id="btnClearForm" type="button">রিসেট</button>
-          <button class="btn btn-primary" id="btnSchedule" type="button">📅 শিডিউল কিউতে যোগ করো</button>
+          <button class="btn btn-primary" id="btnSchedule" type="button">📅 শিডিউল কিউতে যোগ করুন</button>
         </div>
       </div>
     </section>
 
+    <!-- Queue Section -->
     <section class="card">
       <h2>
-        <span>৪. শিডিউল কিউ (<span id="queueCount">0</span>)</span>
-        <button class="btn" id="btnRefreshQueue" type="button" style="padding:5px 10px;font-size:12px;">↻ রিফ্রেশ</button>
+        <span><span class="step-badge">৪</span>শিডিউল কিউ (<span id="queueCount">0</span>)</span>
+        <button class="btn btn-sm" id="btnRefreshQueue" type="button">↻ রিফ্রেশ</button>
       </h2>
       <div id="queueContainer" class="queue-list">
-        <div class="empty-state">এখনও কোনো পোস্ট শিডিউল করা হয়নি। বাম পাশে `.zip` ফাইল ছেড়ে শুরু করো।</div>
+        <div class="empty-state">এখনও কোনো পোস্ট শিডিউল করা হয়নি। বাম পাশে <strong>.zip</strong> ফাইল ছেড়ে শুরু করুন।</div>
       </div>
     </section>
   </div>
 </main>
 
+<!-- Modal 1: Admin PIN & Auto-Lock Settings -->
+<div class="modal-backdrop" id="pinModal">
+  <div class="modal">
+    <h3>🔐 Admin PIN ও অটো-লক সেটিংস</h3>
+    <p class="sub">ক্লাউড কিউ দেখা, পোস্ট শিডিউল, রিশিডিউল ও মোছার জন্য Admin PIN প্রয়োজন। নির্ধারিত সময় নিষ্ক্রিয় থাকলে PIN নিজে থেকেই লক হয়ে যাবে।</p>
+    <div class="form-row">
+      <label>Admin PIN</label>
+      <input type="password" id="pinModalInput" placeholder="আপনার Vercel ADMIN_PIN লিখুন" autocomplete="off" />
+    </div>
+    <div class="form-row">
+      <label>অটো-লক টাইমার (নিষ্ক্রিয় থাকলে)</label>
+      <select id="autoLockSelect">
+        <option value="5">৫ মিনিট পর অটো-লক</option>
+        <option value="15" selected>১৫ মিনিট পর অটো-লক (প্রস্তাবিত)</option>
+        <option value="30">৩০ মিনিট পর অটো-লক</option>
+        <option value="0">শুধু ট্যাব বন্ধ করলে লক হবে</option>
+      </select>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-danger" id="btnLockNow" type="button" style="margin-right:auto;display:none;">🔒 এখনই লক করুন</button>
+      <button class="btn" id="btnClosePinModal" type="button">বাতিল</button>
+      <button class="btn btn-primary" id="btnSavePin" type="button">🔓 আনলক ও সেভ করুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 2: PIN-Protected Delete Confirmation -->
+<div class="modal-backdrop" id="deleteModal">
+  <div class="modal">
+    <h3>⚠️ পোস্টটি নিশ্চিতভাবে মুছবেন?</h3>
+    <p class="sub">পোস্ট: <strong id="deleteTargetTitle" style="color:#fff;">—</strong><br>ভুল করে মোছা ঠেকাতে নিচে আপনার <strong>Admin PIN</strong> লিখে কনফার্ম করুন।</p>
+    <div class="form-row">
+      <label>কনফার্ম করতে Admin PIN লিখুন</label>
+      <input type="password" id="deletePinInput" placeholder="Admin PIN" autocomplete="off" />
+    </div>
+    <div class="modal-footer">
+      <button class="btn" id="btnCancelDelete" type="button">বাতিল</button>
+      <button class="btn btn-danger" id="btnConfirmDelete" type="button">🗑️ নিশ্চিত মুছুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 3: Reschedule / Edit Time Modal -->
+<div class="modal-backdrop" id="editModal">
+  <div class="modal">
+    <h3>✏️ সময় বদলান (রিশিডিউল)</h3>
+    <p class="sub">ভিডিও রি-আপলোড ছাড়াই পোস্টের নাম বা প্রকাশের সময় বদলে নিন।</p>
+    <div class="form-row">
+      <label>পোস্ট টাইটেল</label>
+      <input type="text" id="editTitleInput" />
+    </div>
+    <div class="form-row">
+      <label>মূল শিডিউল সময় <span class="hint">সবার জন্য বা ডিফল্ট</span></label>
+      <input type="datetime-local" id="editBaseTime" />
+      <div class="time-preview" id="editBasePreview" style="margin-top:6px;">—</div>
+    </div>
+    <div class="form-row">
+      <label>আলাদা আলাদা সময় (ঐচ্ছিক — ফাঁকা রাখলে মূল সময় নেবে)</label>
+      <div class="custom-times-grid" style="margin-top:4px;">
+        <div><label style="font-size:11px;color:#93c5fd;">Facebook</label><input type="datetime-local" id="editFbTime" /></div>
+        <div><label style="font-size:11px;color:#fca5a5;">YouTube</label><input type="datetime-local" id="editYtTime" /></div>
+        <div><label style="font-size:11px;color:#99f6e4;">TikTok</label><input type="datetime-local" id="editTtTime" /></div>
+        <div><label style="font-size:11px;color:#f9a8d4;">Instagram</label><input type="datetime-local" id="editIgTime" /></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" id="btnCancelEdit" type="button">বাতিল</button>
+      <button class="btn btn-primary" id="btnSaveEdit" type="button">💾 সময় আপডেট করুন</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
 const LS_KEY = 'apfstudio_scheduler_queue_v1';
-const PIN_KEY = 'apfstudio_admin_pin_v1';
-function getAdminHeaders(extra = {}) {
-  const pin = ($('adminPinInput')?.value || localStorage.getItem(PIN_KEY) || '').trim();
-  return pin ? { ...extra, 'x-admin-pin': pin } : { ...extra };
-}
+const AUTOLOCK_MINS_KEY = 'apfstudio_autolock_mins_v1';
+const SESSION_PIN_KEY = 'apfstudio_session_pin_v2';
+const SESSION_EXP_KEY = 'apfstudio_session_exp_v2';
+
+// Remove legacy permanent localStorage PIN if present for better security
+try { localStorage.removeItem('apfstudio_admin_pin_v1'); } catch {}
+
+const $ = (id) => document.getElementById(id);
+
 const state = {
   backendLive: false,
+  scheduleMode: 'common', // 'common' | 'custom'
+  connectedPlatforms: { facebook: false, youtube: false, tiktok: false, instagram: false },
   videoFile: null,
   videoUrl: null,
   videoMeta: null,
   thumbFile: null,
   thumbUrl: null,
   metaJson: null,
+  queueItems: [],
+  pendingDeleteItem: null,
+  pendingEditItem: null,
+  autoLockInterval: null,
 };
-
-const $ = (id) => document.getElementById(id);
 
 function showToast(msg) {
   const el = $('toast');
   el.textContent = msg;
   el.classList.add('show');
   clearTimeout(window.__toastT);
-  window.__toastT = setTimeout(() => el.classList.remove('show'), 3600);
+  window.__toastT = setTimeout(() => el.classList.remove('show'), 3800);
 }
 
-function setChip(chipId, valId, text, ok) {
-  const chip = $(chipId);
-  $(valId).textContent = text;
-  chip.classList.toggle('ok', !!ok);
+/* ==================== PIN & AUTO-LOCK ENGINE ==================== */
+function getAutoLockMins() {
+  const saved = Number(localStorage.getItem(AUTOLOCK_MINS_KEY));
+  return Number.isFinite(saved) && saved >= 0 ? saved : 15;
+}
+function getActivePin() {
+  const pin = (sessionStorage.getItem(SESSION_PIN_KEY) || '').trim();
+  if (!pin) return '';
+  const exp = Number(sessionStorage.getItem(SESSION_EXP_KEY) || '0');
+  if (exp > 0 && Date.now() > exp) {
+    lockPin(true);
+    return '';
+  }
+  return pin;
+}
+function touchPinActivity() {
+  const pin = (sessionStorage.getItem(SESSION_PIN_KEY) || '').trim();
+  if (!pin) return;
+  const mins = getAutoLockMins();
+  if (mins > 0) {
+    sessionStorage.setItem(SESSION_EXP_KEY, String(Date.now() + mins * 60 * 1000));
+  } else {
+    sessionStorage.setItem(SESSION_EXP_KEY, '0');
+  }
+}
+function setActivePin(pin, mins) {
+  localStorage.setItem(AUTOLOCK_MINS_KEY, String(mins));
+  sessionStorage.setItem(SESSION_PIN_KEY, pin.trim());
+  if (mins > 0) {
+    sessionStorage.setItem(SESSION_EXP_KEY, String(Date.now() + mins * 60 * 1000));
+  } else {
+    sessionStorage.setItem(SESSION_EXP_KEY, '0');
+  }
+  updatePinUi();
+}
+function lockPin(isAuto = false) {
+  sessionStorage.removeItem(SESSION_PIN_KEY);
+  sessionStorage.removeItem(SESSION_EXP_KEY);
+  updatePinUi();
+  if (state.backendLive) renderQueue([]);
+  if (isAuto) {
+    showToast('🔒 নিষ্ক্রিয় থাকায় Admin PIN অটো-লক হয়েছে।');
+  }
+}
+function getAdminHeaders(extra = {}, explicitPin = null) {
+  const pin = (explicitPin !== null ? explicitPin : getActivePin()).trim();
+  return pin ? { ...extra, 'x-admin-pin': pin } : { ...extra };
+}
+function updatePinUi() {
+  const pin = (sessionStorage.getItem(SESSION_PIN_KEY) || '').trim();
+  const exp = Number(sessionStorage.getItem(SESSION_EXP_KEY) || '0');
+  const btn = $('btnPinModal');
+  if (pin) {
+    if (exp > 0 && Date.now() > exp) {
+      lockPin(true);
+      return;
+    }
+    btn.classList.add('unlocked');
+    $('pinBtnIcon').textContent = '🔓';
+    if (exp > 0) {
+      const remSec = Math.max(0, Math.ceil((exp - Date.now()) / 1000));
+      const mm = Math.floor(remSec / 60);
+      const ss = String(remSec % 60).padStart(2, '0');
+      $('pinBtnText').textContent = `আনলকড (${mm}:${ss})`;
+    } else {
+      $('pinBtnText').textContent = 'আনলকড (সেশন)';
+    }
+  } else {
+    btn.classList.remove('unlocked');
+    $('pinBtnIcon').textContent = '🔒';
+    $('pinBtnText').textContent = 'Admin লকড';
+  }
 }
 
+['click', 'keydown', 'touchstart'].forEach(evt => {
+  window.addEventListener(evt, () => {
+    if (sessionStorage.getItem(SESSION_PIN_KEY)) touchPinActivity();
+  }, { passive: true });
+});
+setInterval(updatePinUi, 1000);
+
+$('btnPinModal').addEventListener('click', () => {
+  const active = getActivePin();
+  $('pinModalInput').value = '';
+  $('autoLockSelect').value = String(getAutoLockMins());
+  $('btnLockNow').style.display = active ? 'inline-flex' : 'none';
+  $('pinModal').classList.add('open');
+  setTimeout(() => $('pinModalInput').focus(), 60);
+});
+$('btnClosePinModal').addEventListener('click', () => $('pinModal').classList.remove('open'));
+$('btnLockNow').addEventListener('click', () => {
+  lockPin(false);
+  $('pinModal').classList.remove('open');
+  showToast('🔒 Admin সেশন লক করা হয়েছে।');
+});
+$('pinModalInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('btnSavePin').click(); });
+$('deletePinInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('btnConfirmDelete').click(); });
+$('btnSavePin').addEventListener('click', async () => {
+  const pin = $('pinModalInput').value.trim() || getActivePin();
+  const mins = Number($('autoLockSelect').value);
+  if (!pin) return showToast('আগে আপনার Admin PIN লিখুন।');
+  setActivePin(pin, mins);
+  $('pinModal').classList.remove('open');
+  showToast(mins > 0 ? `🔓 আনলক হয়েছে (${mins} মিনিট অটো-লক চালু)।` : '🔓 এই সেশনের জন্য আনলক হয়েছে।');
+  await loadQueue();
+});
+
+/* ==================== DATE & BANGLA PREVIEW HELPERS ==================== */
 function pad(n) { return String(n).padStart(2, '0'); }
 function toLocalInputValue(date) {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
+function formatBanglaTimeInfo(val) {
+  if (!val) return { text: 'সময় নির্বাচন করুন...', isPast: false };
+  const d = new Date(val);
+  if (Number.isNaN(d.getTime())) return { text: 'সঠিক সময় নয়', isPast: false };
+
+  const now = new Date();
+  const diffMin = Math.round((d.getTime() - now.getTime()) / 60000);
+  const hr = d.getHours();
+  let period = 'রাত';
+  if (hr >= 4 && hr < 12) period = 'সকাল';
+  else if (hr >= 12 && hr < 15) period = 'দুপুর';
+  else if (hr >= 15 && hr < 18) period = 'বিকেল';
+  else if (hr >= 18 && hr < 20) period = 'সন্ধ্যা';
+
+  const hr12 = hr % 12 || 12;
+  const minStr = pad(d.getMinutes());
+  const ampm = hr < 12 ? 'AM' : 'PM';
+  const dateStr = d.toLocaleDateString('bn-BD', { day: 'numeric', month: 'short' });
+
+  let rel = '';
+  if (diffMin <= 0) {
+    const ago = Math.abs(diffMin);
+    rel = ago < 60 ? `${ago} মিনিট আগে — পরের ক্রনেই পোস্ট হবে` : `${Math.floor(ago/60)} ঘণ্টা আগে — পরের ক্রনেই পোস্ট হবে`;
+    return { text: `⚠️ ${dateStr}, ${period} ${hr12}:${minStr} ${ampm} (${rel})`, isPast: true };
+  }
+  const hrs = Math.floor(diffMin / 60);
+  const remM = diffMin % 60;
+  rel = hrs > 0 ? `${hrs} ঘণ্টা ${remM} মি. পর` : `${remM} মিনিট পর`;
+  return { text: `📅 পোস্ট হবে: ${dateStr}, ${period} ${hr12}:${minStr} ${ampm} (${rel})`, isPast: false };
+}
+
+function refreshTimePreviews() {
+  const mainInfo = formatBanglaTimeInfo($('scheduleAt').value);
+  const box = $('commonTimePreview');
+  box.textContent = mainInfo.text;
+  box.className = 'time-preview ' + (mainInfo.isPast ? 'past' : 'future');
+
+  [['fbTime','fbTimePrev'], ['ytTime','ytTimePrev'], ['ttTime','ttTimePrev'], ['igTime','igTimePrev']].forEach(([inp, prev]) => {
+    const val = $(inp).value || $('scheduleAt').value;
+    const info = formatBanglaTimeInfo(val);
+    $(prev).textContent = $(inp).value ? info.text : `মূল সময়: ${info.text}`;
+  });
+}
+
+function setScheduleMode(mode) {
+  state.scheduleMode = mode;
+  $('modeCommonBtn').classList.toggle('active', mode === 'common');
+  $('modeCustomBtn').classList.toggle('active', mode === 'custom');
+  $('customTimesWrap').style.display = mode === 'custom' ? 'block' : 'none';
+  if (mode === 'custom') {
+    const base = $('scheduleAt').value;
+    ['fbTime', 'ytTime', 'ttTime', 'igTime'].forEach(id => {
+      if (!$(id).value && base) $(id).value = base;
+    });
+  }
+  refreshTimePreviews();
+}
+
+$('modeCommonBtn').addEventListener('click', () => setScheduleMode('common'));
+$('modeCustomBtn').addEventListener('click', () => setScheduleMode('custom'));
+['scheduleAt', 'fbTime', 'ytTime', 'ttTime', 'igTime'].forEach(id => $(id).addEventListener('input', refreshTimePreviews));
+
+document.querySelectorAll('.slot-btn[data-stagger]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const gapMin = Number(btn.dataset.stagger);
+    const base = $('scheduleAt').value ? new Date($('scheduleAt').value) : new Date();
+    const fields = [
+      { id: 'fbTime', en: $('fbEnabled').checked },
+      { id: 'ytTime', en: $('ytEnabled').checked },
+      { id: 'ttTime', en: $('ttEnabled').checked },
+      { id: 'igTime', en: $('igEnabled').checked },
+    ];
+    let step = 0;
+    fields.forEach(f => {
+      const t = new Date(base.getTime() + step * gapMin * 60000);
+      $(f.id).value = toLocalInputValue(t);
+      if (f.en) step++;
+    });
+    refreshTimePreviews();
+    showToast(`প্রতিটি চালু প্ল্যাটফর্মে +${gapMin} মিনিট গ্যাপ বসে গেছে!`);
+  });
+});
+
+$('btnCopyCommonToAll').addEventListener('click', () => {
+  const base = $('scheduleAt').value;
+  if (!base) return;
+  ['fbTime', 'ytTime', 'ttTime', 'igTime'].forEach(id => { $(id).value = base; });
+  refreshTimePreviews();
+  showToast('মূল সময় সব প্ল্যাটফর্মে কপি হয়েছে।');
+});
+
+$('btnNowSlot').addEventListener('click', () => {
+  const d = new Date(Date.now() - 60000); // 1 min ago so cron triggers immediately
+  $('scheduleAt').value = toLocalInputValue(d);
+  if (state.scheduleMode === 'custom') {
+    ['fbTime', 'ytTime', 'ttTime', 'igTime'].forEach(id => { $(id).value = toLocalInputValue(d); });
+  }
+  refreshTimePreviews();
+  showToast('⚡ এখনই টেস্ট করার জন্য সময় সেট হয়েছে!');
+});
+
+document.querySelectorAll('.slot-btn[data-slot]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const [hh, mm] = btn.dataset.slot.split(':').map(Number);
+    const cur = $('scheduleAt').value ? new Date($('scheduleAt').value) : new Date();
+    cur.setHours(hh, mm, 0, 0);
+    $('scheduleAt').value = toLocalInputValue(cur);
+    refreshTimePreviews();
+    showToast(`শিডিউল সময় সেট হয়েছে: ${btn.textContent}`);
+  });
+});
+$('btnNextDay').addEventListener('click', () => {
+  const cur = $('scheduleAt').value ? new Date($('scheduleAt').value) : new Date();
+  cur.setDate(cur.getDate() + 1);
+  $('scheduleAt').value = toLocalInputValue(cur);
+  refreshTimePreviews();
+});
 
 function initDefaultSchedule() {
   const d = new Date();
   d.setHours(21, 0, 0, 0);
   if (d < new Date()) d.setDate(d.getDate() + 1);
   $('scheduleAt').value = toLocalInputValue(d);
+  refreshTimePreviews();
 }
 
-// Tabs
+/* ==================== MASTER CAPTION & TABS ==================== */
+$('btnToggleMaster').addEventListener('click', () => {
+  const open = $('masterBox').classList.toggle('open');
+  $('masterToggleArrow').textContent = open ? '▲' : '▼';
+});
+
 document.querySelectorAll('.tab').forEach(btn => {
   btn.addEventListener('click', () => {
     const t = btn.dataset.tab;
@@ -601,27 +1075,10 @@ function syncCounters() {
 }
 ['fbCaption', 'ytTitle', 'ttCaption', 'igCaption'].forEach(id => $(id).addEventListener('input', syncCounters));
 
-// Smart spaced slot buttons
-document.querySelectorAll('.slot-btn[data-slot]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const [hh, mm] = btn.dataset.slot.split(':').map(Number);
-    const cur = $('scheduleAt').value ? new Date($('scheduleAt').value) : new Date();
-    cur.setHours(hh, mm, 0, 0);
-    $('scheduleAt').value = toLocalInputValue(cur);
-    showToast(`শিডিউল সময় সেট হয়েছে: ${btn.textContent}`);
-  });
-});
-$('btnNextDay').addEventListener('click', () => {
-  const cur = $('scheduleAt').value ? new Date($('scheduleAt').value) : new Date();
-  cur.setDate(cur.getDate() + 1);
-  $('scheduleAt').value = toLocalInputValue(cur);
-});
-
-// Master apply
 $('btnApplyMaster').addEventListener('click', () => {
   const text = $('masterText').value.trim();
   const tags = $('masterTags').value.trim();
-  if (!text && !tags) return showToast('আগে মাস্টার ক্যাপশন বা ট্যাগ লেখো।');
+  if (!text && !tags) return showToast('আগে মাস্টার ক্যাপশন বা ট্যাগ লিখুন।');
   if (text) {
     $('fbCaption').value = text;
     $('ytTitle').value = text.slice(0, 90) + (text.includes('#shorts') ? '' : ' #shorts');
@@ -639,13 +1096,18 @@ $('btnApplyMaster').addEventListener('click', () => {
   showToast('৪টি প্ল্যাটফর্মেই মাস্টার টেক্সট বসে গেছে!');
 });
 
-// Media preview helpers
+/* ==================== MEDIA & ZIP AUTO-FILL ==================== */
+function setChip(chipId, valId, text, ok) {
+  $(valId).textContent = text;
+  $(chipId).classList.toggle('ok', !!ok);
+}
+
 function attachVideoFile(file, labelName) {
   if (state.videoUrl) URL.revokeObjectURL(state.videoUrl);
   state.videoFile = file;
   state.videoUrl = URL.createObjectURL(file);
   const box = $('videoPreviewBox');
-  box.innerHTML = `<video src="${state.videoUrl}" controls muted playsinline></video><div class="media-label">${labelName || file.name}</div>`;
+  box.innerHTML = `<video src="${state.videoUrl}" controls muted playsinline></video><div class="media-label">${escapeHtml(labelName || file.name)}</div>`;
   const v = box.querySelector('video');
   v.addEventListener('loadedmetadata', () => {
     const w = v.videoWidth, h = v.videoHeight, dur = v.duration || 0;
@@ -654,7 +1116,7 @@ function attachVideoFile(file, labelName) {
     const isFullHDVertical = w >= 1080 && h >= 1920;
     const q = $('qualityBox');
     q.className = 'quality-box ' + (isFullHDVertical ? 'good' : 'warn');
-    q.innerHTML = `${isFullHDVertical ? '✅ অরিজিনাল ফুল HD (9:16)' : 'ℹ️ রেজোলিউশন যাচাই করো'}: <strong>${w}×${h}</strong> • <strong>${dur.toFixed(1)}s</strong> • <strong>${mb} MB</strong><br>কোনো রি-কম্প্রেশন ছাড়াই সরাসরি API-তে যাবে।`;
+    q.innerHTML = `${isFullHDVertical ? '✅ অরিজিনাল ফুল HD (9:16)' : 'ℹ️ রেজোলিউশন যাচাই করুন'}: <strong>${w}×${h}</strong> • <strong>${dur.toFixed(1)}s</strong> • <strong>${mb} MB</strong><br>কোনো রি-কম্প্রেশন ছাড়াই সরাসরি আপলোড হবে।`;
   });
   setChip('chipVideo', 'chipVideoVal', `${(file.size / (1024 * 1024)).toFixed(1)} MB`, true);
 }
@@ -663,81 +1125,73 @@ function attachThumbFile(file, labelName) {
   if (state.thumbUrl) URL.revokeObjectURL(state.thumbUrl);
   state.thumbFile = file;
   state.thumbUrl = URL.createObjectURL(file);
-  $('thumbPreviewBox').innerHTML = `<img src="${state.thumbUrl}" alt="Thumbnail" /><div class="media-label">${labelName || file.name}</div>`;
+  $('thumbPreviewBox').innerHTML = `<img src="${state.thumbUrl}" alt="Thumbnail" /><div class="media-label">${escapeHtml(labelName || file.name)}</div>`;
   setChip('chipThumb', 'chipThumbVal', 'রেডি ✓', true);
 }
 
 $('mp4Input').addEventListener('change', (e) => {
-  if (e.target.files[0]) {
-    attachVideoFile(e.target.files[0]);
-    showToast('অরিজিনাল ভিডিও যুক্ত হয়েছে!');
-  }
+  if (e.target.files[0]) { attachVideoFile(e.target.files[0]); showToast('অরিজিনাল ভিডিও যুক্ত হয়েছে!'); }
 });
 $('thumbInput').addEventListener('change', (e) => {
-  if (e.target.files[0]) {
-    attachThumbFile(e.target.files[0]);
-    showToast('কাস্টম থাম্বনেইল যুক্ত হয়েছে!');
-  }
+  if (e.target.files[0]) { attachThumbFile(e.target.files[0]); showToast('কাস্টম থাম্বনেইল যুক্ত হয়েছে!'); }
 });
 
-// Auto-fill from metadata.json
 function applyMetadataObject(meta) {
   state.metaJson = meta;
   if (meta.title) $('projectTitle').value = meta.title;
   if (meta.schedule_at) {
     const parsed = new Date(meta.schedule_at);
-    if (!isNaN(parsed.getTime())) $('scheduleAt').value = toLocalInputValue(parsed);
+    if (!Number.isNaN(parsed.getTime())) $('scheduleAt').value = toLocalInputValue(parsed);
   }
+  let hasDistinctTime = false;
+  const setPlatTime = (obj, inputId) => {
+    if (obj?.schedule_at) {
+      const d = new Date(obj.schedule_at);
+      if (!Number.isNaN(d.getTime())) {
+        $(inputId).value = toLocalInputValue(d);
+        if ($(inputId).value !== $('scheduleAt').value) hasDistinctTime = true;
+      }
+    }
+  };
+
   const fb = meta.facebook || meta.fb || {};
-  if (typeof fb.enabled === 'boolean') $('fbEnabled').checked = fb.enabled;
+  if (typeof fb.enabled === 'boolean' && state.connectedPlatforms.facebook) $('fbEnabled').checked = fb.enabled;
   if (fb.caption) $('fbCaption').value = fb.caption;
   if (fb.tags || fb.hashtags) $('fbTags').value = Array.isArray(fb.tags) ? fb.tags.join(' ') : (fb.tags || fb.hashtags);
-  if (fb.schedule_at) {
-    const d = new Date(fb.schedule_at);
-    if (!isNaN(d.getTime())) $('fbTime').value = toLocalInputValue(d);
-  }
+  setPlatTime(fb, 'fbTime');
 
   const yt = meta.youtube || meta.yt || {};
-  if (typeof yt.enabled === 'boolean') $('ytEnabled').checked = yt.enabled;
+  if (typeof yt.enabled === 'boolean' && state.connectedPlatforms.youtube) $('ytEnabled').checked = yt.enabled;
   if (yt.title) $('ytTitle').value = yt.title.slice(0, 100);
   if (yt.description) $('ytDesc').value = yt.description;
   if (yt.tags) $('ytTags').value = Array.isArray(yt.tags) ? yt.tags.join(', ') : yt.tags;
   if (yt.categoryId) $('ytCategory').value = String(yt.categoryId);
   if (yt.privacy) $('ytPrivacy').value = yt.privacy;
-  if (yt.schedule_at) {
-    const d = new Date(yt.schedule_at);
-    if (!isNaN(d.getTime())) $('ytTime').value = toLocalInputValue(d);
-  }
+  setPlatTime(yt, 'ytTime');
 
   const tt = meta.tiktok || meta.tt || {};
-  if (typeof tt.enabled === 'boolean') $('ttEnabled').checked = tt.enabled;
+  if (typeof tt.enabled === 'boolean' && state.connectedPlatforms.tiktok) $('ttEnabled').checked = tt.enabled;
   if (tt.caption) $('ttCaption').value = tt.caption;
   if (tt.tags || tt.hashtags) $('ttTags').value = Array.isArray(tt.tags) ? tt.tags.join(' ') : (tt.tags || tt.hashtags);
   if (tt.privacy) $('ttPrivacy').value = tt.privacy;
-  if (tt.schedule_at) {
-    const d = new Date(tt.schedule_at);
-    if (!isNaN(d.getTime())) $('ttTime').value = toLocalInputValue(d);
-  }
+  setPlatTime(tt, 'ttTime');
 
   const ig = meta.instagram || meta.ig || {};
-  if (typeof ig.enabled === 'boolean') $('igEnabled').checked = ig.enabled;
+  if (typeof ig.enabled === 'boolean' && state.connectedPlatforms.instagram) $('igEnabled').checked = ig.enabled;
   if (ig.caption) $('igCaption').value = ig.caption;
   if (ig.tags || ig.hashtags) $('igTags').value = Array.isArray(ig.tags) ? ig.tags.join(' ') : (ig.tags || ig.hashtags);
-  if (ig.schedule_at) {
-    const d = new Date(ig.schedule_at);
-    if (!isNaN(d.getTime())) $('igTime').value = toLocalInputValue(d);
-  }
+  setPlatTime(ig, 'igTime');
 
+  if (hasDistinctTime) setScheduleMode('custom');
   syncTabChecks();
   syncCounters();
+  refreshTimePreviews();
 }
 
-// Smart fallback parser for captions.txt
 function parseCaptionsTxt(raw) {
   const sections = { fb: '', yt: '', tt: '', ig: '' };
-  const lines = raw.split(/\r?\n/);
   let cur = 'fb';
-  for (const line of lines) {
+  for (const line of raw.split(/\r?\n/)) {
     const low = line.toLowerCase();
     if (/^\s*[#=*\[\s]*(facebook|ফেসবুক|fb reels?)/i.test(low)) { cur = 'fb'; continue; }
     if (/^\s*[#=*\[\s]*(youtube|ইউটিউব|yt shorts?)/i.test(low)) { cur = 'yt'; continue; }
@@ -747,11 +1201,7 @@ function parseCaptionsTxt(raw) {
   }
   const clean = s => s.trim();
   const extractTags = s => (s.match(/#[\p{L}\p{N}_]+/gu) || []).join(' ');
-
-  if (clean(sections.fb)) {
-    $('fbCaption').value = clean(sections.fb);
-    if (extractTags(sections.fb)) $('fbTags').value = extractTags(sections.fb);
-  }
+  if (clean(sections.fb)) { $('fbCaption').value = clean(sections.fb); if (extractTags(sections.fb)) $('fbTags').value = extractTags(sections.fb); }
   if (clean(sections.yt)) {
     const ytLines = clean(sections.yt).split('\n').filter(Boolean);
     const titleLine = ytLines.find(l => /^title\s*[:：]/i.test(l));
@@ -761,20 +1211,13 @@ function parseCaptionsTxt(raw) {
     if (tagLine) $('ytTags').value = tagLine.replace(/^tags?\s*[:：]\s*/i, '').trim();
     else if (extractTags(sections.yt)) $('ytTags').value = extractTags(sections.yt).replace(/#/g, '').split(/\s+/).join(', ');
   }
-  if (clean(sections.tt)) {
-    $('ttCaption').value = clean(sections.tt);
-    if (extractTags(sections.tt)) $('ttTags').value = extractTags(sections.tt);
-  }
-  if (clean(sections.ig)) {
-    $('igCaption').value = clean(sections.ig);
-    if (extractTags(sections.ig)) $('igTags').value = extractTags(sections.ig);
-  }
+  if (clean(sections.tt)) { $('ttCaption').value = clean(sections.tt); if (extractTags(sections.tt)) $('ttTags').value = extractTags(sections.tt); }
+  if (clean(sections.ig)) { $('igCaption').value = clean(sections.ig); if (extractTags(sections.ig)) $('igTags').value = extractTags(sections.ig); }
   syncCounters();
 }
 
-// ZIP handler
 async function handleZipFile(file) {
-  if (!window.JSZip) return showToast('JSZip লোড হয়নি — ইন্টারনেট কানেকশন যাচাই করো।');
+  if (!window.JSZip) return showToast('JSZip লোড হয়নি — ইন্টারনেট যাচাই করুন।');
   try {
     const zip = await JSZip.loadAsync(file);
     const names = Object.keys(zip.files).filter(n => !zip.files[n].dir && !n.includes('__MACOSX/'));
@@ -782,14 +1225,10 @@ async function handleZipFile(file) {
 
     const metaName = names.find(n => /(^|\/)metadata\.json$/i.test(n));
     if (metaName) {
-      const txt = await zip.files[metaName].async('text');
-      const obj = JSON.parse(txt);
-      applyMetadataObject(obj);
+      applyMetadataObject(JSON.parse(await zip.files[metaName].async('text')));
       setChip('chipMeta', 'chipMetaVal', 'পাওয়া গেছে ✓', true);
       filled = true;
-    } else {
-      setChip('chipMeta', 'chipMetaVal', 'নেই', false);
-    }
+    } else setChip('chipMeta', 'chipMetaVal', 'নেই', false);
 
     const capName = names.find(n => /(^|\/)captions\.txt$/i.test(n));
     if (capName) {
@@ -797,50 +1236,46 @@ async function handleZipFile(file) {
       if (!metaName) parseCaptionsTxt(txt);
       setChip('chipCap', 'chipCapVal', metaName ? 'ব্যাকআপ ✓' : 'অটো-ফিল ✓', true);
       filled = true;
-    } else {
-      setChip('chipCap', 'chipCapVal', 'নেই', false);
-    }
+    } else setChip('chipCap', 'chipCapVal', 'নেই', false);
 
     const thumbName = names.find(n => /(^|\/)(intro|thumb|thumbnail|cover)\.(png|jpe?g|webp)$/i.test(n));
     if (thumbName) {
       const blob = await zip.files[thumbName].async('blob');
       const mime = thumbName.toLowerCase().endsWith('.png') ? 'image/png' : 'image/jpeg';
       attachThumbFile(new File([blob], thumbName.split('/').pop(), { type: mime }), thumbName.split('/').pop());
-    } else {
-      setChip('chipThumb', 'chipThumbVal', 'নেই', false);
-    }
+    } else setChip('chipThumb', 'chipThumbVal', 'নেই', false);
 
     const vidName = names.find(n => /(^|\/)(video|final|export|reel|short).*\.mp4$/i.test(n)) || names.find(n => /\.mp4$/i.test(n));
     if (vidName) {
       const blob = await zip.files[vidName].async('blob');
       attachVideoFile(new File([blob], vidName.split('/').pop(), { type: 'video/mp4' }), vidName.split('/').pop());
-    } else {
-      setChip('chipVideo', 'chipVideoVal', 'আলাদা দাও', false);
-    }
+    } else setChip('chipVideo', 'chipVideoVal', 'আলাদা দিন', false);
 
-    if (!$('projectTitle').value) {
-      $('projectTitle').value = file.name.replace(/\.zip$/i, '');
-    }
-    showToast(filled ? 'ZIP থেকে সব প্ল্যাটফর্মের ক্যাপশন ও ট্যাগ অটো-ফিলাপ হয়েছে!' : 'ZIP লোড হয়েছে, তবে metadata.json বা captions.txt পাওয়া যায়নি।');
+    if (!$('projectTitle').value) $('projectTitle').value = file.name.replace(/\.zip$/i, '');
+    showToast(filled ? 'ZIP থেকে সব প্ল্যাটফর্মের ক্যাপশন ও ট্যাগ অটো-ফিলাপ হয়েছে!' : 'ZIP লোড হয়েছে, তবে metadata.json বা captions.txt নেই।');
   } catch (err) {
-    console.error(err);
     showToast('ZIP পড়তে সমস্যা হয়েছে: ' + (err.message || err));
   }
 }
 
 const zipDrop = $('zipDrop');
 $('zipInput').addEventListener('change', (e) => { if (e.target.files[0]) handleZipFile(e.target.files[0]); });
-['dragenter', 'dragover'].forEach(evt => {
-  zipDrop.addEventListener(evt, (e) => { e.preventDefault(); zipDrop.classList.add('drag'); });
-});
-['dragleave', 'drop'].forEach(evt => {
-  zipDrop.addEventListener(evt, (e) => { e.preventDefault(); zipDrop.classList.remove('drag'); });
-});
+['dragenter', 'dragover'].forEach(evt => zipDrop.addEventListener(evt, (e) => { e.preventDefault(); zipDrop.classList.add('drag'); }));
+['dragleave', 'drop'].forEach(evt => zipDrop.addEventListener(evt, (e) => { e.preventDefault(); zipDrop.classList.remove('drag'); }));
 zipDrop.addEventListener('drop', (e) => {
   const f = e.dataTransfer.files[0];
   if (f && f.name.toLowerCase().endsWith('.zip')) handleZipFile(f);
-  else showToast('একটি .zip ফাইল ড্রপ করো।');
+  else showToast('একটি .zip ফাইল ড্রপ করুন।');
 });
+
+/* ==================== PAYLOAD & SAMPLE ZIP ==================== */
+function resolvePlatformSchedule(inputId, baseScheduleIso) {
+  if (state.scheduleMode === 'custom' && $(inputId).value) {
+    const d = new Date($(inputId).value);
+    if (!Number.isNaN(d.getTime())) return d.toISOString();
+  }
+  return baseScheduleIso;
+}
 
 function buildPayload() {
   const baseSchedule = $('scheduleAt').value ? new Date($('scheduleAt').value).toISOString() : new Date().toISOString();
@@ -849,11 +1284,11 @@ function buildPayload() {
     schedule_at: baseSchedule,
     video_meta: state.videoMeta || null,
     facebook: {
-      brand: 'Alorpothik',
+      brand: 'Alor Dastan',
       enabled: $('fbEnabled').checked,
       caption: $('fbCaption').value.trim(),
       tags: $('fbTags').value.trim(),
-      schedule_at: $('fbTime').value ? new Date($('fbTime').value).toISOString() : baseSchedule,
+      schedule_at: resolvePlatformSchedule('fbTime', baseSchedule),
     },
     youtube: {
       brand: 'Alor Dastan',
@@ -863,7 +1298,7 @@ function buildPayload() {
       tags: $('ytTags').value.split(',').map(s => s.trim()).filter(Boolean),
       categoryId: $('ytCategory').value,
       privacy: $('ytPrivacy').value,
-      schedule_at: $('ytTime').value ? new Date($('ytTime').value).toISOString() : baseSchedule,
+      schedule_at: resolvePlatformSchedule('ytTime', baseSchedule),
     },
     tiktok: {
       brand: 'Alor Dastan',
@@ -871,57 +1306,51 @@ function buildPayload() {
       caption: $('ttCaption').value.trim(),
       tags: $('ttTags').value.trim(),
       privacy: $('ttPrivacy').value,
-      schedule_at: $('ttTime').value ? new Date($('ttTime').value).toISOString() : baseSchedule,
+      schedule_at: resolvePlatformSchedule('ttTime', baseSchedule),
     },
     instagram: {
       brand: 'Alor Dastan',
       enabled: $('igEnabled').checked,
       caption: $('igCaption').value.trim(),
       tags: $('igTags').value.trim(),
-      schedule_at: $('igTime').value ? new Date($('igTime').value).toISOString() : baseSchedule,
+      schedule_at: resolvePlatformSchedule('igTime', baseSchedule),
     },
   };
 }
 
-// Download sample ZIP
 $('btnSampleZip').addEventListener('click', async () => {
   if (!window.JSZip) return showToast('JSZip লোড হয়নি।');
   const sampleMeta = {
     title: 'পর্ব ৫১ — ইবনে রুশদ (স্যাম্পল)',
     schedule_at: new Date($('scheduleAt').value || Date.now()).toISOString(),
     facebook: {
-      brand: 'Alorpothik',
-      enabled: true,
-      caption: 'ইসলামী স্বর্ণযুগের এই দার্শনিক ও চিকিৎসকের লেখা শত শত বছর ইউরোপের বিশ্ববিদ্যালয়ে পড়ানো হয়েছে। জানতে চোখ রাখুন পরের পর্বে।',
-      tags: '#Alorpothik #আলোরপথিক #ইবনে_রুশদ #ইসলামী_স্বর্ণযুগ',
+      brand: 'Alor Dastan', enabled: true,
+      caption: 'ইসলামী স্বর্ণযুগের এই দার্শনিক ও চিকিৎসকের লেখা শত শত বছর ইউরোপের বিশ্ববিদ্যালয়ে পড়ানো হয়েছে।',
+      tags: '#AlorDastan #আলোরদাস্তান #ইবনে_রুশদ #ইসলামী_স্বর্ণযুগ',
     },
     youtube: {
-      brand: 'Alor Dastan',
-      enabled: true,
+      brand: 'Alor Dastan', enabled: true,
       title: 'ইবনে রুশদ কে ছিলেন? ইতিহাস বদলে দেওয়া জ্ঞানীর গল্প #shorts',
-      description: 'কর্ডোবার মহান দার্শনিক, বিচারপতি ও চিকিৎসক ইবনে রুশদ (Averroes)-এর সত্য ইতিহাস।\n\nচ্যানেল: আলোর দাস্তান (Alor Dastan)\n#shorts #AlorDastan #IbnRushd',
-      tags: ['Alor Dastan', 'Ibn Rushd', 'Averroes', 'Muslim Scientists', 'Bangla History Shorts'],
-      categoryId: '27',
-      privacy: 'public',
+      description: 'কর্ডোবার মহান দার্শনিক ও চিকিৎসক ইবনে রুশদের সত্য ইতিহাস।\n\nচ্যানেল: আলোর দাস্তান (Alor Dastan)\n#shorts #AlorDastan',
+      tags: ['Alor Dastan', 'Ibn Rushd', 'Muslim Scientists', 'Bangla History Shorts'],
+      categoryId: '27', privacy: 'public',
     },
     tiktok: {
-      brand: 'Alor Dastan',
-      enabled: true,
+      brand: 'Alor Dastan', enabled: true,
       caption: 'ইউরোপ তাঁকে চিনত Averroes নামে—কে ছিলেন কর্ডোবার এই মনীষী?',
-      tags: '#AlorDastan #আলোরদাস্তান #ইবনে_রুশদ #history #fyp',
+      tags: '#AlorDastan #আলোরদাস্তান #ইবনে_রুশদ #fyp',
       privacy: 'SELF_ONLY',
     },
     instagram: {
-      brand: 'Alor Dastan',
-      enabled: true,
+      brand: 'Alor Dastan', enabled: true,
       caption: 'ইতিহাস বদলে দেওয়া এক মনীষী: ইবনে রুশদ। পরের পর্ব দেখতে ফলো দিয়ে পাশে থাকুন।',
-      tags: '#AlorDastan #ReelsBangla #IslamicGoldenAge #IbnRushd',
+      tags: '#AlorDastan #ReelsBangla #IslamicGoldenAge',
     },
   };
   const zip = new JSZip();
   zip.file('metadata.json', JSON.stringify(sampleMeta, null, 2));
   zip.file('captions.txt',
-    `=== FACEBOOK (Alorpothik) ===\n${sampleMeta.facebook.caption}\n${sampleMeta.facebook.tags}\n\n` +
+    `=== FACEBOOK (Alor Dastan) ===\n${sampleMeta.facebook.caption}\n${sampleMeta.facebook.tags}\n\n` +
     `=== YOUTUBE (Alor Dastan) ===\nTitle: ${sampleMeta.youtube.title}\n${sampleMeta.youtube.description}\nTags: ${sampleMeta.youtube.tags.join(', ')}\n\n` +
     `=== TIKTOK (Alor Dastan) ===\n${sampleMeta.tiktok.caption}\n${sampleMeta.tiktok.tags}\n\n` +
     `=== INSTAGRAM (Alor Dastan) ===\n${sampleMeta.instagram.caption}\n${sampleMeta.instagram.tags}\n`
@@ -931,12 +1360,11 @@ $('btnSampleZip').addEventListener('click', async () => {
   const a = document.createElement('a');
   a.href = url; a.download = 'sample_apfstudio_post_pack.zip'; a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  showToast('স্যাম্পল ZIP ডাউনলোড হয়েছে—এটা আবার ড্রপ করে টেস্ট করতে পারো!');
+  showToast('স্যাম্পল ZIP ডাউনলোড হয়েছে!');
 });
 
 $('btnExportJson').addEventListener('click', () => {
-  const payload = buildPayload();
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify(buildPayload(), null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url; a.download = 'metadata.json'; a.click();
@@ -949,104 +1377,40 @@ $('btnClearForm').addEventListener('click', () => {
     .forEach(id => { $(id).value = ''; });
   if (state.videoUrl) URL.revokeObjectURL(state.videoUrl);
   if (state.thumbUrl) URL.revokeObjectURL(state.thumbUrl);
-  state.videoFile = null;
-  state.videoUrl = null;
-  state.videoMeta = null;
-  state.thumbFile = null;
-  state.thumbUrl = null;
-  state.metaJson = null;
+  state.videoFile = state.videoUrl = state.videoMeta = state.thumbFile = state.thumbUrl = state.metaJson = null;
   ['zipInput','mp4Input','thumbInput'].forEach(id => { $(id).value = ''; });
   $('videoPreviewBox').innerHTML = '<span>ভিডিও প্রিভিউ নেই</span>';
   $('thumbPreviewBox').innerHTML = '<span>থাম্বনেইল প্রিভিউ নেই</span>';
-  const q = $('qualityBox');
-  q.className = 'quality-box';
-  q.textContent = 'ভিডিও যুক্ত করলে এখানে রেজোলিউশন, FPS অনুপাত ও ফাইল সাইজ দেখাবে।';
+  $('qualityBox').className = 'quality-box';
+  $('qualityBox').textContent = 'ভিডিও যুক্ত করলে এখানে রেজোলিউশন, সময় ও ফাইল সাইজ দেখাবে।';
   setChip('chipMeta', 'chipMetaVal', '—', false);
   setChip('chipCap', 'chipCapVal', '—', false);
   setChip('chipThumb', 'chipThumbVal', '—', false);
   setChip('chipVideo', 'chipVideoVal', '—', false);
-  ['fbEnabled','ytEnabled','ttEnabled','igEnabled'].forEach(id => { $(id).checked = true; });
+  setScheduleMode('common');
   initDefaultSchedule();
   syncTabChecks();
   syncCounters();
-  showToast('ফর্ম, প্রিভিউ ও সিলেক্ট করা ফাইল সব পরিষ্কার হয়েছে।');
+  showToast('ফর্ম ও সিলেক্ট করা ফাইল পরিষ্কার হয়েছে।');
 });
 
-// Queue Management
-function getLocalQueue() {
-  try { return JSON.parse(localStorage.getItem(LS_KEY) || '[]'); } catch { return []; }
+/* ==================== UPLOAD WITH LIVE PROGRESS BAR ==================== */
+function putWithProgress(url, file, onProgress) {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open('PUT', url, true);
+    xhr.setRequestHeader('Content-Type', file.type || 'application/octet-stream');
+    xhr.upload.onprogress = (e) => {
+      if (e.lengthComputable && onProgress) onProgress(e.loaded, e.total);
+    };
+    xhr.onload = () => {
+      if (xhr.status >= 200 && xhr.status < 300) resolve();
+      else reject(new Error(`আপলোড ব্যর্থ (HTTP ${xhr.status})`));
+    };
+    xhr.onerror = () => reject(new Error('নেটওয়ার্ক এরর — ফাইল আপলোড হয়নি'));
+    xhr.send(file);
+  });
 }
-function saveLocalQueue(list) {
-  localStorage.setItem(LS_KEY, JSON.stringify(list));
-}
-
-function renderQueue(items) {
-  $('queueCount').textContent = String(items.length);
-  const box = $('queueContainer');
-  if (!items.length) {
-    box.innerHTML = `<div class="empty-state">এখনও কোনো পোস্ট শিডিউল করা হয়নি। বাম পাশে <strong>.zip</strong> ফাইল ছেড়ে শুরু করো।</div>`;
-    return;
-  }
-  box.innerHTML = items.map(item => {
-    const dt = new Date(item.schedule_at || item.created_at || Date.now());
-    const formatted = dt.toLocaleString('bn-BD', { dateStyle: 'medium', timeStyle: 'short' });
-    const status = item.status || 'local_draft';
-    const statusLabel = status === 'published' ? 'পাবলিশড ✓' : status === 'scheduled' ? 'শিডিউল্ড (API)' : 'লোকাল ড্রাফট';
-    const platforms = [];
-    if (item.facebook?.enabled) platforms.push('<span class="mini-tag fb">FB: আলোর পথিক</span>');
-    if (item.youtube?.enabled) platforms.push('<span class="mini-tag yt">YT: আলোর দাস্তান</span>');
-    if (item.tiktok?.enabled) platforms.push('<span class="mini-tag tt">TikTok</span>');
-    if (item.instagram?.enabled) platforms.push('<span class="mini-tag ig">Instagram</span>');
-    return `
-      <div class="queue-item">
-        <div class="queue-meta">
-          <h3>${escapeHtml(item.title || 'শিরোনামহীন পোস্ট')}</h3>
-          <p>সময়: ${formatted}${item.video_meta ? ` • ${item.video_meta.width}×${item.video_meta.height} (${item.video_meta.sizeMB} MB)` : ''}</p>
-          <div class="mini-tags">
-            <span class="mini-tag status-${status}">${statusLabel}</span>
-            ${platforms.join('')}
-          </div>
-        </div>
-        <button class="btn btn-danger" type="button" onclick="deleteQueueItem('${item.id}')">মুছুন</button>
-      </div>
-    `;
-  }).join('');
-}
-
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
-}
-
-window.deleteQueueItem = async function(id) {
-  if (state.backendLive) {
-    try {
-      await fetch(`/api/queue?id=${encodeURIComponent(id)}`, { method: 'DELETE', headers: getAdminHeaders() });
-      await loadQueue();
-      showToast('শিডিউল কিউ থেকে মুছে ফেলা হয়েছে।');
-      return;
-    } catch {}
-  }
-  const next = getLocalQueue().filter(x => x.id !== id);
-  saveLocalQueue(next);
-  renderQueue(next);
-  showToast('লোকাল কিউ থেকে মুছে ফেলা হয়েছে।');
-};
-
-async function loadQueue() {
-  if (state.backendLive) {
-    try {
-      const res = await fetch('/api/queue', { headers: getAdminHeaders() });
-      if (res.ok) {
-        const data = await res.json();
-        renderQueue(data.items || []);
-        return;
-      }
-    } catch {}
-  }
-  renderQueue(getLocalQueue());
-}
-
-$('btnRefreshQueue').addEventListener('click', loadQueue);
 
 async function uploadDirectIfNeeded(file, kind) {
   const res = await fetch('/api/upload-url', {
@@ -1054,66 +1418,325 @@ async function uploadDirectIfNeeded(file, kind) {
     headers: getAdminHeaders({ 'Content-Type': 'application/json' }),
     body: JSON.stringify({ fileName: file.name, contentType: file.type || 'application/octet-stream', kind }),
   });
+  if (res.status === 401) throw new Error('Admin PIN ভুল বা লকড — আগে 🔒 বাটনে ক্লিক করে আনলক করুন।');
   if (!res.ok) throw new Error('Signed upload URL পাওয়া যায়নি');
   const data = await res.json();
   if (!data.signedUrl) throw new Error(data.error || 'স্টোরেজ কনফিগার করা হয়নি');
-  const putRes = await fetch(data.signedUrl, {
-    method: 'PUT',
-    headers: { 'Content-Type': file.type || 'application/octet-stream' },
-    body: file,
+
+  const wrap = $('uploadProgressWrap');
+  const fill = $('uploadProgressFill');
+  const pctEl = $('uploadProgressPct');
+  const lblEl = $('uploadProgressLabel');
+  wrap.classList.add('show');
+  fill.style.width = '0%';
+  pctEl.textContent = '0%';
+  lblEl.textContent = kind === 'video' ? 'অরিজিনাল MP4 আপলোড হচ্ছে...' : 'থাম্বনেইল আপলোড হচ্ছে...';
+
+  await putWithProgress(data.signedUrl, file, (loaded, total) => {
+    const pct = Math.min(100, Math.round((loaded / total) * 100));
+    const lmb = (loaded / (1024 * 1024)).toFixed(1);
+    const tmb = (total / (1024 * 1024)).toFixed(1);
+    fill.style.width = `${pct}%`;
+    pctEl.textContent = `${pct}% (${lmb}/${tmb} MB)`;
   });
-  if (!putRes.ok) throw new Error('অরিজিনাল ফাইল আপলোড ব্যর্থ হয়েছে');
+
   return data.publicUrl;
 }
 
 $('btnSchedule').addEventListener('click', async () => {
   const payload = buildPayload();
   if (!payload.facebook.enabled && !payload.youtube.enabled && !payload.tiktok.enabled && !payload.instagram.enabled) {
-    return showToast('অন্তত একটি প্ল্যাটফর্ম চালু রাখো।');
+    return showToast('অন্তত একটি প্ল্যাটফর্ম চালু রাখুন।');
+  }
+  if (state.backendLive && !getActivePin()) {
+    $('btnPinModal').click();
+    return showToast('🔒 আগে Admin PIN দিয়ে আনলক করুন।');
   }
   const btn = $('btnSchedule');
   btn.disabled = true;
   try {
     if (state.backendLive) {
       if (!state.videoFile) {
-        showToast('আগে একটি অরিজিনাল 1080×1920 MP4 ভিডিও যুক্ত করো।');
+        showToast('আগে একটি অরিজিনাল 1080×1920 MP4 ভিডিও যুক্ত করুন।');
         btn.disabled = false;
         return;
       }
-      if (state.videoFile) {
-        showToast('অরিজিনাল MP4 আপলোড হচ্ছে (জিরো কম্প্রেশন)...');
-        payload.video_url = await uploadDirectIfNeeded(state.videoFile, 'video');
-      }
-      if (state.thumbFile) {
-        payload.thumb_url = await uploadDirectIfNeeded(state.thumbFile, 'thumb');
-      }
+      payload.video_url = await uploadDirectIfNeeded(state.videoFile, 'video');
+      if (state.thumbFile) payload.thumb_url = await uploadDirectIfNeeded(state.thumbFile, 'thumb');
+
+      $('uploadProgressLabel').textContent = 'শিডিউল কিউতে সেভ হচ্ছে...';
       const res = await fetch('/api/schedule', {
         method: 'POST',
         headers: getAdminHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify(payload),
       });
-      const out = await res.json();
+      const out = await res.json().catch(() => ({}));
+      if (res.status === 401) throw new Error('Admin PIN ভুল — আবার আনলক করুন।');
       if (!res.ok) throw new Error(out.error || 'শিডিউল সেভ ব্যর্থ');
       showToast('✅ ক্লাউড কিউতে শিডিউল হয়েছে—নির্ধারিত সময়ে অটো পোস্ট হবে!');
       await loadQueue();
     } else {
       const local = getLocalQueue();
-      local.unshift({
-        id: 'local_' + Date.now(),
-        status: 'local_draft',
-        created_at: new Date().toISOString(),
-        ...payload,
-      });
+      local.unshift({ id: 'local_' + Date.now(), status: 'local_draft', created_at: new Date().toISOString(), ...payload });
       saveLocalQueue(local);
       renderQueue(local);
-      showToast('লোকাল ড্রাফট হিসেবে সেভ হয়েছে (Vercel API যুক্ত হলে অটো পোস্ট হবে)।');
+      showToast('লোকাল ড্রাফট হিসেবে সেভ হয়েছে।');
     }
   } catch (err) {
-    showToast('সমস্যা হয়েছে: ' + (err.message || err));
+    showToast('❌ ' + (err.message || err));
+  } finally {
+    btn.disabled = false;
+    setTimeout(() => $('uploadProgressWrap').classList.remove('show'), 900);
+  }
+});
+
+/* ==================== QUEUE RENDER, RESCHEDULE & PIN-PROTECTED DELETE ==================== */
+function getLocalQueue() { try { return JSON.parse(localStorage.getItem(LS_KEY) || '[]'); } catch { return []; } }
+function saveLocalQueue(list) { localStorage.setItem(LS_KEY, JSON.stringify(list)); }
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+}
+
+function isDifferentTime(a, b) {
+  if (!a || !b) return false;
+  const ta = new Date(a).getTime();
+  const tb = new Date(b).getTime();
+  return !Number.isNaN(ta) && !Number.isNaN(tb) && Math.abs(ta - tb) >= 60000;
+}
+
+function shortBnTime(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  return d.toLocaleString('bn-BD', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+}
+
+function renderQueue(items) {
+  state.queueItems = items || [];
+  $('queueCount').textContent = String(state.queueItems.length);
+  const box = $('queueContainer');
+
+  if (state.backendLive && !getActivePin()) {
+    box.innerHTML = `<div class="empty-state">🔒 ক্লাউড শিডিউল কিউ দেখতে ওপরে <strong>Admin লকড</strong> বাটনে ক্লিক করে PIN দিন।</div>`;
+    return;
+  }
+  if (!state.queueItems.length) {
+    box.innerHTML = `<div class="empty-state">এখনও কোনো পোস্ট শিডিউল করা হয়নি। বাম পাশে <strong>.zip</strong> ফাইল ছেড়ে শুরু করুন।</div>`;
+    return;
+  }
+
+  const statusTextMap = {
+    published: 'পাবলিশড ✓',
+    scheduled: 'শিডিউল্ড (API)',
+    partial: 'আংশিক পাবলিশড',
+    failed: 'ফেইলড ✕',
+    local_draft: 'লোকাল ড্রাফট',
+  };
+
+  box.innerHTML = state.queueItems.map(item => {
+    const baseStr = shortBnTime(item.schedule_at || item.created_at);
+    const status = item.status || 'local_draft';
+    const pr = item.publish_results || {};
+    const errors = [];
+
+    const platDefs = [
+      { key: 'facebook', cls: 'fb', label: 'FB' },
+      { key: 'youtube', cls: 'yt', label: 'YT' },
+      { key: 'tiktok', cls: 'tt', label: 'TikTok' },
+      { key: 'instagram', cls: 'ig', label: 'IG' },
+    ];
+
+    const platTags = [];
+    platDefs.forEach(({ key, cls, label }) => {
+      if (!item[key]?.enabled) return;
+      const r = pr[key];
+      let mark = '';
+      if (r?.ok === true) mark = ' ✅';
+      else if (r?.pending) mark = ' ⏳';
+      else if (r?.ok === false) {
+        mark = ' ❌';
+        errors.push(`<strong>${label}:</strong> ${escapeHtml(r.error || 'Unknown error')}`);
+      }
+      const pTime = isDifferentTime(item[key]?.schedule_at, item.schedule_at)
+        ? ` (${shortBnTime(item[key].schedule_at)})` : '';
+      platTags.push(`<span class="mini-tag ${cls}">${label}${mark}${pTime}</span>`);
+    });
+
+    const canEdit = status !== 'published' && state.backendLive;
+
+    return `
+      <div class="queue-item">
+        <div class="queue-meta">
+          <h3>${escapeHtml(item.title || 'শিরোনামহীন পোস্ট')}</h3>
+          <p>সময়: <strong>${baseStr}</strong>${item.video_meta ? ` • ${item.video_meta.width}×${item.video_meta.height} (${item.video_meta.sizeMB} MB)` : ''}</p>
+          <div class="mini-tags">
+            <span class="mini-tag status-${status}">${statusTextMap[status] || status}</span>
+            ${platTags.join('')}
+          </div>
+          ${errors.length ? `<div class="err-box">${errors.join('<br>')}</div>` : ''}
+        </div>
+        <div class="queue-actions">
+          ${canEdit ? `<button class="btn btn-sm" type="button" onclick="openEditModal('${escapeHtml(item.id)}')">✏️ সময় বদলান</button>` : ''}
+          <button class="btn btn-sm btn-danger" type="button" onclick="openDeleteModal('${escapeHtml(item.id)}')">🗑️ মুছুন</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// PIN-protected Delete Modal
+window.openDeleteModal = function(id) {
+  const item = state.queueItems.find(x => String(x.id) === String(id));
+  if (!item) return;
+  state.pendingDeleteItem = item;
+  $('deleteTargetTitle').textContent = item.title || 'শিরোনামহীন পোস্ট';
+  $('deletePinInput').value = '';
+  $('deleteModal').classList.add('open');
+  setTimeout(() => $('deletePinInput').focus(), 60);
+};
+$('btnCancelDelete').addEventListener('click', () => {
+  state.pendingDeleteItem = null;
+  $('deleteModal').classList.remove('open');
+});
+$('btnConfirmDelete').addEventListener('click', async () => {
+  const item = state.pendingDeleteItem;
+  if (!item) return;
+  const typedPin = $('deletePinInput').value.trim();
+
+  if (state.backendLive) {
+    if (!typedPin) return showToast('মোছার আগে Admin PIN লিখুন।');
+    const btn = $('btnConfirmDelete');
+    btn.disabled = true;
+    try {
+      const res = await fetch(`/api/queue?id=${encodeURIComponent(item.id)}`, {
+        method: 'DELETE',
+        headers: getAdminHeaders({}, typedPin),
+      });
+      if (res.status === 401) {
+        showToast('❌ ভুল Admin PIN — পোস্ট মোছা যায়নি!');
+        btn.disabled = false;
+        return;
+      }
+      if (!res.ok) throw new Error('ডিলিট ব্যর্থ হয়েছে');
+      $('deleteModal').classList.remove('open');
+      state.pendingDeleteItem = null;
+      await loadQueue();
+      showToast('🗑️ শিডিউল কিউ থেকে নিরাপদে মুছে ফেলা হয়েছে।');
+    } catch (err) {
+      showToast('❌ ' + (err.message || err));
+    } finally {
+      btn.disabled = false;
+    }
+    return;
+  }
+
+  const next = getLocalQueue().filter(x => String(x.id) !== String(item.id));
+  saveLocalQueue(next);
+  $('deleteModal').classList.remove('open');
+  state.pendingDeleteItem = null;
+  renderQueue(next);
+  showToast('লোকাল কিউ থেকে মুছে ফেলা হয়েছে।');
+});
+
+// Reschedule / Edit Modal
+function updateEditPreview() {
+  const info = formatBanglaTimeInfo($('editBaseTime').value);
+  const el = $('editBasePreview');
+  el.textContent = info.text;
+  el.className = 'time-preview ' + (info.isPast ? 'past' : 'future');
+}
+$('editBaseTime').addEventListener('input', updateEditPreview);
+
+window.openEditModal = function(id) {
+  const item = state.queueItems.find(x => String(x.id) === String(id));
+  if (!item) return;
+  if (!getActivePin()) {
+    $('btnPinModal').click();
+    return showToast('🔒 আগে Admin PIN দিয়ে আনলক করুন।');
+  }
+  state.pendingEditItem = item;
+  $('editTitleInput').value = item.title || '';
+  $('editBaseTime').value = item.schedule_at ? toLocalInputValue(new Date(item.schedule_at)) : '';
+  $('editFbTime').value = isDifferentTime(item.facebook?.schedule_at, item.schedule_at) ? toLocalInputValue(new Date(item.facebook.schedule_at)) : '';
+  $('editYtTime').value = isDifferentTime(item.youtube?.schedule_at, item.schedule_at) ? toLocalInputValue(new Date(item.youtube.schedule_at)) : '';
+  $('editTtTime').value = isDifferentTime(item.tiktok?.schedule_at, item.schedule_at) ? toLocalInputValue(new Date(item.tiktok.schedule_at)) : '';
+  $('editIgTime').value = isDifferentTime(item.instagram?.schedule_at, item.schedule_at) ? toLocalInputValue(new Date(item.instagram.schedule_at)) : '';
+  updateEditPreview();
+  $('editModal').classList.add('open');
+};
+$('btnCancelEdit').addEventListener('click', () => {
+  state.pendingEditItem = null;
+  $('editModal').classList.remove('open');
+});
+$('btnSaveEdit').addEventListener('click', async () => {
+  const item = state.pendingEditItem;
+  if (!item) return;
+  const baseVal = $('editBaseTime').value;
+  if (!baseVal) return showToast('সঠিক সময় নির্বাচন করুন।');
+  const baseIso = new Date(baseVal).toISOString();
+  const toIsoOrBase = (id) => $(id).value ? new Date($(id).value).toISOString() : baseIso;
+
+  const btn = $('btnSaveEdit');
+  btn.disabled = true;
+  try {
+    const res = await fetch('/api/queue', {
+      method: 'PATCH',
+      headers: getAdminHeaders({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify({
+        id: item.id,
+        title: $('editTitleInput').value.trim() || item.title,
+        schedule_at: baseIso,
+        rearm: true,
+        facebook: { schedule_at: toIsoOrBase('editFbTime') },
+        youtube: { schedule_at: toIsoOrBase('editYtTime') },
+        tiktok: { schedule_at: toIsoOrBase('editTtTime') },
+        instagram: { schedule_at: toIsoOrBase('editIgTime') },
+      }),
+    });
+    const out = await res.json().catch(() => ({}));
+    if (res.status === 401) throw new Error('Admin PIN ভুল বা লকড।');
+    if (!res.ok) throw new Error(out.error || 'সময় আপডেট ব্যর্থ (api/queue.js আপডেট আছে কি?)');
+    $('editModal').classList.remove('open');
+    state.pendingEditItem = null;
+    await loadQueue();
+    showToast('✅ সময় সফলভাবে আপডেট হয়েছে!');
+  } catch (err) {
+    showToast('❌ ' + (err.message || err));
   } finally {
     btn.disabled = false;
   }
 });
+
+async function loadQueue() {
+  if (state.backendLive) {
+    if (!getActivePin()) {
+      renderQueue([]);
+      return;
+    }
+    try {
+      const res = await fetch('/api/queue', { headers: getAdminHeaders() });
+      if (res.status === 401) {
+        lockPin(false);
+        showToast('❌ ভুল Admin PIN — আবার সঠিক PIN দিন।');
+        renderQueue([]);
+        return;
+      }
+      if (res.ok) {
+        const data = await res.json();
+        renderQueue(data.items || []);
+        return;
+      }
+      showToast('⚠️ ক্লাউড কিউ লোড করা যায়নি (রিফ্রেশ করে চেষ্টা করুন)।');
+      return;
+    } catch {
+      showToast('⚠️ নেটওয়ার্ক সমস্যা — ক্লাউড কিউ লোড হয়নি।');
+      return;
+    }
+  }
+  renderQueue(getLocalQueue());
+}
+
+$('btnRefreshQueue').addEventListener('click', loadQueue);
 
 async function checkHealth() {
   try {
@@ -1122,33 +1745,41 @@ async function checkHealth() {
     const h = await res.json();
     state.backendLive = !!h.storage_ready && !!h.database_ready;
     $('backendPill').classList.toggle('live', state.backendLive);
-    $('backendStatusText').textContent = state.backendLive ? 'ক্লাউড API লাইভ' : 'ড্রাফট মোড (env বাকি)';
-    const setConn = (id, ok) => {
-      $(id).textContent = ok ? '🟢 কানেক্টেড' : '⚪ API পেন্ডিং';
-      $(id).style.color = ok ? '#86efac' : 'var(--muted)';
+    $('backendStatusText').textContent = state.backendLive ? 'ক্লাউড API লাইভ' : 'ড্রাফট মোড';
+
+    state.connectedPlatforms = {
+      facebook: !!h.platforms?.facebook,
+      youtube: !!h.platforms?.youtube,
+      tiktok: !!h.platforms?.tiktok,
+      instagram: !!h.platforms?.instagram,
     };
-    setConn('connFb', h.platforms?.facebook);
-    setConn('connYt', h.platforms?.youtube);
-    setConn('connTt', h.platforms?.tiktok);
-    setConn('connIg', h.platforms?.instagram);
+
+    const map = [
+      { key: 'facebook', connId: 'connFb', checkId: 'fbEnabled', tabId: 'tabBtnFb' },
+      { key: 'youtube', connId: 'connYt', checkId: 'ytEnabled', tabId: 'tabBtnYt' },
+      { key: 'tiktok', connId: 'connTt', checkId: 'ttEnabled', tabId: 'tabBtnTt' },
+      { key: 'instagram', connId: 'connIg', checkId: 'igEnabled', tabId: 'tabBtnIg' },
+    ];
+    map.forEach(({ key, connId, checkId, tabId }) => {
+      const ok = state.connectedPlatforms[key];
+      $(connId).textContent = ok ? '🟢 কানেক্টেড' : '⚪ API পেন্ডিং';
+      $(connId).style.color = ok ? '#86efac' : 'var(--muted)';
+      $(tabId).classList.toggle('disabled-api', !ok);
+      // Auto-uncheck disconnected platforms so they don't fail unnecessarily
+      if (!ok) $(checkId).checked = false;
+    });
+    syncTabChecks();
   } catch {
     state.backendLive = false;
     $('backendStatusText').textContent = 'প্রিভিউ মোড (লোকাল কিউ)';
   }
+  updatePinUi();
   await loadQueue();
 }
 
 initDefaultSchedule();
 syncTabChecks();
 syncCounters();
-if ($('adminPinInput')) {
-  $('adminPinInput').value = localStorage.getItem(PIN_KEY) || '';
-  $('adminPinInput').addEventListener('change', (e) => {
-    localStorage.setItem(PIN_KEY, e.target.value.trim());
-    showToast('Admin PIN লোকাল ব্রাউজারে সেভ হয়েছে।');
-    loadQueue();
-  });
-}
 checkHealth();
 </script>
 </body>
