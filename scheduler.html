@@ -441,7 +441,7 @@
           <input type="file" id="thumbInput" accept="image/png,image/jpeg,image/webp" />
           <span style="font-size:12px;color:#dbe2ef;">🖼️ আলাদা থাম্বনেইল দিন (ঐচ্ছিক)</span>
         </label>
-        <button class="btn btn-sm" id="btnRecaptureThumb" type="button" title="ভিডিওর ০.২ সেকেন্ড থেকে থাম্বনেইল নিন">🎯 0.2s ফ্রেম</button>
+        <button class="btn btn-sm" id="btnRecaptureThumb" type="button" title="ভিডিওর ০.১২ সেকেন্ড (0.2s ইন্ট্রোর মাঝামাঝি) থেকে থাম্বনেইল নিন">🎯 0.12s ফ্রেম</button>
       </div>
 
       <div class="quality-box" id="qualityBox">
@@ -1126,7 +1126,7 @@ function setChip(chipId, valId, text, ok) {
   $(chipId).classList.toggle('ok', !!ok);
 }
 
-function captureFrameFromVideoUrl(videoUrl, seekSec = 0.2) {
+function captureFrameFromVideoUrl(videoUrl, seekSec = 0.12) {
   return new Promise((resolve, reject) => {
     const tmp = document.createElement('video');
     tmp.muted = true;
@@ -1172,10 +1172,10 @@ async function autoCaptureThumbFromCurrentVideo(force = false) {
   }
   if (state.thumbManual && !force) return;
   try {
-    const thumbFile = await captureFrameFromVideoUrl(state.videoUrl, 0.2);
-    attachThumbFile(thumbFile, 'অটো (0.2s ফ্রেম)', false);
-    setChip('chipThumb', 'chipThumbVal', 'অটো 0.2s ✓', true);
-    if (force) showToast('🎯 ভিডিওর ০.২ সেকেন্ড থেকে থাম্বনেইল নেওয়া হয়েছে!');
+    const thumbFile = await captureFrameFromVideoUrl(state.videoUrl, 0.12);
+    attachThumbFile(thumbFile, 'অটো (0.12s ফ্রেম)', false);
+    setChip('chipThumb', 'chipThumbVal', 'অটো 0.12s ✓', true);
+    if (force) showToast('🎯 ভিডিওর ০.১২ সেকেন্ড থেকে থাম্বনেইল নেওয়া হয়েছে!');
   } catch {}
 }
 
@@ -1194,7 +1194,7 @@ function attachVideoFile(file, labelName) {
     const q = $('qualityBox');
     q.className = 'quality-box ' + (isFullHDVertical ? 'good' : 'warn');
     q.innerHTML = `${isFullHDVertical ? '✅ অরিজিনাল ফুল HD (9:16)' : 'ℹ️ রেজোলিউশন যাচাই করুন'}: <strong>${w}×${h}</strong> • <strong>${dur.toFixed(1)}s</strong> • <strong>${mb} MB</strong><br>কোনো রি-কম্প্রেশন ছাড়াই সরাসরি আপলোড হবে।`;
-    // Auto-extract 0.2s intro thumbnail so user never needs to upload thumbnail separately
+    // Auto-extract 0.12s intro thumbnail so it stays safely inside a 0.2s cover frame
     autoCaptureThumbFromCurrentVideo(false);
   });
   setChip('chipVideo', 'chipVideoVal', `${(file.size / (1024 * 1024)).toFixed(1)} MB`, true);
@@ -1206,11 +1206,11 @@ function attachThumbFile(file, labelName, isManual = true) {
   state.thumbUrl = URL.createObjectURL(file);
   state.thumbManual = isManual;
   $('thumbPreviewBox').innerHTML = `<img src="${state.thumbUrl}" alt="Thumbnail" /><div class="media-label">${escapeHtml(labelName || file.name)}</div>`;
-  setChip('chipThumb', 'chipThumbVal', isManual ? 'রেডি ✓' : 'অটো 0.2s ✓', true);
+  setChip('chipThumb', 'chipThumbVal', isManual ? 'রেডি ✓' : 'অটো 0.12s ✓', true);
 }
 
 $('mp4Input').addEventListener('change', (e) => {
-  if (e.target.files[0]) { attachVideoFile(e.target.files[0]); showToast('অরিজিনাল ভিডিও যুক্ত হয়েছে — ০.২s থাম্বনেইল অটো নেওয়া হচ্ছে!'); }
+  if (e.target.files[0]) { attachVideoFile(e.target.files[0]); showToast('অরিজিনাল ভিডিও যুক্ত হয়েছে — ০.১২s থাম্বনেইল অটো নেওয়া হচ্ছে!'); }
 });
 $('thumbInput').addEventListener('change', (e) => {
   if (e.target.files[0]) { attachThumbFile(e.target.files[0], e.target.files[0].name, true); showToast('কাস্টম থাম্বনেইল যুক্ত হয়েছে!'); }
@@ -1642,9 +1642,23 @@ function renderQueue(items) {
         mark = ' ❌';
         errors.push(`<strong>${label}:</strong> ${escapeHtml(r.error || 'Unknown error')}`);
       }
+      const extras = [];
+      if (typeof r?.thumbAdded === 'boolean') {
+        extras.push(r.thumbAdded ? '🖼️✓' : '🖼️✕');
+        if (!r.thumbAdded && r.thumbError) {
+          errors.push(`<strong>${label} থাম্বনেইল:</strong> ${escapeHtml(r.thumbError)}`);
+        }
+      }
+      if (typeof r?.playlistAdded === 'boolean') {
+        extras.push(r.playlistAdded ? '📑✓' : '📑✕');
+        if (!r.playlistAdded && r.playlistError) {
+          errors.push(`<strong>${label} প্লেলিস্ট:</strong> ${escapeHtml(r.playlistError)}`);
+        }
+      }
+      const extraStr = extras.length ? ` ${extras.join(' ')}` : '';
       const pTime = isDifferentTime(item[key]?.schedule_at, item.schedule_at)
         ? ` (${shortBnTime(item[key].schedule_at)})` : '';
-      platTags.push(`<span class="mini-tag ${cls}">${label}${mark}${pTime}</span>`);
+      platTags.push(`<span class="mini-tag ${cls}">${label}${mark}${extraStr}${pTime}</span>`);
     });
 
     const canEdit = status !== 'published' && state.backendLive;
