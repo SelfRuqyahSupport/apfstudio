@@ -456,6 +456,49 @@
   body.light-theme #deleteTargetTitle { color: #0f172a !important; }
   body.light-theme .dropzone.secondary span { color: #1e293b !important; }
   body.light-theme .conn-ok { color: #15803d !important; }
+  .tt-creator-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 9px 12px; margin-bottom: 12px; flex-wrap: wrap;
+  }
+  .tt-creator-info { display: flex; align-items: center; gap: 10px; font-size: 12px; }
+  .tt-avatar {
+    width: 34px; height: 34px; border-radius: 50%; object-fit: cover;
+    border: 1px solid var(--line-strong); background: var(--panel3);
+  }
+  .tt-audit-box {
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 11px;
+    padding: 12px; margin-top: 10px; margin-bottom: 12px;
+  }
+  .tt-checks-row {
+    display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px; font-size: 13px;
+  }
+  .tt-checks-row label {
+    display: inline-flex; align-items: center; gap: 6px; margin: 0; font-weight: 500; cursor: pointer;
+  }
+  .tt-checks-row input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--gold); }
+  .tt-disclosure-sub {
+    margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line);
+    display: none; flex-direction: column; gap: 8px;
+  }
+  .tt-disclosure-sub.open { display: flex; }
+  .tt-notice {
+    font-size: 12px; color: var(--muted); line-height: 1.5;
+    padding: 8px 10px; border-radius: 9px; background: rgba(245,185,66,0.08);
+    border: 1px solid rgba(245,185,66,0.28); margin-top: 8px;
+  }
+  body.light-theme .tt-notice { color: #92400e; background: rgba(217,119,6,0.08); border-color: rgba(180,83,9,0.28); }
+  .tt-consent-row {
+    display: flex; align-items: flex-start; gap: 9px; margin-top: 10px;
+    font-size: 12px; line-height: 1.5; cursor: pointer;
+  }
+  .tt-consent-row input[type="checkbox"] { width: 16px; height: 16px; margin-top: 2px; accent-color: var(--gold); flex-shrink: 0; }
+  footer.legal-footer {
+    max-width: 1400px; margin: 0 auto 24px; padding: 0 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    flex-wrap: wrap; font-size: 12px; color: var(--muted);
+  }
+  footer.legal-footer a { color: var(--gold); margin-left: 12px; }
 
   /* Date-Grouped Smart History Accordion */
   .history-toolbar {
@@ -768,14 +811,27 @@
         </div>
       </div>
 
-      <!-- TikTok Pane -->
+      <!-- TikTok Pane (Audit-Compliant Direct Post & Inbox UX) -->
       <div class="platform-pane" id="pane-tt">
         <div class="switch-row">
           <span><strong>TikTok</strong>-এ পোস্ট করুন (ব্র্যান্ড: <strong>আলোর দাস্তান / Alor Dastan</strong>)</span>
           <input type="checkbox" id="ttEnabled" checked />
         </div>
+
+        <!-- Creator Info Bar (Required by TikTok Direct Post Guidelines) -->
+        <div class="tt-creator-bar" id="ttCreatorBar">
+          <div class="tt-creator-info">
+            <img id="ttCreatorAvatar" class="tt-avatar" alt="Creator" style="display:none;" />
+            <div>
+              <strong id="ttCreatorName">TikTok Creator Info লোড হয়নি</strong>
+              <div style="color:var(--muted);font-size:11px;" id="ttCreatorMeta">আনলক থাকলে Creator nickname ও posting limits অটো লোড হবে</div>
+            </div>
+          </div>
+          <button class="btn btn-sm" id="btnLoadTikTokCreator" type="button">↻ Creator Info</button>
+        </div>
+
         <div class="form-row">
-          <label>TikTok ক্যাপশন <span class="hint" id="ttCount">0 / 2200</span></label>
+          <label>TikTok ক্যাপশন / Title <span class="hint" id="ttCount">0 / 2200</span></label>
           <textarea id="ttCaption" maxlength="2200" placeholder="TikTok ক্যাপশন..."></textarea>
         </div>
         <div class="form-grid-2">
@@ -785,11 +841,59 @@
           </div>
           <div class="form-row">
             <label>পোস্ট মোড</label>
-            <select id="ttPrivacy">
-              <option value="SELF_ONLY">Draft / Inbox (অডিট ছাড়াই চালু)</option>
-              <option value="PUBLIC_TO_EVERYONE">Direct Public (TikTok Audit পর)</option>
+            <select id="ttPostMode">
+              <option value="inbox">Draft / Inbox (অডিট ছাড়াই চালু)</option>
+              <option value="direct">Direct Post (TikTok Profile-এ সরাসরি)</option>
             </select>
           </div>
+        </div>
+
+        <!-- Direct Post Required Settings (Visible in Direct Post mode) -->
+        <div class="tt-audit-box" id="ttDirectSettings" style="display:none;">
+          <div class="form-row">
+            <label>Privacy Status (বাধ্যতামূলক — ম্যানুয়ালি সিলেক্ট করুন) <span class="hint">কোনো ডিফল্ট নেই</span></label>
+            <select id="ttPrivacy">
+              <option value="">— Select Privacy Level —</option>
+              <option value="PUBLIC_TO_EVERYONE">Public to Everyone</option>
+              <option value="MUTUAL_FOLLOW_FRIENDS">Friends (Mutual Followers)</option>
+              <option value="FOLLOWER_OF_CREATOR">Followers Only</option>
+              <option value="SELF_ONLY">Only Me (Private)</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label>Allow users to (Interaction Settings)</label>
+            <div class="tt-checks-row">
+              <label><input type="checkbox" id="ttAllowComment" /> Comment</label>
+              <label><input type="checkbox" id="ttAllowDuet" /> Duet</label>
+              <label><input type="checkbox" id="ttAllowStitch" /> Stitch</label>
+            </div>
+          </div>
+
+          <!-- Commercial Content Disclosure (Off by default per TikTok guidelines) -->
+          <div class="switch-row" style="margin-bottom:0;">
+            <span><strong>Disclose Video Content</strong> — Indicate if this content promotes yourself, a brand, product, or service</span>
+            <input type="checkbox" id="ttCommercialToggle" />
+          </div>
+          <div class="tt-disclosure-sub" id="ttDisclosureSub">
+            <label style="display:flex;align-items:flex-start;gap:8px;margin:0;cursor:pointer;font-weight:500;">
+              <input type="checkbox" id="ttBrandOrganic" style="margin-top:3px;width:16px;height:16px;accent-color:var(--gold);" />
+              <span><strong>Your brand</strong> — You are promoting yourself or your own business.<br><small style="color:var(--muted);">Your photo/video will be labeled as 'Promotional content'</small></span>
+            </label>
+            <label style="display:flex;align-items:flex-start;gap:8px;margin:0;cursor:pointer;font-weight:500;">
+              <input type="checkbox" id="ttBrandContent" style="margin-top:3px;width:16px;height:16px;accent-color:var(--gold);" />
+              <span><strong>Branded content</strong> — You are promoting another brand or a third party.<br><small style="color:var(--muted);">Your photo/video will be labeled as 'Paid partnership' (cannot be Only Me)</small></span>
+            </label>
+          </div>
+
+          <div class="tt-notice" id="ttProcessingNotice">
+            After publishing, it may take a few minutes for your video to process and be visible on your TikTok profile.
+          </div>
+
+          <label class="tt-consent-row">
+            <input type="checkbox" id="ttMusicConsent" />
+            <span id="ttConsentLabel">By posting, you agree to TikTok's Music Usage Confirmation.</span>
+          </label>
         </div>
       </div>
 
@@ -841,6 +945,14 @@
     </section>
   </div>
 </main>
+
+<footer class="legal-footer">
+  <span>2DFStudio Scheduler • Multi-Platform Creator Publishing Tool</span>
+  <div>
+    <a href="./privacy.html" target="_blank" rel="noopener">Privacy Policy</a>
+    <a href="./terms.html" target="_blank" rel="noopener">Terms of Service</a>
+  </div>
+</footer>
 
 <!-- Modal 1: Admin PIN & Auto-Lock Settings -->
 <div class="modal-backdrop" id="pinModal">
@@ -962,6 +1074,7 @@ const state = {
   pendingDeleteItem: null,
   pendingEditItem: null,
   autoLockInterval: null,
+  tiktokCreator: null,
 };
 
 function showToast(msg) {
@@ -1085,6 +1198,7 @@ $('btnSavePin').addEventListener('click', async () => {
   showToast(mins > 0 ? `🔓 আনলক হয়েছে (${mins} মিনিট অটো-লক চালু)।` : '🔓 এই সেশনের জন্য আনলক হয়েছে।');
   await loadQueue();
   loadYouTubePlaylists(false);
+  if (state.connectedPlatforms.tiktok) loadTikTokCreatorInfo(false);
 });
 
 /* ==================== DATE & BANGLA PREVIEW HELPERS ==================== */
@@ -1404,7 +1518,13 @@ function applyMetadataObject(meta) {
   if (typeof tt.enabled === 'boolean' && state.connectedPlatforms.tiktok) $('ttEnabled').checked = tt.enabled;
   if (tt.caption) $('ttCaption').value = tt.caption;
   if (tt.tags || tt.hashtags) $('ttTags').value = Array.isArray(tt.tags) ? tt.tags.join(' ') : (tt.tags || tt.hashtags);
-  if (tt.privacy) $('ttPrivacy').value = tt.privacy;
+  if (tt.post_mode) {
+    $('ttPostMode').value = tt.post_mode;
+  } else if (tt.privacy && tt.privacy !== 'SELF_ONLY') {
+    $('ttPostMode').value = 'direct';
+  }
+  syncTikTokModeUi();
+  if (tt.privacy && $('ttPostMode').value === 'direct') $('ttPrivacy').value = tt.privacy;
   setPlatTime(tt, 'ttTime');
 
   const ig = meta.instagram || meta.ig || {};
@@ -1537,7 +1657,13 @@ function buildPayload() {
       enabled: $('ttEnabled').checked,
       caption: $('ttCaption').value.trim(),
       tags: $('ttTags').value.trim(),
-      privacy: $('ttPrivacy').value,
+      post_mode: $('ttPostMode').value,
+      privacy: $('ttPostMode').value === 'direct' ? $('ttPrivacy').value : 'SELF_ONLY',
+      allow_comment: $('ttAllowComment').checked,
+      allow_duet: $('ttAllowDuet').checked,
+      allow_stitch: $('ttAllowStitch').checked,
+      brand_organic: $('ttCommercialToggle').checked && $('ttBrandOrganic').checked,
+      brand_content: $('ttCommercialToggle').checked && $('ttBrandContent').checked,
       schedule_at: resolvePlatformSchedule('ttTime', baseSchedule),
     },
     instagram: {
@@ -1622,6 +1748,12 @@ $('btnClearForm').addEventListener('click', () => {
   setChip('chipVideo', 'chipVideoVal', '—', false);
   if ($('ytPlaylist')) $('ytPlaylist').value = '';
   setScheduleMode('common');
+  if ($('ttPostMode')) $('ttPostMode').value = 'inbox';
+  if ($('ttPrivacy')) $('ttPrivacy').value = '';
+  ['ttAllowComment','ttAllowDuet','ttAllowStitch','ttCommercialToggle','ttBrandOrganic','ttBrandContent','ttMusicConsent']
+    .forEach(id => { if ($(id)) $(id).checked = false; });
+  syncTikTokModeUi();
+  syncTikTokCommercialUi();
   initDefaultSchedule();
   syncTabChecks();
   syncCounters();
@@ -1681,6 +1813,24 @@ $('btnSchedule').addEventListener('click', async () => {
   const payload = buildPayload();
   if (!payload.facebook.enabled && !payload.youtube.enabled && !payload.tiktok.enabled && !payload.instagram.enabled) {
     return showToast('অন্তত একটি প্ল্যাটফর্ম চালু রাখুন।');
+  }
+  if (payload.tiktok.enabled && payload.tiktok.post_mode === 'direct') {
+    if (!payload.tiktok.privacy) {
+      return showToast('TikTok Direct Post-এর জন্য একটি Privacy Status সিলেক্ট করুন।');
+    }
+    if ($('ttCommercialToggle').checked && !$('ttBrandOrganic').checked && !$('ttBrandContent').checked) {
+      return showToast('Commercial Content চালু থাকলে Your brand অথবা Branded content সিলেক্ট করুন।');
+    }
+    if (payload.tiktok.brand_content && payload.tiktok.privacy === 'SELF_ONLY') {
+      return showToast('Branded content-এর জন্য Privacy "Only Me" রাখা যাবে না।');
+    }
+    if (!$('ttMusicConsent').checked) {
+      return showToast("TikTok Direct Post-এর জন্য Music Usage Confirmation-এ টিক দিন।");
+    }
+    const maxDur = state.tiktokCreator?.max_video_post_duration_sec;
+    if (maxDur && state.videoMeta?.duration && state.videoMeta.duration > maxDur) {
+      return showToast(`ভিডিওটি TikTok-এর সর্বোচ্চ সীমা (${maxDur}s)-এর চেয়ে বড়!`);
+    }
   }
   if (state.backendLive && !getActivePin()) {
     $('btnPinModal').click();
@@ -2249,8 +2399,9 @@ async function checkHealth() {
   }
   updatePinUi();
   await loadQueue();
-  if (state.backendLive && state.connectedPlatforms.youtube && getActivePin()) {
-    loadYouTubePlaylists(false);
+  if (state.backendLive && getActivePin()) {
+    if (state.connectedPlatforms.youtube) loadYouTubePlaylists(false);
+    if (state.connectedPlatforms.tiktok) loadTikTokCreatorInfo(false);
   }
 }
 
@@ -2292,6 +2443,88 @@ async function loadYouTubePlaylists(showFeedback = true) {
   }
 }
 $('btnLoadPlaylists').addEventListener('click', () => loadYouTubePlaylists(true));
+
+/* ==================== TIKTOK DIRECT POST AUDIT UX ==================== */
+function syncTikTokModeUi() {
+  const isDirect = $('ttPostMode').value === 'direct';
+  $('ttDirectSettings').style.display = isDirect ? 'block' : 'none';
+}
+function syncTikTokCommercialUi() {
+  const on = $('ttCommercialToggle').checked;
+  $('ttDisclosureSub').classList.toggle('open', on);
+  if (!on) {
+    $('ttBrandOrganic').checked = false;
+    $('ttBrandContent').checked = false;
+  }
+  const branded = on && $('ttBrandContent').checked;
+  $('ttConsentLabel').textContent = branded
+    ? "By posting, you agree to TikTok's Branded Content Policy and Music Usage Confirmation."
+    : "By posting, you agree to TikTok's Music Usage Confirmation.";
+  const selfOpt = [...$('ttPrivacy').options].find(o => o.value === 'SELF_ONLY');
+  if (selfOpt) {
+    selfOpt.disabled = branded;
+    if (branded && $('ttPrivacy').value === 'SELF_ONLY') $('ttPrivacy').value = '';
+  }
+}
+
+$('ttPostMode').addEventListener('change', () => {
+  syncTikTokModeUi();
+  if ($('ttPostMode').value === 'direct' && !state.tiktokCreator && state.backendLive && getActivePin()) {
+    loadTikTokCreatorInfo(false);
+  }
+});
+$('ttCommercialToggle').addEventListener('change', syncTikTokCommercialUi);
+$('ttBrandOrganic').addEventListener('change', syncTikTokCommercialUi);
+$('ttBrandContent').addEventListener('change', syncTikTokCommercialUi);
+
+async function loadTikTokCreatorInfo(showFeedback = true) {
+  if (!state.backendLive) return;
+  if (!getActivePin()) {
+    if (showFeedback) { $('btnPinModal').click(); showToast('🔒 Creator Info লোড করতে আগে Admin PIN দিন।'); }
+    return;
+  }
+  $('ttCreatorMeta').textContent = 'TikTok Creator Info লোড হচ্ছে...';
+  try {
+    const res = await fetch('/api/tiktok-creator-info', { headers: getAdminHeaders() });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok || !data.creator) {
+      $('ttCreatorMeta').textContent = data.error || 'Creator Info লোড হয়নি (video.publish স্কোপ প্রয়োজন)';
+      if (showFeedback) showToast('❌ ' + (data.error || 'TikTok Creator Info লোড হয়নি'));
+      return;
+    }
+    const c = data.creator;
+    state.tiktokCreator = c;
+    $('ttCreatorName').textContent = `${c.creator_nickname || 'TikTok Creator'}${c.creator_username ? ' (@' + c.creator_username + ')' : ''}`;
+    $('ttCreatorMeta').textContent = `সর্বোচ্চ ভিডিও দৈর্ঘ্য: ${c.max_video_post_duration_sec || '—'} সেকেন্ড`;
+    if (c.creator_avatar_url) {
+      $('ttCreatorAvatar').src = c.creator_avatar_url;
+      $('ttCreatorAvatar').style.display = 'block';
+    }
+    const labelMap = {
+      PUBLIC_TO_EVERYONE: 'Public to Everyone',
+      MUTUAL_FOLLOW_FRIENDS: 'Friends (Mutual Followers)',
+      FOLLOWER_OF_CREATOR: 'Followers Only',
+      SELF_ONLY: 'Only Me (Private)',
+    };
+    if (Array.isArray(c.privacy_level_options) && c.privacy_level_options.length) {
+      $('ttPrivacy').innerHTML = '<option value="">— Select Privacy Level —</option>' +
+        c.privacy_level_options.map(opt => `<option value="${escapeHtml(opt)}">${escapeHtml(labelMap[opt] || opt)}</option>`).join('');
+    }
+    $('ttAllowComment').disabled = !!c.comment_disabled;
+    if (c.comment_disabled) $('ttAllowComment').checked = false;
+    $('ttAllowDuet').disabled = !!c.duet_disabled;
+    if (c.duet_disabled) $('ttAllowDuet').checked = false;
+    $('ttAllowStitch').disabled = !!c.stitch_disabled;
+    if (c.stitch_disabled) $('ttAllowStitch').checked = false;
+    syncTikTokCommercialUi();
+    if (showFeedback) showToast('✅ TikTok Creator Info লোড হয়েছে!');
+  } catch {
+    $('ttCreatorMeta').textContent = 'নেটওয়ার্ক এরর — আবার চেষ্টা করুন';
+  }
+}
+$('btnLoadTikTokCreator').addEventListener('click', () => loadTikTokCreatorInfo(true));
+syncTikTokModeUi();
+syncTikTokCommercialUi();
 
 initDefaultSchedule();
 syncTabChecks();
