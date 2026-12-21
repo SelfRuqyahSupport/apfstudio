@@ -581,7 +581,7 @@
         <span style="font-size:11px;color:var(--gold);font-weight:600;">1-Click</span>
       </h2>
       <label class="dropzone" id="zipDrop">
-        <input type="file" id="zipInput" accept=".zip,application/zip" />
+        <input type="file" id="zipInput" accept=".zip,application/zip,.txt,text/plain" />
         <div class="big">📦</div>
         <div class="title">পোস্ট প্যাক `.zip` এখানে ছাড়ুন বা ক্লিক করুন</div>
         <div class="sub"><strong>metadata.json</strong> / <strong>captions.txt</strong>, <strong>intro.png</strong> ও <strong>video.mp4</strong> নিজে থেকেই বসে যাবে</div>
@@ -793,9 +793,9 @@
                 <option value="29">Nonprofits &amp; Activism (29)</option>
               </select>
               <select id="ytPrivacy">
-                <option value="private" selected>Private (ডিফল্ট — ম্যানুয়াল থাম্বনেইল)</option>
+                <option value="public" selected>Public (ডিফল্ট)</option>
                 <option value="unlisted">Unlisted</option>
-                <option value="public">Public</option>
+                <option value="private">Private</option>
               </select>
             </div>
           </div>
@@ -1510,7 +1510,7 @@ function applyMetadataObject(meta) {
   if (yt.description) $('ytDesc').value = yt.description;
   if (yt.tags) $('ytTags').value = Array.isArray(yt.tags) ? yt.tags.join(', ') : yt.tags;
   if (yt.categoryId) $('ytCategory').value = String(yt.categoryId);
-  $('ytPrivacy').value = 'private'; // Always default to Private; switch manually if needed
+  $('ytPrivacy').value = yt.privacy || 'public'; // Default to Public unless specified
   if (yt.playlistId) $('ytPlaylist').value = yt.playlistId;
   setPlatTime(yt, 'ytTime');
 
@@ -1539,31 +1539,85 @@ function applyMetadataObject(meta) {
   refreshTimePreviews();
 }
 
-function parseCaptionsTxt(raw) {
+function detectCaptionSection(line) {
+  const cleaned = String(line || '')
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, ' ')
+    .replace(/^[\s#=*\[\](){}<>\-–—•·.,:;|\d০-৯]+/, '')
+    .trim()
+    .toLowerCase();
+  if (!cleaned || cleaned.length > 64) return null;
+  if (/^(facebook|ফেসবুক|fb(\s+reels?)?)(?=$|[\s:：\-–—(=\[\]])/i.test(cleaned)) return 'fb';
+  if (/^(youtube|ইউটিউব|yt(\s+shorts?)?)(?=$|[\s:：\-–—(=\[\]])/i.test(cleaned)) return 'yt';
+  if (/^(tiktok|টিকটক|tt(\s+videos?)?)(?=$|[\s:：\-–—(=\[\]])/i.test(cleaned)) return 'tt';
+  if (/^(instagram|ইনস্টাগ্রাম|ig(\s+reels?)?)(?=$|[\s:：\-–—(=\[\]])/i.test(cleaned)) return 'ig';
+  return null;
+}
+
+function parseCaptionsTxt(raw, onlyIfEmpty = false) {
   const sections = { fb: '', yt: '', tt: '', ig: '' };
   let cur = 'fb';
-  for (const line of raw.split(/\r?\n/)) {
-    const low = line.toLowerCase();
-    if (/^\s*[#=*\[\s]*(facebook|ফেসবুক|fb reels?)/i.test(low)) { cur = 'fb'; continue; }
-    if (/^\s*[#=*\[\s]*(youtube|ইউটিউব|yt shorts?)/i.test(low)) { cur = 'yt'; continue; }
-    if (/^\s*[#=*\[\s]*(tiktok|টিকটক)/i.test(low)) { cur = 'tt'; continue; }
-    if (/^\s*[#=*\[\s]*(instagram|ইনস্টাগ্রাম|ig reels?)/i.test(low)) { cur = 'ig'; continue; }
+  let sawHeader = false;
+  for (const line of String(raw || '').split(/\r?\n/)) {
+    const hit = detectCaptionSection(line);
+    if (hit) { cur = hit; sawHeader = true; continue; }
     sections[cur] += line + '\n';
   }
   const clean = s => s.trim();
-  const extractTags = s => (s.match(/#[\p{L}\p{N}_]+/gu) || []).join(' ');
-  if (clean(sections.fb)) { $('fbCaption').value = clean(sections.fb); if (extractTags(sections.fb)) $('fbTags').value = extractTags(sections.fb); }
+  const extractTags = s => [...new Set(s.match(/#[\p{L}\p{N}_\u0980-\u09FF]+/gu) || [])].join(' ');
+  const setIf = (id, val) => {
+    if (!val) return;
+    if (onlyIfEmpty && $(id).value.trim()) return;
+    $(id).value = val;
+  };
+
+  // If no platform headers were found, apply the single caption text across all 4 platforms
+  if (!sawHeader) {
+    const all = clean(raw);
+    if (!all) return;
+    const tags = extractTags(all);
+    const firstLine = all.split('\n').find(Boolean) || all;
+    setIf('fbCaption', all);
+    setIf('ytTitle', firstLine.slice(0, 100));
+    setIf('ytDesc', all);
+    setIf('ttCaption', all);
+    setIf('igCaption', all);
+    if (tags) {
+      setIf('fbTags', tags);
+      setIf('ytTags', tags.replace(/#/g, '').split(/\s+/).filter(Boolean).join(', '));
+      setIf('ttTags', tags);
+      setIf('igTags', tags);
+    }
+    syncCounters();
+    return;
+  }
+
+  if (clean(sections.fb)) {
+    setIf('fbCaption', clean(sections.fb));
+    const t = extractTags(sections.fb);
+    if (t) setIf('fbTags', t);
+  }
   if (clean(sections.yt)) {
     const ytLines = clean(sections.yt).split('\n').filter(Boolean);
     const titleLine = ytLines.find(l => /^title\s*[:：]/i.test(l));
-    $('ytTitle').value = (titleLine ? titleLine.replace(/^title\s*[:：]\s*/i, '') : ytLines[0]).slice(0, 100);
-    $('ytDesc').value = clean(sections.yt);
+    setIf('ytTitle', (titleLine ? titleLine.replace(/^title\s*[:：]\s*/i, '') : ytLines[0]).slice(0, 100));
+    setIf('ytDesc', clean(sections.yt));
     const tagLine = ytLines.find(l => /^tags?\s*[:：]/i.test(l));
-    if (tagLine) $('ytTags').value = tagLine.replace(/^tags?\s*[:：]\s*/i, '').trim();
-    else if (extractTags(sections.yt)) $('ytTags').value = extractTags(sections.yt).replace(/#/g, '').split(/\s+/).join(', ');
+    if (tagLine) setIf('ytTags', tagLine.replace(/^tags?\s*[:：]\s*/i, '').trim());
+    else {
+      const t = extractTags(sections.yt);
+      if (t) setIf('ytTags', t.replace(/#/g, '').split(/\s+/).filter(Boolean).join(', '));
+    }
   }
-  if (clean(sections.tt)) { $('ttCaption').value = clean(sections.tt); if (extractTags(sections.tt)) $('ttTags').value = extractTags(sections.tt); }
-  if (clean(sections.ig)) { $('igCaption').value = clean(sections.ig); if (extractTags(sections.ig)) $('igTags').value = extractTags(sections.ig); }
+  if (clean(sections.tt)) {
+    setIf('ttCaption', clean(sections.tt));
+    const t = extractTags(sections.tt);
+    if (t) setIf('ttTags', t);
+  }
+  if (clean(sections.ig)) {
+    setIf('igCaption', clean(sections.ig));
+    const t = extractTags(sections.ig);
+    if (t) setIf('igTags', t);
+  }
   syncCounters();
 }
 
@@ -1581,10 +1635,10 @@ async function handleZipFile(file) {
       filled = true;
     } else setChip('chipMeta', 'chipMetaVal', 'নেই', false);
 
-    const capName = names.find(n => /(^|\/)captions\.txt$/i.test(n));
+    const capName = names.find(n => /(^|\/)captions?(\s*\(\d+\))?\.txt$/i.test(n)) || names.find(n => /(caption|ক্যাপশন).*\.txt$/i.test(n));
     if (capName) {
       const txt = await zip.files[capName].async('text');
-      if (!metaName) parseCaptionsTxt(txt);
+      parseCaptionsTxt(txt, !!metaName);
       setChip('chipCap', 'chipCapVal', metaName ? 'ব্যাকআপ ✓' : 'অটো-ফিল ✓', true);
       filled = true;
     } else setChip('chipCap', 'chipCapVal', 'নেই', false);
@@ -1610,13 +1664,31 @@ async function handleZipFile(file) {
 }
 
 const zipDrop = $('zipDrop');
-$('zipInput').addEventListener('change', (e) => { if (e.target.files[0]) handleZipFile(e.target.files[0]); });
+async function handleCaptionTxtFile(file) {
+  try {
+    const txt = await file.text();
+    parseCaptionsTxt(txt, false);
+    setChip('chipCap', 'chipCapVal', 'অটো-ফিল ✓', true);
+    showToast('captions.txt থেকে সব প্ল্যাটফর্মের ক্যাপশন ও ট্যাগ বসে গেছে!');
+  } catch (err) {
+    showToast('TXT ফাইল পড়তে সমস্যা হয়েছে: ' + (err.message || err));
+  }
+}
+$('zipInput').addEventListener('change', (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  if (f.name.toLowerCase().endsWith('.txt')) handleCaptionTxtFile(f);
+  else handleZipFile(f);
+});
 ['dragenter', 'dragover'].forEach(evt => zipDrop.addEventListener(evt, (e) => { e.preventDefault(); zipDrop.classList.add('drag'); }));
 ['dragleave', 'drop'].forEach(evt => zipDrop.addEventListener(evt, (e) => { e.preventDefault(); zipDrop.classList.remove('drag'); }));
 zipDrop.addEventListener('drop', (e) => {
   const f = e.dataTransfer.files[0];
-  if (f && f.name.toLowerCase().endsWith('.zip')) handleZipFile(f);
-  else showToast('একটি .zip ফাইল ড্রপ করুন।');
+  if (!f) return;
+  const low = f.name.toLowerCase();
+  if (low.endsWith('.zip')) handleZipFile(f);
+  else if (low.endsWith('.txt')) handleCaptionTxtFile(f);
+  else showToast('একটি .zip অথবা .txt ফাইল ড্রপ করুন।');
 });
 
 /* ==================== PAYLOAD & SAMPLE ZIP ==================== */
