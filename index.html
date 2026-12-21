@@ -1278,9 +1278,10 @@
 
       <!-- Timeline & Playback Controls -->
       <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 space-y-2">
-        <div class="relative w-full h-3 bg-slate-800 rounded-full cursor-pointer overflow-hidden" id="timelineTrack">
-          <div id="timelineProgress" class="h-full bg-gradient-to-r from-amber-400 to-orange-500 w-0 pointer-events-none"></div>
+        <div class="relative w-full h-3.5 bg-slate-800 rounded-full cursor-pointer select-none touch-none" id="timelineTrack">
+          <div id="timelineProgress" class="h-full bg-gradient-to-r from-amber-400 to-orange-500 w-0 rounded-full pointer-events-none"></div>
           <div id="timelineMarkers" class="absolute inset-0 pointer-events-none"></div>
+          <div id="timelineThumb" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-amber-400 border-2 border-slate-950 shadow-lg pointer-events-none" style="left:0%;"></div>
         </div>
         <div class="flex items-center justify-between text-xs">
           <div class="flex items-center gap-1.5">
@@ -13920,7 +13921,8 @@
         if (state.currentTime < introOff) {
           vs.start(state.liveAudioCtx.currentTime + (introOff - state.currentTime), 0);
         } else {
-          vs.start(0, state.currentTime - introOff);
+          const vOff = Math.max(0, state.currentTime - introOff);
+          if (vOff < state.voiceBuffer.duration) vs.start(0, vOff);
         }
         state.liveVoiceSrc = vs;
       }
@@ -13987,7 +13989,9 @@
     if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
     renderFrame(ctx, W, H, state.currentTime, false);
     $('curTimeLabel').textContent = formatTime(state.currentTime);
-    $('timelineProgress').style.width = `${clamp((state.currentTime / state.totalDuration) * 100, 0, 100)}%`;
+    const _pct = state.totalDuration > 0 ? clamp((state.currentTime / state.totalDuration) * 100, 0, 100) : 0;
+    $('timelineProgress').style.width = `${_pct}%`;
+    if ($('timelineThumb')) $('timelineThumb').style.left = `${_pct}%`;
     const introOff = getIntroOffset();
     if (introOff > 0 && state.currentTime < introOff) {
       $('activeSceneBadge').textContent = 'Intro থাম্বনেইল';
@@ -14522,12 +14526,41 @@
     $('playPauseBtn').onclick = togglePlay;
     if ($('hdrPlayBtn')) $('hdrPlayBtn').onclick = togglePlay;
     $('restartBtn').onclick = () => { stopPlayback(); state.currentTime = 0; drawPreviewNow(); };
-    $('timelineTrack').onclick = (e) => {
-      const rect = e.currentTarget.getBoundingClientRect();
-      const pct = clamp((e.clientX - rect.left) / rect.width, 0, 1);
-      state.currentTime = pct * state.totalDuration;
-      if (state.isPlaying) { stopPlayback(); startPlayback(); } else drawPreviewNow();
-    };
+    (() => {
+      const track = $('timelineTrack');
+      let scrubbing = false;
+      let wasPlayingBeforeScrub = false;
+      const seekFromEvent = (e) => {
+        const rect = track.getBoundingClientRect();
+        if (!rect.width) return;
+        const clientX = e.clientX !== undefined ? e.clientX : (e.touches?.[0]?.clientX ?? 0);
+        const pct = clamp((clientX - rect.left) / rect.width, 0, 1);
+        state.currentTime = pct * Math.max(0, state.totalDuration || 0);
+        drawPreviewNow();
+      };
+      track.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        scrubbing = true;
+        wasPlayingBeforeScrub = state.isPlaying;
+        if (state.isPlaying) stopPlayback();
+        try { track.setPointerCapture(e.pointerId); } catch {}
+        seekFromEvent(e);
+      });
+      track.addEventListener('pointermove', (e) => {
+        if (!scrubbing) return;
+        e.preventDefault();
+        seekFromEvent(e);
+      });
+      const endScrub = (e) => {
+        if (!scrubbing) return;
+        scrubbing = false;
+        try { track.releasePointerCapture(e.pointerId); } catch {}
+        seekFromEvent(e);
+        if (wasPlayingBeforeScrub) startPlayback();
+      };
+      track.addEventListener('pointerup', endScrub);
+      track.addEventListener('pointercancel', endScrub);
+    })();
 
     // Cover PNG & Fullscreen
     $('coverPngBtn').onclick = () => {
