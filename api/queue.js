@@ -10,8 +10,8 @@ export default async function handler(req, res) {
       const { data, error } = await supabase
         .from('scheduled_posts')
         .select('*')
-        .order('schedule_at', { ascending: true })
-        .limit(100);
+        .order('schedule_at', { ascending: false })
+        .limit(1000);
       if (error) return res.status(500).json({ error: error.message });
       return res.status(200).json({ ok: true, items: data || [] });
     }
@@ -54,11 +54,18 @@ export default async function handler(req, res) {
         }
       }
 
-      // If rescheduling a failed/partial post, re-arm it as scheduled/partial
+      // If rescheduling or retrying specific failed platform(s), re-arm only non-published targets
       if (body.rearm === true && existing.status !== 'published') {
         const prevResults = { ...(existing.publish_results || {}) };
+        const targeted = Array.isArray(body.retryPlatforms) && body.retryPlatforms.length > 0
+          ? new Set(body.retryPlatforms.filter(k => platformKeys.includes(k)))
+          : null;
         for (const key of platformKeys) {
-          if (prevResults[key] && prevResults[key].ok !== true) {
+          if (targeted && !targeted.has(key)) continue;
+          if (prevResults[key]?.ok === true) continue; // Never re-post an already succeeded platform
+          if (targeted) {
+            prevResults[key] = { attempts: 0, pending: true, retry_at: new Date().toISOString() };
+          } else if (prevResults[key]) {
             prevResults[key] = { ...prevResults[key], attempts: 0 };
           }
         }
