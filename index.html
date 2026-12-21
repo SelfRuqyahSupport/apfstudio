@@ -501,6 +501,7 @@
                   <option value="timeline_scroll">⏳ timeline_scroll (হিস্টোরিক্যাল টাইমলাইন)</option>
                   <option value="dark_quote">🧠 dark_quote (ডার্ক সাইকোলজি মিনিমাল কোট)</option>
                   <option value="vs_split">⚡ vs_split (VS স্প্লিট-স্ক্রিন ও র‍্যাংকিং)</option>
+                  <option value="bangla_cartoon">🎭 bangla_cartoon (বাংলা ২ডি কার্টুন / Cut-out Rig)</option>
                   <option value="kinetic_text">kinetic_text (কাইনেটিক টেক্সট v9.0)</option>
                   <option value="actors_stage">actors_stage (অ্যাক্টর স্টেজ v9.0)</option>
                   <option value="geo_map">geo_map (জিও-ম্যাপ v9.0)</option>
@@ -2573,6 +2574,66 @@
           }
         ]
       }
+    },
+    {
+      name: '🎭 বাংলা ২ডি কার্টুন (চাচার চায়ের দোকান ও ৬ ব্যাকগ্রাউন্ড)',
+      data: {
+        title: 'চাচার চায়ের দোকানের আড্ডা', watermark: '', theme: 'royal_gold', aspect: '9:16',
+        subtitleStyle: 'dark_pill',
+        character: { preset: 'faceless' },
+        scenes: [
+          {
+            duration: 4.5, type: 'bangla_cartoon', bg: 'tea_stall', cartoonBg: 'tea_stall',
+            shopName: 'চাচার চায়ের দোকান', speaker: 'vatija',
+            subtitle: 'চাচা! এক কাপ কড়া চা দেন তো, বড় খবর আছে!',
+            actors: [
+              { id: 'vatija', preset: 'vatija', x: 0.30, facing: 1 },
+              { id: 'chacha', preset: 'chacha', x: 0.72, facing: -1 }
+            ],
+            camera: 'static', enter: 'fade', sfx: 'pop'
+          },
+          {
+            duration: 4.5, type: 'bangla_cartoon', bg: 'village_road', cartoonBg: 'village_road',
+            speaker: 'chacha',
+            subtitle: 'আস্তে বল ভাতিজা! গ্রামের রাস্তায় সবাই শুনে ফেলবে।',
+            actors: [
+              { id: 'vatija', preset: 'vatija', x: 0.30, facing: 1 },
+              { id: 'chacha', preset: 'chacha', x: 0.72, facing: -1 }
+            ],
+            camera: 'static', enter: 'fade'
+          },
+          {
+            duration: 4.5, type: 'bangla_cartoon', bg: 'mosque_courtyard', cartoonBg: 'mosque_courtyard',
+            speaker: 'imam',
+            subtitle: 'আল্লাহ আমাদের সবাইকে গীবত থেকে হেফাজত করুন, আমিন।',
+            actors: [
+              { id: 'imam', preset: 'imam', x: 0.34, facing: 1 },
+              { id: 'chacha', preset: 'chacha', x: 0.70, facing: -1 }
+            ],
+            camera: 'static', enter: 'fade'
+          },
+          {
+            duration: 4.5, type: 'bangla_cartoon', bg: 'home_room', cartoonBg: 'home_room',
+            timeOfDay: 'night', speaker: 'kaka',
+            subtitle: 'রাত অনেক হইছে, এখন ঘরের ভেতরেই বসে কথা বলি!',
+            actors: [
+              { id: 'kaka', preset: 'kaka', x: 0.32, facing: 1 },
+              { id: 'bondhu1', preset: 'bondhu1', x: 0.70, facing: -1 }
+            ],
+            camera: 'static', enter: 'fade'
+          },
+          {
+            duration: 4.5, type: 'bangla_cartoon', bg: 'bazar_street', cartoonBg: 'bazar_street',
+            timeOfDay: 'night', speaker: 'dokandar',
+            subtitle: 'হায়! বাজারের গলিতে তো আজ বেশ ভিড় জমেছে!',
+            actors: [
+              { id: 'dokandar', preset: 'dokandar', x: 0.32, facing: 1 },
+              { id: 'bondhu2', preset: 'bondhu2', x: 0.70, facing: -1 }
+            ],
+            camera: 'static', enter: 'fade'
+          }
+        ]
+      }
     }
   ];
 
@@ -4065,8 +4126,8 @@
     if (found.length < (sc.type === 'icon_sequence' ? 1 : 2)) return null;
     found.sort((a, b) => a.at - b.at);
     // Add closing question emblem if subtitle ends with '?'
-    if (txt.includes('?') && found[found.length - 1].at < 0.72) {
-      found.push({ icon: 'question', label: sc.badge || 'জানেন কি?', at: 0.78 });
+    if (txt.includes('?') && sc.badge && found[found.length - 1].at < 0.72) {
+      found.push({ icon: 'question', label: sc.badge, at: 0.78 });
     }
     found[0].at = 0;
     return found;
@@ -4313,7 +4374,9 @@
       return;
     }
 
-    const dynSeq = (type === 'icon_sequence' || type === 'hook' || (Array.isArray(sc.visuals) && sc.visuals.length > 0)) ? resolveSceneVisualSequence(sc) : null;
+    const isFullscreenBgMedia = Boolean(media && media.displayMode === 'fullscreen_bg' && media.el);
+    const hasExplicitVisuals = Array.isArray(sc.visuals) && sc.visuals.length > 0;
+    const dynSeq = (hasExplicitVisuals || (!isFullscreenBgMedia && (type === 'icon_sequence' || type === 'hook'))) ? resolveSceneVisualSequence(sc) : null;
     if (dynSeq && dynSeq.length > 0) {
       const cw = box.w * 0.88, ch = box.h * 0.88;
       const rx = cx - cw / 2, ry = cy - ch / 2;
@@ -4352,15 +4415,17 @@
         c.fillStyle = d === activeIdx ? '#fbbf24' : 'rgba(148, 163, 184, 0.45)';
         c.beginPath(); c.arc(dotsStartX + d * dotGap, ry + ch - 52 * u, d === activeIdx ? 4.5 : 3, 0, Math.PI * 2); c.fill();
       }
-      // Centered golden label pill
-      const lbl = item.label || sc.badge || 'জানেন কি?';
-      c.font = `700 ${Math.round(clamp(14 * u, 11, 20))}px '${font}', sans-serif`;
-      const pw = Math.min(cw - 28, c.measureText(lbl).width + 34);
-      const py = ry + ch - 24 * u;
-      c.fillStyle = 'rgba(245, 158, 11, 0.22)'; c.strokeStyle = th.accent2; c.lineWidth = 1.4;
-      roundRect(c, cx - pw / 2, py - 14 * u, pw, 28 * u, 14 * u); c.fill(); c.stroke();
-      c.fillStyle = '#fef3c7'; c.textAlign = 'center'; c.textBaseline = 'middle';
-      c.fillText(lbl, cx, py + 1, pw - 16);
+      // Centered golden label pill (only shown when explicit label/badge exists)
+      const lbl = item.label || sc.badge || '';
+      if (lbl) {
+        c.font = `700 ${Math.round(clamp(14 * u, 11, 20))}px '${font}', sans-serif`;
+        const pw = Math.min(cw - 28, c.measureText(lbl).width + 34);
+        const py = ry + ch - 24 * u;
+        c.fillStyle = 'rgba(245, 158, 11, 0.22)'; c.strokeStyle = th.accent2; c.lineWidth = 1.4;
+        roundRect(c, cx - pw / 2, py - 14 * u, pw, 28 * u, 14 * u); c.fill(); c.stroke();
+        c.fillStyle = '#fef3c7'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillText(lbl, cx, py + 1, pw - 16);
+      }
       c.restore();
       return;
     }
@@ -4755,95 +4820,7 @@
       c.fillText('🔔  ' + ctaTxt, 0, 1);
       c.restore();
     } else {
-      // Default hook visual: clean glassmorphism card with radial golden emblem
-      const cw = box.w * 0.88, ch = box.h * 0.86;
-      const rx = cx - cw / 2, ry = cy - ch / 2;
-      c.save();
-      c.shadowColor = 'rgba(0,0,0,0.48)'; c.shadowBlur = 22; c.shadowOffsetY = 8;
-      const cg = c.createLinearGradient(rx, ry, rx, ry + ch);
-      cg.addColorStop(0, 'rgba(30, 41, 59, 0.82)');
-      cg.addColorStop(1, 'rgba(15, 23, 42, 0.90)');
-      c.fillStyle = cg;
-      c.strokeStyle = th.accent; c.lineWidth = 2;
-      roundRect(c, rx, ry, cw, ch, 20); c.fill(); c.stroke();
-      c.restore();
-
-      // Inner top specular rim
-      c.strokeStyle = 'rgba(255,255,255,0.16)'; c.lineWidth = 1;
-      roundRect(c, rx + 2, ry + 2, cw - 4, ch - 4, 18); c.stroke();
-
-      // Animated concentric gold radar rings
-      const rBase = Math.min(cw, ch) * 0.24;
-      const pulse = 1 + Math.sin(t * 4.2) * 0.07;
-      for (let k = 2; k >= 1; k--) {
-        c.strokeStyle = th.accent2;
-        c.globalAlpha = (0.28 / k) * (1 - ((t * 0.7 + k * 0.35) % 1) * 0.5);
-        c.lineWidth = 2;
-        c.beginPath(); c.arc(cx, cy - 6 * u, rBase * (1 + k * 0.36) * pulse, 0, Math.PI * 2); c.stroke();
-      }
-      c.globalAlpha = 1;
-
-      // Subtle 8-point Islamic geometric star watermark behind emblem
-      const embY = cy - 8 * u;
-      c.save();
-      c.translate(cx, embY);
-      c.rotate(t * 0.12);
-      c.strokeStyle = 'rgba(251, 191, 36, 0.16)';
-      c.lineWidth = 1.5;
-      const sq = rBase * 1.38;
-      c.strokeRect(-sq / 2, -sq / 2, sq, sq);
-      c.rotate(Math.PI / 4);
-      c.strokeRect(-sq / 2, -sq / 2, sq, sq);
-      c.restore();
-
-      // Orbiting golden light dots
-      for (let d = 0; d < 4; d++) {
-        const ang = t * 0.9 + (d * Math.PI) / 2;
-        const ox = cx + Math.cos(ang) * rBase * 1.36;
-        const oy = embY + Math.sin(ang) * rBase * 1.36;
-        c.fillStyle = th.accent2;
-        c.globalAlpha = 0.7;
-        c.beginPath(); c.arc(ox, oy, Math.max(2.5, 3 * u), 0, Math.PI * 2); c.fill();
-      }
-      c.globalAlpha = 1;
-
-      // Dark frosted inner medallion with rich metallic golden rim (replaces flat yellow ball)
-      const rimGrad = c.createLinearGradient(cx - rBase, embY - rBase, cx + rBase, embY + rBase);
-      rimGrad.addColorStop(0, '#fef08a');
-      rimGrad.addColorStop(0.5, th.accent);
-      rimGrad.addColorStop(1, '#92400e');
-      c.fillStyle = '#0b1222';
-      c.strokeStyle = rimGrad;
-      c.lineWidth = Math.max(3.5, 4 * u);
-      c.beginPath(); c.arc(cx, embY, rBase, 0, Math.PI * 2); c.fill(); c.stroke();
-
-      // Inner soft golden glow
-      const innerGlow = c.createRadialGradient(cx, embY, 2, cx, embY, rBase * 0.9);
-      innerGlow.addColorStop(0, 'rgba(251, 191, 36, 0.28)');
-      innerGlow.addColorStop(1, 'rgba(251, 191, 36, 0)');
-      c.fillStyle = innerGlow;
-      c.beginPath(); c.arc(cx, embY, rBase * 0.9, 0, Math.PI * 2); c.fill();
-
-      // Bright golden emblem icon
-      c.save();
-      c.shadowColor = th.accent; c.shadowBlur = 14;
-      c.fillStyle = '#fef08a';
-      c.font = `800 ${Math.round(clamp(32 * u, 22, 48))}px 'Inter', sans-serif`;
-      c.textAlign = 'center'; c.textBaseline = 'middle';
-      c.fillText('✦', cx, embY + 1);
-      c.restore();
-
-      // Hook pill label (explicitly centered after c.restore())
-      const pillText = sc.badge || 'জানেন কি?';
-      c.font = `700 ${Math.round(clamp(13 * u, 11, 18))}px '${font}', sans-serif`;
-      const pw = c.measureText(pillText).width + 32;
-      const py = ry + ch - 26 * u;
-      c.fillStyle = 'rgba(245, 158, 11, 0.20)';
-      c.strokeStyle = th.accent2; c.lineWidth = 1.2;
-      roundRect(c, cx - pw / 2, py - 13 * u, pw, 26 * u, 13 * u); c.fill(); c.stroke();
-      c.fillStyle = '#fef3c7';
-      c.textAlign = 'center'; c.textBaseline = 'middle';
-      c.fillText(pillText, cx, py + 1);
+      // Fallback "জানেন কি?" star card removed so clean backgrounds / custom media are not covered
     }
 
     c.restore();
@@ -9493,6 +9470,1706 @@
     c.restore();
   }
 
+
+  // =========================================================
+  // 9B. BANGLA 2D CUT-OUT RIGGED CARTOON ENGINE (PRO VECTOR)
+  // =========================================================
+  /**
+   * ============================================================================
+   * 2DFStudio v9.0 — Pro-Grade Bangla 2D Illustrated Vector Cartoon Engine
+   * Engine name: "bangla_cartoon"
+   * Style: Cel-Shaded Editorial 2D Vector (Story With Nur / Kurzgesagt-meets-Desi)
+   *   - Atmospheric perspective, multi-layer parallax depth & soft rim lighting
+   *   - Proper two-segment articulated arms, neck/shoulders, expressive eyebrows,
+   *     specular eyes, nose, sculpted beard/hair/tupi, cel-shading & ground shadows
+   *   - 6 Rich Desi backgrounds: tea_stall, grocery_shop, village_road,
+   *     mosque_courtyard, home_room, bazar_street (Day + Night lighting)
+   *   - Works automatically with ANY Bengali dialogue script via project.json!
+   * ============================================================================
+   */
+
+  const BANGLA_CARTOON_PRESETS = {
+    // 7 built-in universal Bangladeshi male character rigs (NO female figures)
+    characters: {
+      chacha: {
+        label: "চাচা (হাজি/মুরুব্বি)",
+        skin: "#d99d6c",
+        skinShadow: "#b57849",
+        panjabi: "#f6ecd4",
+        panjabiShadow: "#d8c7a3",
+        collar: "#e3d2ae",
+        pants: "#f5f4f0",
+        pantsShadow: "#d2cfc8",
+        beard: "#e9edf2",
+        beardShadow: "#c4cbd4",
+        beardStyle: "full_round",
+        hair: "#cfd6df",
+        tupi: true,
+        glasses: true,
+        gamcha: true,
+        heightScale: 0.96,
+      },
+      vatija: {
+        label: "ভাতিজা / যুবক",
+        skin: "#cf8f5e",
+        skinShadow: "#a96c40",
+        panjabi: "#6f8d4e",
+        panjabiShadow: "#526b37",
+        collar: "#4e6634",
+        pants: "#f2efe9",
+        pantsShadow: "#cfc9be",
+        beard: "#22242a",
+        beardShadow: "#14161a",
+        beardStyle: "short_trim",
+        hair: "#1e2026",
+        tupi: false,
+        glasses: false,
+        gamcha: false,
+        heightScale: 1.0,
+      },
+      dokandar: {
+        label: "দোকানদার (মুদি/চা)",
+        skin: "#b87849",
+        skinShadow: "#915830",
+        panjabi: "#0d7f7c",
+        panjabiShadow: "#085957",
+        collar: "#074b49",
+        pants: "#d9ccb6",
+        pantsShadow: "#b5a48a",
+        beard: "#1d1f24",
+        beardShadow: "#111216",
+        beardStyle: "mustache",
+        hair: "#1a1c22",
+        tupi: false,
+        glasses: false,
+        gamcha: true,
+        pencilEar: true,
+        heightScale: 0.98,
+      },
+      bondhu1: {
+        label: "বন্ধু ১ (লাল চেক)",
+        skin: "#d59668",
+        skinShadow: "#ae7146",
+        panjabi: "#b5282c",
+        panjabiShadow: "#871b1e",
+        collar: "#78171a",
+        pants: "#2c3442",
+        pantsShadow: "#1d232d",
+        beard: "none",
+        beardShadow: "none",
+        hair: "#1b1d22",
+        tupi: false,
+        glasses: false,
+        gamcha: false,
+        heightScale: 0.94,
+      },
+      bondhu2: {
+        label: "বন্ধু ২ (হলুদ)",
+        skin: "#e0a578",
+        skinShadow: "#ba7f52",
+        panjabi: "#f2b830",
+        panjabiShadow: "#c99214",
+        collar: "#b37f0d",
+        pants: "#2c6496",
+        pantsShadow: "#1e476d",
+        beard: "none",
+        beardShadow: "none",
+        hair: "#1b1d22",
+        tupi: false,
+        glasses: false,
+        gamcha: false,
+        heightScale: 0.80,
+      },
+      imam: {
+        label: "ইমাম / হুজুর",
+        skin: "#d4986a",
+        skinShadow: "#ae7448",
+        panjabi: "#ffffff",
+        panjabiShadow: "#dde3ea",
+        collar: "#cbd3dc",
+        pants: "#f5f7fa",
+        pantsShadow: "#d4dbe3",
+        beard: "#23262c",
+        beardShadow: "#14161a",
+        beardStyle: "full_neat",
+        hair: "#1d2025",
+        tupi: true,
+        glasses: false,
+        gamcha: false,
+        heightScale: 1.0,
+      },
+      kaka: {
+        label: "প্রতিবেশী কাকা",
+        skin: "#c58454",
+        skinShadow: "#9d6237",
+        panjabi: "#4a6d8c",
+        panjabiShadow: "#324f68",
+        collar: "#2a4358",
+        pants: "#ece8e0",
+        pantsShadow: "#c7c0b3",
+        beard: "#9aa2ac",
+        beardShadow: "#737c87",
+        beardStyle: "mustache",
+        hair: "#5a626d",
+        tupi: false,
+        glasses: true,
+        gamcha: false,
+        heightScale: 0.97,
+      },
+    },
+
+    backgrounds: [
+      "tea_stall",
+      "grocery_shop",
+      "village_road",
+      "mosque_courtyard",
+      "home_room",
+      "bazar_street",
+    ],
+  };
+
+  // ---------------------------------------------------------------------------
+  // 1. AUTO-GESTURE & AUTO-EXPRESSION PARSER (Works with ANY Bengali script!)
+  // ---------------------------------------------------------------------------
+  function autoDetectMoodAndGesture(text = "", explicit = {}) {
+    const t = String(text);
+    let emotion = explicit.emotion || "neutral";
+    let gesture = explicit.gesture || "idle";
+
+    if (!explicit.emotion) {
+      if (/হা|হে|মজা|হাস|😜|😂|হাহা|পোলা/.test(t)) emotion = "laugh";
+      else if (/গীবত|হারাম|বন্ধ|না!|খবরদার|রাগ/.test(t)) emotion = "serious";
+      else if (/আস্তে|শোন|নাকি|কানে|ফিসফাস/.test(t)) emotion = "sneaky";
+      else if (/কী|কি|সত্যি|অবাক|\?|হইছে/.test(t)) emotion = "shock";
+      else if (/আল্লাহ|দোয়া|মসজিদ|আমিন|হজ্জ/.test(t)) emotion = "pious";
+      else if (/ঠিক|ভালো|হ্যাঁ|সুন্দর/.test(t)) emotion = "happy";
+    }
+
+    if (!explicit.gesture) {
+      if (/বন্ধ|না!|থাম/.test(t)) gesture = "stop";
+      else if (/গীবত|শুনুন|কিন্তু|বলছি/.test(t)) gesture = "point";
+      else if (/আস্তে|শোন|নাকি|কাল রাতে/.test(t)) gesture = "whisper";
+      else if (/কী হইছে|সত্যি|অবাক/.test(t)) gesture = "ear";
+      else if (/আল্লাহ|আমিন/.test(t)) gesture = "dua";
+      else if (/হায়|কপাল|মুখ/.test(t)) gesture = "facepalm";
+      else if (/চা/.test(t)) gesture = "hold_tea";
+    }
+
+    return { emotion, gesture };
+  }
+
+  // ---------------------------------------------------------------------------
+  // Internal Vector Art Helpers (Organic Trees, Palms, Glows, Scallops)
+  // ---------------------------------------------------------------------------
+  function _bcGlow(ctx, x, y, r, rgbaInner, rgbaOuter = "rgba(0,0,0,0)") {
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, rgbaInner);
+    g.addColorStop(1, rgbaOuter);
+    ctx.save();
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function _bcDrawPalmTree(ctx, baseX, baseY, height, lean, isNight, sw) {
+    const topX = baseX + lean;
+    const topY = baseY - height;
+    ctx.save();
+    ctx.lineWidth = sw;
+    ctx.strokeStyle = "#1b1815";
+
+    // Curved segmented trunk
+    ctx.beginPath();
+    ctx.moveTo(baseX - height * 0.045, baseY);
+    ctx.quadraticCurveTo(baseX + lean * 0.35 - height * 0.02, baseY - height * 0.5, topX - height * 0.02, topY);
+    ctx.lineTo(topX + height * 0.02, topY);
+    ctx.quadraticCurveTo(baseX + lean * 0.35 + height * 0.035, baseY - height * 0.5, baseX + height * 0.045, baseY);
+    ctx.closePath();
+    const tg = ctx.createLinearGradient(baseX - 20, 0, baseX + 20, 0);
+    tg.addColorStop(0, isNight ? "#3a2e28" : "#8b6344");
+    tg.addColorStop(1, isNight ? "#241d19" : "#5e3e27");
+    ctx.fillStyle = tg;
+    ctx.fill();
+    ctx.stroke();
+
+    // Subtle trunk ring marks
+    ctx.strokeStyle = isNight ? "rgba(0,0,0,0.35)" : "rgba(46,28,16,0.35)";
+    ctx.lineWidth = Math.max(1.5, sw * 0.45);
+    for (let i = 1; i < 8; i++) {
+      const f = i / 8;
+      const rx = baseX + lean * f * 0.85;
+      const ry = baseY - height * f;
+      ctx.beginPath();
+      ctx.moveTo(rx - height * 0.025, ry);
+      ctx.lineTo(rx + height * 0.025, ry + 3);
+      ctx.stroke();
+    }
+
+    // Drooping palm fronds (layered dark back + lit front)
+    ctx.strokeStyle = "#1b1815";
+    ctx.lineWidth = Math.max(2, sw * 0.7);
+    const fronds = [
+      [-1.05, 0.25, "#2b5e3d"],
+      [-0.7, -0.35, "#3a7a4a"],
+      [-0.25, -0.55, "#4d9158"],
+      [0.3, -0.5, "#4d9158"],
+      [0.8, -0.2, "#3a7a4a"],
+      [1.1, 0.35, "#2b5e3d"],
+    ];
+    for (const [dx, dy, colDay] of fronds) {
+      const ex = topX + dx * height * 0.42;
+      const ey = topY + dy * height * 0.35 + height * 0.22;
+      const cx = topX + dx * height * 0.24;
+      const cy = topY + dy * height * 0.38 - height * 0.06;
+      ctx.fillStyle = isNight ? "#1e4230" : colDay;
+      ctx.beginPath();
+      ctx.moveTo(topX, topY);
+      ctx.quadraticCurveTo(cx, cy - 10, ex, ey);
+      ctx.quadraticCurveTo(cx, cy + 16, topX, topY + 6);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function _bcDrawFoliageTree(ctx, x, trunkBottom, trunkTop, canopyR, isNight, sw) {
+    ctx.save();
+    ctx.strokeStyle = "#1b1815";
+    ctx.lineWidth = sw;
+
+    // Tapered trunk with root flare
+    ctx.beginPath();
+    ctx.moveTo(x - canopyR * 0.20, trunkBottom);
+    ctx.quadraticCurveTo(x - canopyR * 0.11, (trunkBottom + trunkTop) * 0.55, x - canopyR * 0.13, trunkTop);
+    ctx.lineTo(x + canopyR * 0.13, trunkTop);
+    ctx.quadraticCurveTo(x + canopyR * 0.11, (trunkBottom + trunkTop) * 0.55, x + canopyR * 0.22, trunkBottom);
+    ctx.closePath();
+    const tg = ctx.createLinearGradient(x - canopyR * 0.2, 0, x + canopyR * 0.2, 0);
+    tg.addColorStop(0, isNight ? "#4a382b" : "#8d613e");
+    tg.addColorStop(0.65, isNight ? "#33261d" : "#674329");
+    tg.addColorStop(1, isNight ? "#241b14" : "#4b301c");
+    ctx.fillStyle = tg;
+    ctx.fill();
+    ctx.stroke();
+
+    // Deep shadow canopy layer
+    const blobs = [
+      [-0.55, 0.16, 0.58],
+      [0.52, 0.18, 0.56],
+      [-0.22, -0.34, 0.62],
+      [0.24, -0.30, 0.58],
+      [0, 0.04, 0.68],
+    ];
+    ctx.fillStyle = isNight ? "#1a3b2a" : "#2f6b3c";
+    ctx.beginPath();
+    for (const [bx, by, br] of blobs) {
+      ctx.moveTo(x + bx * canopyR + br * canopyR, trunkTop - canopyR * 0.25 + by * canopyR);
+      ctx.arc(x + bx * canopyR, trunkTop - canopyR * 0.25 + by * canopyR, br * canopyR, 0, Math.PI * 2);
+    }
+    ctx.fill();
+    ctx.stroke();
+
+    // Mid-tone foliage layer (upper-left shifted)
+    ctx.fillStyle = isNight ? "#27533b" : "#4f964e";
+    for (const [bx, by, br] of [[-0.36, -0.18, 0.44], [0.10, -0.44, 0.46], [0.34, -0.10, 0.36], [-0.08, 0.02, 0.48]]) {
+      ctx.beginPath();
+      ctx.arc(x + bx * canopyR, trunkTop - canopyR * 0.28 + by * canopyR, br * canopyR, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Sunlit rim highlight clusters
+    ctx.fillStyle = isNight ? "rgba(130,190,150,0.16)" : "#7bc162";
+    for (const [bx, by, br] of [[-0.34, -0.40, 0.22], [0.06, -0.58, 0.24], [0.30, -0.30, 0.16]]) {
+      ctx.beginPath();
+      ctx.arc(x + bx * canopyR, trunkTop - canopyR * 0.28 + by * canopyR, br * canopyR, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function _bcDrawScallopedAwning(ctx, x, y, w, h, stripes, c1, c2, sw) {
+    ctx.save();
+    const sW = w / stripes;
+    // Cast shadow beneath awning
+    ctx.fillStyle = "rgba(15, 10, 5, 0.26)";
+    ctx.fillRect(x + 4, y + h, w - 8, h * 0.32);
+
+    for (let i = 0; i < stripes; i++) {
+      const sx = x + i * sW;
+      ctx.fillStyle = i % 2 === 0 ? c1 : c2;
+      ctx.beginPath();
+      ctx.moveTo(sx, y);
+      ctx.lineTo(sx + sW, y);
+      ctx.lineTo(sx + sW + (i - stripes / 2) * 1.4, y + h * 0.78);
+      ctx.arc(sx + sW / 2 + (i - stripes / 2) * 1.4, y + h * 0.78, sW / 2, 0, Math.PI);
+      ctx.closePath();
+      ctx.fill();
+      ctx.lineWidth = Math.max(2, sw * 0.75);
+      ctx.strokeStyle = "#1b1815";
+      ctx.stroke();
+
+      // Subtle fabric highlight near top
+      ctx.fillStyle = "rgba(255,255,255,0.16)";
+      ctx.fillRect(sx + 2, y + 2, sW - 4, h * 0.22);
+    }
+    ctx.restore();
+  }
+
+  // ---------------------------------------------------------------------------
+  // 2. PRO-GRADE DESI BACKGROUND RENDERER (All 6 Environments)
+  // ---------------------------------------------------------------------------
+  function drawBanglaCartoonBg(ctx, w, h, scene, t = 0) {
+    const bg = scene.cartoonBg || scene.bg || "tea_stall";
+    const signTitle = scene.shopName || (bg === "grocery_shop" ? "ভাই ভাই স্টোর" : "চাচার চায়ের দোকান");
+    const isNight = scene.timeOfDay === "night" || scene.timeOfDay === "evening";
+    const groundY = h * 0.74;
+    const sw = Math.max(2.5, Math.min(w, h) * 0.0038);
+
+    ctx.save();
+    ctx.lineWidth = sw;
+    ctx.strokeStyle = "#1b1815";
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+
+    const drawSkyAndAtmosphere = () => {
+      const sky = ctx.createLinearGradient(0, 0, 0, groundY);
+      if (isNight) {
+        sky.addColorStop(0, "#0f1c36");
+        sky.addColorStop(0.45, "#233c63");
+        sky.addColorStop(0.82, "#4e5675");
+        sky.addColorStop(1, "#c47c4f");
+      } else {
+        sky.addColorStop(0, "#5eaee0");
+        sky.addColorStop(0.38, "#a6daf0");
+        sky.addColorStop(0.76, "#fce6b8");
+        sky.addColorStop(1, "#f7c986");
+      }
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, w, h);
+
+      // Sun / Moon with soft atmospheric halo
+      const sunX = w * 0.79;
+      const sunY = h * 0.19;
+      const sunR = Math.min(w, h) * 0.068;
+      _bcGlow(
+        ctx, sunX, sunY, sunR * 3.8,
+        isNight ? "rgba(220,235,255,0.24)" : "rgba(255,232,150,0.52)",
+        "rgba(255,232,150,0)"
+      );
+      ctx.save();
+      ctx.fillStyle = isNight ? "#f4f7d8" : "#fff5cc";
+      ctx.beginPath();
+      ctx.arc(sunX, sunY, sunR, 0, Math.PI * 2);
+      ctx.fill();
+      if (isNight) {
+        ctx.fillStyle = "#1c3154";
+        ctx.beginPath();
+        ctx.arc(sunX + sunR * 0.34, sunY - sunR * 0.14, sunR * 0.86, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      if (!isNight) {
+        // Soft multi-puff illustrated clouds with warm underside
+        const drift = (t * 9) % (w + 340);
+        for (const [cx0, cy, r] of [[0.18, 0.13, 0.052], [0.58, 0.10, 0.044], [0.85, 0.28, 0.036]]) {
+          const cx = ((w * cx0 + drift) % (w + 300)) - 150;
+          const rr = Math.min(w, h) * r;
+          ctx.save();
+          ctx.fillStyle = "rgba(255,250,238,0.88)";
+          ctx.beginPath();
+          ctx.arc(cx, h * cy, rr, 0, Math.PI * 2);
+          ctx.arc(cx + rr * 0.88, h * cy + rr * 0.14, rr * 0.78, 0, Math.PI * 2);
+          ctx.arc(cx - rr * 0.85, h * cy + rr * 0.20, rr * 0.70, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "rgba(244,210,160,0.42)";
+          ctx.beginPath();
+          ctx.roundRect(cx - rr * 1.45, h * cy + rr * 0.28, rr * 2.9, rr * 0.56, rr * 0.3);
+          ctx.fill();
+          ctx.restore();
+        }
+      } else {
+        // Twinkling stars
+        ctx.save();
+        for (let i = 0; i < 24; i++) {
+          const sx = ((i * 197 + 41) % 100) / 100 * w;
+          const sy = ((i * 79 + 7) % 36 + 3) / 100 * h;
+          const a = 0.35 + 0.65 * Math.abs(Math.sin(t * 1.9 + i * 1.3));
+          ctx.fillStyle = `rgba(255,250,220,${a.toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(sx, sy, i % 5 === 0 ? 3.2 : 1.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+    };
+
+    // =========================================================================
+    // 1) HOME ROOM (Cozy illustrated indoor room with god rays & ceiling fan)
+    // =========================================================================
+    if (bg === "home_room") {
+      const wg = ctx.createLinearGradient(0, 0, 0, groundY);
+      if (isNight) {
+        wg.addColorStop(0, "#24303c");
+        wg.addColorStop(1, "#374757");
+      } else {
+        wg.addColorStop(0, "#f5ead2");
+        wg.addColorStop(1, "#e7d0a6");
+      }
+      ctx.fillStyle = wg;
+      ctx.fillRect(0, 0, w, groundY);
+
+      // Subtle vertical wallpaper stripes
+      ctx.save();
+      ctx.fillStyle = isNight ? "rgba(255,255,255,0.025)" : "rgba(165,120,65,0.065)";
+      for (let x = 0; x < w; x += w * 0.08) {
+        ctx.fillRect(x, 0, w * 0.036, groundY);
+      }
+      ctx.restore();
+
+      // Ceiling trim & spinning ceiling fan
+      ctx.fillStyle = isNight ? "#1b242e" : "#d9be92";
+      ctx.fillRect(0, 0, w, h * 0.045);
+      const fanX = w * 0.50;
+      const fanY = h * 0.085;
+      ctx.fillStyle = isNight ? "#4f5b66" : "#5c4a3c";
+      ctx.fillRect(fanX - 5, 0, 10, fanY);
+      const bladeStretch = Math.cos(t * 9);
+      ctx.save();
+      ctx.translate(fanX, fanY);
+      ctx.fillStyle = isNight ? "#8c96a0" : "#f7f3eb";
+      ctx.beginPath();
+      ctx.ellipse(-w * 0.14 * Math.abs(bladeStretch) - 18, 0, w * 0.12 * Math.abs(bladeStretch) + 12, 7, 0, 0, Math.PI * 2);
+      ctx.ellipse(w * 0.14 * Math.abs(bladeStretch) + 18, 0, w * 0.12 * Math.abs(bladeStretch) + 12, 7, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#c9a45c";
+      ctx.beginPath();
+      ctx.ellipse(0, 2, 22, 12, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // Lower wooden wainscoting
+      const wainY = groundY - h * 0.17;
+      const wainscoting = ctx.createLinearGradient(0, wainY, 0, groundY);
+      wainscoting.addColorStop(0, isNight ? "#33261d" : "#b88a5a");
+      wainscoting.addColorStop(1, isNight ? "#211812" : "#8f653d");
+      ctx.fillStyle = wainscoting;
+      ctx.fillRect(-2, wainY, w + 4, groundY - wainY);
+      ctx.strokeRect(-2, wainY, w + 4, groundY - wainY);
+      // Wainscot vertical panels
+      ctx.save();
+      ctx.strokeStyle = isNight ? "rgba(0,0,0,0.3)" : "rgba(68,42,20,0.28)";
+      ctx.lineWidth = Math.max(1.5, sw * 0.55);
+      for (let x = w * 0.04; x < w; x += w * 0.12) {
+        ctx.strokeRect(x, wainY + 14, w * 0.085, groundY - wainY - 28);
+      }
+      ctx.restore();
+
+      // Patterned tiled indoor floor + woven rug
+      const fg = ctx.createLinearGradient(0, groundY, 0, h);
+      fg.addColorStop(0, isNight ? "#3a2e25" : "#c7b293");
+      fg.addColorStop(1, isNight ? "#241b15" : "#9c8260");
+      ctx.fillStyle = fg;
+      ctx.fillRect(0, groundY, w, h - groundY);
+      ctx.beginPath();
+      ctx.moveTo(0, groundY);
+      ctx.lineTo(w, groundY);
+      ctx.stroke();
+      ctx.save();
+      ctx.strokeStyle = isNight ? "rgba(255,255,255,0.06)" : "rgba(80,58,34,0.16)";
+      ctx.lineWidth = Math.max(1.5, sw * 0.5);
+      for (let i = 1; i <= 4; i++) {
+        const py = groundY + (h - groundY) * Math.pow(i / 4, 1.25);
+        ctx.beginPath();
+        ctx.moveTo(0, py);
+        ctx.lineTo(w, py);
+        ctx.stroke();
+      }
+      for (let x = -w * 0.2; x <= w * 1.2; x += w * 0.14) {
+        ctx.beginPath();
+        ctx.moveTo(x, groundY);
+        ctx.lineTo(x + (x - w / 2) * 0.45, h);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Woven Bengali shataranji rug
+      ctx.save();
+      ctx.fillStyle = isNight ? "#5c2f32" : "#9e3b38";
+      ctx.beginPath();
+      ctx.moveTo(w * 0.14, groundY + h * 0.025);
+      ctx.lineTo(w * 0.86, groundY + h * 0.025);
+      ctx.lineTo(w * 0.94, groundY + h * 0.11);
+      ctx.lineTo(w * 0.06, groundY + h * 0.11);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = isNight ? "#b38d4c" : "#e6be6a";
+      ctx.beginPath();
+      ctx.moveTo(w * 0.12, groundY + h * 0.052);
+      ctx.lineTo(w * 0.88, groundY + h * 0.052);
+      ctx.lineTo(w * 0.90, groundY + h * 0.066);
+      ctx.lineTo(w * 0.10, groundY + h * 0.066);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // Right wooden window with grill & light shaft
+      const winX = w * 0.59;
+      const winY = h * 0.22;
+      const winW = w * 0.30;
+      const winH = h * 0.25;
+      const wSky = ctx.createLinearGradient(0, winY, 0, winY + winH);
+      if (isNight) {
+        wSky.addColorStop(0, "#10203a");
+        wSky.addColorStop(1, "#2a4468");
+      } else {
+        wSky.addColorStop(0, "#6ebae6");
+        wSky.addColorStop(1, "#fce7b5");
+      }
+      ctx.fillStyle = wSky;
+      ctx.fillRect(winX, winY, winW, winH);
+      if (isNight) {
+        ctx.fillStyle = "#fff1a8";
+        ctx.beginPath();
+        ctx.arc(winX + winW * 0.72, winY + winH * 0.30, winW * 0.11, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = "#fff2a8";
+        ctx.beginPath();
+        ctx.arc(winX + winW * 0.72, winY + winH * 0.30, winW * 0.12, 0, Math.PI * 2);
+        ctx.fill();
+        // Diagonal warm sunlight shaft (god ray)
+        ctx.save();
+        const rayG = ctx.createLinearGradient(winX + winW, winY, w * 0.12, groundY + h * 0.06);
+        rayG.addColorStop(0, "rgba(255,238,175,0.28)");
+        rayG.addColorStop(1, "rgba(255,238,175,0.0)");
+        ctx.fillStyle = rayG;
+        ctx.beginPath();
+        ctx.moveTo(winX, winY);
+        ctx.lineTo(winX + winW, winY);
+        ctx.lineTo(w * 0.56, groundY + h * 0.08);
+        ctx.lineTo(w * 0.14, groundY + h * 0.08);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+      // Wrought-iron window grill
+      ctx.strokeStyle = "#1b1815";
+      ctx.lineWidth = Math.max(2, sw * 0.75);
+      ctx.strokeRect(winX, winY, winW, winH);
+      for (let g = 1; g < 3; g++) {
+        ctx.beginPath();
+        ctx.moveTo(winX + (winW * g) / 3, winY);
+        ctx.lineTo(winX + (winW * g) / 3, winY + winH);
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.moveTo(winX, winY + winH * 0.5);
+      ctx.lineTo(winX + winW, winY + winH * 0.5);
+      ctx.stroke();
+      // Pleated draped curtains
+      const drawCurtain = (cx, side) => {
+        ctx.fillStyle = isNight ? "#592f36" : "#b8443f";
+        ctx.beginPath();
+        ctx.moveTo(cx, winY - 14);
+        ctx.lineTo(cx + side * w * 0.075, winY - 14);
+        ctx.quadraticCurveTo(cx + side * w * 0.032, winY + winH * 0.52, cx + side * w * 0.068, winY + winH + 22);
+        ctx.lineTo(cx, winY + winH + 22);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        // Gold tie-back
+        ctx.fillStyle = "#e6be6a";
+        ctx.fillRect(cx, winY + winH * 0.56, side * w * 0.048, 8);
+      };
+      drawCurtain(winX - w * 0.032, 1);
+      drawCurtain(winX + winW + w * 0.032, -1);
+
+      // Wall clock + framed Islamic geometric art on left
+      const clkX = w * 0.25;
+      const clkY = h * 0.21;
+      const clkR = Math.min(w, h) * 0.052;
+      ctx.fillStyle = "#5c3f28";
+      ctx.beginPath();
+      ctx.arc(clkX, clkY, clkR + 6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#fff8eb";
+      ctx.beginPath();
+      ctx.arc(clkX, clkY, clkR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      for (let i = 0; i < 12; i++) {
+        const ang = (i * Math.PI) / 6;
+        ctx.moveTo(clkX + Math.sin(ang) * clkR * 0.78, clkY - Math.cos(ang) * clkR * 0.78);
+        ctx.lineTo(clkX + Math.sin(ang) * clkR * 0.92, clkY - Math.cos(ang) * clkR * 0.92);
+      }
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(clkX, clkY);
+      ctx.lineTo(clkX + Math.sin(t * 0.12) * clkR * 0.48, clkY - Math.cos(t * 0.12) * clkR * 0.48);
+      ctx.moveTo(clkX, clkY);
+      ctx.lineTo(clkX + Math.sin(t * 1.1) * clkR * 0.72, clkY - Math.cos(t * 1.1) * clkR * 0.72);
+      ctx.stroke();
+
+      // Framed emerald-gold wall plaque
+      const artX = w * 0.10;
+      const artY = h * 0.31;
+      const artW = w * 0.30;
+      const artH = h * 0.13;
+      ctx.fillStyle = "#6e4728";
+      ctx.fillRect(artX - 8, artY - 8, artW + 16, artH + 16);
+      ctx.strokeRect(artX - 8, artY - 8, artW + 16, artH + 16);
+      ctx.fillStyle = "#164236";
+      ctx.fillRect(artX, artY, artW, artH);
+      ctx.save();
+      ctx.strokeStyle = "#f2c96b";
+      ctx.lineWidth = Math.max(2, sw * 0.65);
+      ctx.strokeRect(artX + 10, artY + 10, artW - 20, artH - 20);
+      // 8-point star motif
+      const scx = artX + artW / 2;
+      const scy = artY + artH / 2;
+      const sr = Math.min(artW, artH) * 0.25;
+      ctx.save();
+      ctx.translate(scx, scy);
+      ctx.strokeRect(-sr, -sr, sr * 2, sr * 2);
+      ctx.rotate(Math.PI / 4);
+      ctx.strokeRect(-sr, -sr, sr * 2, sr * 2);
+      ctx.restore();
+      ctx.restore();
+
+      // Wooden side table with glowing brass lantern
+      const tblX = w * 0.66;
+      const tblW = w * 0.26;
+      const tblY = groundY - h * 0.10;
+      ctx.fillStyle = "#7a4e2c";
+      ctx.fillRect(tblX, tblY, tblW, 18);
+      ctx.strokeRect(tblX, tblY, tblW, 18);
+      ctx.fillRect(tblX + 16, tblY + 18, 16, groundY - tblY - 18);
+      ctx.strokeRect(tblX + 16, tblY + 18, 16, groundY - tblY - 18);
+      ctx.fillRect(tblX + tblW - 32, tblY + 18, 16, groundY - tblY - 18);
+      ctx.strokeRect(tblX + tblW - 32, tblY + 18, 16, groundY - tblY - 18);
+      const lx = tblX + tblW * 0.5;
+      if (isNight) _bcGlow(ctx, lx, tblY - 30, w * 0.28, "rgba(255,210,100,0.34)");
+      ctx.fillStyle = isNight ? "#ffea8a" : "#e3ae42";
+      ctx.beginPath();
+      ctx.roundRect(lx - 18, tblY - 52, 36, 46, 8);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#4a321e";
+      ctx.fillRect(lx - 22, tblY - 58, 44, 9);
+      ctx.fillRect(lx - 22, tblY - 9, 44, 9);
+
+      ctx.restore();
+      return;
+    }
+
+    // Outdoor sky for all remaining 5 environments
+    drawSkyAndAtmosphere();
+
+    // =========================================================================
+    // 2) VILLAGE ROAD (Lush Bengal countryside, palms, tin hut, woven bamboo fence)
+    // =========================================================================
+    if (bg === "village_road") {
+      // Distant misty treeline layer
+      ctx.fillStyle = isNight ? "#243d39" : "#89ba85";
+      ctx.beginPath();
+      ctx.moveTo(0, groundY);
+      ctx.quadraticCurveTo(w * 0.16, groundY - h * 0.18, w * 0.36, groundY - h * 0.09);
+      ctx.quadraticCurveTo(w * 0.62, groundY - h * 0.21, w * 0.86, groundY - h * 0.11);
+      ctx.lineTo(w, groundY - h * 0.14);
+      ctx.lineTo(w, groundY);
+      ctx.closePath();
+      ctx.fill();
+
+      // Sweeping coconut palms on horizon
+      _bcDrawPalmTree(ctx, w * 0.48, groundY - h * 0.04, h * 0.34, -w * 0.06, isNight, sw);
+      _bcDrawPalmTree(ctx, w * 0.89, groundY - h * 0.02, h * 0.30, -w * 0.04, isNight, sw);
+
+      // Midground Bengali tin-roof house
+      const hx = w * 0.56;
+      const hw = w * 0.35;
+      const hy = groundY - h * 0.165;
+      // Wall with shaded side
+      ctx.fillStyle = isNight ? "#5d4c3b" : "#e3c598";
+      ctx.fillRect(hx, hy, hw, groundY - hy);
+      ctx.strokeRect(hx, hy, hw, groundY - hy);
+      ctx.fillStyle = isNight ? "rgba(0,0,0,0.22)" : "rgba(120,82,42,0.16)";
+      ctx.fillRect(hx, hy, hw * 0.28, groundY - hy);
+
+      // Corrugated tin roof
+      const rg = ctx.createLinearGradient(0, hy - h * 0.095, 0, hy + 8);
+      rg.addColorStop(0, isNight ? "#6e4240" : "#c75142");
+      rg.addColorStop(1, isNight ? "#422726" : "#8e3128");
+      ctx.fillStyle = rg;
+      ctx.beginPath();
+      ctx.moveTo(hx - w * 0.045, hy + 6);
+      ctx.lineTo(hx + hw * 0.20, hy - h * 0.095);
+      ctx.lineTo(hx + hw * 0.80, hy - h * 0.095);
+      ctx.lineTo(hx + hw + w * 0.045, hy + 6);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.save();
+      ctx.strokeStyle = "rgba(255,255,255,0.22)";
+      ctx.lineWidth = Math.max(1.5, sw * 0.45);
+      for (let i = 1; i < 8; i++) {
+        const f = i / 8;
+        ctx.beginPath();
+        ctx.moveTo(hx + hw * f, hy - h * 0.09);
+        ctx.lineTo(hx - w * 0.03 + (hw + w * 0.06) * f, hy + 4);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Door & glowing window
+      ctx.fillStyle = "#5c3920";
+      ctx.fillRect(hx + hw * 0.16, groundY - h * 0.11, hw * 0.22, h * 0.11);
+      ctx.strokeRect(hx + hw * 0.16, groundY - h * 0.11, hw * 0.22, h * 0.11);
+      if (isNight) _bcGlow(ctx, hx + hw * 0.68, hy + h * 0.06, w * 0.10, "rgba(255,220,115,0.32)");
+      ctx.fillStyle = isNight ? "#ffe282" : "#496d87";
+      ctx.fillRect(hx + hw * 0.56, hy + h * 0.035, hw * 0.24, h * 0.06);
+      ctx.strokeRect(hx + hw * 0.56, hy + h * 0.035, hw * 0.24, h * 0.06);
+
+      // Big layered mango/banyan tree on left
+      _bcDrawFoliageTree(ctx, w * 0.15, groundY, h * 0.42, w * 0.20, isNight, sw);
+
+      // Woven bamboo fence (bera)
+      const fy = groundY - h * 0.075;
+      ctx.fillStyle = isNight ? "#59482e" : "#bd924c";
+      ctx.fillRect(0, fy + 14, w * 0.54, 11);
+      ctx.strokeRect(0, fy + 14, w * 0.54, 11);
+      ctx.fillRect(0, fy + 38, w * 0.54, 11);
+      ctx.strokeRect(0, fy + 38, w * 0.54, 11);
+      for (let fx = w * 0.04; fx < w * 0.54; fx += w * 0.08) {
+        ctx.fillStyle = isNight ? "#6e5a3b" : "#d4a85f";
+        ctx.fillRect(fx, fy, 13, h * 0.075);
+        ctx.strokeRect(fx, fy, 13, h * 0.075);
+      }
+
+      // Lush ground gradient
+      const gg = ctx.createLinearGradient(0, groundY, 0, h);
+      gg.addColorStop(0, isNight ? "#2b472f" : "#6ca64f");
+      gg.addColorStop(1, isNight ? "#1c2e1f" : "#487534");
+      ctx.fillStyle = gg;
+      ctx.fillRect(0, groundY, w, h - groundY);
+      ctx.beginPath();
+      ctx.moveTo(0, groundY);
+      ctx.lineTo(w, groundY);
+      ctx.stroke();
+
+      // Winding sandy-ochre village road
+      const roadG = ctx.createLinearGradient(0, groundY, 0, h);
+      roadG.addColorStop(0, isNight ? "#705d47" : "#e3c591");
+      roadG.addColorStop(1, isNight ? "#4f4030" : "#b89563");
+      ctx.fillStyle = roadG;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.35, groundY);
+      ctx.quadraticCurveTo(w * 0.52, groundY + (h - groundY) * 0.38, w * 0.04, h);
+      ctx.lineTo(w * 0.96, h);
+      ctx.quadraticCurveTo(w * 0.68, groundY + (h - groundY) * 0.44, w * 0.55, groundY);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Night fireflies
+      if (isNight) {
+        for (let i = 0; i < 8; i++) {
+          const fx = ((i * 131) % 88 + 6) / 100 * w + Math.sin(t * 2 + i) * 14;
+          const fyy = groundY - ((i * 53) % 24) / 100 * h + Math.cos(t * 1.6 + i) * 10;
+          _bcGlow(ctx, fx, fyy, 16, "rgba(255,245,140,0.65)");
+        }
+      }
+
+      ctx.restore();
+      return;
+    }
+
+    // =========================================================================
+    // 3) MOSQUE COURTYARD (Fluted dome, twin minarets, ogee arches, glossy tiles)
+    // =========================================================================
+    if (bg === "mosque_courtyard") {
+      // Low distant skyline wall
+      ctx.fillStyle = isNight ? "#2f3d47" : "#d9d0bd";
+      ctx.fillRect(0, groundY - h * 0.11, w, h * 0.11);
+
+      // Sculpted cypress trees flanking mosque
+      for (const tx of [w * 0.08, w * 0.92]) {
+        ctx.fillStyle = "#5c3d26";
+        ctx.fillRect(tx - 9, groundY - h * 0.11, 18, h * 0.11);
+        ctx.strokeRect(tx - 9, groundY - h * 0.11, 18, h * 0.11);
+        ctx.fillStyle = isNight ? "#1e4230" : "#2f6e46";
+        ctx.beginPath();
+        ctx.ellipse(tx, groundY - h * 0.23, w * 0.055, h * 0.16, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = isNight ? "rgba(120,190,150,0.14)" : "#509464";
+        ctx.beginPath();
+        ctx.ellipse(tx - w * 0.015, groundY - h * 0.26, w * 0.025, h * 0.10, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Twin tiered minarets
+      for (const mx of [w * 0.17, w * 0.83]) {
+        const mw = w * 0.072;
+        const mh = h * 0.44;
+        const my = groundY - mh;
+        const mg = ctx.createLinearGradient(mx - mw / 2, 0, mx + mw / 2, 0);
+        mg.addColorStop(0, isNight ? "#d3dbe2" : "#fffaf0");
+        mg.addColorStop(1, isNight ? "#96a2ad" : "#dfd3be");
+        ctx.fillStyle = mg;
+        ctx.fillRect(mx - mw / 2, my, mw, mh);
+        ctx.strokeRect(mx - mw / 2, my, mw, mh);
+
+        // Decorative green bands
+        ctx.fillStyle = isNight ? "#145c46" : "#1f7d5e";
+        ctx.fillRect(mx - mw / 2, my + h * 0.16, mw, 14);
+        ctx.fillRect(mx - mw / 2, my + h * 0.30, mw, 14);
+
+        // Balcony corbel
+        ctx.fillStyle = isNight ? "#8a99a6" : "#e3d6be";
+        ctx.fillRect(mx - mw * 0.72, my + h * 0.055, mw * 1.44, 18);
+        ctx.strokeRect(mx - mw * 0.72, my + h * 0.055, mw * 1.44, 18);
+
+        // Small dome + gold finial
+        ctx.fillStyle = isNight ? "#155e47" : "#228b68";
+        ctx.beginPath();
+        ctx.arc(mx, my, mw * 0.56, Math.PI, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.strokeStyle = "#f2c14e";
+        ctx.beginPath();
+        ctx.moveTo(mx, my - mw * 0.56);
+        ctx.lineTo(mx, my - mw * 0.56 - 28);
+        ctx.stroke();
+        ctx.strokeStyle = "#1b1815";
+      }
+
+      // Main Mosque facade with subtle side shading
+      const bx = w * 0.21;
+      const bw = w * 0.58;
+      const by = groundY - h * 0.25;
+      const fg = ctx.createLinearGradient(bx, 0, bx + bw, 0);
+      fg.addColorStop(0, isNight ? "#cfd8e0" : "#fffbf2");
+      fg.addColorStop(0.75, isNight ? "#b4c0ca" : "#f2e9d8");
+      fg.addColorStop(1, isNight ? "#98a4b0" : "#e0d4be");
+      ctx.fillStyle = fg;
+      ctx.fillRect(bx, by, bw, groundY - by);
+      ctx.strokeRect(bx, by, bw, groundY - by);
+
+      // Emerald & gold parapet frieze
+      ctx.fillStyle = isNight ? "#145943" : "#1f7d5e";
+      ctx.fillRect(bx - 12, by - 16, bw + 24, 24);
+      ctx.strokeRect(bx - 12, by - 16, bw + 24, 24);
+      ctx.fillStyle = "#f2c14e";
+      for (let x = bx + 8; x < bx + bw - 8; x += 28) {
+        ctx.beginPath();
+        ctx.arc(x, by - 16, 6, Math.PI, 0);
+        ctx.fill();
+      }
+
+      // Side small fluted domes
+      for (const dx of [bx + bw * 0.19, bx + bw * 0.81]) {
+        const dr = w * 0.068;
+        ctx.fillStyle = isNight ? "#166149" : "#228b68";
+        ctx.beginPath();
+        ctx.arc(dx, by - 16, dr, Math.PI, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "rgba(255,255,255,0.20)";
+        ctx.beginPath();
+        ctx.arc(dx - dr * 0.28, by - 16 - dr * 0.35, dr * 0.38, Math.PI * 0.9, Math.PI * 1.6);
+        ctx.fill();
+      }
+
+      // Grand central onion dome with specular highlight & gold crescent
+      const mainDr = w * 0.15;
+      const domeG = ctx.createRadialGradient(w / 2 - mainDr * 0.35, by - 16 - mainDr * 0.55, 8, w / 2, by - 16, mainDr * 1.1);
+      domeG.addColorStop(0, isNight ? "#2a8a6b" : "#3bb085");
+      domeG.addColorStop(0.65, isNight ? "#155943" : "#1f7d5e");
+      domeG.addColorStop(1, isNight ? "#0d3b2c" : "#145943");
+      ctx.fillStyle = domeG;
+      ctx.beginPath();
+      ctx.arc(w / 2, by - 16, mainDr, Math.PI, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.save();
+      ctx.strokeStyle = "#f5c542";
+      ctx.lineWidth = Math.max(3, sw * 1.1);
+      ctx.beginPath();
+      ctx.moveTo(w / 2, by - 16 - mainDr);
+      ctx.lineTo(w / 2, by - 16 - mainDr - 36);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(w / 2, by - 16 - mainDr - 48, 12, 0.3 * Math.PI, 1.7 * Math.PI);
+      ctx.stroke();
+      ctx.restore();
+
+      // Central grand pointed arch doorway
+      const dw = bw * 0.30;
+      const dh = h * 0.16;
+      if (isNight) _bcGlow(ctx, w / 2, groundY - dh * 0.48, w * 0.22, "rgba(255,220,120,0.34)");
+      ctx.fillStyle = isNight ? "#ffe28a" : "#2d4c42";
+      ctx.beginPath();
+      ctx.moveTo(w / 2 - dw / 2, groundY);
+      ctx.lineTo(w / 2 - dw / 2, groundY - dh * 0.60);
+      ctx.quadraticCurveTo(w / 2 - dw * 0.48, groundY - dh, w / 2, groundY - dh * 1.08);
+      ctx.quadraticCurveTo(w / 2 + dw * 0.48, groundY - dh, w / 2 + dw / 2, groundY - dh * 0.60);
+      ctx.lineTo(w / 2 + dw / 2, groundY);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Side arched windows
+      for (const wx of [bx + bw * 0.16, bx + bw * 0.84]) {
+        const ww = bw * 0.125;
+        ctx.fillStyle = isNight ? "#ffdf7a" : "#4b7b6e";
+        ctx.beginPath();
+        ctx.moveTo(wx - ww / 2, groundY - h * 0.045);
+        ctx.lineTo(wx - ww / 2, groundY - h * 0.12);
+        ctx.arc(wx, groundY - h * 0.12, ww / 2, Math.PI, 0);
+        ctx.lineTo(wx + ww / 2, groundY - h * 0.045);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // Perspective glossy marble courtyard floor
+      const cg = ctx.createLinearGradient(0, groundY, 0, h);
+      cg.addColorStop(0, isNight ? "#6a7178" : "#efe9dc");
+      cg.addColorStop(1, isNight ? "#3f444a" : "#cfc4ae");
+      ctx.fillStyle = cg;
+      ctx.fillRect(0, groundY, w, h - groundY);
+      ctx.beginPath();
+      ctx.moveTo(0, groundY);
+      ctx.lineTo(w, groundY);
+      ctx.stroke();
+      ctx.save();
+      ctx.strokeStyle = isNight ? "rgba(255,255,255,0.12)" : "rgba(130,115,92,0.22)";
+      ctx.lineWidth = Math.max(1.5, sw * 0.5);
+      for (let i = 1; i <= 5; i++) {
+        const py = groundY + (h - groundY) * Math.pow(i / 5, 1.3);
+        ctx.beginPath();
+        ctx.moveTo(0, py);
+        ctx.lineTo(w, py);
+        ctx.stroke();
+      }
+      for (let x = -w * 0.15; x <= w * 1.15; x += w * 0.12) {
+        ctx.beginPath();
+        ctx.moveTo(x, groundY);
+        ctx.lineTo(x + (x - w / 2) * 0.45, h);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      ctx.restore();
+      return;
+    }
+
+    // =========================================================================
+    // 4) BAZAR STREET (Perspective market lane, festoon lights, overflowing produce)
+    // =========================================================================
+    if (bg === "bazar_street") {
+      const bldgs = [
+        [0.0, 0.28, 0.26, isNight ? "#4f4654" : "#d9a98c"],
+        [0.24, 0.36, 0.24, isNight ? "#3d4d54" : "#bad0cc"],
+        [0.46, 0.30, 0.26, isNight ? "#59483e" : "#e5c394"],
+        [0.70, 0.33, 0.30, isNight ? "#46485c" : "#cbb6ae"],
+      ];
+      for (const [bx, by, bw, col] of bldgs) {
+        ctx.fillStyle = col;
+        ctx.fillRect(w * bx, h * by, w * bw, groundY - h * by);
+        ctx.strokeRect(w * bx, h * by, w * bw, groundY - h * by);
+        // Small shutter windows
+        for (let r = 0; r < 2; r++) {
+          ctx.fillStyle = isNight ? (r === 0 ? "#ffe07d" : "#262b33") : "#485966";
+          ctx.fillRect(w * bx + w * bw * 0.22, h * by + 26 + r * 54, w * bw * 0.24, 34);
+          ctx.fillRect(w * bx + w * bw * 0.56, h * by + 26 + r * 54, w * bw * 0.24, 34);
+        }
+      }
+
+      // Crisscrossed overhead wires & warm glowing festoon string bulbs
+      ctx.save();
+      ctx.strokeStyle = "#1b1815";
+      ctx.lineWidth = Math.max(2, sw * 0.65);
+      ctx.beginPath();
+      ctx.moveTo(0, h * 0.25);
+      ctx.quadraticCurveTo(w * 0.5, h * 0.35, w, h * 0.24);
+      ctx.stroke();
+      for (let i = 1; i <= 7; i++) {
+        const u = i / 8;
+        const lx = w * u;
+        const ly = (1 - u) * (1 - u) * (h * 0.25) + 2 * (1 - u) * u * (h * 0.35) + u * u * (h * 0.24);
+        if (isNight) _bcGlow(ctx, lx, ly + 8, 38, "rgba(255,215,90,0.45)");
+        ctx.fillStyle = isNight ? "#ffea78" : "#fff5b8";
+        ctx.beginPath();
+        ctx.arc(lx, ly + 9, isNight ? 10 : 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Scalloped market awnings
+      _bcDrawScallopedAwning(ctx, 0, h * 0.43, w * 0.43, 52, 6, "#c43e35", "#f8f4ea", sw);
+      _bcDrawScallopedAwning(ctx, w * 0.57, h * 0.43, w * 0.43, 52, 6, "#1f7a68", "#f8f4ea", sw);
+
+      // Wooden market counters
+      ctx.fillStyle = "#7a5335";
+      ctx.fillRect(0, groundY - 98, w * 0.40, 98);
+      ctx.strokeRect(0, groundY - 98, w * 0.40, 98);
+      ctx.fillRect(w * 0.60, groundY - 98, w * 0.40, 98);
+      ctx.strokeRect(w * 0.60, groundY - 98, w * 0.40, 98);
+
+      // Overflowing wicker produce baskets (mangoes, greens, tomatoes, chilies)
+      const baskets = [
+        [w * 0.09, "#f0b429", "#d98218"],
+        [w * 0.25, "#4c9a45", "#2d6e29"],
+        [w * 0.74, "#d9433d", "#a62420"],
+        [w * 0.89, "#e6c24a", "#bd9522"],
+      ];
+      for (const [bx, col, hi] of baskets) {
+        const by = groundY - 98;
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        ctx.arc(bx, by - 10, 36, Math.PI, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = hi;
+        for (const ox of [-14, 0, 14]) {
+          ctx.beginPath();
+          ctx.arc(bx + ox, by - 22 + (ox === 0 ? -6 : 0), 8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.fillStyle = "#b5834a";
+        ctx.fillRect(bx - 38, by - 14, 76, 24);
+        ctx.strokeRect(bx - 38, by - 14, 76, 24);
+      }
+
+      // Paved street ground with perspective cobble hint
+      const pg = ctx.createLinearGradient(0, groundY, 0, h);
+      pg.addColorStop(0, isNight ? "#524a44" : "#c7baab");
+      pg.addColorStop(1, isNight ? "#332e2a" : "#9c8d7d");
+      ctx.fillStyle = pg;
+      ctx.fillRect(0, groundY, w, h - groundY);
+      ctx.beginPath();
+      ctx.moveTo(0, groundY);
+      ctx.lineTo(w, groundY);
+      ctx.stroke();
+
+      ctx.restore();
+      return;
+    }
+
+    // =========================================================================
+    // 5 & 6) TEA STALL & GROCERY SHOP (Rich Desi Tong Dokan / Mudi Dokan)
+    // =========================================================================
+    // Background distant building on right
+    ctx.fillStyle = isNight ? "#4f4238" : "#d9b795";
+    ctx.fillRect(w * 0.64, h * 0.34, w * 0.34, groundY - h * 0.34);
+    ctx.strokeRect(w * 0.64, h * 0.34, w * 0.34, groundY - h * 0.34);
+
+    // Layered mango tree on left
+    _bcDrawFoliageTree(ctx, w * 0.12, groundY, h * 0.42, w * 0.17, isNight, sw);
+
+    // Shaded ground
+    const gg = ctx.createLinearGradient(0, groundY, 0, h);
+    gg.addColorStop(0, isNight ? "#574b3d" : "#cfb98f");
+    gg.addColorStop(1, isNight ? "#382f25" : "#a89066");
+    ctx.fillStyle = gg;
+    ctx.fillRect(0, groundY, w, h - groundY);
+    ctx.beginPath();
+    ctx.moveTo(0, groundY);
+    ctx.lineTo(w, groundY);
+    ctx.stroke();
+
+    // Shop interior depth wall
+    const sx = w * 0.06;
+    const swShop = w * 0.88;
+    const sy = h * 0.24;
+    const sh = groundY - sy;
+    const wallG = ctx.createLinearGradient(0, sy + 60, 0, groundY);
+    wallG.addColorStop(0, isNight ? "#3a2a1d" : "#6b4c33");
+    wallG.addColorStop(1, isNight ? "#573d28" : "#9e734e");
+    ctx.fillStyle = wallG;
+    ctx.fillRect(sx, sy + 60, swShop, sh - 60);
+    ctx.strokeRect(sx, sy + 60, swShop, sh - 60);
+
+    // Warm hanging Edison bulb inside stall
+    const bulbX = w * 0.50;
+    const bulbY = sy + 126;
+    ctx.beginPath();
+    ctx.moveTo(bulbX, sy + 60);
+    ctx.lineTo(bulbX, bulbY - 10);
+    ctx.stroke();
+    _bcGlow(ctx, bulbX, bulbY, w * 0.26, isNight ? "rgba(255,215,105,0.45)" : "rgba(255,235,170,0.28)");
+    ctx.fillStyle = "#fff2a8";
+    ctx.beginPath();
+    ctx.arc(bulbX, bulbY, 12, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Wooden shelves with glass biscuit jars + specular highlights
+    for (let r = 0; r < 2; r++) {
+      const shelfY = sy + 188 + r * 116;
+      ctx.fillStyle = "#5c3d24";
+      ctx.fillRect(sx + 38, shelfY, swShop - 76, 16);
+      ctx.strokeRect(sx + 38, shelfY, swShop - 76, 16);
+      for (let j = 0; j < 5; j++) {
+        const jx = sx + 74 + j * ((swShop - 196) / 4);
+        const col = j % 3 === 0 ? "#e6a44e" : j % 3 === 1 ? "#7cb7b0" : "#d97757";
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        ctx.roundRect(jx, shelfY - 62, 52, 62, 8);
+        ctx.fill();
+        ctx.stroke();
+        // Glass vertical highlight
+        ctx.fillStyle = "rgba(255,255,255,0.34)";
+        ctx.fillRect(jx + 8, shelfY - 52, 9, 44);
+        // Red lid
+        ctx.fillStyle = "#b73535";
+        ctx.beginPath();
+        ctx.roundRect(jx - 4, shelfY - 74, 60, 14, 4);
+        ctx.fill();
+        ctx.stroke();
+      }
+    }
+
+    // Scalloped awning with cast shadow
+    _bcDrawScallopedAwning(
+      ctx, sx, sy + 42, swShop, 62, 8,
+      bg === "grocery_shop" ? "#1a6e54" : "#a92428",
+      "#f7f3ea", sw
+    );
+
+    // Ornamental Bengali Signboard
+    const signW = swShop * 0.72;
+    const signX = (w - signW) / 2;
+    ctx.fillStyle = "#162640";
+    ctx.beginPath();
+    ctx.roundRect(signX, sy - 46, signW, 92, 16);
+    ctx.fill();
+    ctx.stroke();
+    ctx.save();
+    ctx.strokeStyle = "#f2c96b";
+    ctx.lineWidth = Math.max(2, sw * 0.65);
+    ctx.beginPath();
+    ctx.roundRect(signX + 8, sy - 38, signW - 16, 76, 11);
+    ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = "#ffdf6b";
+    ctx.font = `800 ${Math.round(w * 0.052)}px "Hind Siliguri", "Noto Sans Bengali", sans-serif`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(signTitle, w / 2, sy + 1, signW - 36);
+
+    // Wooden counter with plank shading
+    const ctrY = groundY - 128;
+    const ctrG = ctx.createLinearGradient(0, ctrY, 0, groundY);
+    ctrG.addColorStop(0, "#a67046");
+    ctrG.addColorStop(1, "#6e4628");
+    ctx.fillStyle = ctrG;
+    ctx.fillRect(sx + 8, ctrY, swShop - 16, 128);
+    ctx.strokeRect(sx + 8, ctrY, swShop - 16, 128);
+    ctx.fillStyle = "#c48d5e";
+    ctx.fillRect(sx, ctrY - 10, swShop, 20);
+    ctx.strokeRect(sx, ctrY - 10, swShop, 20);
+
+    if (bg === "tea_stall") {
+      // Aluminum kettle on counter
+      ctx.fillStyle = "#cfd6dc";
+      ctx.beginPath();
+      ctx.roundRect(w * 0.24, ctrY - 68, 56, 58, 12);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#8a95a0";
+      ctx.fillRect(w * 0.24 + 14, ctrY - 80, 28, 14);
+      ctx.strokeRect(w * 0.24 + 14, ctrY - 80, 28, 14);
+
+      // Steaming tea cups
+      for (const cx of [w * 0.44, w * 0.56]) {
+        const cy = ctrY - 46;
+        ctx.fillStyle = "#fff8eb";
+        ctx.beginPath();
+        ctx.roundRect(cx - 17, cy, 34, 38, [3, 3, 9, 9]);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#c47135";
+        ctx.fillRect(cx - 13, cy + 12, 26, 20);
+        ctx.save();
+        ctx.strokeStyle = "rgba(255,255,255,0.68)";
+        ctx.lineWidth = 4;
+        const sway = Math.sin(t * 4.2 + cx) * 7;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - 5);
+        ctx.bezierCurveTo(cx + sway, cy - 22, cx - sway, cy - 38, cx + sway * 0.5, cy - 58);
+        ctx.stroke();
+        ctx.restore();
+      }
+    } else {
+      // Rice sack leaning beside grocery counter
+      ctx.fillStyle = "#d9c29c";
+      ctx.beginPath();
+      ctx.roundRect(w * 0.16, groundY - 92, 74, 92, [28, 28, 10, 10]);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#a93535";
+      ctx.fillRect(w * 0.16 + 10, groundY - 58, 54, 14);
+    }
+
+    ctx.restore();
+  }
+
+  // ---------------------------------------------------------------------------
+  // 3. PRO-GRADE CEL-SHADED RIGGED BANGLADESHI CHARACTER RENDERER
+  // ---------------------------------------------------------------------------
+  function drawCartoonCharacter(ctx, cfg) {
+    const {
+      x, y, scale = 1, preset = "chacha", facing = 1,
+      speaking = false, t = 0, emotion = "neutral", gesture = "idle",
+    } = cfg;
+    const c = BANGLA_CARTOON_PRESETS.characters[preset] || BANGLA_CARTOON_PRESETS.characters.chacha;
+
+    const breath = Math.sin(t * 2.8) * 3.5;
+    const talkBounce = speaking ? Math.abs(Math.sin(t * 13)) * 3.5 : 0;
+    const blink = Math.sin(t * 1.15) > 0.965;
+
+    // Ground contact shadow (drawn BEFORE body bounce so it anchors to floor)
+    ctx.save();
+    ctx.fillStyle = "rgba(18, 14, 10, 0.28)";
+    ctx.beginPath();
+    ctx.ellipse(x, y + 6 * scale, 68 * scale * c.heightScale, 15 * scale, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    ctx.translate(x, y - breath - talkBounce);
+    ctx.scale(scale * c.heightScale * facing, scale * c.heightScale);
+    ctx.lineWidth = 4.6;
+    ctx.strokeStyle = "#1b1815";
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+
+    // Helper: Draw articulated 2-segment arm with real hand + thumb
+    const drawArm = (shoulderX, shoulderY, upperAng, elbowAng, isBack = false) => {
+      ctx.save();
+      ctx.translate(shoulderX, shoulderY);
+      ctx.rotate(upperAng);
+      // Upper sleeve
+      ctx.fillStyle = isBack ? c.panjabiShadow : c.panjabi;
+      ctx.beginPath();
+      ctx.roundRect(-16, -6, 32, 64, 14);
+      ctx.fill();
+      ctx.stroke();
+
+      // Forearm pivot at elbow
+      ctx.translate(0, 54);
+      ctx.rotate(elbowAng);
+      ctx.fillStyle = isBack ? c.panjabiShadow : c.panjabi;
+      ctx.beginPath();
+      ctx.roundRect(-14, -6, 28, 56, 13);
+      ctx.fill();
+      ctx.stroke();
+      // Cuff trim
+      ctx.fillStyle = c.collar;
+      ctx.fillRect(-14, 38, 28, 10);
+      ctx.strokeRect(-14, 38, 28, 10);
+
+      // Real hand (palm + thumb)
+      ctx.fillStyle = isBack ? c.skinShadow : c.skin;
+      ctx.beginPath();
+      ctx.roundRect(-13, 46, 26, 28, 12);
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.ellipse(13, 56, 7, 11, -0.4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    };
+
+    // Back resting arm
+    drawArm(-54, -246, 0.16 + Math.sin(t * 2.2) * 0.04, -0.22, true);
+
+    // Legs (pyjama) with cel-shading + leather sandals
+    for (const lx of [-34, 6]) {
+      ctx.fillStyle = c.pants;
+      ctx.beginPath();
+      ctx.roundRect(lx, -112, 30, 102, 8);
+      ctx.fill();
+      ctx.fillStyle = c.pantsShadow;
+      ctx.fillRect(lx, -110, 11, 98);
+      ctx.strokeRect(lx, -112, 30, 102);
+
+      // Sandal & foot
+      ctx.fillStyle = c.skin;
+      ctx.beginPath();
+      ctx.roundRect(lx - 2, -16, 38, 15, 7);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#593b24";
+      ctx.beginPath();
+      ctx.roundRect(lx - 5, -7, 44, 9, 4);
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(lx + 4, -14);
+      ctx.quadraticCurveTo(lx + 22, -20, lx + 30, -8);
+      ctx.stroke();
+    }
+
+    // Torso / Curved Panjabi with cel-shading
+    ctx.fillStyle = c.panjabi;
+    ctx.beginPath();
+    ctx.moveTo(-58, -242);
+    ctx.quadraticCurveTo(-56, -278, -22, -282);
+    ctx.lineTo(22, -282);
+    ctx.quadraticCurveTo(56, -278, 58, -242);
+    ctx.lineTo(66, -96);
+    ctx.quadraticCurveTo(0, -88, -66, -96);
+    ctx.closePath();
+    ctx.fill();
+    // Left cel shadow band
+    ctx.save();
+    ctx.clip();
+    ctx.fillStyle = c.panjabiShadow;
+    ctx.fillRect(-70, -290, 42, 210);
+    // Subtle fabric crease highlight
+    ctx.fillStyle = "rgba(255,255,255,0.14)";
+    ctx.fillRect(28, -268, 14, 140);
+    ctx.restore();
+    ctx.stroke();
+
+    // Nehru collar & placket with buttons
+    ctx.fillStyle = c.collar;
+    ctx.beginPath();
+    ctx.roundRect(-24, -290, 48, 22, 8);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillRect(-9, -272, 18, 74);
+    ctx.strokeRect(-9, -272, 18, 74);
+    ctx.fillStyle = "#f2f2f2";
+    for (const by of [-254, -234, -214]) {
+      ctx.beginPath();
+      ctx.arc(0, by, 3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Folded chest pocket
+    ctx.strokeStyle = "rgba(0,0,0,0.28)";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(20, -236, 26, 24);
+    ctx.strokeStyle = "#1b1815";
+    ctx.lineWidth = 4.6;
+
+    // Checkered red-white Gamcha with fringe tassels
+    if (c.gamcha) {
+      ctx.fillStyle = "#c9383c";
+      ctx.beginPath();
+      ctx.roundRect(-48, -280, 26, 128, 6);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#fff8ee";
+      for (let gy = -268; gy < -164; gy += 22) {
+        ctx.fillRect(-46, gy, 22, 7);
+      }
+      ctx.fillStyle = "#1b1815";
+      ctx.fillRect(-46, -156, 22, 4);
+    }
+
+    // Neck connecting torso and head
+    ctx.fillStyle = c.skinShadow;
+    ctx.fillRect(-16, -304, 32, 26);
+    ctx.strokeRect(-16, -304, 32, 26);
+
+    // Head group
+    const headTilt = speaking ? Math.sin(t * 6.5) * 0.045 : Math.sin(t * 1.4) * 0.015;
+    ctx.save();
+    ctx.translate(0, -352);
+    ctx.rotate(headTilt);
+
+    // Back ear with inner detail
+    ctx.fillStyle = c.skinShadow;
+    ctx.beginPath();
+    ctx.ellipse(-60, 4, 13, 17, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(-60, 4, 6, 0.5, 2.6);
+    ctx.stroke();
+
+    // Head silhouette with cel shadow
+    ctx.fillStyle = c.skin;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 60, 67, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.save();
+    ctx.clip();
+    ctx.fillStyle = c.skinShadow;
+    ctx.beginPath();
+    ctx.ellipse(-44, 6, 42, 74, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // Soft cheek warmth
+    ctx.fillStyle = "rgba(220, 95, 75, 0.14)";
+    ctx.beginPath();
+    ctx.ellipse(32, 18, 16, 9, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+    ctx.stroke();
+
+    // Tupi (with stitched diamond band) or layered Hair
+    if (c.tupi) {
+      ctx.fillStyle = "#fafbfc";
+      ctx.beginPath();
+      ctx.arc(0, -26, 59, Math.PI, 0);
+      ctx.lineTo(59, -20);
+      ctx.lineTo(-59, -20);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.strokeStyle = "#d9c28b";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(-54, -28);
+      ctx.lineTo(54, -28);
+      ctx.stroke();
+      ctx.strokeStyle = "#1b1815";
+      ctx.lineWidth = 4.6;
+    } else {
+      ctx.fillStyle = c.hair;
+      ctx.beginPath();
+      ctx.arc(0, -18, 61, Math.PI * 0.94, Math.PI * 2.06);
+      ctx.quadraticCurveTo(38, -50, 12, -38);
+      ctx.quadraticCurveTo(-18, -54, -58, -14);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    // Sculpted Beard / Mustache
+    if (c.beardStyle === "full_round" || c.beardStyle === "full_neat") {
+      ctx.fillStyle = c.beard;
+      ctx.beginPath();
+      ctx.arc(0, 18, 56, 0.08 * Math.PI, 0.92 * Math.PI);
+      ctx.quadraticCurveTo(0, 44, 54, 28);
+      ctx.closePath();
+      ctx.fill();
+      ctx.save();
+      ctx.clip();
+      ctx.fillStyle = c.beardShadow;
+      ctx.fillRect(-60, 10, 40, 80);
+      ctx.restore();
+      ctx.stroke();
+    } else if (c.beardStyle === "short_trim") {
+      ctx.fillStyle = c.beard;
+      ctx.beginPath();
+      ctx.arc(0, 14, 56, 0.14 * Math.PI, 0.86 * Math.PI);
+      ctx.quadraticCurveTo(0, 52, 50, 32);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    } else if (c.beardStyle === "mustache") {
+      ctx.fillStyle = c.beard;
+      ctx.beginPath();
+      ctx.ellipse(2, 24, 26, 8, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    // Expressive Eyebrows
+    const browTilt = emotion === "serious" ? 0.28 : emotion === "shock" ? -0.22 : emotion === "laugh" ? -0.14 : 0;
+    const browLift = emotion === "shock" ? -7 : emotion === "serious" ? 3 : 0;
+    ctx.lineWidth = 5;
+    ctx.strokeStyle = c.hair;
+    ctx.beginPath();
+    ctx.moveTo(-32, -24 + browLift + browTilt * 18);
+    ctx.lineTo(-8, -24 + browLift - browTilt * 18);
+    ctx.moveTo(12, -24 + browLift - browTilt * 18);
+    ctx.lineTo(36, -24 + browLift + browTilt * 18);
+    ctx.stroke();
+    ctx.lineWidth = 4.6;
+    ctx.strokeStyle = "#1b1815";
+
+    // Eyes with iris, pupil & specular catchlight
+    for (const ex of [-18, 22]) {
+      if (blink || emotion === "pious") {
+        ctx.beginPath();
+        ctx.moveTo(ex - 11, -6);
+        ctx.quadraticCurveTo(ex, 1, ex + 11, -6);
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.ellipse(ex, -8, emotion === "shock" ? 13 : 11, emotion === "shock" ? 15 : 12, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        const px = ex + (emotion === "sneaky" ? 5 : 2.5);
+        ctx.fillStyle = "#181818";
+        ctx.beginPath();
+        ctx.arc(px, -7, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(px - 1.5, -9, 2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // Eyeglasses with diagonal lens glint
+    if (c.glasses) {
+      ctx.lineWidth = 3.8;
+      ctx.strokeStyle = "#262626";
+      ctx.beginPath();
+      ctx.arc(-18, -8, 17, 0, Math.PI * 2);
+      ctx.arc(22, -8, 17, 0, Math.PI * 2);
+      ctx.moveTo(-1, -8);
+      ctx.lineTo(5, -8);
+      ctx.stroke();
+      ctx.strokeStyle = "rgba(255,255,255,0.45)";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(-25, -15); ctx.lineTo(-14, -4);
+      ctx.moveTo(15, -15); ctx.lineTo(26, -4);
+      ctx.stroke();
+      ctx.lineWidth = 4.6;
+      ctx.strokeStyle = "#1b1815";
+    }
+
+    // Nose bridge
+    ctx.beginPath();
+    ctx.moveTo(3, -3);
+    ctx.quadraticCurveTo(13, 8, 2, 13);
+    ctx.stroke();
+
+    // Lip-sync Mouth
+    const mouthOpen = speaking ? 6 + Math.abs(Math.sin(t * 18)) * 11 : 2;
+    ctx.fillStyle = speaking ? "#5e1c20" : "#1b1815";
+    if (emotion === "laugh" || emotion === "happy") {
+      ctx.beginPath();
+      ctx.arc(3, 22, 17, 0, Math.PI);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(-10, 23, 26, 5);
+    } else if (speaking) {
+      ctx.beginPath();
+      ctx.ellipse(3, 28, 14, mouthOpen, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    } else {
+      ctx.beginPath();
+      ctx.moveTo(-11, 30);
+      ctx.quadraticCurveTo(3, emotion === "serious" ? 23 : 38, 17, 30);
+      ctx.stroke();
+    }
+
+    ctx.restore(); // head
+
+    // Front animated articulated arm (drawn over torso)
+    const wave = Math.sin(t * (speaking ? 7.5 : 2.1)) * 0.12;
+    let uAng = -0.22 + wave;
+    let eAng = -0.55;
+    if (gesture === "point") { uAng = -1.05 + wave * 0.5; eAng = -0.35; }
+    else if (gesture === "stop") { uAng = -1.25; eAng = -0.25; }
+    else if (gesture === "whisper") { uAng = -1.15; eAng = -1.15 + Math.sin(t * 5) * 0.05; }
+    else if (gesture === "ear") { uAng = -1.35; eAng = -1.1; }
+    else if (gesture === "dua") { uAng = -0.95; eAng = -0.85; }
+    else if (gesture === "facepalm") { uAng = -1.55; eAng = -1.15; }
+    else if (gesture === "hold_tea") { uAng = -0.65; eAng = -0.95; }
+
+    drawArm(50, -244, uAng, eAng, false);
+
+    ctx.restore(); // char
+  }
+
+  // ---------------------------------------------------------------------------
+  // 4. UNIVERSAL 2DFStudio v9.0 SCENE ENGINE ENTRYPOINT
+  // ---------------------------------------------------------------------------
+  function renderBanglaCartoonScene(ctx, w, h, scene, localTime = 0) {
+    drawBanglaCartoonBg(ctx, w, h, scene, localTime);
+
+    const activeSpeaker = scene.speaker || "";
+    const actors = scene.actors || [
+      { id: "vatija", preset: "vatija", x: 0.30, facing: 1 },
+      { id: "chacha", preset: "chacha", x: 0.72, facing: -1 },
+    ];
+
+    const auto = autoDetectMoodAndGesture(scene.subtitle || scene.text || "", scene);
+
+    actors.forEach((a) => {
+      const isSpeaking = !activeSpeaker || a.id === activeSpeaker || a.preset === activeSpeaker;
+      drawCartoonCharacter(ctx, {
+        x: w * (a.x ?? 0.5),
+        y: h * (a.y ?? 0.78),
+        scale: a.scale ?? (Math.min(w, h) / 1080) * 1.48,
+        preset: a.preset || "chacha",
+        facing: a.facing ?? 1,
+        speaking: isSpeaking,
+        t: localTime,
+        emotion: isSpeaking ? (a.emotion || auto.emotion) : (a.listenEmotion || "neutral"),
+        gesture: isSpeaking ? (a.gesture || auto.gesture) : "idle",
+      });
+    });
+
+    // Thought bubble (optional)
+    if (scene.thought) {
+      const bx = w * 0.68;
+      const by = h * 0.28;
+      ctx.save();
+      ctx.fillStyle = "#ffffff";
+      ctx.strokeStyle = "#1b1815";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.ellipse(bx, by, 148, 76, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#1c2d4a";
+      ctx.font = `700 ${Math.round(w * 0.036)}px "Hind Siliguri", "Noto Sans Bengali", sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(scene.thought, bx, by);
+      ctx.restore();
+    }
+
+    // Story With Nur style black pill subtitle box with golden-yellow text
+    if (scene.subtitle) {
+      const padX = 46;
+      ctx.save();
+      ctx.font = `700 ${Math.round(w * 0.048)}px "Hind Siliguri", "Noto Sans Bengali", sans-serif`;
+      const tw = Math.min(w * 0.84, ctx.measureText(scene.subtitle).width);
+      const boxW = tw + padX * 2;
+      const boxH = 104;
+      const bx = (w - boxW) / 2;
+      const by = h * 0.80;
+      ctx.shadowColor = "rgba(0,0,0,0.45)";
+      ctx.shadowBlur = 18;
+      ctx.shadowOffsetY = 6;
+      ctx.fillStyle = "rgba(18, 20, 24, 0.92)";
+      ctx.beginPath();
+      ctx.roundRect(bx, by, boxW, boxH, 24);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = "rgba(255, 216, 74, 0.35)";
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+      ctx.fillStyle = "#ffd84a";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(scene.subtitle, w / 2, by + boxH / 2, w * 0.82);
+      ctx.restore();
+    }
+  }
+
   function drawDarkQuoteScene(c, W, H, sc, th, t, localT, dur, font) {
     const fade = easeOutCubic(clamp(localT / 0.55, 0, 1));
     const drift = (1 - fade) * 14;
@@ -11349,6 +13026,14 @@
       drawDarkQuoteScene(c, W, H, sc, th, t, localT, dur, font);
     } else if (sc.type === 'vs_split') {
       drawVsSplitScene(c, W, H, sc, th, t, localT, dur, font);
+    } else if (sc.type === 'bangla_cartoon') {
+      let cartoonSub = sc.subtitle || '';
+      if (state.srtEntries.length > 0) {
+        const srtT = t + (Number(state.settings.subOffset) || 0);
+        const hit = state.srtEntries.find((e) => srtT >= e.start && srtT <= e.end);
+        cartoonSub = hit ? hit.text : '';
+      }
+      renderBanglaCartoonScene(c, W, H, { ...sc, subtitle: cartoonSub }, localT);
     } else {
       // 2. Title (auto-wrapped strictly inside titleBox)
       if (sc.title) {
@@ -11367,6 +13052,8 @@
         drawUniversalGeoMap(c, lay.visualBox, sc, th, t, localT, dur, font);
       } else if (sc.type === 'widget' || sc.widget) {
         drawUniversalWidget(c, lay.visualBox, sc, th, t, localT, dur, font);
+      } else if (uploadedBoxMedia && uploadedBoxMedia.displayMode === 'fullscreen_bg' && uploadedBoxMedia.el && (!Array.isArray(sc.visuals) || sc.visuals.length === 0) && (!sc.type || sc.type === 'hook' || sc.type === 'custom_media' || sc.type === 'icon_sequence')) {
+        // Keep fullscreen background media clean without auto-overlay card
       } else if (sc.type !== 'actors_stage' && sc.type !== 'kinetic_text') {
         drawVisual(c, lay.visualBox, sc, th, t, localT, dur, font, scIdx);
       }
@@ -11381,7 +13068,7 @@
     const cKf = evaluateKeyframes(sc.keyframes, sc.character?.pose || 'explaining', sc.character?.expression || 'happy', localT, dur, prevSc?.character?.pose || null);
     const prevPose = cKf.fromPose;
     const poseBlend = cKf.blend;
-    if (lay.charBox && !['whiteboard_board', 'waqt_explainer', 'sketch_explainer', 'news_doc', 'chat_story', 'doodle_story', 'ayah_scroll', 'quran_recite', 'paper_cutout', 'podcast_frame', 'polaroid_notebook', 'apple_notes', 'tweet_card', 'timeline_scroll', 'dark_quote', 'vs_split'].includes(sc.type)) {
+    if (lay.charBox && !['whiteboard_board', 'waqt_explainer', 'sketch_explainer', 'news_doc', 'chat_story', 'doodle_story', 'ayah_scroll', 'quran_recite', 'paper_cutout', 'podcast_frame', 'polaroid_notebook', 'apple_notes', 'tweet_card', 'timeline_scroll', 'dark_quote', 'vs_split', 'bangla_cartoon'].includes(sc.type)) {
       if (sc.type === 'dialogue') {
         const halfW = lay.charBox.w * 0.48;
         const leftBox = { x: lay.charBox.x, y: lay.charBox.y, w: halfW, h: lay.charBox.h };
@@ -11409,7 +13096,7 @@
       if (hit) { subText = hit.text; subLocalT = Math.max(0, srtT - hit.start); subDur = Math.max(0.1, hit.end - hit.start); }
       else subText = '';
     }
-    if (subText) {
+    if (subText && sc.type !== 'bangla_cartoon') {
       const sb = lay.subtitleBox;
       const subScale = (state.settings.subSize || 100) / 100;
       const fs = Math.round(clamp(W * (aspect === '9:16' ? 0.042 : 0.026) * subScale, 14, 38));
@@ -12745,7 +14432,7 @@
             state.project.subtitleStyle = srcProj.subtitleStyle;
             state.settings.subStyle = srcProj.subtitleStyle;
           }
-          const universalTypes = new Set(['news_doc', 'whiteboard_board', 'waqt_explainer', 'sketch_explainer', 'chat_story', 'doodle_story', 'ayah_scroll', 'quran_recite', 'paper_cutout', 'podcast_frame', 'polaroid_notebook', 'apple_notes', 'tweet_card', 'timeline_scroll', 'dark_quote', 'vs_split', 'kinetic_text']);
+          const universalTypes = new Set(['news_doc', 'whiteboard_board', 'waqt_explainer', 'sketch_explainer', 'chat_story', 'doodle_story', 'ayah_scroll', 'quran_recite', 'paper_cutout', 'podcast_frame', 'polaroid_notebook', 'apple_notes', 'tweet_card', 'timeline_scroll', 'dark_quote', 'vs_split', 'kinetic_text', 'bangla_cartoon']);
           state.project.scenes.forEach((sc) => {
             if (refSc.bg) sc.bg = refSc.bg;
             if (refSc.enter && ['dip_to_white', 'red_blur_flash'].includes(refSc.enter)) sc.enter = refSc.enter;
