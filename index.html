@@ -2781,6 +2781,9 @@
   // 4. TIMELINE NORMALIZER (NEVER OVERLAPS AT 0-4s)
   // =========================================================
   function normalizeScenes() {
+    if (!state.project.character || typeof state.project.character !== 'object') {
+      state.project.character = { preset: 'faceless' };
+    }
     if (!Array.isArray(state.project.scenes) || state.project.scenes.length === 0) {
       state.project.scenes = JSON.parse(JSON.stringify(PRESETS[0].data.scenes));
     }
@@ -5216,9 +5219,9 @@
   }
 
   function drawCharacterRig(c, box, charCfg, pose, expr, t, amp, isActive = true, viseme = 'REST', prevPose = null, poseBlend = 1) {
-    if (!box) return;
+    if (!box || !charCfg) return;
     const preset = charCfg.preset || 'scholar_turban';
-    if (preset === 'faceless') return;
+    if (preset === 'faceless' || preset === 'none') return;
 
     const robe = charCfg.robeColor || '#1e3a5f';
     const hat = charCfg.hatColor || '#d4af37';
@@ -12956,7 +12959,7 @@
       return;
     }
 
-    const hasChar = (state.project.character?.preset || 'scholar_turban') !== 'faceless';
+    const hasChar = Boolean(state.project.character && state.project.character.preset && state.project.character.preset !== 'faceless' && state.project.character.preset !== 'none');
     const hasVisual = true;
     const lay = getLayout(W, H, aspect, hasChar, hasVisual);
 
@@ -13987,7 +13990,11 @@
   function drawPreviewNow() {
     const { W, H } = getCanvasDims(null);
     if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
-    renderFrame(ctx, W, H, state.currentTime, false);
+    try {
+      renderFrame(ctx, W, H, state.currentTime, false);
+    } catch (e) {
+      console.error('renderFrame error:', e);
+    }
     $('curTimeLabel').textContent = formatTime(state.currentTime);
     const _pct = state.totalDuration > 0 ? clamp((state.currentTime / state.totalDuration) * 100, 0, 100) : 0;
     $('timelineProgress').style.width = `${_pct}%`;
