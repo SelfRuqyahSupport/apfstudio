@@ -378,6 +378,102 @@
     transition: all .18s ease; max-width: 380px;
   }
   .toast.show { opacity: 1; transform: translateY(0); }
+
+  /* Light / Day Mode Theme */
+  body.light-theme {
+    color-scheme: light;
+    --bg: #f3f6fb;
+    --panel: #ffffff;
+    --panel2: #f8fafc;
+    --panel3: #e8eef6;
+    --line: rgba(15, 23, 42, 0.10);
+    --line-strong: rgba(15, 23, 42, 0.18);
+    --text: #0f172a;
+    --muted: #475569;
+    --gold: #b45309;
+    --gold-dim: rgba(180, 83, 9, 0.11);
+  }
+  body.light-theme {
+    background:
+      radial-gradient(circle at 85% 0%, rgba(245, 158, 11, 0.10), transparent 38%),
+      radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.08), transparent 34%),
+      var(--bg);
+  }
+  body.light-theme header {
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+  }
+  body.light-theme .card,
+  body.light-theme .queue-item,
+  body.light-theme .date-group {
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+  body.light-theme input:not([type="checkbox"]):not([type="file"]),
+  body.light-theme select,
+  body.light-theme textarea {
+    background: #ffffff;
+    color: #0f172a;
+    border-color: rgba(15, 23, 42, 0.18);
+  }
+  body.light-theme .err-box {
+    background: rgba(239, 68, 68, 0.08);
+    border-color: rgba(239, 68, 68, 0.30);
+    color: #991b1b;
+  }
+  body.light-theme .mini-tag.fb { color: #1d4ed8; border-color: rgba(59,130,246,0.35); background: rgba(59,130,246,0.08); }
+  body.light-theme .mini-tag.yt { color: #be123c; border-color: rgba(255,46,76,0.35); background: rgba(255,46,76,0.08); }
+  body.light-theme .mini-tag.tt { color: #0f766e; border-color: rgba(13,148,136,0.35); background: rgba(13,148,136,0.08); }
+  body.light-theme .mini-tag.ig { color: #be185d; border-color: rgba(236,72,153,0.35); background: rgba(236,72,153,0.08); }
+
+  /* Date-Grouped Smart History Accordion */
+  .history-toolbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    flex-wrap: wrap; margin-bottom: 10px;
+  }
+  .history-toolbar .ht-left { font-size: 12px; color: var(--muted); }
+  .history-toolbar .ht-actions { display: flex; gap: 6px; }
+  .date-group {
+    border: 1px solid var(--line-strong);
+    border-radius: 13px;
+    background: var(--panel2);
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .date-group-head {
+    width: 100%;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 11px 14px;
+    background: transparent;
+    border: 0;
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.15s ease;
+  }
+  .date-group-head:hover { background: var(--panel3); }
+  .date-head-left { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+  .date-chevron {
+    display: inline-block; font-size: 12px; color: var(--muted);
+    transition: transform 0.18s ease;
+  }
+  .date-group.open .date-chevron { transform: rotate(90deg); }
+  .date-title { font-weight: 700; font-size: 14px; }
+  .date-count {
+    font-size: 11px; font-weight: 700;
+    padding: 2px 8px; border-radius: 999px;
+    background: var(--gold-dim); color: var(--gold);
+  }
+  .date-head-stats { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 11px; color: var(--muted); }
+  .date-group-body {
+    display: none;
+    padding: 0 10px 10px 10px;
+    border-top: 1px solid var(--line);
+  }
+  .date-group.open .date-group-body { display: block; padding-top: 10px; }
+  .date-group-body .queue-item { margin-bottom: 8px; }
+  .date-group-body .queue-item:last-child { margin-bottom: 0; }
+
 </style>
 </head>
 <body>
@@ -395,6 +491,7 @@
       <span id="pinBtnIcon">🔒</span>
       <span id="pinBtnText">Admin লকড</span>
     </button>
+    <button class="btn btn-sm" id="btnThemeToggle" type="button" title="Dark / Day মোড পরিবর্তন করুন">☀️ ডে মোড</button>
     <button class="btn btn-sm" id="btnSampleZip" type="button">⬇️ স্যাম্পল ZIP</button>
     <a class="btn btn-sm" href="./index.html">← 2DFStudio</a>
   </div>
@@ -621,9 +718,9 @@
                 <option value="29">Nonprofits &amp; Activism (29)</option>
               </select>
               <select id="ytPrivacy">
-                <option value="public">Public</option>
+                <option value="private" selected>Private (ডিফল্ট — ম্যানুয়াল থাম্বনেইল)</option>
                 <option value="unlisted">Unlisted</option>
-                <option value="private">Private</option>
+                <option value="public">Public</option>
               </select>
             </div>
           </div>
@@ -781,6 +878,26 @@
     <div class="modal-footer">
       <button class="btn" id="btnCancelEdit" type="button">বাতিল</button>
       <button class="btn btn-primary" id="btnSaveEdit" type="button">💾 সময় আপডেট করুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 4: Retry Failed Platform(s) Only -->
+<div class="modal-backdrop" id="retryModal">
+  <div class="modal">
+    <h3>🔄 শুধু ফেইলড প্ল্যাটফর্ম রিট্রাই</h3>
+    <p class="sub" id="retryTargetTitle">—</p>
+    <div class="form-row">
+      <label>কোন প্ল্যাটফর্মগুলো আবার আপলোড হবে?</label>
+      <div id="retryPlatformList" style="display:grid;gap:8px;margin-top:6px;"></div>
+    </div>
+    <div class="form-row">
+      <label>নতুন আপলোডের সময় <span class="hint">ডিফল্ট: এখন + ৫ মিনিট</span></label>
+      <input type="datetime-local" id="retryTimeInput" />
+    </div>
+    <div class="modal-footer">
+      <button class="btn" id="btnCancelRetry" type="button">বাতিল</button>
+      <button class="btn btn-primary" id="btnConfirmRetry" type="button">🔄 রিট্রাই শিডিউল করুন</button>
     </div>
   </div>
 </div>
@@ -1247,7 +1364,7 @@ function applyMetadataObject(meta) {
   if (yt.description) $('ytDesc').value = yt.description;
   if (yt.tags) $('ytTags').value = Array.isArray(yt.tags) ? yt.tags.join(', ') : yt.tags;
   if (yt.categoryId) $('ytCategory').value = String(yt.categoryId);
-  if (yt.privacy) $('ytPrivacy').value = yt.privacy;
+  $('ytPrivacy').value = 'private'; // Always default to Private; switch manually if needed
   if (yt.playlistId) $('ytPlaylist').value = yt.playlistId;
   setPlatTime(yt, 'ytTime');
 
@@ -1596,6 +1713,148 @@ function shortBnTime(iso) {
   return d.toLocaleString('bn-BD', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
 }
 
+const THEME_KEY = 'apfstudio_scheduler_theme_v1';
+const OPEN_DATES_KEY = 'apfstudio_scheduler_open_dates_v1';
+const SEEN_DATES_KEY = 'apfstudio_scheduler_seen_dates_v1';
+
+function applySchedulerTheme(mode) {
+  const isLight = mode === 'light';
+  document.body.classList.toggle('light-theme', isLight);
+  const btn = $('btnThemeToggle');
+  if (btn) btn.textContent = isLight ? '🌙 ডার্ক মোড' : '☀️ ডে মোড';
+  try { localStorage.setItem(THEME_KEY, isLight ? 'light' : 'dark'); } catch {}
+}
+(function initTheme() {
+  let saved = 'dark';
+  try { saved = localStorage.getItem(THEME_KEY) || 'dark'; } catch {}
+  applySchedulerTheme(saved);
+})();
+$('btnThemeToggle')?.addEventListener('click', () => {
+  const next = document.body.classList.contains('light-theme') ? 'dark' : 'light';
+  applySchedulerTheme(next);
+});
+
+function getSavedOpenDates() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(OPEN_DATES_KEY) || 'null');
+    return Array.isArray(arr) ? new Set(arr) : null;
+  } catch { return null; }
+}
+function saveOpenDates(set) {
+  try { localStorage.setItem(OPEN_DATES_KEY, JSON.stringify([...set])); } catch {}
+}
+function localDateKey(iso) {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return 'unknown';
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+function formatDateHeading(key) {
+  if (key === 'unknown') return 'তারিখ অজানা';
+  const [y, m, d] = key.split('-').map(Number);
+  const dt = new Date(y, m - 1, d);
+  const now = new Date();
+  const todayKey = localDateKey(now.toISOString());
+  const yest = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+  const yestKey = localDateKey(yest.toISOString());
+  const tom = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  const tomKey = localDateKey(tom.toISOString());
+  const base = dt.toLocaleDateString('bn-BD', { day: 'numeric', month: 'long', year: 'numeric' });
+  if (key === todayKey) return `আজ — ${base}`;
+  if (key === yestKey) return `গতকাল — ${base}`;
+  if (key === tomKey) return `আগামীকাল — ${base}`;
+  return base;
+}
+
+window.toggleHistoryDate = function(key) {
+  const el = document.querySelector(`.date-group[data-date="${key}"]`);
+  if (!el) return;
+  const openSet = getSavedOpenDates() || new Set();
+  const isNowOpen = el.classList.toggle('open');
+  if (isNowOpen) openSet.add(key); else openSet.delete(key);
+  saveOpenDates(openSet);
+};
+window.toggleAllHistoryDates = function(expand) {
+  const groups = [...document.querySelectorAll('.date-group[data-date]')];
+  const openSet = new Set();
+  groups.forEach(el => {
+    el.classList.toggle('open', expand);
+    if (expand) openSet.add(el.dataset.date);
+  });
+  saveOpenDates(openSet);
+};
+
+function renderQueueItemCard(item, statusTextMap) {
+  const baseStr = shortBnTime(item.schedule_at || item.created_at);
+  const status = item.status || 'local_draft';
+  const pr = item.publish_results || {};
+  const errors = [];
+
+  const platDefs = [
+    { key: 'facebook', cls: 'fb', label: 'FB' },
+    { key: 'youtube', cls: 'yt', label: 'YT' },
+    { key: 'tiktok', cls: 'tt', label: 'TikTok' },
+    { key: 'instagram', cls: 'ig', label: 'IG' },
+  ];
+
+  const platTags = [];
+  platDefs.forEach(({ key, cls, label }) => {
+    if (!item[key]?.enabled) return;
+    const r = pr[key];
+    let mark = '';
+    if (r?.ok === true) mark = ' ✅';
+    else if (r?.pending) mark = ' ⏳';
+    else if (r?.ok === false) {
+      mark = ' ❌';
+      errors.push(`<strong>${label}:</strong> ${escapeHtml(r.error || 'Unknown error')}`);
+    }
+    const extras = [];
+    if (typeof r?.thumbAdded === 'boolean') {
+      extras.push(r.thumbAdded ? '🖼️✓' : '🖼️✕');
+      if (!r.thumbAdded && r.thumbError) {
+        errors.push(`<strong>${label} থাম্বনেইল:</strong> ${escapeHtml(r.thumbError)}`);
+      }
+    }
+    if (typeof r?.playlistAdded === 'boolean') {
+      extras.push(r.playlistAdded ? '📑✓' : '📑✕');
+      if (!r.playlistAdded && r.playlistError) {
+        errors.push(`<strong>${label} প্লেলিস্ট:</strong> ${escapeHtml(r.playlistError)}`);
+      }
+    }
+    const extraStr = extras.length ? ` ${extras.join(' ')}` : '';
+    const pTime = isDifferentTime(item[key]?.schedule_at, item.schedule_at)
+      ? ` (${shortBnTime(item[key].schedule_at)})` : '';
+    platTags.push(`<span class="mini-tag ${cls}">${label}${mark}${extraStr}${pTime}</span>`);
+  });
+
+  const failedKeys = platDefs
+    .filter(({ key }) => item[key]?.enabled && pr[key]?.ok === false)
+    .map(({ key }) => key);
+  const canEdit = status !== 'published' && state.backendLive;
+  const canRetry = canEdit && failedKeys.length > 0;
+
+  return `
+    <div class="queue-item">
+      <div class="queue-meta">
+        <h3>${escapeHtml(item.title || 'শিরোনামহীন পোস্ট')}</h3>
+        <p>সময়: <strong>${baseStr}</strong>${item.video_meta ? ` • ${item.video_meta.width}×${item.video_meta.height} (${item.video_meta.sizeMB} MB)` : ''}</p>
+        <div class="mini-tags">
+          <span class="mini-tag status-${status}">${statusTextMap[status] || status}</span>
+          ${platTags.join('')}
+        </div>
+        ${errors.length ? `<div class="err-box">${errors.join('<br>')}</div>` : ''}
+      </div>
+      <div class="queue-actions">
+        ${canRetry ? `<button class="btn btn-sm" style="border-color:rgba(245,185,66,0.55);color:var(--gold);" type="button" onclick="openRetryModal('${escapeHtml(item.id)}')">🔄 রিট্রাই</button>` : ''}
+        ${canEdit ? `<button class="btn btn-sm" type="button" onclick="openEditModal('${escapeHtml(item.id)}')">✏️ সময় বদলান</button>` : ''}
+        <button class="btn btn-sm btn-danger" type="button" onclick="openDeleteModal('${escapeHtml(item.id)}')">🗑️ মুছুন</button>
+      </div>
+    </div>
+  `;
+}
+
 function renderQueue(items) {
   state.queueItems = items || [];
   $('queueCount').textContent = String(state.queueItems.length);
@@ -1618,65 +1877,68 @@ function renderQueue(items) {
     local_draft: 'লোকাল ড্রাফট',
   };
 
-  box.innerHTML = state.queueItems.map(item => {
-    const baseStr = shortBnTime(item.schedule_at || item.created_at);
-    const status = item.status || 'local_draft';
-    const pr = item.publish_results || {};
-    const errors = [];
+  // Group items by local calendar date (newest date first)
+  const groupsMap = new Map();
+  state.queueItems.forEach(item => {
+    const key = localDateKey(item.schedule_at || item.created_at);
+    if (!groupsMap.has(key)) groupsMap.set(key, []);
+    groupsMap.get(key).push(item);
+  });
 
-    const platDefs = [
-      { key: 'facebook', cls: 'fb', label: 'FB' },
-      { key: 'youtube', cls: 'yt', label: 'YT' },
-      { key: 'tiktok', cls: 'tt', label: 'TikTok' },
-      { key: 'instagram', cls: 'ig', label: 'IG' },
-    ];
+  const sortedKeys = [...groupsMap.keys()].sort((a, b) => (a < b ? 1 : a > b ? -1 : 0));
+  const savedOpen = getSavedOpenDates();
+  const openSet = savedOpen !== null ? savedOpen : new Set(sortedKeys.slice(0, 1));
+  // Auto-open any brand-new date (e.g. today's newly scheduled posts) the first time it appears
+  let seenSet = null;
+  try {
+    const rawSeen = JSON.parse(localStorage.getItem(SEEN_DATES_KEY) || 'null');
+    seenSet = Array.isArray(rawSeen) ? new Set(rawSeen) : new Set();
+  } catch { seenSet = new Set(); }
+  let seenChanged = false;
+  if (sortedKeys.length > 0 && !seenSet.has(sortedKeys[0])) {
+    openSet.add(sortedKeys[0]);
+    seenSet.add(sortedKeys[0]);
+    seenChanged = true;
+  }
+  sortedKeys.forEach(k => { if (!seenSet.has(k)) { seenSet.add(k); seenChanged = true; } });
+  if (seenChanged) {
+    saveOpenDates(openSet);
+    try { localStorage.setItem(SEEN_DATES_KEY, JSON.stringify([...seenSet])); } catch {}
+  }
 
-    const platTags = [];
-    platDefs.forEach(({ key, cls, label }) => {
-      if (!item[key]?.enabled) return;
-      const r = pr[key];
-      let mark = '';
-      if (r?.ok === true) mark = ' ✅';
-      else if (r?.pending) mark = ' ⏳';
-      else if (r?.ok === false) {
-        mark = ' ❌';
-        errors.push(`<strong>${label}:</strong> ${escapeHtml(r.error || 'Unknown error')}`);
-      }
-      const extras = [];
-      if (typeof r?.thumbAdded === 'boolean') {
-        extras.push(r.thumbAdded ? '🖼️✓' : '🖼️✕');
-        if (!r.thumbAdded && r.thumbError) {
-          errors.push(`<strong>${label} থাম্বনেইল:</strong> ${escapeHtml(r.thumbError)}`);
-        }
-      }
-      if (typeof r?.playlistAdded === 'boolean') {
-        extras.push(r.playlistAdded ? '📑✓' : '📑✕');
-        if (!r.playlistAdded && r.playlistError) {
-          errors.push(`<strong>${label} প্লেলিস্ট:</strong> ${escapeHtml(r.playlistError)}`);
-        }
-      }
-      const extraStr = extras.length ? ` ${extras.join(' ')}` : '';
-      const pTime = isDifferentTime(item[key]?.schedule_at, item.schedule_at)
-        ? ` (${shortBnTime(item[key].schedule_at)})` : '';
-      platTags.push(`<span class="mini-tag ${cls}">${label}${mark}${extraStr}${pTime}</span>`);
-    });
+  const toolbar = sortedKeys.length > 1
+    ? `<div class="history-toolbar">
+         <div class="ht-left">📅 মোট ${sortedKeys.length} দিনের হিস্ট্রি • তারিখে ক্লিক করে দেখুন</div>
+         <div class="ht-actions">
+           <button class="btn btn-sm" type="button" onclick="toggleAllHistoryDates(true)">সব খুলুন</button>
+           <button class="btn btn-sm" type="button" onclick="toggleAllHistoryDates(false)">সব বন্ধ</button>
+         </div>
+       </div>`
+    : '';
 
-    const canEdit = status !== 'published' && state.backendLive;
+  box.innerHTML = toolbar + sortedKeys.map(key => {
+    const list = groupsMap.get(key).sort((a, b) => new Date(b.schedule_at || b.created_at) - new Date(a.schedule_at || a.created_at));
+    const isOpen = openSet.has(key);
+    const okCount = list.filter(x => x.status === 'published').length;
+    const partCount = list.filter(x => x.status === 'partial' || x.status === 'failed').length;
+    const pendCount = list.filter(x => x.status === 'scheduled' || x.status === 'local_draft').length;
+    const statParts = [];
+    if (okCount) statParts.push(`✅ ${okCount}`);
+    if (partCount) statParts.push(`⚠️ ${partCount}`);
+    if (pendCount) statParts.push(`⏳ ${pendCount}`);
 
     return `
-      <div class="queue-item">
-        <div class="queue-meta">
-          <h3>${escapeHtml(item.title || 'শিরোনামহীন পোস্ট')}</h3>
-          <p>সময়: <strong>${baseStr}</strong>${item.video_meta ? ` • ${item.video_meta.width}×${item.video_meta.height} (${item.video_meta.sizeMB} MB)` : ''}</p>
-          <div class="mini-tags">
-            <span class="mini-tag status-${status}">${statusTextMap[status] || status}</span>
-            ${platTags.join('')}
-          </div>
-          ${errors.length ? `<div class="err-box">${errors.join('<br>')}</div>` : ''}
-        </div>
-        <div class="queue-actions">
-          ${canEdit ? `<button class="btn btn-sm" type="button" onclick="openEditModal('${escapeHtml(item.id)}')">✏️ সময় বদলান</button>` : ''}
-          <button class="btn btn-sm btn-danger" type="button" onclick="openDeleteModal('${escapeHtml(item.id)}')">🗑️ মুছুন</button>
+      <div class="date-group${isOpen ? ' open' : ''}" data-date="${key}">
+        <button class="date-group-head" type="button" onclick="toggleHistoryDate('${key}')">
+          <span class="date-head-left">
+            <span class="date-chevron">▶</span>
+            <span class="date-title">${formatDateHeading(key)}</span>
+            <span class="date-count">${list.length}টি</span>
+          </span>
+          <span class="date-head-stats">${statParts.join(' • ')}</span>
+        </button>
+        <div class="date-group-body">
+          ${list.map(item => renderQueueItemCard(item, statusTextMap)).join('')}
         </div>
       </div>
     `;
@@ -1799,6 +2061,86 @@ $('btnSaveEdit').addEventListener('click', async () => {
     state.pendingEditItem = null;
     await loadQueue();
     showToast('✅ সময় সফলভাবে আপডেট হয়েছে!');
+  } catch (err) {
+    showToast('❌ ' + (err.message || err));
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+window.openRetryModal = function(id) {
+  const item = state.queueItems.find(x => String(x.id) === String(id));
+  if (!item) return;
+  if (!getActivePin()) {
+    $('btnPinModal').click();
+    return showToast('🔒 আগে Admin PIN দিয়ে আনলক করুন।');
+  }
+  state.pendingRetryItem = item;
+  $('retryTargetTitle').textContent = item.title || 'শিরোনামহীন পোস্ট';
+
+  const defs = [
+    { key: 'facebook', label: 'Facebook' },
+    { key: 'youtube', label: 'YouTube' },
+    { key: 'tiktok', label: 'TikTok' },
+    { key: 'instagram', label: 'Instagram' },
+  ];
+  const pr = item.publish_results || {};
+  $('retryPlatformList').innerHTML = defs
+    .filter(({ key }) => item[key]?.enabled)
+    .map(({ key, label }) => {
+      const r = pr[key];
+      if (r?.ok === true) {
+        return `<div style="padding:8px 10px;border-radius:10px;border:1px solid var(--line);color:var(--muted);font-size:13px;">✅ <strong>${label}</strong> — আগেই পাবলিশড (আবার যাবে না)</div>`;
+      }
+      const errTxt = r?.error ? `<div style="font-size:11px;color:#f87171;margin-top:2px;">${escapeHtml(r.error)}</div>` : '';
+      return `<label style="display:flex;align-items:flex-start;gap:9px;padding:9px 10px;border-radius:10px;border:1px solid var(--line-strong);background:var(--panel2);cursor:pointer;">
+        <input type="checkbox" class="retry-plat-cb" value="${key}" checked style="margin-top:3px;" />
+        <div><strong style="font-size:13px;">${label}</strong>${errTxt}</div>
+      </label>`;
+    }).join('');
+
+  // Pre-fill with now + 5 minutes
+  const soon = new Date(Date.now() + 5 * 60 * 1000);
+  $('retryTimeInput').value = toLocalInputValue(soon);
+  $('retryModal').classList.add('open');
+};
+
+$('btnCancelRetry').addEventListener('click', () => {
+  state.pendingRetryItem = null;
+  $('retryModal').classList.remove('open');
+});
+
+$('btnConfirmRetry').addEventListener('click', async () => {
+  const item = state.pendingRetryItem;
+  if (!item) return;
+  const selected = [...document.querySelectorAll('.retry-plat-cb:checked')].map(el => el.value);
+  if (!selected.length) return showToast('অন্তত একটি ফেইলড প্ল্যাটফর্ম সিলেক্ট করুন।');
+  const timeVal = $('retryTimeInput').value;
+  if (!timeVal) return showToast('সঠিক সময় নির্বাচন করুন।');
+  const retryIso = new Date(timeVal).toISOString();
+
+  const payload = {
+    id: item.id,
+    rearm: true,
+    retryPlatforms: selected,
+  };
+  selected.forEach(k => { payload[k] = { schedule_at: retryIso }; });
+
+  const btn = $('btnConfirmRetry');
+  btn.disabled = true;
+  try {
+    const res = await fetch('/api/queue', {
+      method: 'PATCH',
+      headers: getAdminHeaders({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify(payload),
+    });
+    const out = await res.json().catch(() => ({}));
+    if (res.status === 401) throw new Error('Admin PIN ভুল বা লকড।');
+    if (!res.ok) throw new Error(out.error || 'রিট্রাই শিডিউল ব্যর্থ হয়েছে');
+    $('retryModal').classList.remove('open');
+    state.pendingRetryItem = null;
+    await loadQueue();
+    showToast(`🔄 ${selected.join(', ')} নতুন সময়ে রিট্রাই শিডিউল হয়েছে!`);
   } catch (err) {
     showToast('❌ ' + (err.message || err));
   } finally {
