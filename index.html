@@ -305,6 +305,24 @@
       background-color: #f3faf5 !important;
       border-color: #cde3d4 !important;
     }
+    #hdrMoreMenu > summary::-webkit-details-marker { display: none; }
+    body.light-theme #hdrMoreMenu > div {
+      background-color: #ffffff !important;
+      border-color: #bcd6c5 !important;
+    }
+    body.cream-theme #hdrMoreMenu > div {
+      background-color: #fffdf9 !important;
+      border-color: #d7c7ae !important;
+    }
+    @media (max-width: 1024px) {
+      header { padding: 0.45rem 0.65rem !important; gap: 0.4rem !important; }
+      header button, header a, header summary { padding: 0.3rem 0.5rem !important; font-size: 11px !important; }
+      #codecBadge { display: none; }
+    }
+    @media (max-width: 640px) {
+      header h1 { font-size: 0.85rem !important; }
+      #studioInfoModalCard { max-width: 100% !important; max-height: 92vh !important; }
+    }
   </style>
 </head>
 <body class="h-[100dvh] flex flex-col overflow-hidden">
@@ -345,9 +363,6 @@
       <button id="coverPngBtn" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-semibold border border-slate-700 transition" title="Export Thumbnail / Cover PNG">
         🖼 কভার PNG
       </button>
-      <button id="selfTestBtn" class="px-2.5 py-1.5 rounded-xl bg-emerald-900/60 hover:bg-emerald-800/70 text-emerald-300 text-xs font-semibold border border-emerald-700/60 transition" title="স্বয়ংক্রিয় সেলফ-টেস্ট চালান">
-        ✓ টেস্ট
-      </button>
       <button id="noticeBoardBtn" class="relative px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-semibold border border-slate-700 transition" title="অ্যাডমিন নোটিশ বোর্ড দেখুন">
         📢 নোটিশ
         <span id="noticeUnreadDot" class="hidden absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-slate-950"></span>
@@ -355,15 +370,31 @@
       <button id="contactInfoBtn" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 text-xs font-semibold border border-slate-700 transition" title="যোগাযোগ / Facebook ID">
         💬 কন্টাক্ট
       </button>
-      <button id="globalAdminBtn" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-semibold border border-slate-700 transition" title="এক ক্লিকে পুরো স্টুডিওর অ্যাডমিন লগইন/লগআউট">
-        🔒 Admin
+      <button id="aboutInfoBtn" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 text-xs font-semibold border border-slate-700 transition" title="About 2DFStudio v9.0">
+        ℹ️ About
       </button>
-      <button id="uiLangToggleBtn" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-indigo-300 text-xs font-semibold border border-slate-700 transition" title="বাংলা / English ভাষা পরিবর্তন">
-        🌐 EN
+      <button id="donateInfoBtn" class="px-2.5 py-1.5 rounded-xl bg-rose-950/70 hover:bg-rose-900/70 text-rose-300 text-xs font-semibold border border-rose-700/50 transition" title="ডোনেট ও সাপোর্ট">
+        ❤️ Donate
       </button>
-      <button id="uiThemeToggleBtn" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 text-xs font-semibold border border-slate-700 transition" title="ডার্ক / সফট গ্রিন লাইট মোড পরিবর্তন">
-        🌿 লাইট মোড
-      </button>
+      <details id="hdrMoreMenu" class="relative">
+        <summary class="list-none cursor-pointer select-none px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition" title="অতিরিক্ত অপশন">
+          ⋮ আরও
+        </summary>
+        <div class="absolute right-0 mt-1.5 w-44 rounded-xl bg-slate-900 border border-slate-700 shadow-2xl p-1.5 flex flex-col gap-1 z-50">
+          <button id="selfTestBtn" class="w-full text-left px-2.5 py-1.5 rounded-lg bg-emerald-900/40 hover:bg-emerald-800/60 text-emerald-300 text-xs font-semibold transition" title="স্বয়ংক্রিয় সেলফ-টেস্ট চালান">
+            ✓ টেস্ট
+          </button>
+          <button id="globalAdminBtn" class="w-full text-left px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-semibold transition" title="এক ক্লিকে পুরো স্টুডিওর অ্যাডমিন লগইন/লগআউট">
+            🔒 Admin
+          </button>
+          <button id="uiLangToggleBtn" class="w-full text-left px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-indigo-300 text-xs font-semibold transition" title="বাংলা / English ভাষা পরিবর্তন">
+            🌐 EN
+          </button>
+          <button id="uiThemeToggleBtn" class="w-full text-left px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 text-xs font-semibold transition" title="ডার্ক / সফট গ্রিন লাইট মোড পরিবর্তন">
+            🌿 লাইট মোড
+          </button>
+        </div>
+      </details>
       <button id="fullscreenBtn" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition" title="Clean Fullscreen Preview">
         ⛶ ফুলস্ক্রিন
       </button>
@@ -1308,9 +1339,11 @@
   <div id="studioInfoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-3">
     <div id="studioInfoModalCard" class="w-full max-w-lg bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
       <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2">
-        <div class="flex items-center gap-1.5">
-          <button id="modalTabNoticeBtn" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold text-xs transition">📢 নোটিশ বোর্ড</button>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="modalTabNoticeBtn" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold text-xs transition">📢 নোটিশ</button>
           <button id="modalTabContactBtn" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 border border-transparent hover:bg-slate-700 font-bold text-xs transition">💬 কন্টাক্ট</button>
+          <button id="modalTabAboutBtn" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 border border-transparent hover:bg-slate-700 font-bold text-xs transition">ℹ️ About</button>
+          <button id="modalTabDonateBtn" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 border border-transparent hover:bg-slate-700 font-bold text-xs transition">❤️ Donate</button>
         </div>
         <button id="closeStudioInfoModalBtn" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs">✕ বন্ধ</button>
       </div>
@@ -1376,6 +1409,84 @@
             <input id="contactRoleInput" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" placeholder="পরিচিতি / নোট (যেমন: Admin & Support)..." />
             <input id="contactFbInput" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" placeholder="Facebook ID, ইউজারনেম বা প্রোফাইল লিংক..." />
             <button id="saveContactBtn" class="px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs">💾 কন্টাক্ট সেভ</button>
+          </div>
+        </div>
+
+        <!-- About Section -->
+        <div id="aboutSectionPanel" class="hidden modal-subcard bg-slate-950/70 border border-slate-800 rounded-xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-xs font-bold text-emerald-400 uppercase tracking-wider">ℹ️ About 2DFStudio v9.0</h4>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Universal Edition</span>
+          </div>
+          <p class="text-xs text-slate-200 leading-relaxed">
+            <strong>2DFStudio v9.0</strong> হলো বাংলা ও ইংরেজি শর্ট-ফর্ম (9:16 Reels / Shorts / TikTok) এবং 16:9 এক্সপ্লেইনার ভিডিও বানানোর সম্পূর্ণ ব্রাউজার-ভিত্তিক স্টুডিও। কোনো হেভি সফটওয়্যার ছাড়াই সরাসরি ব্রাউজারে সিন, ভয়েস-সিঙ্ক, সাবটাইটেল ও ফুল-HD MP4 এক্সপোর্ট করা যায়।
+          </p>
+          <ul class="text-[11px] text-slate-300 space-y-1 list-disc pl-4">
+            <li>১-ক্লিক ZIP প্যাক ইমপোর্ট (`project.json`, `subtitles.srt`, অডিও ও সিন ইমেজ)</li>
+            <li>৪০+ সিন ইঞ্জিন, ১৮টি সাবটাইটেল স্টাইল ও ফুলস্ক্রিন 9:16 সাপোর্ট</li>
+            <li>৪ প্ল্যাটফর্ম অটো-শিডিউলার ইন্টিগ্রেশন (Facebook, YouTube, TikTok, Instagram)</li>
+            <li>১০০% ক্লায়েন্ট-সাইড রেন্ডারিং — আপনার ফাইল আপনার ব্রাউজারেই থাকে</li>
+          </ul>
+          <div class="pt-1 flex flex-wrap items-center gap-2">
+            <a href="./scheduler" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-500/40 font-semibold text-xs transition">📅 অটো-শিডিউলার খুলুন</a>
+            <button type="button" id="aboutToContactBtn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 font-semibold text-xs transition">💬 যোগাযোগ করুন</button>
+          </div>
+          <div class="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+            <span>পরিকল্পনা ও নির্মাণে: <strong class="text-slate-200">Faysal Sarkar</strong></span>
+            <a href="https://www.facebook.com/AloorPothiksomaj" target="_blank" rel="noopener noreferrer" class="text-emerald-300 hover:underline font-medium">আলোর পথিক</a>
+          </div>
+        </div>
+
+        <!-- Donate / Support Section -->
+        <div id="donateSectionPanel" class="hidden modal-subcard bg-slate-950/70 border border-slate-800 rounded-xl p-3.5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-xs font-bold text-rose-400 uppercase tracking-wider">❤️ দ্বীনের কাজে সহযোগিতা (Donate)</h4>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">আলোর পথিক</span>
+          </div>
+          <p id="donateDisplayText" class="text-xs text-slate-200 leading-relaxed whitespace-pre-line"></p>
+          <div class="rounded-lg bg-amber-500/10 border border-amber-500/30 px-2.5 py-2 text-[11px] text-amber-200">
+            ⚠️ অনুরোধ: যেকোনো অর্থ পাঠানোর আগে আমাদের অফিসিয়াল পেজ ও কার্যক্রম ভালোভাবে দেখে, বুঝে ও যাচাই করে স্বেচ্ছায় দান করুন।
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <a id="donateOfficialLink" href="https://alor-pothik-shomaj-shongho.vercel.app/donate" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs inline-flex items-center gap-1.5 transition">
+              🌐 আলোর পথিক ডোনেট পেজ খুলুন
+            </a>
+            <a id="donateFbLink" href="https://www.facebook.com/AloorPothiksomaj" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs inline-flex items-center gap-1.5 transition">
+              📘 আলোর পথিক Facebook পেজ
+            </a>
+          </div>
+
+          <div class="space-y-1.5 pt-1">
+            <div class="text-[11px] font-bold text-slate-300">💳 পেমেন্ট মাধ্যম (bKash / Nagad / Bank)</div>
+            <div id="donateAccountsList" class="space-y-2"></div>
+          </div>
+
+          <!-- Admin Edit Donate Fields -->
+          <div id="donateAdminFields" class="hidden pt-2.5 border-t border-slate-800 space-y-2">
+            <div class="text-[11px] font-bold text-amber-300">🔧 অ্যাডমিন: ডোনেট তথ্য ও অ্যাকাউন্ট ম্যানেজ</div>
+            <textarea id="donateTextInput" rows="3" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white" placeholder="ডোনেট পেজের লেখা লিখুন..."></textarea>
+            <input id="donateUrlInput" type="url" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-mono" placeholder="https://alor-pothik-shomaj-shongho.vercel.app/donate" />
+
+            <div class="rounded-lg bg-slate-900/90 border border-slate-700/80 p-2.5 space-y-2">
+              <div class="text-[11px] font-semibold text-emerald-300">+ নতুন অ্যাকাউন্ট যোগ করুন</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                <select id="donateAccTypeInput" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white">
+                  <option value="bKash">bKash</option>
+                  <option value="Nagad">Nagad</option>
+                  <option value="Rocket">Rocket</option>
+                  <option value="Bank">Bank Account</option>
+                  <option value="Other">Other</option>
+                </select>
+                <input id="donateAccLabelInput" type="text" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white" placeholder="ধরন (যেমন: Personal / Islami Bank)" />
+              </div>
+              <input id="donateAccNumberInput" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-mono" placeholder="নম্বর / ব্যাংক অ্যাকাউন্ট নম্বর..." />
+              <input id="donateAccNoteInput" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" placeholder="ঐচ্ছিক: অ্যাকাউন্ট হোল্ডার নাম / শাখা / রাউটিং নম্বর" />
+              <button type="button" id="addDonateAccBtn" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs">+ অ্যাকাউন্ট যোগ করুন</button>
+            </div>
+
+            <div class="flex items-center gap-2 pt-1">
+              <button type="button" id="saveDonateBtn" class="px-3 py-1.5 rounded-lg bg-rose-500 hover:bg-rose-400 text-slate-950 font-bold text-xs">💾 ডোনেট সেভ ও সিঙ্ক</button>
+            </div>
           </div>
         </div>
 
@@ -7905,6 +8016,29 @@
           wx += ww + gap; cursor++;
         });
       });
+    } else if (styleKey === 'clean_white') {
+      const linesW = [];
+      for (let i = 0; i < chunkWords.length; i += 4) linesW.push(chunkWords.slice(i, i + 4).join(' '));
+      const lh = fs * 1.32;
+      const startY = sb.y + sb.h * 0.5 - ((linesW.length - 1) * lh) * 0.5;
+      c.font = `700 ${fs}px "${font}", "Hind Siliguri", sans-serif`;
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.shadowColor = 'rgba(0,0,0,0.85)';
+      c.shadowBlur = Math.max(8, fs * 0.28);
+      c.shadowOffsetY = Math.max(2, fs * 0.07);
+      linesW.forEach((ln, idx) => {
+        const ly = startY + idx * lh;
+        c.lineJoin = 'round';
+        c.miterLimit = 2;
+        c.lineWidth = Math.max(3, fs * 0.14);
+        c.strokeStyle = 'rgba(2,6,23,0.9)';
+        c.strokeText(ln, sb.x + sb.w * 0.5, ly);
+        c.fillStyle = '#ffffff';
+        c.fillText(ln, sb.x + sb.w * 0.5, ly);
+      });
+      c.shadowBlur = 0;
+      c.shadowOffsetY = 0;
     } else {
       c.restore();
       return false;
@@ -7913,26 +8047,6 @@
     return true;
   }
 
-  // --- K. Reels Safe-Zone Overlay Guide (Preview Only) ---
-  function drawReelsSafeZoneOverlay(c, W, H) {
-    c.save();
-    c.fillStyle = 'rgba(239, 68, 68, 0.14)';
-    // Top notch/header area
-    c.fillRect(0, 0, W, H * 0.11);
-    // Right action buttons column (Like/Comment/Share)
-    c.fillRect(W * 0.83, H * 0.42, W * 0.17, H * 0.42);
-    // Bottom caption & audio bar area
-    c.fillRect(0, H * 0.84, W, H * 0.16);
-    // Safe box border
-    c.strokeStyle = 'rgba(56, 189, 248, 0.85)';
-    c.lineWidth = 2; c.setLineDash([10, 8]);
-    c.strokeRect(W * 0.04, H * 0.11, W * 0.79, H * 0.73);
-    c.setLineDash([]);
-    c.fillStyle = 'rgba(56, 189, 248, 0.95)';
-    c.font = '700 14px Inter, sans-serif'; c.textAlign = 'left';
-    c.fillText('REELS SAFE ZONE (এক্সপোর্টে আসবে না)', W * 0.05, H * 0.13);
-    c.restore();
-  }
 
   // =========================================================
   // UNIVERSAL INFINITE WHITEBOARD CAMERA-PAN ENGINE
@@ -12106,8 +12220,21 @@
     }
 
     // Mode B: VS Split Comparison (Red X vs Green Check)
-    const leftItems = Array.isArray(sc.leftItems) ? sc.leftItems : [];
-    const rightItems = Array.isArray(sc.rightItems) ? sc.rightItems : [];
+    let leftItems = Array.isArray(sc.leftItems) ? sc.leftItems.filter(Boolean) : [];
+    let rightItems = Array.isArray(sc.rightItems) ? sc.rightItems.filter(Boolean) : [];
+    if (!leftItems.length && !rightItems.length && Array.isArray(sc.items) && sc.items.length > 0) {
+      const cleanItems = sc.items.filter(Boolean);
+      const mid = Math.ceil(cleanItems.length / 2);
+      leftItems = cleanItems.slice(0, mid);
+      rightItems = cleanItems.slice(mid);
+    }
+    const vsTitleParts = (!sc.leftTitle || !sc.rightTitle) && typeof sc.title === 'string' && /\s*(?:বনাম|\bvs\.?\b)\s*/i.test(sc.title)
+      ? sc.title.split(/\s*(?:বনাম|\bvs\.?\b)\s*/i).map((s) => s.trim()).filter(Boolean)
+      : [];
+    const leftTitleResolved = sc.leftTitle || (vsTitleParts.length >= 2 ? vsTitleParts[0] : 'আগে / ভুল');
+    const rightTitleResolved = sc.rightTitle || (vsTitleParts.length >= 2 ? vsTitleParts[1] : 'এখন / সঠিক');
+    const useNeutralIcons = vsTitleParts.length >= 2 && !sc.leftItems && !sc.rightItems;
+
     const drawSide = (x, y, w, h, title, items, isGood, delayBase) => {
       const p = easeOutCubic(clamp((localT - delayBase) / 0.5, 0, 1));
       c.save();
@@ -12118,30 +12245,55 @@
       roundRect(c, x, y, w, h, 16);
       c.fill(); c.stroke();
 
-      const tFs = Math.round(clamp(w * 0.068, 16, 26));
+      const tFs = Math.round(clamp(w * 0.064, 16, 26));
       c.font = `800 ${tFs}px '${font}', sans-serif`;
       c.fillStyle = isGood ? '#34d399' : '#fb7185';
       c.textAlign = 'center'; c.textBaseline = 'middle';
-      c.fillText((isGood ? '✓ ' : '✕ ') + (title || ''), x + w / 2, y + 26);
+      const headPrefix = useNeutralIcons ? '' : (isGood ? '✓ ' : '✕ ');
+      c.fillText(headPrefix + (title || ''), x + w / 2, y + 30);
 
-      const iFs = Math.round(clamp(w * 0.052, 13, 21));
-      c.font = `600 ${iFs}px '${font}', sans-serif`;
-      c.textAlign = 'left';
-      let iy = y + 54;
-      items.forEach((it, idx) => {
-        const ip = easeOutCubic(clamp((localT - (delayBase + 0.25 + idx * 0.3)) / 0.4, 0, 1));
-        if (ip <= 0.01) return;
-        c.save();
-        c.globalAlpha *= ip;
-        c.fillStyle = '#f8fafc';
-        const lines = wrapText(c, (isGood ? '✓  ' : '✕  ') + it, w - 28);
-        lines.forEach((ln) => {
-          if (iy < y + h - 10) c.fillText(ln, x + 16, iy);
-          iy += iFs * 1.4;
+      // Subtle divider under card title
+      c.strokeStyle = isGood ? 'rgba(52, 211, 153, 0.25)' : 'rgba(251, 113, 133, 0.25)';
+      c.lineWidth = 1;
+      c.beginPath(); c.moveTo(x + 20, y + 52); c.lineTo(x + w - 20, y + 52); c.stroke();
+
+      const singleCentered = items.length === 1;
+      const iFs = Math.round(clamp(w * (singleCentered ? 0.066 : 0.052), 14, singleCentered ? 28 : 21));
+      c.font = `700 ${iFs}px '${font}', sans-serif`;
+      c.textAlign = singleCentered ? 'center' : 'left';
+      if (singleCentered) {
+        const ip = easeOutCubic(clamp((localT - (delayBase + 0.25)) / 0.4, 0, 1));
+        if (ip > 0.01) {
+          c.save();
+          c.globalAlpha *= ip;
+          c.fillStyle = '#f8fafc';
+          const lines = wrapText(c, items[0], w - 36);
+          const lh = iFs * 1.38;
+          let iy = y + 56 + (h - 64) / 2 - ((lines.length - 1) * lh) / 2;
+          lines.forEach((ln) => {
+            c.fillText(ln, x + w / 2, iy);
+            iy += lh;
+          });
+          c.restore();
+        }
+      } else {
+        let iy = y + 72;
+        items.forEach((it, idx) => {
+          const ip = easeOutCubic(clamp((localT - (delayBase + 0.25 + idx * 0.3)) / 0.4, 0, 1));
+          if (ip <= 0.01) return;
+          c.save();
+          c.globalAlpha *= ip;
+          c.fillStyle = '#f8fafc';
+          const bullet = useNeutralIcons ? '•  ' : (isGood ? '✓  ' : '✕  ');
+          const lines = wrapText(c, bullet + it, w - 28);
+          lines.forEach((ln) => {
+            if (iy < y + h - 10) c.fillText(ln, x + 16, iy);
+            iy += iFs * 1.4;
+          });
+          iy += 6;
+          c.restore();
         });
-        iy += 6;
-        c.restore();
-      });
+      }
       c.restore();
     };
 
@@ -12149,8 +12301,8 @@
     const areaH = Math.max(180, safeBot - areaTop);
     if (isPortrait) {
       const boxH = (areaH - 28) / 2;
-      drawSide(padX, areaTop, contentW, boxH, sc.leftTitle || 'আগে / ভুল', leftItems, false, 0.15);
-      drawSide(padX, areaTop + boxH + 28, contentW, boxH, sc.rightTitle || 'এখন / সঠিক', rightItems, true, 0.55);
+      drawSide(padX, areaTop, contentW, boxH, leftTitleResolved, leftItems, false, 0.15);
+      drawSide(padX, areaTop + boxH + 28, contentW, boxH, rightTitleResolved, rightItems, true, 0.55);
       // Center VS Medallion
       const vy = areaTop + boxH + 14;
       c.save();
@@ -12163,8 +12315,8 @@
       c.restore();
     } else {
       const boxW = (contentW - 34) / 2;
-      drawSide(padX, areaTop, boxW, areaH, sc.leftTitle || 'আগে / ভুল', leftItems, false, 0.15);
-      drawSide(padX + boxW + 34, areaTop, boxW, areaH, sc.rightTitle || 'এখন / সঠিক', rightItems, true, 0.55);
+      drawSide(padX, areaTop, boxW, areaH, leftTitleResolved, leftItems, false, 0.15);
+      drawSide(padX + boxW + 34, areaTop, boxW, areaH, rightTitleResolved, rightItems, true, 0.55);
       const vx = W / 2, vy = areaTop + areaH / 2;
       c.save();
       c.fillStyle = '#facc15';
@@ -14011,8 +14163,7 @@
   function updatePlayButtons() {
     const isEnLang = window.__2dfLang === 'en'; const lbl = state.isPlaying ? (isEnLang ? '⏸ Pause' : '⏸ পজ') : (isEnLang ? '▶ Play' : '▶ প্লে');
     $('playPauseBtn').textContent = lbl;
-    if ($('hdrPlayBtn')) $('hdrPlayBtn').textContent = lbl;
-  }
+      }
 
   // =========================================================
   // 14. INDEXEDDB STORAGE (5 PROJECT SLOTS + AUTO-SAVE)
@@ -14531,8 +14682,7 @@
     // Playback & Scrubber
     const togglePlay = () => state.isPlaying ? stopPlayback() : startPlayback();
     $('playPauseBtn').onclick = togglePlay;
-    if ($('hdrPlayBtn')) $('hdrPlayBtn').onclick = togglePlay;
-    $('restartBtn').onclick = () => { stopPlayback(); state.currentTime = 0; drawPreviewNow(); };
+        $('restartBtn').onclick = () => { stopPlayback(); state.currentTime = 0; drawPreviewNow(); };
     (() => {
       const track = $('timelineTrack');
       let scrubbing = false;
@@ -15248,6 +15398,11 @@
       role: 'যেকোনো সহায়তা বা যোগাযোগের জন্য',
       fbId: 'https://www.facebook.com/'
     };
+    const DEFAULT_STUDIO_DONATE = {
+      text: "এই 2DFStudio প্ল্যাটফর্মটি তৈরি করা হয়েছে দ্বীনের কাজ ও ইসলামিক দাওয়াহ ছড়িয়ে দেওয়ার উদ্দেশ্যে—আমাদের সামাজিক ও দাওয়াহ সংগঠন ‘আলোর পথিক (Alor Pothik)’-এর উদ্যোগে।\n\nআপনি চাইলে আমাদের দাওয়াহ ও সমাজসেবামূলক কাজে সামর্থ্য অনুযায়ী সহযোগিতা করতে পারেন। আপনার প্রতিটি সহযোগিতা ভিডিও কনটেন্ট, দাওয়াহ প্রচার ও মানুষের কল্যাণে ব্যয় করা হয়।",
+      officialUrl: "https://alor-pothik-shomaj-shongho.vercel.app/donate",
+      accounts: []
+    };
     const DEFAULT_FIREBASE_DB_URL = 'https://apfstudio-default-rtdb.asia-southeast1.firebasedatabase.app';
     /*__2DF_INFO_END__*/
     const ADMIN_INFO_PIN_SHA256 = '158a323a7ba44870f23d96f1516dd70aa48e9a72db4ebb026b0a89e212a208ab';
@@ -15276,6 +15431,7 @@
         const payload = {
           notice: loadNoticeData(),
           contact: loadContactData(),
+          donate: loadDonateData(),
           aiSkill: ($('aiSkillTextarea')?.value || DEFAULT_AI_SKILL),
           alorBarta: (typeof window.__getAlorBartaConfig === 'function' ? window.__getAlorBartaConfig() : null),
           updatedAt: Date.now()
@@ -15303,6 +15459,7 @@
         if (!data || typeof data !== 'object') return;
         if (data.notice) localStorage.setItem('2dfstudio_admin_notice', JSON.stringify(data.notice));
         if (data.contact) localStorage.setItem('2dfstudio_admin_contact', JSON.stringify(data.contact));
+        if (data.donate && typeof data.donate === 'object') localStorage.setItem('2dfstudio_admin_donate', JSON.stringify(data.donate));
         if (typeof data.aiSkill === 'string') {
           localStorage.setItem('2dfstudio_ai_skill_prompt', data.aiSkill);
           if ($('aiSkillTextarea')) $('aiSkillTextarea').value = data.aiSkill;
@@ -15338,6 +15495,115 @@
         if (raw) return { ...DEFAULT_STUDIO_CONTACT, ...JSON.parse(raw) };
       } catch (e) {}
       return { ...DEFAULT_STUDIO_CONTACT };
+    };
+    const loadDonateData = () => {
+      try {
+        const raw = localStorage.getItem('2dfstudio_admin_donate');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            text: (typeof parsed.text === 'string' && parsed.text.trim()) ? parsed.text : DEFAULT_STUDIO_DONATE.text,
+            officialUrl: (typeof parsed.officialUrl === 'string' && parsed.officialUrl.trim()) ? parsed.officialUrl.trim() : DEFAULT_STUDIO_DONATE.officialUrl,
+            accounts: Array.isArray(parsed.accounts) ? parsed.accounts : []
+          };
+        }
+      } catch (e) {}
+      return { ...DEFAULT_STUDIO_DONATE, accounts: Array.isArray(DEFAULT_STUDIO_DONATE.accounts) ? DEFAULT_STUDIO_DONATE.accounts.slice() : [] };
+    };
+    const saveDonateLocal = (data) => {
+      try { localStorage.setItem('2dfstudio_admin_donate', JSON.stringify(data)); } catch (e) {}
+    };
+    const renderDonateAccounts = () => {
+      const data = loadDonateData();
+      if ($('donateDisplayText')) $('donateDisplayText').textContent = data.text || DEFAULT_STUDIO_DONATE.text;
+      if ($('donateOfficialLink')) {
+        const u = (data.officialUrl || DEFAULT_STUDIO_DONATE.officialUrl).trim();
+        $('donateOfficialLink').href = /^https?:\/\//i.test(u) ? u : DEFAULT_STUDIO_DONATE.officialUrl;
+      }
+      if ($('donateTextInput') && document.activeElement !== $('donateTextInput')) $('donateTextInput').value = data.text || '';
+      if ($('donateUrlInput') && document.activeElement !== $('donateUrlInput')) $('donateUrlInput').value = data.officialUrl || DEFAULT_STUDIO_DONATE.officialUrl;
+      const listEl = $('donateAccountsList');
+      if (!listEl) return;
+      listEl.innerHTML = '';
+      const accounts = Array.isArray(data.accounts) ? data.accounts : [];
+      if (accounts.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'rounded-lg bg-slate-900/70 border border-dashed border-slate-700 px-3 py-2.5 text-[11px] text-slate-400';
+        empty.textContent = 'সরাসরি পেমেন্ট নম্বর দেখতে উপরের ‘আলোর পথিক ডোনেট পেজ’ অথবা ‘আলোর পথিক Facebook পেজ’ খুলুন।';
+        listEl.appendChild(empty);
+        return;
+      }
+      const badgeCls = {
+        bKash: 'bg-pink-500/20 text-pink-300 border-pink-500/40',
+        Nagad: 'bg-orange-500/20 text-orange-300 border-orange-500/40',
+        Rocket: 'bg-purple-500/20 text-purple-300 border-purple-500/40',
+        Bank: 'bg-sky-500/20 text-sky-300 border-sky-500/40',
+        Other: 'bg-slate-700/60 text-slate-200 border-slate-600'
+      };
+      accounts.forEach((acc, idx) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-lg bg-slate-900/90 border border-slate-800 p-2.5 flex items-start justify-between gap-2';
+        const left = document.createElement('div');
+        left.className = 'min-w-0 space-y-0.5';
+        const top = document.createElement('div');
+        top.className = 'flex flex-wrap items-center gap-1.5';
+        const badge = document.createElement('span');
+        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full border ' + (badgeCls[acc.type] || badgeCls.Other);
+        badge.textContent = acc.type || 'Payment';
+        top.appendChild(badge);
+        if (acc.label) {
+          const lbl = document.createElement('span');
+          lbl.className = 'text-[11px] text-slate-300 font-semibold';
+          lbl.textContent = acc.label;
+          top.appendChild(lbl);
+        }
+        left.appendChild(top);
+        const num = document.createElement('div');
+        num.className = 'text-xs font-mono font-bold text-white break-all select-all pt-0.5';
+        num.textContent = acc.number || '';
+        left.appendChild(num);
+        if (acc.note) {
+          const nt = document.createElement('div');
+          nt.className = 'text-[10px] text-slate-400';
+          nt.textContent = acc.note;
+          left.appendChild(nt);
+        }
+        const actions = document.createElement('div');
+        actions.className = 'shrink-0 flex items-center gap-1';
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'px-2 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 text-[10px] font-semibold transition';
+        copyBtn.textContent = '📋 কপি';
+        copyBtn.onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(String(acc.number || ''));
+            showToast('✓ কপি হয়েছে: ' + (acc.number || ''));
+          } catch (e) {
+            showToast('নম্বর সিলেক্ট করে কপি করুন।');
+          }
+        };
+        actions.appendChild(copyBtn);
+        if (isInfoAdminUnlocked) {
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'px-2 py-1 rounded-md bg-rose-950/70 hover:bg-rose-900 text-rose-300 text-[10px] font-semibold border border-rose-800/50 transition';
+          delBtn.textContent = '✕';
+          delBtn.title = 'অ্যাকাউন্ট মুছুন';
+          delBtn.onclick = () => {
+            if (!isInfoAdminUnlocked) return;
+            const cur = loadDonateData();
+            cur.accounts.splice(idx, 1);
+            saveDonateLocal(cur);
+            renderDonateAccounts();
+            showToast('🗑 অ্যাকাউন্ট মুছে ফেলা হয়েছে।');
+            pushLiveToFirebase(true);
+          };
+          actions.appendChild(delBtn);
+        }
+        card.appendChild(left);
+        card.appendChild(actions);
+        listEl.appendChild(card);
+      });
     };
 
     const renderNoticeAndContact = () => {
@@ -15419,6 +15685,8 @@
       isInfoAdminUnlocked = unlocked;
       if ($('noticeAdminFields')) $('noticeAdminFields').classList.toggle('hidden', !unlocked);
       if ($('contactAdminFields')) $('contactAdminFields').classList.toggle('hidden', !unlocked);
+      if ($('donateAdminFields')) $('donateAdminFields').classList.toggle('hidden', !unlocked);
+      renderDonateAccounts();
       if ($('exportPublicHtmlBtn')) $('exportPublicHtmlBtn').classList.toggle('hidden', !unlocked);
       if ($('firebaseAdminBox')) $('firebaseAdminBox').classList.toggle('hidden', !unlocked);
       if ($('modalAdminUnlockBtn')) $('modalAdminUnlockBtn').textContent = unlocked ? '🔓 লক করুন' : '🔒 Admin এডিট';
@@ -15432,22 +15700,30 @@
     window.__setModalAdminState = setModalAdminState;
 
     const switchStudioInfoTab = (tab) => {
-      const isContact = tab === 'contact';
-      if ($('noticeSectionPanel')) $('noticeSectionPanel').classList.toggle('hidden', isContact);
-      if ($('contactSectionPanel')) $('contactSectionPanel').classList.toggle('hidden', !isContact);
-      if ($('modalTabNoticeBtn')) {
-        $('modalTabNoticeBtn').className = !isContact
-          ? 'px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold text-xs transition'
-          : 'px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 border border-transparent hover:bg-slate-700 font-bold text-xs transition';
-      }
-      if ($('modalTabContactBtn')) {
-        $('modalTabContactBtn').className = isContact
-          ? 'px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/40 font-bold text-xs transition'
-          : 'px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 border border-transparent hover:bg-slate-700 font-bold text-xs transition';
-      }
+      const t = ['notice', 'contact', 'about', 'donate'].includes(tab) ? tab : 'notice';
+      const panels = {
+        notice: 'noticeSectionPanel',
+        contact: 'contactSectionPanel',
+        about: 'aboutSectionPanel',
+        donate: 'donateSectionPanel',
+      };
+      const btnStyles = {
+        notice: { id: 'modalTabNoticeBtn', active: 'px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold text-xs transition' },
+        contact: { id: 'modalTabContactBtn', active: 'px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/40 font-bold text-xs transition' },
+        about: { id: 'modalTabAboutBtn', active: 'px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold text-xs transition' },
+        donate: { id: 'modalTabDonateBtn', active: 'px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/40 font-bold text-xs transition' },
+      };
+      const idleCls = 'px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 border border-transparent hover:bg-slate-700 font-bold text-xs transition';
+      Object.entries(panels).forEach(([k, pid]) => {
+        if ($(pid)) $(pid).classList.toggle('hidden', k !== t);
+      });
+      Object.entries(btnStyles).forEach(([k, cfg]) => {
+        if ($(cfg.id)) $(cfg.id).className = (k === t) ? cfg.active : idleCls;
+      });
     };
     const openStudioInfoModal = (tab = 'notice') => {
       renderNoticeAndContact();
+      renderDonateAccounts();
       switchStudioInfoTab(tab);
       if ($('studioInfoModal')) {
         $('studioInfoModal').classList.remove('hidden');
@@ -15468,6 +15744,46 @@
     if ($('topNoticeOpenBtn')) $('topNoticeOpenBtn').onclick = () => openStudioInfoModal('notice');
     if ($('modalTabNoticeBtn')) $('modalTabNoticeBtn').onclick = () => switchStudioInfoTab('notice');
     if ($('modalTabContactBtn')) $('modalTabContactBtn').onclick = () => switchStudioInfoTab('contact');
+    if ($('modalTabAboutBtn')) $('modalTabAboutBtn').onclick = () => switchStudioInfoTab('about');
+    if ($('modalTabDonateBtn')) $('modalTabDonateBtn').onclick = () => switchStudioInfoTab('donate');
+    if ($('aboutToContactBtn')) $('aboutToContactBtn').onclick = () => switchStudioInfoTab('contact');
+    if ($('aboutInfoBtn')) $('aboutInfoBtn').onclick = () => openStudioInfoModal('about');
+    if ($('donateInfoBtn')) $('donateInfoBtn').onclick = () => openStudioInfoModal('donate');
+    if ($('addDonateAccBtn')) {
+      $('addDonateAccBtn').onclick = () => {
+        if (!isInfoAdminUnlocked) return;
+        const type = ($('donateAccTypeInput')?.value || 'bKash').trim();
+        const label = ($('donateAccLabelInput')?.value || '').trim();
+        const number = ($('donateAccNumberInput')?.value || '').trim();
+        const note = ($('donateAccNoteInput')?.value || '').trim();
+        if (!number) {
+          showToast('নম্বর বা ব্যাংক অ্যাকাউন্ট নম্বর লিখুন।', true);
+          return;
+        }
+        const cur = loadDonateData();
+        cur.accounts.push({ type, label, number, note });
+        saveDonateLocal(cur);
+        if ($('donateAccLabelInput')) $('donateAccLabelInput').value = '';
+        if ($('donateAccNumberInput')) $('donateAccNumberInput').value = '';
+        if ($('donateAccNoteInput')) $('donateAccNoteInput').value = '';
+        renderDonateAccounts();
+        showToast('✓ নতুন পেমেন্ট অ্যাকাউন্ট যোগ হয়েছে!');
+        pushLiveToFirebase(true);
+      };
+    }
+    if ($('saveDonateBtn')) {
+      $('saveDonateBtn').onclick = () => {
+        if (!isInfoAdminUnlocked) return;
+        const cur = loadDonateData();
+        cur.text = ($('donateTextInput')?.value || '').trim() || DEFAULT_STUDIO_DONATE.text;
+        cur.officialUrl = ($('donateUrlInput')?.value || '').trim() || DEFAULT_STUDIO_DONATE.officialUrl;
+        saveDonateLocal(cur);
+        renderDonateAccounts();
+        showToast('✓ ডোনেট তথ্য সেভ হয়েছে!');
+        pushLiveToFirebase(false);
+      };
+    }
+    renderDonateAccounts();
     if ($('closeTopNoticeBtn')) {
       $('closeTopNoticeBtn').onclick = () => {
         try { sessionStorage.setItem('2df_notice_dismissed', '1'); } catch (e) {}
@@ -15490,7 +15806,8 @@
         const skillVal = ($('aiSkillTextarea')?.value || DEFAULT_AI_SKILL);
         const safeJson = (v, sp = 0) => JSON.stringify(v, null, sp).replace(/<\/script>/gi, '<\\/script>');
         const fbUrlVal = getFirebaseDbUrl();
-        const newInfoBlock = `/*__2DF_INFO_START__*/\n    const DEFAULT_STUDIO_NOTICE = ${safeJson(notice, 6)};\n    const DEFAULT_STUDIO_CONTACT = ${safeJson(contact, 6)};\n    const DEFAULT_FIREBASE_DB_URL = ${safeJson(fbUrlVal)};\n    /*__2DF_INFO_END__*/`;
+        const donate = loadDonateData();
+        const newInfoBlock = `/*__2DF_INFO_START__*/\n    const DEFAULT_STUDIO_NOTICE = ${safeJson(notice, 6)};\n    const DEFAULT_STUDIO_CONTACT = ${safeJson(contact, 6)};\n    const DEFAULT_STUDIO_DONATE = ${safeJson(donate, 6)};\n    const DEFAULT_FIREBASE_DB_URL = ${safeJson(fbUrlVal)};\n    /*__2DF_INFO_END__*/`;
         const newSkillBlock = `/*__2DF_SKILL_START__*/const DEFAULT_AI_SKILL = ${safeJson(skillVal)};/*__2DF_SKILL_END__*/`;
         try {
           let srcHtml = '';
@@ -15767,7 +16084,8 @@
           const td = new TextDecoder('utf-8');
           let jsonApplied = false, srtCount = 0, imgCount = 0, hasAudio = false, hasIntro = false;
 
-          const jsonEntry = entries.find((x) => x.name.toLowerCase().endsWith('.json'));
+          const jsonCandidates = entries.filter((x) => x.name.toLowerCase().endsWith('.json'));
+          const jsonEntry = jsonCandidates.find((x) => /(^|\/)project\.json$/i.test(x.name)) || jsonCandidates.find((x) => !/(^|\/)metadata\.json$/i.test(x.name));
           if (jsonEntry) {
             const jTxt = td.decode(jsonEntry.bytes);
             if ($('jsonEditor')) $('jsonEditor').value = jTxt;
@@ -15778,6 +16096,11 @@
               state.project = parsed;
               state.sceneMedia = {};
               if (typeof parsed.storyMode === 'boolean') state.settings.storyMode = parsed.storyMode;
+              const rawIntroSec = Number(parsed.introThumbSec ?? (parsed.introThumbnail && parsed.introThumbnail.duration) ?? (parsed.intro && parsed.intro.duration));
+              if (Number.isFinite(rawIntroSec) && rawIntroSec >= 0.1 && rawIntroSec <= 10) {
+                state.settings.introThumbSec = rawIntroSec;
+                if ($('introThumbSec')) $('introThumbSec').value = rawIntroSec;
+              }
               state.selectedSceneIdx = 0;
               state.currentTime = 0;
               jsonApplied = true;
@@ -15791,6 +16114,10 @@
             if ($('srtTextarea')) $('srtTextarea').value = sTxt;
             state.srtEntries = parseSrt(sTxt);
             srtCount = state.srtEntries.length;
+          } else if (jsonApplied) {
+            state.settings.srtText = '';
+            if ($('srtTextarea')) $('srtTextarea').value = '';
+            state.srtEntries = [];
           }
 
           const mediaEntries = entries
