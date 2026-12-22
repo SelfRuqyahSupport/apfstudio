@@ -1495,10 +1495,14 @@ function attachThumbFile(file, labelName, isManual = true) {
 }
 
 $('mp4Input').addEventListener('change', (e) => {
-  if (e.target.files[0]) { attachVideoFile(e.target.files[0]); showToast('অরিজিনাল ভিডিও যুক্ত হয়েছে — ০.১২s থাম্বনেইল অটো নেওয়া হচ্ছে!'); }
+  const f = e.target.files[0];
+  e.target.value = '';
+  if (f) { attachVideoFile(f); showToast('অরিজিনাল ভিডিও যুক্ত হয়েছে — ০.১২s থাম্বনেইল অটো নেওয়া হচ্ছে!'); }
 });
 $('thumbInput').addEventListener('change', (e) => {
-  if (e.target.files[0]) { attachThumbFile(e.target.files[0], e.target.files[0].name, true); showToast('কাস্টম থাম্বনেইল যুক্ত হয়েছে!'); }
+  const f = e.target.files[0];
+  e.target.value = '';
+  if (f) { attachThumbFile(f, f.name, true); showToast('কাস্টম থাম্বনেইল যুক্ত হয়েছে!'); }
 });
 $('btnRecaptureThumb').addEventListener('click', () => autoCaptureThumbFromCurrentVideo(true));
 
@@ -1520,26 +1524,46 @@ function applyMetadataObject(meta) {
     }
   };
 
-  const fb = meta.facebook || meta.fb || {};
+  const plats = (meta.platforms && typeof meta.platforms === 'object') ? meta.platforms : {};
+  const fmtSpaceTags = (rawTags, rawHashtags, fallbackText = '') => {
+    const srcVal = rawTags ?? rawHashtags;
+    if (Array.isArray(srcVal)) return srcVal.join(' ');
+    if (typeof srcVal === 'string' && srcVal.trim()) return srcVal.trim();
+    const extracted = String(fallbackText || '').match(/#[\p{L}\p{M}\p{N}_]+/gu);
+    return extracted ? extracted.join(' ') : '';
+  };
+
+  const fb = plats.facebook || plats.facebook_reels || plats.fb || meta.facebook || meta.facebook_reels || meta.fb || {};
   if (typeof fb.enabled === 'boolean' && state.connectedPlatforms.facebook) $('fbEnabled').checked = fb.enabled;
-  if (fb.caption) $('fbCaption').value = fb.caption;
-  if (fb.tags || fb.hashtags) $('fbTags').value = Array.isArray(fb.tags) ? fb.tags.join(' ') : (fb.tags || fb.hashtags);
+  if (fb.caption || fb.description) $('fbCaption').value = fb.caption || fb.description;
+  const fbTagStr = fmtSpaceTags(fb.tags, fb.hashtags, fb.caption);
+  if (fbTagStr) $('fbTags').value = fbTagStr;
   setPlatTime(fb, 'fbTime');
 
-  const yt = meta.youtube || meta.yt || {};
+  const yt = plats.youtube || plats.youtube_shorts || plats.yt || meta.youtube || meta.youtube_shorts || meta.yt || {};
   if (typeof yt.enabled === 'boolean' && state.connectedPlatforms.youtube) $('ytEnabled').checked = yt.enabled;
   if (yt.title) $('ytTitle').value = yt.title.slice(0, 100);
-  if (yt.description) $('ytDesc').value = yt.description;
-  if (yt.tags) $('ytTags').value = Array.isArray(yt.tags) ? yt.tags.join(', ') : yt.tags;
+  if (yt.description || yt.caption) $('ytDesc').value = yt.description || yt.caption;
+  if (yt.tags || yt.hashtags) {
+    const tSrc = yt.tags || yt.hashtags;
+    $('ytTags').value = Array.isArray(tSrc) ? tSrc.join(', ') : String(tSrc);
+  }
   if (yt.categoryId) $('ytCategory').value = String(yt.categoryId);
   $('ytPrivacy').value = 'private'; // Always default to Private; switch manually if needed
-  if (yt.playlistId) $('ytPlaylist').value = yt.playlistId;
+  if (yt.playlistId) {
+    $('ytPlaylist').value = yt.playlistId;
+  } else if (yt.playlist && $('ytPlaylist')) {
+    const want = String(yt.playlist).trim().toLowerCase();
+    const matchOpt = [...$('ytPlaylist').options].find(o => o.value && (o.textContent.trim().toLowerCase().includes(want) || want.includes(o.textContent.trim().toLowerCase())));
+    if (matchOpt) $('ytPlaylist').value = matchOpt.value;
+  }
   setPlatTime(yt, 'ytTime');
 
-  const tt = meta.tiktok || meta.tt || {};
+  const tt = plats.tiktok || plats.tt || meta.tiktok || meta.tt || {};
   if (typeof tt.enabled === 'boolean' && state.connectedPlatforms.tiktok) $('ttEnabled').checked = tt.enabled;
-  if (tt.caption) $('ttCaption').value = tt.caption;
-  if (tt.tags || tt.hashtags) $('ttTags').value = Array.isArray(tt.tags) ? tt.tags.join(' ') : (tt.tags || tt.hashtags);
+  if (tt.caption || tt.description) $('ttCaption').value = tt.caption || tt.description;
+  const ttTagStr = fmtSpaceTags(tt.tags, tt.hashtags, tt.caption);
+  if (ttTagStr) $('ttTags').value = ttTagStr;
   if (tt.post_mode) {
     $('ttPostMode').value = tt.post_mode;
   } else if (tt.privacy && tt.privacy !== 'SELF_ONLY') {
@@ -1549,10 +1573,11 @@ function applyMetadataObject(meta) {
   if (tt.privacy && $('ttPostMode').value === 'direct') $('ttPrivacy').value = tt.privacy;
   setPlatTime(tt, 'ttTime');
 
-  const ig = meta.instagram || meta.ig || {};
+  const ig = plats.instagram || plats.instagram_reels || plats.ig || meta.instagram || meta.instagram_reels || meta.ig || {};
   if (typeof ig.enabled === 'boolean' && state.connectedPlatforms.instagram) $('igEnabled').checked = ig.enabled;
-  if (ig.caption) $('igCaption').value = ig.caption;
-  if (ig.tags || ig.hashtags) $('igTags').value = Array.isArray(ig.tags) ? ig.tags.join(' ') : (ig.tags || ig.hashtags);
+  if (ig.caption || ig.description) $('igCaption').value = ig.caption || ig.description;
+  const igTagStr = fmtSpaceTags(ig.tags, ig.hashtags, ig.caption);
+  if (igTagStr) $('igTags').value = igTagStr;
   setPlatTime(ig, 'igTime');
 
   if (hasDistinctTime) setScheduleMode('custom');
@@ -1573,7 +1598,7 @@ function parseCaptionsTxt(raw) {
     sections[cur] += line + '\n';
   }
   const clean = s => s.trim();
-  const extractTags = s => (s.match(/#[\p{L}\p{N}_]+/gu) || []).join(' ');
+  const extractTags = s => (s.match(/#[\p{L}\p{M}\p{N}_]+/gu) || []).join(' ');
   if (clean(sections.fb)) { $('fbCaption').value = clean(sections.fb); if (extractTags(sections.fb)) $('fbTags').value = extractTags(sections.fb); }
   if (clean(sections.yt)) {
     const ytLines = clean(sections.yt).split('\n').filter(Boolean);
@@ -1606,8 +1631,9 @@ async function handleZipFile(file) {
     const capName = names.find(n => /(^|\/)captions\.txt$/i.test(n));
     if (capName) {
       const txt = await zip.files[capName].async('text');
-      if (!metaName) parseCaptionsTxt(txt);
-      setChip('chipCap', 'chipCapVal', metaName ? 'ব্যাকআপ ✓' : 'অটো-ফিল ✓', true);
+      const hasAnyCaption = Boolean($('fbCaption').value.trim() || $('ytTitle').value.trim() || $('ttCaption').value.trim() || $('igCaption').value.trim());
+      if (!metaName || !hasAnyCaption) parseCaptionsTxt(txt);
+      setChip('chipCap', 'chipCapVal', (metaName && hasAnyCaption) ? 'ব্যাকআপ ✓' : 'অটো-ফিল ✓', true);
       filled = true;
     } else setChip('chipCap', 'chipCapVal', 'নেই', false);
 
@@ -1632,7 +1658,7 @@ async function handleZipFile(file) {
 }
 
 const zipDrop = $('zipDrop');
-$('zipInput').addEventListener('change', (e) => { if (e.target.files[0]) handleZipFile(e.target.files[0]); });
+$('zipInput').addEventListener('change', (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) handleZipFile(f); });
 ['dragenter', 'dragover'].forEach(evt => zipDrop.addEventListener(evt, (e) => { e.preventDefault(); zipDrop.classList.add('drag'); }));
 ['dragleave', 'drop'].forEach(evt => zipDrop.addEventListener(evt, (e) => { e.preventDefault(); zipDrop.classList.remove('drag'); }));
 zipDrop.addEventListener('drop', (e) => {
@@ -1752,14 +1778,14 @@ $('btnExportJson').addEventListener('click', () => {
   showToast('metadata.json ডাউনলোড হয়েছে!');
 });
 
-$('btnClearForm').addEventListener('click', () => {
+function resetSchedulerForm(silent = false) {
   ['masterText','masterTags','projectTitle','fbCaption','fbTags','fbTime','ytTitle','ytDesc','ytTags','ytTime','ttCaption','ttTags','ttTime','igCaption','igTags','igTime']
-    .forEach(id => { $(id).value = ''; });
-  if (state.videoUrl) URL.revokeObjectURL(state.videoUrl);
-  if (state.thumbUrl) URL.revokeObjectURL(state.thumbUrl);
+    .forEach(id => { if ($(id)) $(id).value = ''; });
+  if (state.videoUrl) { try { URL.revokeObjectURL(state.videoUrl); } catch {} }
+  if (state.thumbUrl) { try { URL.revokeObjectURL(state.thumbUrl); } catch {} }
   state.videoFile = state.videoUrl = state.videoMeta = state.thumbFile = state.thumbUrl = state.metaJson = null;
   state.thumbManual = false;
-  ['zipInput','mp4Input','thumbInput'].forEach(id => { $(id).value = ''; });
+  ['zipInput','mp4Input','thumbInput'].forEach(id => { if ($(id)) $(id).value = ''; });
   $('videoPreviewBox').innerHTML = '<span>ভিডিও প্রিভিউ নেই</span>';
   $('thumbPreviewBox').innerHTML = '<span>থাম্বনেইল প্রিভিউ নেই</span>';
   $('qualityBox').className = 'quality-box';
@@ -1774,13 +1800,16 @@ $('btnClearForm').addEventListener('click', () => {
   if ($('ttPrivacy')) $('ttPrivacy').value = '';
   ['ttAllowComment','ttAllowDuet','ttAllowStitch','ttCommercialToggle','ttBrandOrganic','ttBrandContent','ttMusicConsent']
     .forEach(id => { if ($(id)) $(id).checked = false; });
+  if ($('uploadProgressFill')) $('uploadProgressFill').style.width = '0%';
+  if ($('uploadProgressPct')) $('uploadProgressPct').textContent = '0%';
   syncTikTokModeUi();
   syncTikTokCommercialUi();
   initDefaultSchedule();
   syncTabChecks();
   syncCounters();
-  showToast('ফর্ম ও সিলেক্ট করা ফাইল পরিষ্কার হয়েছে।');
-});
+  if (!silent) showToast('ফর্ম ও সিলেক্ট করা ফাইল পরিষ্কার হয়েছে।');
+}
+$('btnClearForm').addEventListener('click', () => resetSchedulerForm(false));
 
 /* ==================== UPLOAD WITH LIVE PROGRESS BAR ==================== */
 function putWithProgress(url, file, onProgress) {
@@ -1928,7 +1957,8 @@ $('btnSchedule').addEventListener('click', async () => {
       const out = await res.json().catch(() => ({}));
       if (res.status === 401) throw new Error('Admin PIN ভুল — আবার আনলক করুন।');
       if (!res.ok) throw new Error(out.error || 'শিডিউল সেভ ব্যর্থ');
-      showToast('✅ ক্লাউড কিউতে শিডিউল হয়েছে—নির্ধারিত সময়ে অটো পোস্ট হবে!');
+      showToast('✅ ক্লাউড কিউতে শিডিউল হয়েছে! এখন রিফ্রেশ ছাড়াই পরের ভিডিও আপলোড করতে পারবেন।');
+      resetSchedulerForm(true);
       await loadQueue();
     } else {
       const local = getLocalQueue();
