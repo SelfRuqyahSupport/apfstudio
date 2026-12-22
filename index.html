@@ -490,7 +490,7 @@
                 <span>🎬 ভিডিওর শুরুতে থাম্বনেইল (Intro)</span>
               </label>
               <div class="flex items-center gap-1.5">
-                <input id="introThumbSec" type="number" min="0.1" max="10" step="0.1" value="0.2" class="w-14 bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-[11px] text-center text-sky-200" title="কত সেকেন্ড দেখাবে" />
+                <input id="introThumbSec" type="number" min="0.1" max="10" step="0.1" value="0.3" class="w-14 bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-[11px] text-center text-sky-200" title="কত সেকেন্ড দেখাবে" />
                 <span class="text-[10px] text-slate-400">সে.</span>
                 <button id="clearIntroThumbBtn" class="text-[10px] text-rose-400 hover:underline">সরান</button>
               </div>
@@ -2775,7 +2775,7 @@
       srtText: '',
       logoDataUrl: null,
       introThumbEnabled: false,
-      introThumbSec: 0.2,
+      introThumbSec: 0.3,
       introThumbDataUrl: null
     },
     selectedSceneIdx: 0,
@@ -2931,7 +2931,7 @@
   function getIntroOffset() {
     if (state.settings.introThumbEnabled && state.introThumbImg) {
       const sec = Number(state.settings.introThumbSec);
-      return Number.isFinite(sec) && sec > 0 ? sec : 0.2;
+      return Number.isFinite(sec) && sec > 0 ? sec : 0.3;
     }
     return 0;
   }
@@ -14448,7 +14448,7 @@
     $('fpsSelect').value = String(state.settings.fps);
     if ($('exportFormatSelect')) $('exportFormatSelect').value = state.settings.exportFormat || 'mp4';
     if ($('introThumbToggle')) $('introThumbToggle').checked = Boolean(state.settings.introThumbEnabled);
-    if ($('introThumbSec')) $('introThumbSec').value = String(state.settings.introThumbSec ?? 0.2);
+    if ($('introThumbSec')) $('introThumbSec').value = String(state.settings.introThumbSec ?? 0.3);
     if ($('introThumbStatus')) $('introThumbStatus').textContent = state.introThumbImg ? '✓ সেট হয়েছে' : 'থাম্বনেইল নেই';
 
     state.selectedSceneIdx = clamp(state.selectedSceneIdx, 0, Math.max(0, state.project.scenes.length - 1));
@@ -14991,7 +14991,7 @@
     if ($('introThumbSec')) {
       $('introThumbSec').oninput = () => {
         const v = Number($('introThumbSec').value);
-        state.settings.introThumbSec = Number.isFinite(v) && v >= 0.1 ? v : 0.2;
+        state.settings.introThumbSec = Number.isFinite(v) && v >= 0.1 ? v : 0.3;
         normalizeScenes(); drawPreviewNow(); autoSaveWorkspace();
       };
     }
