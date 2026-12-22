@@ -3318,7 +3318,7 @@
     const toSec = (ts) => {
       const m = ts.trim().match(/(\d+):(\d+):(\d+)[,.](\d+)/);
       if (!m) return 0;
-      return (+m[1]) * 3600 + (+m[2]) * 60 + (+m[3]) + (+m[4]) / 1000;
+      return (+m[1]) * 3600 + (+m[2]) * 60 + (+m[3]) + Number(m[4].padEnd(3, '0').slice(0, 3)) / 1000;
     };
     for (const b of blocks) {
       const lines = b.split('\n').filter(Boolean);
@@ -3408,7 +3408,7 @@
   }
 
   function getWeightedWordState(words, localT, dur, chunkSize, isSrt) {
-    const offset = Number(state.settings.subOffset || 0);
+    const offset = isSrt ? 0 : Number(state.settings.subOffset || 0);
     const adjT = clamp(localT + offset, 0, Math.max(0.1, dur));
     const weights = words.map((wd) => {
       let w = Math.max(2, wd.length);
@@ -8203,8 +8203,9 @@
   // --- J. 5 Viral Subtitle Presets Renderer ---
   const PREMIUM_SUBS = ['pop_bounce', 'outline_pop', 'karaoke_sweep', 'typewriter', 'neon_tube', 'slide_words'];
 
-  function getWordFrac(words, localT, dur) {
-    const adjT = clamp(localT + Number(state.settings.subOffset || 0), 0, Math.max(0.1, dur));
+  function getWordFrac(words, localT, dur, isSrt = false) {
+    const offset = isSrt ? 0 : Number(state.settings.subOffset || 0);
+    const adjT = clamp(localT + offset, 0, Math.max(0.1, dur));
     const weights = words.map((wd) => {
       let w = Math.max(2, wd.length);
       if (/[।?!]$/.test(wd)) w += 6; else if (/[,;—–\-]$/.test(wd)) w += 3;
@@ -8392,7 +8393,7 @@
         });
       });
     } else if (PREMIUM_SUBS.includes(styleKey)) {
-      const gw = getWordFrac(words, localT, dur);
+      const gw = getWordFrac(words, localT, dur, state.srtEntries.length > 0);
       c.textBaseline = 'middle'; c.textAlign = 'left'; c.lineJoin = 'round';
       const gap = c.measureText(' ').width + 6;
       let cursor = 0;
@@ -15025,12 +15026,33 @@
     const chunks = [];
     rec.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
     const done = new Promise((r) => { rec.onstop = r; });
+    if (audioCtxW && audioCtxW.state === 'suspended') {
+      try { await audioCtxW.resume(); } catch (e) {}
+    }
     rec.start();
-    if (audioSrcW) { try { audioSrcW.start(0); } catch (e) {} }
+    let audioStartW = null;
+    if (audioSrcW && audioCtxW) {
+      try {
+        audioStartW = audioCtxW.currentTime;
+        audioSrcW.start(audioStartW);
+      } catch (e) { audioStartW = null; }
+    }
     const start = performance.now();
     while (true) {
-      const t = (performance.now() - start) / 1000;
+      const t = (audioCtxW && audioStartW !== null && audioCtxW.state === 'running')
+        ? Math.max(0, audioCtxW.currentTime - audioStartW)
+        : (performance.now() - start) / 1000;
       if (t >= state.totalDuration || state.cancelExportFlag) break;
+      const curScW = getSceneAtTime(Math.max(0, t - getIntroOffset()));
+      const curMediaW = state.sceneMedia[curScW.idx];
+      if (curMediaW && curMediaW.type === 'video' && curMediaW.el && Number.isFinite(curMediaW.el.duration) && curMediaW.el.duration > 0) {
+        const vidW = curMediaW.el;
+        vidW.pause();
+        const targetVidTW = curScW.localT % curMediaW.el.duration;
+        if (Math.abs(vidW.currentTime - targetVidTW) > 0.04) {
+          try { vidW.currentTime = targetVidTW; } catch (e) {}
+        }
+      }
       renderFrame(offCtx, W, H, t, true);
       const pct = Math.min(99, Math.round((t / state.totalDuration) * 100));
       $('exportProgressBar').style.width = `${pct}%`;
@@ -15058,6 +15080,9 @@
     if (state.currentTime >= state.totalDuration - 0.05) state.currentTime = 0;
     state.isPlaying = true;
     state.lastRafTs = performance.now();
+    state.playStartPerfMs = state.lastRafTs;
+    state.audioStartTimelineT = state.currentTime;
+    state.audioStartCtxTime = null;
     state.lastSfxSceneIdx = -1;
     updatePlayButtons();
 
@@ -15065,16 +15090,18 @@
       const AC = window.AudioContext || window.webkitAudioContext;
       state.liveAudioCtx = new AC();
       if (state.liveAudioCtx.state === 'suspended') state.liveAudioCtx.resume().catch(() => {});
+      const ctxAnchor = state.liveAudioCtx.currentTime;
+      state.audioStartCtxTime = ctxAnchor;
       const introOff = getIntroOffset();
       if (state.voiceBuffer) {
         const vs = state.liveAudioCtx.createBufferSource();
         vs.buffer = state.voiceBuffer;
         vs.connect(state.liveAudioCtx.destination);
         if (state.currentTime < introOff) {
-          vs.start(state.liveAudioCtx.currentTime + (introOff - state.currentTime), 0);
+          vs.start(ctxAnchor + (introOff - state.currentTime), 0);
         } else {
           const vOff = Math.max(0, state.currentTime - introOff);
-          if (vOff < state.voiceBuffer.duration) vs.start(0, vOff);
+          if (vOff < state.voiceBuffer.duration) vs.start(ctxAnchor, vOff);
         }
         state.liveVoiceSrc = vs;
       }
@@ -15084,7 +15111,7 @@
         const g = state.liveAudioCtx.createGain();
         g.gain.value = state.settings.bgmVolume;
         bs.connect(g); g.connect(state.liveAudioCtx.destination);
-        bs.start(0, state.currentTime % state.bgmBuffer.duration);
+        bs.start(ctxAnchor, state.currentTime % state.bgmBuffer.duration);
         state.liveBgmSrc = bs;
         state.liveBgmGain = g;
       }
@@ -15098,15 +15125,34 @@
     try { state.liveVoiceSrc?.stop(); } catch (e) {}
     try { state.liveBgmSrc?.stop(); } catch (e) {}
     try { state.liveAudioCtx?.close(); } catch (e) {}
+    try {
+      Object.values(state.sceneMedia || {}).forEach((m) => {
+        if (m && m.type === 'video' && m.el && !m.el.paused) m.el.pause();
+      });
+    } catch (e) {}
     state.liveVoiceSrc = null; state.liveBgmSrc = null; state.liveBgmGain = null; state.liveAudioCtx = null;
+    state.audioStartCtxTime = null; state.audioStartTimelineT = 0; state.playStartPerfMs = 0;
     drawPreviewNow();
   }
 
   function tick(ts) {
     if (!state.isPlaying) return;
-    const dt = (ts - state.lastRafTs) / 1000;
-    state.lastRafTs = ts;
-    state.currentTime += dt;
+    if (state.liveAudioCtx && state.audioStartCtxTime !== null) {
+      if (state.liveAudioCtx.state === 'running') {
+        state.currentTime = state.audioStartTimelineT + Math.max(0, state.liveAudioCtx.currentTime - state.audioStartCtxTime);
+        state.lastRafTs = ts;
+      } else if (performance.now() - (state.playStartPerfMs || ts) < 400) {
+        state.lastRafTs = ts;
+      } else {
+        const dt = (ts - state.lastRafTs) / 1000;
+        state.lastRafTs = ts;
+        state.currentTime += dt;
+      }
+    } else {
+      const dt = (ts - state.lastRafTs) / 1000;
+      state.lastRafTs = ts;
+      state.currentTime += dt;
+    }
     if (state.currentTime >= state.totalDuration) {
       state.currentTime = state.totalDuration;
       stopPlayback();
@@ -15353,12 +15399,15 @@
       btn.className = `w-full text-left px-2.5 py-2 rounded-xl text-xs border transition flex justify-between items-center ${active ? 'bg-amber-500/20 border-amber-500 text-amber-200 font-bold' : 'bg-slate-900 border-slate-800 text-slate-300 hover:bg-slate-800'}`;
       btn.innerHTML = `<span class="truncate">#${i + 1} [${sc.type}] ${sc.title || (sc.subtitle ? sc.subtitle.slice(0, 26) : 'শিরোনামহীন')}</span><span class="text-[10px] font-mono ml-2">${sc.duration}s</span>`;
       btn.onclick = () => {
+        const wasPlaying = state.isPlaying;
+        if (wasPlaying) stopPlayback();
         state.selectedSceneIdx = i;
-        state.currentTime = getIntroOffset() + sc.voice[0] + 0.4;
+        state.currentTime = getIntroOffset() + sc.voice[0] + Math.min(0.4, (sc.duration || 1) * 0.25);
         renderSceneList();
         syncSceneEditor();
         if (window.__2dfLang === 'en' && typeof window.applyUiLanguage === 'function') window.applyUiLanguage('en');
         drawPreviewNow();
+        if (wasPlaying) startPlayback();
       };
       cont.appendChild(btn);
     });
