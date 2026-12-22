@@ -2733,13 +2733,13 @@ async function publishToTikTokNow() {
     if (!tt.privacy) {
       return showToast('⚠️ Direct Post-এর জন্য Privacy Status ম্যানুয়ালি সিলেক্ট করুন।');
     }
-    if (tt.commercial_disclosure && !tt.brand_organic && !tt.brand_content) {
+    if ($('ttCommercialToggle').checked && !$('ttBrandOrganic').checked && !$('ttBrandContent').checked) {
       return showToast('⚠️ Commercial Content চালু থাকলে অন্তত একটি অপশন (Your brand / Branded content) সিলেক্ট করুন।');
     }
     if (tt.brand_content && tt.privacy === 'SELF_ONLY') {
       return showToast('⚠️ Branded content কখনো Only Me হতে পারে না।');
     }
-    if (!tt.music_consent) {
+    if (!$('ttMusicConsent').checked) {
       return showToast('⚠️ TikTok-এ Direct Post করতে Music Usage Confirmation চেকবক্সে টিক দিন।');
     }
     const maxSec = state.tiktokCreator?.max_video_post_duration_sec;
