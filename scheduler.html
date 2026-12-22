@@ -581,7 +581,7 @@
         <span style="font-size:11px;color:var(--gold);font-weight:600;">1-Click</span>
       </h2>
       <label class="dropzone" id="zipDrop">
-        <input type="file" id="zipInput" accept=".zip,application/zip,.txt,text/plain" />
+        <input type="file" id="zipInput" accept=".zip,application/zip" />
         <div class="big">📦</div>
         <div class="title">পোস্ট প্যাক `.zip` এখানে ছাড়ুন বা ক্লিক করুন</div>
         <div class="sub"><strong>metadata.json</strong> / <strong>captions.txt</strong>, <strong>intro.png</strong> ও <strong>video.mp4</strong> নিজে থেকেই বসে যাবে</div>
@@ -793,9 +793,9 @@
                 <option value="29">Nonprofits &amp; Activism (29)</option>
               </select>
               <select id="ytPrivacy">
-                <option value="public" selected>Public (ডিফল্ট)</option>
+                <option value="private" selected>Private (ডিফল্ট — ম্যানুয়াল থাম্বনেইল)</option>
                 <option value="unlisted">Unlisted</option>
-                <option value="private">Private</option>
+                <option value="public">Public</option>
               </select>
             </div>
           </div>
@@ -827,7 +827,10 @@
               <div style="color:var(--muted);font-size:11px;" id="ttCreatorMeta">আনলক থাকলে Creator nickname ও posting limits অটো লোড হবে</div>
             </div>
           </div>
-          <button class="btn btn-sm" id="btnLoadTikTokCreator" type="button">↻ Creator Info</button>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <button class="btn btn-primary btn-sm" id="btnConnectTikTok" type="button">🔗 Connect with TikTok</button>
+            <button class="btn btn-sm" id="btnLoadTikTokCreator" type="button">↻ Creator Info</button>
+          </div>
         </div>
 
         <div class="form-row">
@@ -894,6 +897,20 @@
             <input type="checkbox" id="ttMusicConsent" />
             <span id="ttConsentLabel">By posting, you agree to TikTok's Music Usage Confirmation.</span>
           </label>
+        </div>
+
+        <!-- Live TikTok Publish / Draft Upload Action -->
+        <div class="tt-audit-box" id="ttLiveActionRow" style="margin-top:12px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <div>
+              <strong style="font-size:13px;">TikTok Content Posting API (লাইভ পাবলিশ)</strong>
+              <div style="color:var(--muted);font-size:11px;" id="ttLiveModeHint">
+                বর্তমান মোড: Draft / Inbox (video.upload) — এখনই সরাসরি TikTok-এ আপলোড করুন
+              </div>
+            </div>
+            <button class="btn btn-primary btn-sm" id="btnPublishTikTokNow" type="button">🚀 Publish to TikTok Now</button>
+          </div>
+          <div id="ttLiveStatusBox" style="display:none;margin-top:10px;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--panel-2);font-size:12px;line-height:1.5;"></div>
         </div>
       </div>
 
@@ -1075,6 +1092,7 @@ const state = {
   pendingEditItem: null,
   autoLockInterval: null,
   tiktokCreator: null,
+  pendingTikTokCode: null,
 };
 
 function showToast(msg) {
@@ -1198,7 +1216,11 @@ $('btnSavePin').addEventListener('click', async () => {
   showToast(mins > 0 ? `🔓 আনলক হয়েছে (${mins} মিনিট অটো-লক চালু)।` : '🔓 এই সেশনের জন্য আনলক হয়েছে।');
   await loadQueue();
   loadYouTubePlaylists(false);
-  if (state.connectedPlatforms.tiktok) loadTikTokCreatorInfo(false);
+  if (state.pendingTikTokCode) {
+    completeTikTokOAuth(state.pendingTikTokCode);
+  } else if (state.connectedPlatforms.tiktok) {
+    loadTikTokCreatorInfo(false);
+  }
 });
 
 /* ==================== DATE & BANGLA PREVIEW HELPERS ==================== */
@@ -1510,7 +1532,7 @@ function applyMetadataObject(meta) {
   if (yt.description) $('ytDesc').value = yt.description;
   if (yt.tags) $('ytTags').value = Array.isArray(yt.tags) ? yt.tags.join(', ') : yt.tags;
   if (yt.categoryId) $('ytCategory').value = String(yt.categoryId);
-  $('ytPrivacy').value = yt.privacy || 'public'; // Default to Public unless specified
+  $('ytPrivacy').value = 'private'; // Always default to Private; switch manually if needed
   if (yt.playlistId) $('ytPlaylist').value = yt.playlistId;
   setPlatTime(yt, 'ytTime');
 
@@ -1539,85 +1561,31 @@ function applyMetadataObject(meta) {
   refreshTimePreviews();
 }
 
-function detectCaptionSection(line) {
-  const cleaned = String(line || '')
-    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, ' ')
-    .replace(/^[\s#=*\[\](){}<>\-–—•·.,:;|\d০-৯]+/, '')
-    .trim()
-    .toLowerCase();
-  if (!cleaned || cleaned.length > 64) return null;
-  if (/^(facebook|ফেসবুক|fb(\s+reels?)?)(?=$|[\s:：\-–—(=\[\]])/i.test(cleaned)) return 'fb';
-  if (/^(youtube|ইউটিউব|yt(\s+shorts?)?)(?=$|[\s:：\-–—(=\[\]])/i.test(cleaned)) return 'yt';
-  if (/^(tiktok|টিকটক|tt(\s+videos?)?)(?=$|[\s:：\-–—(=\[\]])/i.test(cleaned)) return 'tt';
-  if (/^(instagram|ইনস্টাগ্রাম|ig(\s+reels?)?)(?=$|[\s:：\-–—(=\[\]])/i.test(cleaned)) return 'ig';
-  return null;
-}
-
-function parseCaptionsTxt(raw, onlyIfEmpty = false) {
+function parseCaptionsTxt(raw) {
   const sections = { fb: '', yt: '', tt: '', ig: '' };
   let cur = 'fb';
-  let sawHeader = false;
-  for (const line of String(raw || '').split(/\r?\n/)) {
-    const hit = detectCaptionSection(line);
-    if (hit) { cur = hit; sawHeader = true; continue; }
+  for (const line of raw.split(/\r?\n/)) {
+    const low = line.toLowerCase();
+    if (/^\s*[#=*\[\s]*(facebook|ফেসবুক|fb reels?)/i.test(low)) { cur = 'fb'; continue; }
+    if (/^\s*[#=*\[\s]*(youtube|ইউটিউব|yt shorts?)/i.test(low)) { cur = 'yt'; continue; }
+    if (/^\s*[#=*\[\s]*(tiktok|টিকটক)/i.test(low)) { cur = 'tt'; continue; }
+    if (/^\s*[#=*\[\s]*(instagram|ইনস্টাগ্রাম|ig reels?)/i.test(low)) { cur = 'ig'; continue; }
     sections[cur] += line + '\n';
   }
   const clean = s => s.trim();
-  const extractTags = s => [...new Set(s.match(/#[\p{L}\p{N}_\u0980-\u09FF]+/gu) || [])].join(' ');
-  const setIf = (id, val) => {
-    if (!val) return;
-    if (onlyIfEmpty && $(id).value.trim()) return;
-    $(id).value = val;
-  };
-
-  // If no platform headers were found, apply the single caption text across all 4 platforms
-  if (!sawHeader) {
-    const all = clean(raw);
-    if (!all) return;
-    const tags = extractTags(all);
-    const firstLine = all.split('\n').find(Boolean) || all;
-    setIf('fbCaption', all);
-    setIf('ytTitle', firstLine.slice(0, 100));
-    setIf('ytDesc', all);
-    setIf('ttCaption', all);
-    setIf('igCaption', all);
-    if (tags) {
-      setIf('fbTags', tags);
-      setIf('ytTags', tags.replace(/#/g, '').split(/\s+/).filter(Boolean).join(', '));
-      setIf('ttTags', tags);
-      setIf('igTags', tags);
-    }
-    syncCounters();
-    return;
-  }
-
-  if (clean(sections.fb)) {
-    setIf('fbCaption', clean(sections.fb));
-    const t = extractTags(sections.fb);
-    if (t) setIf('fbTags', t);
-  }
+  const extractTags = s => (s.match(/#[\p{L}\p{N}_]+/gu) || []).join(' ');
+  if (clean(sections.fb)) { $('fbCaption').value = clean(sections.fb); if (extractTags(sections.fb)) $('fbTags').value = extractTags(sections.fb); }
   if (clean(sections.yt)) {
     const ytLines = clean(sections.yt).split('\n').filter(Boolean);
     const titleLine = ytLines.find(l => /^title\s*[:：]/i.test(l));
-    setIf('ytTitle', (titleLine ? titleLine.replace(/^title\s*[:：]\s*/i, '') : ytLines[0]).slice(0, 100));
-    setIf('ytDesc', clean(sections.yt));
+    $('ytTitle').value = (titleLine ? titleLine.replace(/^title\s*[:：]\s*/i, '') : ytLines[0]).slice(0, 100);
+    $('ytDesc').value = clean(sections.yt);
     const tagLine = ytLines.find(l => /^tags?\s*[:：]/i.test(l));
-    if (tagLine) setIf('ytTags', tagLine.replace(/^tags?\s*[:：]\s*/i, '').trim());
-    else {
-      const t = extractTags(sections.yt);
-      if (t) setIf('ytTags', t.replace(/#/g, '').split(/\s+/).filter(Boolean).join(', '));
-    }
+    if (tagLine) $('ytTags').value = tagLine.replace(/^tags?\s*[:：]\s*/i, '').trim();
+    else if (extractTags(sections.yt)) $('ytTags').value = extractTags(sections.yt).replace(/#/g, '').split(/\s+/).join(', ');
   }
-  if (clean(sections.tt)) {
-    setIf('ttCaption', clean(sections.tt));
-    const t = extractTags(sections.tt);
-    if (t) setIf('ttTags', t);
-  }
-  if (clean(sections.ig)) {
-    setIf('igCaption', clean(sections.ig));
-    const t = extractTags(sections.ig);
-    if (t) setIf('igTags', t);
-  }
+  if (clean(sections.tt)) { $('ttCaption').value = clean(sections.tt); if (extractTags(sections.tt)) $('ttTags').value = extractTags(sections.tt); }
+  if (clean(sections.ig)) { $('igCaption').value = clean(sections.ig); if (extractTags(sections.ig)) $('igTags').value = extractTags(sections.ig); }
   syncCounters();
 }
 
@@ -1635,10 +1603,10 @@ async function handleZipFile(file) {
       filled = true;
     } else setChip('chipMeta', 'chipMetaVal', 'নেই', false);
 
-    const capName = names.find(n => /(^|\/)captions?(\s*\(\d+\))?\.txt$/i.test(n)) || names.find(n => /(caption|ক্যাপশন).*\.txt$/i.test(n));
+    const capName = names.find(n => /(^|\/)captions\.txt$/i.test(n));
     if (capName) {
       const txt = await zip.files[capName].async('text');
-      parseCaptionsTxt(txt, !!metaName);
+      if (!metaName) parseCaptionsTxt(txt);
       setChip('chipCap', 'chipCapVal', metaName ? 'ব্যাকআপ ✓' : 'অটো-ফিল ✓', true);
       filled = true;
     } else setChip('chipCap', 'chipCapVal', 'নেই', false);
@@ -1664,31 +1632,13 @@ async function handleZipFile(file) {
 }
 
 const zipDrop = $('zipDrop');
-async function handleCaptionTxtFile(file) {
-  try {
-    const txt = await file.text();
-    parseCaptionsTxt(txt, false);
-    setChip('chipCap', 'chipCapVal', 'অটো-ফিল ✓', true);
-    showToast('captions.txt থেকে সব প্ল্যাটফর্মের ক্যাপশন ও ট্যাগ বসে গেছে!');
-  } catch (err) {
-    showToast('TXT ফাইল পড়তে সমস্যা হয়েছে: ' + (err.message || err));
-  }
-}
-$('zipInput').addEventListener('change', (e) => {
-  const f = e.target.files[0];
-  if (!f) return;
-  if (f.name.toLowerCase().endsWith('.txt')) handleCaptionTxtFile(f);
-  else handleZipFile(f);
-});
+$('zipInput').addEventListener('change', (e) => { if (e.target.files[0]) handleZipFile(e.target.files[0]); });
 ['dragenter', 'dragover'].forEach(evt => zipDrop.addEventListener(evt, (e) => { e.preventDefault(); zipDrop.classList.add('drag'); }));
 ['dragleave', 'drop'].forEach(evt => zipDrop.addEventListener(evt, (e) => { e.preventDefault(); zipDrop.classList.remove('drag'); }));
 zipDrop.addEventListener('drop', (e) => {
   const f = e.dataTransfer.files[0];
-  if (!f) return;
-  const low = f.name.toLowerCase();
-  if (low.endsWith('.zip')) handleZipFile(f);
-  else if (low.endsWith('.txt')) handleCaptionTxtFile(f);
-  else showToast('একটি .zip অথবা .txt ফাইল ড্রপ করুন।');
+  if (f && f.name.toLowerCase().endsWith('.zip')) handleZipFile(f);
+  else showToast('একটি .zip ফাইল ড্রপ করুন।');
 });
 
 /* ==================== PAYLOAD & SAMPLE ZIP ==================== */
@@ -2473,7 +2423,11 @@ async function checkHealth() {
   await loadQueue();
   if (state.backendLive && getActivePin()) {
     if (state.connectedPlatforms.youtube) loadYouTubePlaylists(false);
-    if (state.connectedPlatforms.tiktok) loadTikTokCreatorInfo(false);
+    if (state.pendingTikTokCode) {
+      completeTikTokOAuth(state.pendingTikTokCode);
+    } else if (state.connectedPlatforms.tiktok) {
+      loadTikTokCreatorInfo(false);
+    }
   }
 }
 
@@ -2520,6 +2474,16 @@ $('btnLoadPlaylists').addEventListener('click', () => loadYouTubePlaylists(true)
 function syncTikTokModeUi() {
   const isDirect = $('ttPostMode').value === 'direct';
   $('ttDirectSettings').style.display = isDirect ? 'block' : 'none';
+  if ($('ttLiveModeHint')) {
+    $('ttLiveModeHint').textContent = isDirect
+      ? 'বর্তমান মোড: Direct Post (video.publish) — সরাসরি আপনার TikTok প্রোফাইলে পাবলিশ হবে'
+      : 'বর্তমান মোড: Draft / Inbox (video.upload) — সরাসরি আপনার TikTok Drafts / Inbox-এ আপলোড হবে';
+  }
+  if ($('btnPublishTikTokNow')) {
+    $('btnPublishTikTokNow').textContent = isDirect
+      ? '🚀 Direct Post to TikTok Now'
+      : '📥 Upload to TikTok Drafts Now';
+  }
 }
 function syncTikTokCommercialUi() {
   const on = $('ttCommercialToggle').checked;
@@ -2595,13 +2559,275 @@ async function loadTikTokCreatorInfo(showFeedback = true) {
   }
 }
 $('btnLoadTikTokCreator').addEventListener('click', () => loadTikTokCreatorInfo(true));
+
+function applyTikTokProfileAndCreator({ user, creator, scope } = {}) {
+  const nameEl = $('ttCreatorName');
+  const metaEl = $('ttCreatorMeta');
+  const avatarEl = $('ttCreatorAvatar');
+
+  if (creator) {
+    state.tiktokCreator = creator;
+    nameEl.textContent = `${creator.creator_nickname || user?.display_name || 'TikTok Creator'}${creator.creator_username ? ' (@' + creator.creator_username + ')' : (user?.username ? ' (@' + user.username + ')' : '')}`;
+    const scopeTxt = scope ? ` · Scopes: ${scope}` : '';
+    metaEl.textContent = `Connected ✓ · সর্বোচ্চ ভিডিও দৈর্ঘ্য: ${creator.max_video_post_duration_sec || '—'} সেকেন্ড${scopeTxt}`;
+    const av = creator.creator_avatar_url || user?.avatar_url;
+    if (av) {
+      avatarEl.src = av;
+      avatarEl.style.display = 'block';
+    }
+    const labelMap = {
+      PUBLIC_TO_EVERYONE: 'Public to Everyone',
+      MUTUAL_FOLLOW_FRIENDS: 'Friends (Mutual Followers)',
+      FOLLOWER_OF_CREATOR: 'Followers Only',
+      SELF_ONLY: 'Only Me (Private)',
+    };
+    if (Array.isArray(creator.privacy_level_options) && creator.privacy_level_options.length) {
+      $('ttPrivacy').innerHTML = '<option value="">— Select Privacy Level —</option>' +
+        creator.privacy_level_options.map(opt => `<option value="${escapeHtml(opt)}">${escapeHtml(labelMap[opt] || opt)}</option>`).join('');
+    }
+    $('ttAllowComment').disabled = !!creator.comment_disabled;
+    if (creator.comment_disabled) $('ttAllowComment').checked = false;
+    $('ttAllowDuet').disabled = !!creator.duet_disabled;
+    if (creator.duet_disabled) $('ttAllowDuet').checked = false;
+    $('ttAllowStitch').disabled = !!creator.stitch_disabled;
+    if (creator.stitch_disabled) $('ttAllowStitch').checked = false;
+    syncTikTokCommercialUi();
+  } else if (user) {
+    nameEl.textContent = `${user.display_name || 'TikTok User'}${user.username ? ' (@' + user.username + ')' : ''}`;
+    metaEl.textContent = `Connected ✓${scope ? ' · Scopes: ' + scope : ''}`;
+    if (user.avatar_url) {
+      avatarEl.src = user.avatar_url;
+      avatarEl.style.display = 'block';
+    }
+  }
+}
+
+async function startTikTokOAuth() {
+  if (!state.backendLive) {
+    return showToast('⚠️ ক্লাউড API লাইভ না থাকলে TikTok OAuth চালু করা যাবে না।');
+  }
+  if (!getActivePin()) {
+    $('btnPinModal').click();
+    return showToast('🔒 TikTok কানেক্ট করতে আগে Admin PIN দিন।');
+  }
+  const btn = $('btnConnectTikTok');
+  btn.disabled = true;
+  btn.textContent = '⏳ Redirecting...';
+  try {
+    const redirectUri = `${window.location.origin}${window.location.pathname}`;
+    const res = await fetch(`/api/tiktok-auth?redirect_uri=${encodeURIComponent(redirectUri)}`, {
+      headers: getAdminHeaders(),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok || !data.authUrl) {
+      showToast('❌ ' + (data.error || 'TikTok OAuth URL তৈরি করা যায়নি'));
+      btn.disabled = false;
+      btn.textContent = '🔗 Connect with TikTok';
+      return;
+    }
+    try { sessionStorage.setItem('apf_tt_oauth_state', data.state || ''); } catch {}
+    window.location.href = data.authUrl;
+  } catch {
+    showToast('❌ নেটওয়ার্ক এরর — TikTok OAuth শুরু করা যায়নি');
+    btn.disabled = false;
+    btn.textContent = '🔗 Connect with TikTok';
+  }
+}
+
+async function completeTikTokOAuth(code) {
+  if (!code) return;
+  if (!getActivePin()) {
+    state.pendingTikTokCode = code;
+    $('btnPinModal').click();
+    showToast('🔒 TikTok লগইন সম্পন্ন করতে Admin PIN দিন।');
+    return;
+  }
+  state.pendingTikTokCode = null;
+  $('tabBtnTt').click();
+  $('ttCreatorName').textContent = 'TikTok OAuth অথরাইজ হচ্ছে...';
+  $('ttCreatorMeta').textContent = 'Access token ও Creator Info লোড করা হচ্ছে...';
+  try {
+    const redirectUri = `${window.location.origin}${window.location.pathname}`;
+    const res = await fetch('/api/tiktok-auth', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...getAdminHeaders() },
+      body: JSON.stringify({ code, redirectUri }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) {
+      $('ttCreatorName').textContent = 'TikTok OAuth ব্যর্থ হয়েছে';
+      $('ttCreatorMeta').textContent = data.error || 'আবার Connect with TikTok চেষ্টা করুন';
+      showToast('❌ ' + (data.error || 'TikTok OAuth ব্যর্থ'));
+      return;
+    }
+    applyTikTokProfileAndCreator({ user: data.user, creator: data.creator, scope: data.scope });
+    if (data.creator_error && !data.creator) {
+      $('ttCreatorMeta').textContent += ` · Creator Info: ${data.creator_error}`;
+    }
+    $('btnConnectTikTok').textContent = '✅ Reconnect TikTok';
+    showToast('✅ TikTok অ্যাকাউন্ট সফলভাবে কানেক্ট হয়েছে!');
+  } catch {
+    $('ttCreatorMeta').textContent = 'নেটওয়ার্ক এরর — আবার চেষ্টা করুন';
+    showToast('❌ TikTok OAuth নেটওয়ার্ক এরর');
+  }
+}
+
+function checkTikTokOAuthReturn() {
+  const params = new URLSearchParams(window.location.search);
+  const code = params.get('code');
+  const err = params.get('error');
+  const errDesc = params.get('error_description');
+  if (code || err) {
+    try { history.replaceState({}, '', window.location.pathname); } catch {}
+  }
+  if (err) {
+    $('tabBtnTt').click();
+    showToast('❌ TikTok OAuth বাতিল/এরর: ' + (errDesc || err));
+    return;
+  }
+  if (code) {
+    state.pendingTikTokCode = code;
+    $('tabBtnTt').click();
+  }
+}
+
+function setTikTokLiveStatus(htmlMsg, tone = 'info') {
+  const box = $('ttLiveStatusBox');
+  if (!box) return;
+  box.style.display = 'block';
+  box.style.borderColor = tone === 'ok' ? 'rgba(34,197,94,0.5)' : tone === 'err' ? 'rgba(239,68,68,0.5)' : 'var(--border)';
+  box.innerHTML = htmlMsg;
+}
+
+async function publishToTikTokNow() {
+  if (!state.backendLive) {
+    return showToast('⚠️ ক্লাউড API লাইভ না থাকলে সরাসরি পাবলিশ করা যাবে না।');
+  }
+  if (!getActivePin()) {
+    $('btnPinModal').click();
+    return showToast('🔒 আগে Admin PIN দিয়ে আনলক করুন।');
+  }
+  if (!state.videoFile) {
+    return showToast('আগে একটি অরিজিনাল MP4 ভিডিও যুক্ত করুন।');
+  }
+
+  const payload = buildPayload();
+  const tt = payload.tiktok;
+  if (tt.post_mode === 'direct') {
+    if (!tt.privacy) {
+      return showToast('⚠️ Direct Post-এর জন্য Privacy Status ম্যানুয়ালি সিলেক্ট করুন।');
+    }
+    if (tt.commercial_disclosure && !tt.brand_organic && !tt.brand_content) {
+      return showToast('⚠️ Commercial Content চালু থাকলে অন্তত একটি অপশন (Your brand / Branded content) সিলেক্ট করুন।');
+    }
+    if (tt.brand_content && tt.privacy === 'SELF_ONLY') {
+      return showToast('⚠️ Branded content কখনো Only Me হতে পারে না।');
+    }
+    if (!tt.music_consent) {
+      return showToast('⚠️ TikTok-এ Direct Post করতে Music Usage Confirmation চেকবক্সে টিক দিন।');
+    }
+    const maxSec = state.tiktokCreator?.max_video_post_duration_sec;
+    if (maxSec && state.videoMeta?.duration && state.videoMeta.duration > maxSec) {
+      return showToast(`⚠️ ভিডিওর দৈর্ঘ্য (${Math.round(state.videoMeta.duration)}s) TikTok-এর সর্বোচ্চ সীমা (${maxSec}s)-এর বেশি।`);
+    }
+  }
+
+  const btn = $('btnPublishTikTokNow');
+  btn.disabled = true;
+  try {
+    setTikTokLiveStatus('⏳ ধাপ ১/৩: ভিডিও Cloudflare R2-তে আপলোড হচ্ছে...');
+    const videoUrl = await uploadFileToR2(state.videoFile, 'video', (pct) => {
+      setTikTokLiveStatus(`⏳ ধাপ ১/৩: ভিডিও আপলোড হচ্ছে... <strong>${pct}%</strong>`);
+    });
+
+    setTikTokLiveStatus(`⏳ ধাপ ২/৩: TikTok Content Posting API (${tt.post_mode === 'direct' ? 'Direct Post / video.publish' : 'Draft Inbox / video.upload'})-এ পাঠানো হচ্ছে...`);
+    const pubRes = await fetch('/api/tiktok-publish-now', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...getAdminHeaders() },
+      body: JSON.stringify({ video_url: videoUrl, tiktok: tt }),
+    });
+    const pubData = await pubRes.json().catch(() => ({}));
+    if (!pubRes.ok || !pubData.ok || !pubData.publish_id) {
+      setTikTokLiveStatus(`❌ <strong>TikTok API Error:</strong> ${escapeHtml(pubData.error || 'Publish failed')}`, 'err');
+      showToast('❌ ' + (pubData.error || 'TikTok publish failed'));
+      return;
+    }
+
+    const publishId = pubData.publish_id;
+    setTikTokLiveStatus(`⏳ ধাপ ৩/৩: TikTok সার্ভারে প্রসেস হচ্ছে...<br><span style="color:var(--muted);">Publish ID: <code>${escapeHtml(publishId)}</code> · Mode: <code>${escapeHtml(pubData.mode)}</code></span>`);
+
+    // Poll TikTok publish status up to 15 times (every 3s)
+    for (let i = 0; i < 15; i++) {
+      await new Promise((r) => setTimeout(r, 3000));
+      const stRes = await fetch(`/api/tiktok-publish-now?publish_id=${encodeURIComponent(publishId)}`, {
+        headers: getAdminHeaders(),
+      });
+      const stData = await stRes.json().catch(() => ({}));
+      const st = stData.status?.status;
+      if (st === 'PUBLISH_COMPLETE') {
+        setTikTokLiveStatus(
+          `✅ <strong>Published to TikTok Profile!</strong> (<code>PUBLISH_COMPLETE</code>)<br>` +
+          `<span style="color:var(--muted);">Publish ID: <code>${escapeHtml(publishId)}</code> · Mode: <code>${escapeHtml(pubData.mode)}</code></span>`,
+          'ok'
+        );
+        showToast('✅ TikTok-এ ভিডিও সফলভাবে পাবলিশ হয়েছে!');
+        return;
+      }
+      if (st === 'SEND_TO_USER_INBOX') {
+        setTikTokLiveStatus(
+          `✅ <strong>Uploaded to TikTok Drafts / Inbox!</strong> (<code>SEND_TO_USER_INBOX</code>)<br>` +
+          `<span style="color:var(--muted);">Publish ID: <code>${escapeHtml(publishId)}</code> — আপনার TikTok অ্যাপের Inbox / Drafts-এ চেক করুন।</span>`,
+          'ok'
+        );
+        showToast('✅ ভিডিও TikTok Drafts / Inbox-এ পাঠানো হয়েছে!');
+        return;
+      }
+      if (st === 'FAILED') {
+        setTikTokLiveStatus(
+          `❌ <strong>TikTok Processing Failed:</strong> ${escapeHtml(stData.status?.fail_reason || 'Unknown reason')}<br>` +
+          `<span style="color:var(--muted);">Publish ID: <code>${escapeHtml(publishId)}</code></span>`,
+          'err'
+        );
+        showToast('❌ TikTok processing failed');
+        return;
+      }
+      if (st) {
+        setTikTokLiveStatus(
+          `⏳ ধাপ ৩/৩: TikTok স্ট্যাটাস: <code>${escapeHtml(st)}</code> (${i + 1}/15)<br>` +
+          `<span style="color:var(--muted);">Publish ID: <code>${escapeHtml(publishId)}</code></span>`
+        );
+      }
+    }
+
+    setTikTokLiveStatus(
+      `✅ <strong>TikTok-এ আপলোড সম্পন্ন হয়েছে!</strong> প্রসেসিং চলছে — কয়েক মিনিটের মধ্যে আপনার TikTok অ্যাকাউন্টে দেখা যাবে।<br>` +
+      `<span style="color:var(--muted);">Publish ID: <code>${escapeHtml(publishId)}</code></span>`,
+      'ok'
+    );
+    showToast('✅ TikTok-এ আপলোড সম্পন্ন হয়েছে!');
+  } catch (err) {
+    setTikTokLiveStatus(`❌ <strong>এরর:</strong> ${escapeHtml(err.message || 'Publish failed')}`, 'err');
+    showToast('❌ ' + (err.message || 'Publish failed'));
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+$('btnConnectTikTok').addEventListener('click', startTikTokOAuth);
+$('btnPublishTikTokNow').addEventListener('click', publishToTikTokNow);
+
 syncTikTokModeUi();
 syncTikTokCommercialUi();
+checkTikTokOAuthReturn();
 
 initDefaultSchedule();
 syncTabChecks();
 syncCounters();
-checkHealth();
+checkHealth().then(() => {
+  if (state.pendingTikTokCode) {
+    completeTikTokOAuth(state.pendingTikTokCode);
+  }
+});
 </script>
 </body>
 </html>
