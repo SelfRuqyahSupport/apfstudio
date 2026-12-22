@@ -501,6 +501,18 @@
             </div>
           </div>
 
+          <!-- Top-Right Auto Brand Watermark Toggle -->
+          <div class="bg-slate-950/80 border border-amber-500/30 rounded-xl p-2.5 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <label class="flex items-center gap-1.5 text-[11px] font-semibold text-amber-300 cursor-pointer">
+                <input id="topRightBrandToggle" type="checkbox" class="accent-amber-400 rounded" />
+                <span>🏷️ টপ-রাইট অটো ব্র্যান্ড ওয়াটারমার্ক</span>
+              </label>
+              <span class="text-[10px] text-slate-400">প্রতি সিনে</span>
+            </div>
+            <input id="topRightBrandText" type="text" value="ALOR DASTAN" placeholder="ব্র্যান্ড নাম (যেমন: ALOR DASTAN)" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-amber-100" />
+          </div>
+
           <!-- Active Scene Editor -->
           <div id="sceneEditorBox" class="bg-slate-950/70 border border-slate-800 rounded-xl p-3 space-y-2.5">
             <div class="flex items-center justify-between border-b border-slate-800 pb-2">
@@ -516,6 +528,7 @@
               <div>
                 <label class="text-[11px] text-slate-400">সিন টাইপ (১৫টি)</label>
                 <select id="scType" class="w-full mt-0.5 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs">
+                  <option value="zikrullah_card">🕌 zikrullah_card (Zikrullah ভিন্টেজ/ডার্ক/গ্রিড/চ্যাট-বাবল)</option>
                   <option value="whiteboard_board">📝 whiteboard_board (ইনফিনিট হোয়াইটবোর্ড ক্যামেরা-প্যান / Universal)</option>
                   <option value="waqt_explainer">🕌 waqt_explainer (সিলুয়েট এক্সপ্লেইনার / Hadis1M)</option>
                   <option value="sketch_explainer">✏️ sketch_explainer (হ্যান্ড-ড্রন স্কেচ / Kidspare)</option>
@@ -1632,6 +1645,405 @@
                 { from: "BD", to: "NL", color: "#f59e0b", icon: "🚢", at: 0.45 }
               ]
             }
+          }
+        ]
+      }
+    },
+    {
+      name: "🕌 Zikrullah ভিন্টেজ কাইনেটিক (পেপার + ইকো রিলস)",
+      data: {
+        title: "আত্মসমালোচনা — ভিন্টেজ কাইনেটিক",
+        watermark: "",
+        theme: "minimal_light",
+        aspect: "9:16",
+        storyMode: false,
+        subtitleStyle: "minimal_clean",
+        character: { preset: "faceless", robeColor: "#1e3a5f", hatColor: "#d4af37", skinColor: "#e0a97c", glasses: false },
+        scenes: [
+          {
+            duration: 3.5, type: "zikrullah_card", zStyle: "vintage_kinetic", bg: "dark_minimal", camera: "static", transition: "fade_black", sfx: "whoosh",
+            title: "নিজেকে প্রশ্ন করুন",
+            body: "দুনিয়ার ব্যস্ততায় আজ কি একবারও রবকে ডেকেছেন?",
+            accentColor: "#A81818",
+            silhouette: "seated",
+            subtitle: ""
+          },
+          {
+            duration: 4.5, type: "zikrullah_card", zStyle: "vintage_kinetic", bg: "dark_minimal", camera: "static", transition: "crossfade", sfx: "pop",
+            title: "অন্তরের প্রশান্তি",
+            body: "জেনে রেখো, আল্লাহর স্মরণেই কেবল অন্তরসমূহ প্রশান্তি লাভ করে।",
+            reference: "সূরা আর-রা'দ, আয়াত ২৮",
+            accentColor: "#A81818",
+            silhouette: "dua",
+            subtitle: ""
+          },
+          {
+            duration: 4.5, type: "zikrullah_card", zStyle: "vintage_kinetic", bg: "dark_minimal", camera: "static", transition: "fade_black", sfx: "chime",
+            title: "ফিরে আসুন রবের দিকে",
+            body: "মৃত্যু আসার আগেই তওবা করুন — আল্লাহ পরম ক্ষমাশীল।",
+            reference: "সূরা আয-যুমার, আয়াত ৫৩",
+            accentColor: "#8B1A1A",
+            silhouette: "seated",
+            subtitle: ""
+          }
+        ]
+      }
+    },
+    {
+      name: "🌙 Zikrullah মুডি ডার্ক রিলস (সিনেম্যাটিক + ফেইড-ইন)",
+      data: {
+        title: "গুনাহ ও তওবা — মুডি ডার্ক রিলস",
+        watermark: "",
+        theme: "emerald_islamic",
+        aspect: "9:16",
+        storyMode: false,
+        subtitleStyle: "minimal_clean",
+        character: { preset: "faceless", robeColor: "#1e3a5f", hatColor: "#d4af37", skinColor: "#e0a97c", glasses: false },
+        scenes: [
+          {
+            duration: 4.0, type: "zikrullah_card", zStyle: "moody_dark", bg: "dark_minimal", camera: "static", transition: "fade_black", sfx: "whoosh",
+            title: "এসব গুনাহ",
+            body: "মানুষের চোখের আড়ালে করা প্রতিটি গুনাহও আপনার রব দেখছেন।",
+            accentColor: "#0d3b3e",
+            subtitle: ""
+          },
+          {
+            duration: 5.0, type: "zikrullah_card", zStyle: "moody_dark", bg: "dark_minimal", camera: "static", transition: "fade_black", sfx: "chime",
+            title: "আল্লাহর রহমত থেকে নিরাশ হয়ো না",
+            body: "নিশ্চয়ই আল্লাহ সমস্ত গুনাহ ক্ষমা করে দেবেন। তিনি অত্যন্ত ক্ষমাশীল ও দয়ালু।",
+            reference: "• সহীহ বুখারী - ৩৪৬১",
+            accentColor: "#062c22",
+            subtitle: ""
+          },
+          {
+            duration: 4.0, type: "zikrullah_card", zStyle: "moody_dark", bg: "dark_minimal", camera: "static", transition: "fade_black", sfx: "none",
+            title: "সিজদায় লুটিয়ে পড়ুন",
+            body: "বান্দা তার রবের সবচেয়ে নিকটবর্তী হয় সিজদার অবস্থায়।",
+            reference: "• সহীহ মুসলিম - ৪৮২",
+            accentColor: "#0a2529",
+            subtitle: ""
+          }
+        ]
+      }
+    },
+    {
+      name: "📜 Zikrullah গ্রিড কোট কার্ড (গ্রিড পেপার + রেফারেন্স ব্যাজ)",
+      data: {
+        title: "বিপদে রবের ডাক — গ্রিড কোট কার্ড",
+        watermark: "",
+        theme: "minimal_light",
+        aspect: "9:16",
+        storyMode: false,
+        subtitleStyle: "minimal_clean",
+        character: { preset: "faceless", robeColor: "#1e3a5f", hatColor: "#d4af37", skinColor: "#e0a97c", glasses: false },
+        scenes: [
+          {
+            duration: 4.5, type: "zikrullah_card", zStyle: "grid_quote", bg: "dark_minimal", camera: "static", transition: "crossfade", sfx: "chime",
+            title: "আর যখন মানুষকে বিপদ স্পর্শ করে",
+            body: "তখন সে শুয়ে, বসে বা দাঁড়িয়ে আমাকে ডাকতে থাকে; অতঃপর যখন আমি তার বিপদ দূর করে দিই, তখন সে এমনভাবে চলে যায় যেন সে কখনো আমাকে ডাকেনি।",
+            reference: "সূরা ইউনূস, আয়াত ১২",
+            accentColor: "#8C3B2B",
+            bottomTone: "sepia",
+            subtitle: ""
+          },
+          {
+            duration: 4.5, type: "zikrullah_card", zStyle: "grid_quote", bg: "dark_minimal", camera: "static", transition: "crossfade", sfx: "pop",
+            title: "ধৈর্য ও সালাতের মাধ্যমে সাহায্য চাও",
+            body: "নিশ্চয়ই আল্লাহ ধৈর্যশীলদের সাথে আছেন। প্রতিটি কষ্টের সাথেই রয়েছে স্বস্তি।",
+            reference: "সূরা আল-বাকারা, আয়াত ১৫৩",
+            accentColor: "#0F5E63",
+            bottomTone: "teal",
+            subtitle: ""
+          }
+        ]
+      }
+    },
+    {
+      name: "💬 Zikrullah চ্যাট-বাবল প্রশ্নোত্তর (ক্রিম গ্রিড + ইয়েলো/ব্ল্যাক)",
+      data: {
+        title: "আত্মসমালোচনা — চ্যাট-বাবল প্রশ্নোত্তর",
+        watermark: "",
+        theme: "minimal_light",
+        aspect: "9:16",
+        storyMode: false,
+        subtitleStyle: "minimal_clean",
+        character: { preset: "faceless", robeColor: "#1e3a5f", hatColor: "#d4af37", skinColor: "#e0a97c", glasses: false },
+        scenes: [
+          {
+            duration: 5.5, type: "zikrullah_card", zStyle: "chat_bubble", bg: "dark_minimal", camera: "static", transition: "crossfade", sfx: "pop",
+            title: "মনের সাথে কথোপকথন",
+            accentColor: "#8C3B2B",
+            bubbles: [
+              { side: "left", text: "মনটা আজ খুব অস্থির লাগছে, কোথাও শান্তি পাচ্ছি না..." },
+              { side: "right", text: "শেষ কবে একাকী বসে রবের কাছে মন খুলে কেঁদেছো?" },
+              { side: "left", text: "ব্যস্ততার কারণে অনেকদিন সিজদায় সময় দেওয়া হয়নি।" }
+            ],
+            reference: "সূরা আর-রা'দ, আয়াত ২৮",
+            subtitle: ""
+          },
+          {
+            duration: 5.0, type: "zikrullah_card", zStyle: "chat_bubble", bg: "dark_minimal", camera: "static", transition: "crossfade", sfx: "chime",
+            title: "ফিরে আসার সময় এখনই",
+            accentColor: "#0F5E63",
+            bubbles: [
+              { side: "right", text: "যত বড় গুনাহই হোক, রবের রহমত তার চেয়েও বড়।" },
+              { side: "left", text: "আলহামদুলিল্লাহ, আজ থেকেই নতুন করে শুরু করব!" }
+            ],
+            reference: "সূরা আয-যুমার, আয়াত ৫৩",
+            subtitle: ""
+          }
+        ]
+      }
+    },
+    {
+      name: "✨ রয়্যাল গোল্ড-ব্ল্যাক হাদিস স্পটলাইট (আরবি-বাংলা গ্লো)",
+      data: {
+        title: "আল্লাহর স্মরণে প্রশান্তি — গোল্ড স্পটলাইট",
+        watermark: "",
+        theme: "emerald_islamic",
+        aspect: "9:16",
+        storyMode: false,
+        subtitleStyle: "karaoke_gold",
+        character: { preset: "faceless", robeColor: "#1e3a5f", hatColor: "#d4af37", skinColor: "#e0a97c", glasses: false },
+        scenes: [
+          {
+            duration: 5.0, type: "ayah_scroll", bg: "lantern_night", camera: "zoom_in", transition: "fade_black", sfx: "chime",
+            badge: "কুরআনের বাণী",
+            title: "অন্তরের প্রকৃত প্রশান্তি",
+            arabic: "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",
+            translation: "জেনে রেখো, আল্লাহর স্মরণেই কেবল অন্তরসমূহ প্রশান্তি লাভ করে।",
+            reference: "সূরা আর-রা'দ • আয়াত ২৮",
+            subtitle: ""
+          },
+          {
+            duration: 5.0, type: "ayah_scroll", bg: "lantern_night", camera: "zoom_in", transition: "crossfade", sfx: "chime",
+            badge: "সহীহ হাদিস",
+            title: "সবচেয়ে প্রিয় আমল",
+            arabic: "أَحَبُّ الْأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ",
+            translation: "আল্লাহর কাছে সবচেয়ে প্রিয় আমল হলো যা নিয়মিত করা হয়, যদিও তা অল্প হয়।",
+            reference: "সহীহ বুখারী • ৬৪৬৪",
+            subtitle: ""
+          }
+        ]
+      }
+    },
+    {
+      name: "📰 ভাইরাল নিউজপেপার হাইলাইটার (ডকুমেন্টারি মার্কার)",
+      data: {
+        title: "ইতিহাসের অজানা অধ্যায় — নিউজপেপার ডক",
+        watermark: "",
+        theme: "warm_olive_doc",
+        aspect: "9:16",
+        storyMode: false,
+        subtitleStyle: "tape_note",
+        character: { preset: "faceless", robeColor: "#1e3a5f", hatColor: "#d4af37", skinColor: "#e0a97c", glasses: false },
+        scenes: [
+          {
+            duration: 5.0, type: "news_doc", docTheme: "vintage", bg: "vintage_paper", camera: "static", transition: "crossfade", sfx: "whoosh",
+            source: "HISTORICAL ARCHIVE",
+            date: "১০২৫ খ্রিস্টাব্দ",
+            title: "বিশ্বের প্রথম আধুনিক চিকিৎসা বিশ্বকোষ!",
+            highlight: "ইবনে সিনার 'আল-কানুন ফিত-তিব' ইউরোপে ৬০০ বছর পড়ানো হয়েছিল।",
+            items: ["৫ খণ্ডের বিশাল চিকিৎসা গ্রন্থ", "কোয়ারেন্টাইন ও ক্লিনিক্যাল ট্রায়ালের জনক"],
+            subtitle: ""
+          },
+          {
+            duration: 5.0, type: "news_doc", docTheme: "noir_gold", bg: "dark_minimal", camera: "static", transition: "fade_black", sfx: "pop",
+            source: "GOLDEN AGE REPORT",
+            date: "বাগদাদ • বাইতুল হিকমাহ",
+            title: "জ্ঞান-বিজ্ঞানের সেই স্বর্ণযুগ",
+            highlight: "গণিত, জ্যোতির্বিজ্ঞান ও অপটিক্সে মুসলিম বিজ্ঞানীদের অবদান।",
+            items: ["আল-খোয়ারিজমি — অ্যালজেবরা ও অ্যালগরিদম", "ইবনুল হাইসাম — আধুনিক ক্যামেরার মূলনীতি"],
+            subtitle: ""
+          }
+        ]
+      }
+    },
+    {
+      name: "🎙️ ডার্ক পডকাস্ট ওয়েভফর্ম রিলস (লাইভ অডিও বার)",
+      data: {
+        title: "জীবন বদলে দেওয়া কথা — পডকাস্ট রিলস",
+        watermark: "",
+        theme: "midnight_dark",
+        aspect: "9:16",
+        storyMode: false,
+        subtitleStyle: "karaoke_gold",
+        character: { preset: "faceless", robeColor: "#1e3a5f", hatColor: "#d4af37", skinColor: "#e0a97c", glasses: false },
+        scenes: [
+          {
+            duration: 5.0, type: "podcast_frame", bg: "dark_minimal", camera: "static", transition: "fade_black", sfx: "whoosh",
+            badge: "PODCAST CLIP",
+            speaker: "আলোর দাস্তান",
+            source: "এপিসোড #০১",
+            title: "এক সেকেন্ড আগেও হাজারো পরিকল্পনা ছিল...",
+            highlight: "কেউ জানে না কোন নিঃশ্বাসটা হবে শেষ নিঃশ্বাস!",
+            subtitle: ""
+          },
+          {
+            duration: 5.0, type: "podcast_frame", bg: "dark_minimal", camera: "static", transition: "crossfade", sfx: "chime",
+            badge: "REMINDER",
+            speaker: "আলোর দাস্তান",
+            source: "দৈনিক জিকির",
+            title: "এখনই একবার মন থেকে পড়ুন",
+            arabic: "لَا إِلٰهَ إِلَّا اللّٰهُ",
+            translation: "আল্লাহ ছাড়া কোনো সত্য উপাস্য নেই।",
+            subtitle: ""
+          }
+        ]
+      }
+    },
+    {
+      name: "⚡ টর্ন-পেপার ও রেড-স্প্ল্যাশ কোলাজ (হাই-CTR হুক)",
+      data: {
+        title: "সতর্কতা — টর্ন-পেপার রেড-স্প্ল্যাশ",
+        watermark: "",
+        theme: "editorial_crimson",
+        aspect: "9:16",
+        storyMode: false,
+        subtitleStyle: "karaoke_yellow",
+        character: { preset: "faceless", robeColor: "#1e3a5f", hatColor: "#d4af37", skinColor: "#e0a97c", glasses: false },
+        scenes: [
+          {
+            duration: 4.5, type: "news_doc", docTheme: "red_splash_collage", bg: "red_splash_grid", camera: "static", transition: "flash_white", sfx: "whoosh",
+            source: "BREAKING ANALYSIS",
+            date: "বিশেষ প্রতিবেদন",
+            title: "কেন এই বিষয়টি সবাই লুকিয়ে রাখে?",
+            highlight: "মাত্র ৩টি সত্য জানলেই আপনার দৃষ্টিভঙ্গি বদলে যাবে!",
+            items: ["মিডিয়ার আড়ালের আসল গল্প", "ঐতিহাসিক প্রমাণ ও বাস্তবতা"],
+            subtitle: ""
+          },
+          {
+            duration: 5.0, type: "paper_cutout", bg: "dark_minimal", camera: "static", transition: "crossfade", sfx: "pop",
+            badge: "গুরুত্বপূর্ণ তথ্য",
+            bannerColor: "#dc2626",
+            title: "৩টি লক্ষণ যা কখনোই অবহেলা করবেন না",
+            highlight: "সচেতন থাকুন, যাচাই না করে কোনো খবর ছড়াবেন না।",
+            pills: ["সত্য যাচাই", "সচেতনতা", "সঠিক তথ্য"],
+            subtitle: ""
+          }
+        ]
+      }
+    },
+    {
+      name: "📱 ভাইরাল চ্যাট ও নোটিফিকেশন স্টোরি (ডার্ক মেসেঞ্জার)",
+      data: {
+        title: "রাত ২টার অপ্রত্যাশিত মেসেজ — চ্যাট স্টোরি",
+        watermark: "",
+        theme: "midnight_dark",
+        aspect: "9:16",
+        storyMode: false,
+        subtitleStyle: "minimal_clean",
+        character: { preset: "faceless", robeColor: "#1e3a5f", hatColor: "#d4af37", skinColor: "#e0a97c", glasses: false },
+        scenes: [
+          {
+            duration: 5.5, type: "chat_story", bg: "chat_dark", camera: "static", transition: "fade_black", sfx: "pop",
+            contactName: "অচেনা বন্ধু",
+            statusText: "অনলাইন",
+            notification: "নতুন মেসেজ এসেছে — রাত ২:১৫ AM",
+            messages: [
+              { sender: "them", text: "ভাই, একটা কথা জিজ্ঞেস করি?" },
+              { sender: "me", text: "হ্যাঁ বলো, এত রাতে কী হলো?" },
+              { sender: "them", text: "মানুষ এত ব্যস্ত হয়েও দিনশেষে একা কেন?" }
+            ],
+            subtitle: ""
+          }
+        ]
+      }
+    },
+    {
+      name: "📝 হোয়াইটবোর্ড এক্সপ্লেইনার (৪-ধাপ ভাইরাল স্টেয়ার্স)",
+      data: {
+        title: "সফলতার ৪টি ধাপ — হোয়াইটবোর্ড এক্সপ্লেইনার",
+        watermark: "",
+        theme: "minimal_light",
+        aspect: "9:16",
+        storyMode: false,
+        subtitleStyle: "tape_note",
+        character: { preset: "faceless", robeColor: "#1e3a5f", hatColor: "#d4af37", skinColor: "#e0a97c", glasses: false },
+        scenes: [
+          {
+            duration: 3.5, type: "whiteboard_board", boardRole: "hook", bg: "whiteboard_paper", camera: "static", transition: "crossfade", sfx: "whoosh",
+            title: "জীবন বদলাতে মাত্র [[৪টি অভ্যাস]] যথেষ্ট!",
+            subtitle: ""
+          },
+          {
+            duration: 5.5, type: "whiteboard_board", boardRole: "stairs", bg: "whiteboard_paper", camera: "static", transition: "crossfade", sfx: "pop",
+            title: "সফলতার ৪টি সিঁড়ি",
+            highlight: "প্রতিদিন মাত্র ৩০ মিনিট ধারাবাহিকতা!",
+            stepLabels: ["১. ফজরে ওঠা", "২. লক্ষ্য ঠিক করা", "৩. ফোকাসড কাজ", "৪. শোকর আদায়"],
+            stepAt: [0.05, 0.28, 0.52, 0.76],
+            subtitle: ""
+          }
+        ]
+      }
+    },
+    {
+      name: "⚖️ VS Split ও টপ-৫ র‍্যাংকিং (তুলনা + র‍্যাংক কার্ড)",
+      data: {
+        title: "দুনিয়া বনাম আখিরাত — VS Split ও র‍্যাংকিং",
+        watermark: "",
+        theme: "cosmic_space",
+        aspect: "9:16",
+        storyMode: false,
+        subtitleStyle: "karaoke_yellow",
+        character: { preset: "faceless", robeColor: "#1e3a5f", hatColor: "#d4af37", skinColor: "#e0a97c", glasses: false },
+        scenes: [
+          {
+            duration: 5.0, type: "vs_split", bg: "neon_split", camera: "static", transition: "crossfade", sfx: "whoosh",
+            title: "সফল মানুষ বনাম অলস মানুষ",
+            leftTitle: "সফল মানুষ",
+            leftItems: ["ফজরে ঘুম থেকে ওঠে", "সময়ের সঠিক ব্যবহার করে", "নিয়মিত নিজেকে উন্নত করে"],
+            rightTitle: "অলস মানুষ",
+            rightItems: ["রাত জেগে স্ক্রল করে", "কাজ কালকের জন্য ফেলে রাখে", "শুধু অজুহাত খোঁজে"],
+            subtitle: ""
+          },
+          {
+            duration: 5.5, type: "vs_split", bg: "neon_split", camera: "static", transition: "crossfade", sfx: "pop",
+            title: "সেরা ৫টি বরকতময় আমল",
+            ranks: [
+              { rank: "#1", label: "পাঁচ ওয়াক্ত সালাত", value: "সর্বোত্তম" },
+              { rank: "#2", label: "সকাল-সন্ধ্যার জিকির", value: "সুরক্ষা" },
+              { rank: "#3", label: "পিতা-মাতার খেদমত", value: "জান্নাত" },
+              { rank: "#4", label: "গোপন সদকা", value: "বরকত" },
+              { rank: "#5", label: "নিয়মিত ইস্তিগফার", value: "রিজিক" }
+            ],
+            subtitle: ""
+          }
+        ]
+      }
+    },
+    {
+      name: "🕋 সূর্যোদয় ওয়াক্ত এক্সপ্লেইনার (মসজিদ সিলুয়েট + টাইমলাইন)",
+      data: {
+        title: "ফজর থেকে ইশা — ওয়াক্তের ফজিলত",
+        watermark: "",
+        theme: "emerald_islamic",
+        aspect: "9:16",
+        storyMode: false,
+        subtitleStyle: "karaoke_gold",
+        character: { preset: "faceless", robeColor: "#1e3a5f", hatColor: "#d4af37", skinColor: "#e0a97c", glasses: false },
+        scenes: [
+          {
+            duration: 5.0, type: "waqt_explainer", bg: "mosque_sky", skyMood: "fajr", camera: "zoom_in", transition: "fade_black", sfx: "chime",
+            badge: "ফজরের ওয়াক্ত",
+            icon: "🌙",
+            title: "ফজরের দুই রাকাত সুন্নত",
+            meaningLabel: "সহীহ মুসলিম",
+            meaning: "দুনিয়া ও এর ভেতরের সমস্ত কিছুর চেয়েও উত্তম!",
+            highlight: "সকালের শুরুটা হোক আল্লাহর স্মরণে।",
+            timelineSteps: ["ফজর", "যোহর", "আসর", "মাগরিব", "ইশা"],
+            activeStep: 0,
+            subtitle: ""
+          },
+          {
+            duration: 5.0, type: "waqt_explainer", bg: "mosque_sky", skyMood: "maghrib", camera: "zoom_in", transition: "crossfade", sfx: "chime",
+            badge: "আসর ও মাগরিব",
+            icon: "🕌",
+            title: "সন্ধ্যার জিকিরের বরকত",
+            items: ["সকল বিপদ থেকে আল্লাহর নিরাপত্তা", "রিজিক ও সময়ে অদ্ভুত প্রশান্তি", "হৃদয়ের অস্থিরতা দূর হয়"],
+            timelineSteps: ["ফজর", "যোহর", "আসর", "মাগরিব", "ইশা"],
+            activeStep: 3,
+            subtitle: ""
           }
         ]
       }
@@ -2776,7 +3188,9 @@
       logoDataUrl: null,
       introThumbEnabled: false,
       introThumbSec: 0.3,
-      introThumbDataUrl: null
+      introThumbDataUrl: null,
+      topRightBrandEnabled: false,
+      topRightBrandText: 'ALOR DASTAN'
     },
     selectedSceneIdx: 0,
     isPlaying: false,
@@ -13014,6 +13428,485 @@
     }
   }
 
+  function drawZikrullahScene(c, W, H, sc, th, t, localT, dur, font, scIdx) {
+    const zStyle = sc.zStyle || 'vintage_kinetic';
+    const isVert = H > W;
+    const entP = easeOutCubic(clamp(localT / 0.65, 0, 1));
+    const fadeBlackP = easeOutCubic(clamp(localT / 0.75, 0, 1));
+    const media = state.sceneMedia ? state.sceneMedia[scIdx] : null;
+
+    // 9:16 Pure Black Letterbox with centered 1:1 square frame (for vintage_kinetic & moody_dark)
+    const useLetterbox = isVert && (zStyle === 'vintage_kinetic' || zStyle === 'moody_dark');
+    const fx = useLetterbox ? 0 : (isVert ? 0 : (W - H) * 0.5);
+    const fy = useLetterbox ? Math.round((H - W) * 0.5) : 0;
+    const fw = useLetterbox ? W : (isVert ? W : H);
+    const fh = useLetterbox ? W : H;
+
+    // Outer background (pure black letterbox)
+    c.fillStyle = '#000000';
+    c.fillRect(0, 0, W, H);
+
+    c.save();
+    c.beginPath();
+    c.rect(fx, fy, fw, fh);
+    c.clip();
+
+    // Helper: subtle procedural film dust & scratches
+    const drawFilmGrain = (lightPaper) => {
+      c.save();
+      const step = Math.floor(t * 10);
+      for (let i = 0; i < 34; i++) {
+        const rx = ((Math.sin((i + 1) * 91.7 + step * 13.3) * 0.5 + 0.5)) * fw + fx;
+        const ry = ((Math.cos((i + 1) * 47.3 + step * 7.1) * 0.5 + 0.5)) * fh + fy;
+        const r = 0.8 + (i % 3) * 0.7;
+        c.fillStyle = lightPaper ? 'rgba(65, 48, 34, 0.14)' : 'rgba(255, 255, 255, 0.12)';
+        c.beginPath();
+        c.arc(rx, ry, r, 0, Math.PI * 2);
+        c.fill();
+      }
+      // Subtle vertical retro scratch lines
+      for (let s = 0; s < 3; s++) {
+        const sx = fx + ((Math.sin(step * 3.7 + s * 29.1) * 0.5 + 0.5) * fw);
+        c.strokeStyle = lightPaper ? 'rgba(80, 58, 38, 0.08)' : 'rgba(255, 255, 255, 0.07)';
+        c.lineWidth = 1;
+        c.beginPath();
+        c.moveTo(sx, fy);
+        c.lineTo(sx + (s - 1) * 3, fy + fh);
+        c.stroke();
+      }
+      c.restore();
+    };
+
+    // Helper: draw optional uploaded scene image/video inside frame
+    const drawFrameMedia = (opacity, topOffset = 0, heightOverride = fh) => {
+      if (!media || !media.el) return false;
+      const el = media.el;
+      const mw = el.videoWidth || el.naturalWidth || el.width || 0;
+      const mh = el.videoHeight || el.naturalHeight || el.height || 0;
+      if (!mw || !mh) return false;
+      const zoom = 1 + 0.04 * clamp(localT / Math.max(0.1, dur), 0, 1);
+      const scale = Math.max(fw / mw, heightOverride / mh) * zoom;
+      const dw = mw * scale;
+      const dh = mh * scale;
+      c.save();
+      c.globalAlpha *= opacity;
+      c.drawImage(el, fx + (fw - dw) * 0.5, fy + topOffset + (heightOverride - dh) * 0.5, dw, dh);
+      c.restore();
+      return true;
+    };
+
+    if (zStyle === 'vintage_kinetic') {
+      // 1. Vintage Parchment Paper Background
+      const pg = c.createRadialGradient(fx + fw * 0.5, fy + fh * 0.45, fw * 0.08, fx + fw * 0.5, fy + fh * 0.5, fw * 0.78);
+      pg.addColorStop(0, '#f7f1e3');
+      pg.addColorStop(0.65, '#ece2cc');
+      pg.addColorStop(1, '#d8cab0');
+      c.fillStyle = pg;
+      c.fillRect(fx, fy, fw, fh);
+
+      drawFrameMedia(0.24);
+
+      // Minimalist black silhouette at bottom
+      c.save();
+      c.fillStyle = 'rgba(20, 16, 13, 0.88)';
+      const baseY = fy + fh * 0.96;
+      const cx = fx + fw * 0.5;
+      // Soft long shadow on ground
+      c.save();
+      c.fillStyle = 'rgba(20, 16, 13, 0.16)';
+      c.beginPath();
+      c.ellipse(cx + fw * 0.04, baseY - fh * 0.02, fw * 0.24, fh * 0.025, 0, 0, Math.PI * 2);
+      c.fill();
+      c.restore();
+      if (sc.silhouette === 'dua') {
+        // Minimalist praying / dua silhouette
+        c.beginPath();
+        c.arc(cx, baseY - fh * 0.145, fw * 0.032, 0, Math.PI * 2);
+        c.fill();
+        c.beginPath();
+        c.moveTo(cx - fw * 0.075, baseY);
+        c.quadraticCurveTo(cx - fw * 0.06, baseY - fh * 0.10, cx - fw * 0.02, baseY - fh * 0.11);
+        c.lineTo(cx + fw * 0.025, baseY - fh * 0.11);
+        c.quadraticCurveTo(cx + fw * 0.065, baseY - fh * 0.095, cx + fw * 0.08, baseY);
+        c.closePath();
+        c.fill();
+      } else {
+        // Minimalist seated/contemplative silhouette
+        c.beginPath();
+        c.arc(cx - fw * 0.01, baseY - fh * 0.155, fw * 0.03, 0, Math.PI * 2);
+        c.fill();
+        c.beginPath();
+        c.moveTo(cx - fw * 0.065, baseY);
+        c.lineTo(cx - fw * 0.05, baseY - fh * 0.11);
+        c.quadraticCurveTo(cx, baseY - fh * 0.125, cx + fw * 0.045, baseY - fh * 0.08);
+        c.lineTo(cx + fw * 0.065, baseY);
+        c.closePath();
+        c.fill();
+      }
+      c.restore();
+
+      drawFilmGrain(true);
+
+      // Soft aged paper inner vignette
+      const vig = c.createRadialGradient(fx + fw * 0.5, fy + fh * 0.5, fw * 0.34, fx + fw * 0.5, fy + fh * 0.5, fw * 0.72);
+      vig.addColorStop(0, 'rgba(0,0,0,0)');
+      vig.addColorStop(1, 'rgba(48, 34, 20, 0.30)');
+      c.fillStyle = vig;
+      c.fillRect(fx, fy, fw, fh);
+
+      // High-impact Crimson Kinetic Display Headline + 32% Ghost Echo Layer
+      const accent = sc.accentColor || '#A81818';
+      const titleTxt = (sc.title || '').replace(/\[\[|\]\]/g, '').trim();
+      const bodyTxt = (sc.body || '').trim();
+      const refTxt = (sc.reference || '').trim();
+
+      if (titleTxt) {
+        const baseFs = Math.round(clamp(fw * 0.095, 36, 92));
+        const popScale = 0.86 + 0.14 * entP;
+        c.save();
+        c.translate(fx + fw * 0.5, fy + fh * (bodyTxt ? 0.36 : 0.46));
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+
+        // Ghost / Echo duplicate layer behind (larger, 30% opacity)
+        c.save();
+        c.scale(popScale * 1.24, popScale * 1.24);
+        c.font = `800 ${baseFs}px '${font}', sans-serif`;
+        c.fillStyle = accent;
+        c.globalAlpha *= 0.22 * entP;
+        const ghostLines = wrapText(c, titleTxt, fw * 0.76);
+        ghostLines.forEach((ln, i) => {
+          const ly = (i - (ghostLines.length - 1) * 0.5) * (baseFs * 1.15);
+          c.fillText(ln, 0, ly);
+        });
+        c.restore();
+
+        // Foreground sharp crimson headline with soft drop shadow
+        c.save();
+        c.scale(popScale, popScale);
+        c.font = `800 ${baseFs}px '${font}', sans-serif`;
+        c.fillStyle = accent;
+        c.shadowColor = 'rgba(40, 10, 10, 0.28)';
+        c.shadowBlur = 14;
+        c.shadowOffsetY = 5;
+        c.globalAlpha *= entP;
+        const lines = wrapText(c, titleTxt, fw * 0.82);
+        lines.forEach((ln, i) => {
+          const ly = (i - (lines.length - 1) * 0.5) * (baseFs * 1.18);
+          c.fillText(ln, 0, ly);
+        });
+        c.restore();
+        c.restore();
+      }
+
+      if (bodyTxt) {
+        const bfs = Math.round(clamp(fw * 0.044, 20, 42));
+        c.save();
+        c.font = `600 ${bfs}px '${font}', sans-serif`;
+        c.fillStyle = '#2b231d';
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.globalAlpha *= easeOutCubic(clamp((localT - 0.2) / 0.55, 0, 1));
+        const blines = wrapText(c, bodyTxt, fw * 0.80);
+        const startY = fy + fh * 0.57;
+        blines.forEach((ln, i) => c.fillText(ln, fx + fw * 0.5, startY + i * (bfs * 1.42)));
+        c.restore();
+      }
+
+      if (refTxt) {
+        const rfs = Math.round(clamp(fw * 0.032, 16, 30));
+        c.save();
+        c.font = `600 ${rfs}px '${font}', sans-serif`;
+        const tw = c.measureText(refTxt).width;
+        const bw = Math.min(fw * 0.78, tw + 36);
+        const bh = rfs + 20;
+        const bx = fx + (fw - bw) * 0.5;
+        const by = fy + fh * 0.73;
+        c.globalAlpha *= easeOutCubic(clamp((localT - 0.35) / 0.5, 0, 1));
+        c.fillStyle = '#4A352A';
+        roundRect(c, bx, by, bw, bh, 6);
+        c.fill();
+        c.fillStyle = '#ffffff';
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText(refTxt, fx + fw * 0.5, by + bh * 0.52);
+        c.restore();
+      }
+    } else if (zStyle === 'moody_dark') {
+      // 2. Moody Dark Atmospheric Teal-Slate Reels
+      const baseHex = sc.accentColor || '#001a1a';
+      const dg = c.createRadialGradient(fx + fw * 0.5, fy + fh * 0.38, fw * 0.06, fx + fw * 0.5, fy + fh * 0.5, fw * 0.78);
+      dg.addColorStop(0, baseHex);
+      dg.addColorStop(0.65, '#071114');
+      dg.addColorStop(1, '#020506');
+      c.fillStyle = dg;
+      c.fillRect(fx, fy, fw, fh);
+
+      const hasMedia = drawFrameMedia(0.45);
+      if (!hasMedia) {
+        // Subtle architectural Islamic arch silhouette in background
+        c.save();
+        c.strokeStyle = 'rgba(255, 255, 255, 0.07)';
+        c.lineWidth = Math.max(2, fw * 0.004);
+        const ax = fx + fw * 0.5;
+        const aw = fw * 0.34;
+        const aTop = fy + fh * 0.16;
+        const aBot = fy + fh * 0.90;
+        c.beginPath();
+        c.moveTo(ax - aw, aBot);
+        c.lineTo(ax - aw, aTop + fh * 0.22);
+        c.quadraticCurveTo(ax - aw, aTop + fh * 0.05, ax, aTop);
+        c.quadraticCurveTo(ax + aw, aTop + fh * 0.05, ax + aw, aTop + fh * 0.22);
+        c.lineTo(ax + aw, aBot);
+        c.stroke();
+        c.restore();
+      }
+
+      // Deep cinematic vignette
+      const vig = c.createRadialGradient(fx + fw * 0.5, fy + fh * 0.5, fw * 0.22, fx + fw * 0.5, fy + fh * 0.5, fw * 0.72);
+      vig.addColorStop(0, 'rgba(0,0,0,0.08)');
+      vig.addColorStop(1, 'rgba(0,0,0,0.72)');
+      c.fillStyle = vig;
+      c.fillRect(fx, fy, fw, fh);
+
+      drawFilmGrain(false);
+
+      // Thin minimalist rounded frame with embedded bottom reference (Zikrullah cover/reel signature)
+      const pad = Math.round(fw * 0.07);
+      const refTxt = (sc.reference || '').trim();
+      c.save();
+      c.globalAlpha *= fadeBlackP;
+      c.strokeStyle = 'rgba(255, 255, 255, 0.24)';
+      c.lineWidth = 1.6;
+      roundRect(c, fx + pad, fy + pad, fw - pad * 2, fh - pad * 2, 18);
+      c.stroke();
+
+      const titleTxt = (sc.title || '').replace(/\[\[|\]\]/g, '').trim();
+      const bodyTxt = (sc.body || '').trim();
+
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.shadowColor = 'rgba(0, 0, 0, 0.75)';
+      c.shadowBlur = 16;
+      c.shadowOffsetY = 3;
+
+      if (titleTxt) {
+        const tfs = Math.round(clamp(fw * 0.068, 28, 66));
+        c.font = `800 ${tfs}px '${font}', sans-serif`;
+        c.fillStyle = '#ffffff';
+        const lines = wrapText(c, titleTxt, fw * 0.76);
+        const cy = fy + fh * (bodyTxt ? 0.42 : 0.50);
+        lines.forEach((ln, i) => {
+          c.fillText(ln, fx + fw * 0.5, cy + (i - (lines.length - 1) * 0.5) * (tfs * 1.28));
+        });
+      }
+      if (bodyTxt) {
+        const bfs = Math.round(clamp(fw * 0.041, 18, 38));
+        c.font = `500 ${bfs}px '${font}', sans-serif`;
+        c.fillStyle = 'rgba(241, 245, 249, 0.90)';
+        const blines = wrapText(c, bodyTxt, fw * 0.74);
+        const startY = fy + fh * 0.58;
+        blines.forEach((ln, i) => c.fillText(ln, fx + fw * 0.5, startY + i * (bfs * 1.45)));
+      }
+      if (refTxt) {
+        const rfs = Math.round(clamp(fw * 0.030, 15, 28));
+        c.font = `600 ${rfs}px '${font}', sans-serif`;
+        const tw = c.measureText(refTxt).width;
+        const bx = fx + fw * 0.5 - tw * 0.5 - 16;
+        const by = fy + fh - pad - rfs * 0.65;
+        c.shadowBlur = 0;
+        c.fillStyle = '#050c0e';
+        c.fillRect(bx, by, tw + 32, rfs * 1.3);
+        c.fillStyle = 'rgba(226, 232, 240, 0.92)';
+        c.fillText(refTxt, fx + fw * 0.5, fy + fh - pad);
+      }
+      c.restore();
+
+      // Fade-in from pure black at scene start
+      if (fadeBlackP < 1) {
+        c.fillStyle = `rgba(0, 0, 0, ${1 - fadeBlackP})`;
+        c.fillRect(fx, fy, fw, fh);
+      }
+    } else if (zStyle === 'chat_bubble') {
+      // 2b. Zikrullah Chat-Bubble Q&A (Cream graph-paper grid + alternating Yellow & Black speech bubbles)
+      c.fillStyle = '#f6f2e8';
+      c.fillRect(fx, fy, fw, fh);
+
+      // Graph-paper grid
+      c.save();
+      const gridStep = Math.max(24, Math.round(fw / 22));
+      c.strokeStyle = 'rgba(130, 118, 98, 0.16)';
+      c.lineWidth = 1;
+      for (let gx = fx; gx <= fx + fw; gx += gridStep) {
+        c.beginPath(); c.moveTo(gx, fy); c.lineTo(gx, fy + fh); c.stroke();
+      }
+      for (let gy = fy; gy <= fy + fh; gy += gridStep) {
+        c.beginPath(); c.moveTo(fx, gy); c.lineTo(fx + fw, gy); c.stroke();
+      }
+      c.restore();
+
+      const titleTxt = (sc.title || '').replace(/\[\[|\]\]/g, '').trim();
+      const bubbles = Array.isArray(sc.bubbles) ? sc.bubbles : [];
+      const refTxt = (sc.reference || '').trim();
+
+      let curY = fy + fh * 0.14;
+      if (titleTxt) {
+        const tfs = Math.round(clamp(fw * 0.064, 26, 62));
+        c.save();
+        c.font = `800 ${tfs}px '${font}', sans-serif`;
+        c.fillStyle = sc.accentColor || '#8C3B2B';
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.globalAlpha = entP;
+        const lines = wrapText(c, titleTxt, fw * 0.84);
+        lines.forEach((ln, i) => c.fillText(ln, fx + fw * 0.5, curY + i * (tfs * 1.22)));
+        curY += lines.length * (tfs * 1.22) + fh * 0.04;
+        c.restore();
+      }
+
+      const bfs = Math.round(clamp(fw * 0.039, 18, 36));
+      const padX = Math.round(fw * 0.045);
+      const padY = Math.round(bfs * 0.55);
+      const maxBubW = fw * 0.74;
+
+      bubbles.forEach((b, idx) => {
+        const startAt = (idx / Math.max(1, bubbles.length)) * (dur * 0.65);
+        const bp = easeOutCubic(clamp((localT - startAt) / 0.45, 0, 1));
+        if (bp <= 0.01) return;
+        const isRight = b.side === 'right' || (b.side !== 'left' && idx % 2 === 1);
+        c.save();
+        c.font = `700 ${bfs}px '${font}', sans-serif`;
+        const blines = wrapText(c, String(b.text || ''), maxBubW - padX * 2);
+        let maxLw = 0;
+        blines.forEach((ln) => { maxLw = Math.max(maxLw, c.measureText(ln).width); });
+        const bw = Math.min(maxBubW, maxLw + padX * 2);
+        const bh = blines.length * (bfs * 1.38) + padY * 2;
+        const bx = isRight ? (fx + fw * 0.93 - bw) : (fx + fw * 0.07);
+        const slideX = isRight ? (1 - bp) * 28 : -(1 - bp) * 28;
+
+        c.globalAlpha = bp;
+        c.translate(slideX, 0);
+        c.shadowColor = 'rgba(20, 16, 12, 0.16)';
+        c.shadowBlur = 12;
+        c.shadowOffsetY = 4;
+        c.fillStyle = isRight ? '#1c1917' : '#f4c430';
+        roundRect(c, bx, curY, bw, bh, 18);
+        c.fill();
+
+        c.shadowBlur = 0;
+        c.fillStyle = isRight ? '#ffffff' : '#1c1917';
+        c.textAlign = 'left';
+        c.textBaseline = 'top';
+        blines.forEach((ln, li) => {
+          c.fillText(ln, bx + padX, curY + padY + li * (bfs * 1.38));
+        });
+        c.restore();
+        curY += bh + fh * 0.028;
+      });
+
+      if (refTxt) {
+        const rfs = Math.round(clamp(fw * 0.030, 15, 28));
+        c.save();
+        c.font = `700 ${rfs}px '${font}', sans-serif`;
+        const tw = c.measureText(refTxt).width;
+        const bw = Math.min(fw * 0.78, tw + 36);
+        const bh = rfs + 20;
+        const bx = fx + (fw - bw) * 0.5;
+        const by = Math.min(fy + fh * 0.84, Math.max(curY + fh * 0.02, fy + fh * 0.78));
+        c.fillStyle = '#4A352A';
+        roundRect(c, bx, by, bw, bh, 6);
+        c.fill();
+        c.fillStyle = '#ffffff';
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText(refTxt, fx + fw * 0.5, by + bh * 0.52);
+        c.restore();
+      }
+    } else {
+      // 3. Grid Quote Card (Off-white graph-paper top fading into warm sepia/teal photo bottom)
+      c.fillStyle = '#f6f2e8';
+      c.fillRect(fx, fy, fw, fh);
+
+      // Crisp graph paper grid lines
+      c.save();
+      const gridStep = Math.max(24, Math.round(fw / 22));
+      c.strokeStyle = 'rgba(130, 118, 98, 0.16)';
+      c.lineWidth = 1;
+      for (let gx = fx; gx <= fx + fw; gx += gridStep) {
+        c.beginPath(); c.moveTo(gx, fy); c.lineTo(gx, fy + fh * 0.72); c.stroke();
+      }
+      for (let gy = fy; gy <= fy + fh * 0.72; gy += gridStep) {
+        c.beginPath(); c.moveTo(fx, gy); c.lineTo(fx + fw, gy); c.stroke();
+      }
+      c.restore();
+
+      // Bottom atmospheric sepia or teal zone (or uploaded photo seamlessly masked)
+      const isTeal = sc.bottomTone === 'teal';
+      const botTop = fy + fh * 0.52;
+      const botH = fh - (botTop - fy);
+      const hasMedia = drawFrameMedia(0.85, botTop - fy, botH);
+      const bgGrad = c.createLinearGradient(0, botTop - fh * 0.04, 0, fy + fh);
+      bgGrad.addColorStop(0, 'rgba(246, 242, 232, 1)');
+      bgGrad.addColorStop(0.28, hasMedia ? (isTeal ? 'rgba(13, 59, 62, 0.42)' : 'rgba(68, 42, 26, 0.42)') : (isTeal ? 'rgba(15, 76, 82, 0.65)' : 'rgba(92, 58, 38, 0.65)'));
+      bgGrad.addColorStop(1, isTeal ? 'rgba(6, 36, 40, 0.94)' : 'rgba(42, 24, 15, 0.94)');
+      c.fillStyle = bgGrad;
+      c.fillRect(fx, botTop - fh * 0.04, fw, botH + fh * 0.04);
+
+      const accent = sc.accentColor || (isTeal ? '#0F5E63' : '#8C3B2B');
+      const titleTxt = (sc.title || '').replace(/\[\[|\]\]/g, '').trim();
+      const bodyTxt = (sc.body || '').trim();
+      const refTxt = (sc.reference || '').trim();
+
+      c.save();
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+
+      let curY = fy + fh * 0.20;
+      if (titleTxt) {
+        const tfs = Math.round(clamp(fw * 0.072, 30, 74));
+        c.font = `800 ${tfs}px '${font}', sans-serif`;
+        c.fillStyle = accent;
+        c.globalAlpha = entP;
+        const lines = wrapText(c, titleTxt, fw * 0.84);
+        lines.forEach((ln, i) => {
+          c.fillText(ln, fx + fw * 0.5, curY + i * (tfs * 1.24));
+        });
+        curY += lines.length * (tfs * 1.24) + fh * 0.045;
+      }
+
+      if (bodyTxt) {
+        const bfs = Math.round(clamp(fw * 0.042, 19, 40));
+        c.font = `600 ${bfs}px '${font}', sans-serif`;
+        c.fillStyle = '#231f1c';
+        c.globalAlpha = easeOutCubic(clamp((localT - 0.18) / 0.55, 0, 1));
+        const blines = wrapText(c, bodyTxt, fw * 0.82);
+        blines.forEach((ln, i) => {
+          c.fillText(ln, fx + fw * 0.5, curY + i * (bfs * 1.48));
+        });
+        curY += blines.length * (bfs * 1.48) + fh * 0.035;
+      }
+
+      if (refTxt) {
+        const rfs = Math.round(clamp(fw * 0.031, 16, 30));
+        c.font = `700 ${rfs}px '${font}', sans-serif`;
+        const tw = c.measureText(refTxt).width;
+        const bw = Math.min(fw * 0.78, tw + 40);
+        const bh = rfs + 22;
+        const bx = fx + (fw - bw) * 0.5;
+        const by = Math.min(fy + fh * 0.68, curY);
+        c.globalAlpha = easeOutCubic(clamp((localT - 0.35) / 0.5, 0, 1));
+        c.fillStyle = isTeal ? '#0F4C52' : '#4A352A';
+        roundRect(c, bx, by, bw, bh, 6);
+        c.fill();
+        c.fillStyle = '#ffffff';
+        c.fillText(refTxt, fx + fw * 0.5, by + bh * 0.52);
+      }
+      c.restore();
+    }
+
+    c.restore();
+  }
+
   function renderSingleScene(c, W, H, sc, scIdx, t, localT, dur, alpha) {
     const th = THEMES[state.project.theme] || THEMES.royal_gold;
     const font = state.settings.font || 'Hind Siliguri';
@@ -13180,6 +14073,8 @@
       drawTimelineScrollScene(c, W, H, sc, th, t, localT, dur, font);
     } else if (sc.type === 'dark_quote') {
       drawDarkQuoteScene(c, W, H, sc, th, t, localT, dur, font);
+    } else if (sc.type === 'zikrullah_card') {
+      drawZikrullahScene(c, W, H, sc, th, t, localT, dur, font, scIdx);
     } else if (sc.type === 'vs_split') {
       drawVsSplitScene(c, W, H, sc, th, t, localT, dur, font);
     } else if (sc.type === 'bangla_cartoon') {
@@ -13345,6 +14240,39 @@
       c.fillStyle = th.accent2;
       c.textAlign = 'left'; c.textBaseline = 'middle';
       c.fillText(state.project.watermark, wp.x + 9, wp.y);
+    }
+    if (state.settings.topRightBrandEnabled) {
+      const brandLabel = String(state.settings.topRightBrandText || 'ALOR DASTAN').trim();
+      if (brandLabel || state.logoImg) {
+        const isVertW = H > W;
+        const isZLetterbox = sc.type === 'zikrullah_card' && isVertW && (sc.zStyle === 'vintage_kinetic' || sc.zStyle === 'moody_dark');
+        const trX = W - Math.round(W * 0.055);
+        const trY = isZLetterbox ? Math.round((H - W) * 0.5 + W * 0.065) : Math.round(H * 0.075);
+        const isLightZ = sc.type === 'zikrullah_card' && (sc.zStyle === 'vintage_kinetic' || sc.zStyle === 'grid_quote' || sc.zStyle === 'chat_bubble');
+        c.save();
+        if (state.logoImg) {
+          const lh = Math.max(26, Math.round(W * 0.055));
+          const lw = (state.logoImg.naturalWidth / Math.max(1, state.logoImg.naturalHeight)) * lh;
+          c.globalAlpha *= 0.90;
+          c.drawImage(state.logoImg, trX - lw, trY - lh * 0.5, lw, lh);
+        } else if (brandLabel) {
+          const bfs = Math.round(clamp(W * 0.026, 12, 22));
+          c.font = `800 ${bfs}px 'Inter', '${font}', sans-serif`;
+          const tw = c.measureText(brandLabel).width + 20;
+          const bh = bfs + 12;
+          c.fillStyle = isLightZ ? 'rgba(28, 25, 23, 0.78)' : 'rgba(15, 23, 42, 0.68)';
+          roundRect(c, trX - tw, trY - bh * 0.5, tw, bh, 8);
+          c.fill();
+          c.strokeStyle = isLightZ ? 'rgba(255,255,255,0.22)' : 'rgba(251, 191, 36, 0.45)';
+          c.lineWidth = 1;
+          c.stroke();
+          c.fillStyle = isLightZ ? '#f8fafc' : '#fde68a';
+          c.textAlign = 'center';
+          c.textBaseline = 'middle';
+          c.fillText(brandLabel, trX - tw * 0.5, trY + 1);
+        }
+        c.restore();
+      }
     }
 
     // Cinematic RealityCheck BD entry flash transitions (dip_to_white & red_blur_flash)
@@ -14448,6 +15376,8 @@
     $('fpsSelect').value = String(state.settings.fps);
     if ($('exportFormatSelect')) $('exportFormatSelect').value = state.settings.exportFormat || 'mp4';
     if ($('introThumbToggle')) $('introThumbToggle').checked = Boolean(state.settings.introThumbEnabled);
+    if ($('topRightBrandToggle')) $('topRightBrandToggle').checked = Boolean(state.settings.topRightBrandEnabled);
+    if ($('topRightBrandText')) $('topRightBrandText').value = state.settings.topRightBrandText || 'ALOR DASTAN';
     if ($('introThumbSec')) $('introThumbSec').value = String(state.settings.introThumbSec ?? 0.3);
     if ($('introThumbStatus')) $('introThumbStatus').textContent = state.introThumbImg ? '✓ সেট হয়েছে' : 'থাম্বনেইল নেই';
 
@@ -14993,6 +15923,18 @@
         const v = Number($('introThumbSec').value);
         state.settings.introThumbSec = Number.isFinite(v) && v >= 0.1 ? v : 0.3;
         normalizeScenes(); drawPreviewNow(); autoSaveWorkspace();
+      };
+    }
+    if ($('topRightBrandToggle')) {
+      $('topRightBrandToggle').onchange = () => {
+        state.settings.topRightBrandEnabled = $('topRightBrandToggle').checked;
+        drawPreviewNow(); autoSaveWorkspace();
+      };
+    }
+    if ($('topRightBrandText')) {
+      $('topRightBrandText').oninput = () => {
+        state.settings.topRightBrandText = $('topRightBrandText').value;
+        drawPreviewNow(); autoSaveWorkspace();
       };
     }
     if ($('clearIntroThumbBtn')) {
