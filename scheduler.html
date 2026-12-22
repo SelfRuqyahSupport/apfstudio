@@ -2081,15 +2081,31 @@ function renderQueue(items) {
     local_draft: 'লোকাল ড্রাফট',
   };
 
-  // Group items by local calendar date (newest date first)
+  // Group items by local calendar date:
+  // 1) Today first, 2) Upcoming dates ascending (nearest first), 3) Past dates descending (most recent first)
   const groupsMap = new Map();
   state.queueItems.forEach(item => {
     const key = localDateKey(item.schedule_at || item.created_at);
     if (!groupsMap.has(key)) groupsMap.set(key, []);
     groupsMap.get(key).push(item);
   });
+  groupsMap.forEach(list => {
+    list.sort((a, b) => {
+      const ta = new Date(a.schedule_at || a.created_at || 0).getTime();
+      const tb = new Date(b.schedule_at || b.created_at || 0).getTime();
+      return ta - tb;
+    });
+  });
 
-  const sortedKeys = [...groupsMap.keys()].sort((a, b) => (a < b ? 1 : a > b ? -1 : 0));
+  const todayKey = localDateKey(new Date().toISOString());
+  const dateRank = (k) => (k === 'unknown' ? 3 : k === todayKey ? 0 : k > todayKey ? 1 : 2);
+  const sortedKeys = [...groupsMap.keys()].sort((a, b) => {
+    const ra = dateRank(a);
+    const rb = dateRank(b);
+    if (ra !== rb) return ra - rb;
+    if (ra === 1) return a < b ? -1 : a > b ? 1 : 0; // upcoming: nearest date first
+    return a < b ? 1 : a > b ? -1 : 0;               // past: most recent first
+  });
   const savedOpen = getSavedOpenDates();
   const openSet = savedOpen !== null ? savedOpen : new Set(sortedKeys.slice(0, 1));
   // Auto-open any brand-new date (e.g. today's newly scheduled posts) the first time it appears
