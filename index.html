@@ -3257,9 +3257,38 @@
     c.closePath();
   }
 
+  function cleanMarkup(text) {
+    return String(text || '').replace(/\[\[|\]\]/g, '').trim();
+  }
+
+  function extractUniversalPoints(sc, maxCount = 4) {
+    if (Array.isArray(sc.items) && sc.items.length) {
+      return sc.items.map((it) => cleanMarkup(typeof it === 'string' ? it : (it?.text || it?.title || ''))).filter(Boolean).slice(0, maxCount);
+    }
+    const rawPool = [sc.body, sc.highlight, sc.translation, sc.meaning, sc.subtitle]
+      .map((s) => cleanMarkup(s))
+      .filter(Boolean);
+    const seen = new Set();
+    const out = [];
+    for (const chunk of rawPool) {
+      const parts = chunk.split(/[।?!\n]+/).map((s) => s.trim()).filter((s) => s.length > 1);
+      for (const p of parts) {
+        if (!seen.has(p)) {
+          seen.add(p);
+          out.push(p);
+          if (out.length >= maxCount) return out;
+        }
+      }
+    }
+    if (!out.length && sc.title) out.push(cleanMarkup(sc.title));
+    return out.slice(0, maxCount);
+  }
+
   function wrapText(c, text, maxWidth) {
     if (!text) return [];
-    const words = String(text).trim().split(/\s+/);
+    const cleaned = cleanMarkup(text);
+    if (!cleaned) return [];
+    const words = cleaned.split(/\s+/);
     const lines = [];
     let current = '';
     for (const w of words) {
@@ -5340,7 +5369,7 @@
       roundRect(c, rx + 12, ry + 12, cw - 24, ch - 24, 20 * u); c.fill(); c.stroke();
       c.fillStyle = '#ffffff'; c.font = `800 ${Math.round(clamp(22 * u, 16, 30))}px '${font}', sans-serif`;
       c.textAlign = 'center'; c.textBaseline = 'middle';
-      c.fillText(sc.title || 'ভিডিওটি ভালো লাগলে সাথে থাকুন!', cx, ry + ch * 0.30, cw - 44);
+      c.fillText(cleanMarkup(sc.title || 'ভিডিওটি ভালো লাগলে সাথে থাকুন!'), cx, ry + ch * 0.30, cw - 44);
       c.save(); c.translate(cx, ry + ch * 0.62); c.scale(pulse, pulse);
       const bw = Math.min(cw - 48, 280 * u), bh = 48 * u;
       c.fillStyle = '#dc2626'; c.strokeStyle = '#fef08a'; c.lineWidth = 2.5;
@@ -8726,7 +8755,7 @@
       const tFs = Math.round(clamp(pw * 0.058, 18, 32));
       c.font = `800 ${tFs}px '${font}', sans-serif`;
       c.fillStyle = '#111827'; c.textAlign = 'center'; c.textBaseline = 'middle';
-      c.fillText(sc.title || '', px + pw / 2, py + ph * 0.14);
+      c.fillText(cleanMarkup(sc.title || ''), px + pw / 2, py + ph * 0.14, pw - 28);
 
       // Dynamic 3-Step or 4-Step Grey-Hatched Staircase
       const labels = Array.isArray(sc.stepLabels) ? sc.stepLabels : ['চিন্তা', 'সমাধান'];
@@ -9524,7 +9553,13 @@
     c.restore();
 
     // 3. Sequential Chat Bubbles + Typing Indicator
-    const msgs = Array.isArray(sc.messages) ? sc.messages : [];
+    let msgs = Array.isArray(sc.messages) && sc.messages.length ? sc.messages : [];
+    if (!msgs.length) {
+      const pts = extractUniversalPoints(sc, 4);
+      const tClean = cleanMarkup(sc.title || '');
+      const pool = tClean && (!pts.length || pts[0] !== tClean) ? [tClean, ...pts].slice(0, 4) : pts;
+      msgs = pool.map((txt, i) => ({ from: i % 2 === 0 ? 'left' : 'right', text: txt, time: '' }));
+    }
     const fs = Math.round(clamp(phoneW * 0.040, 14, 23));
     const maxBubW = phoneW * 0.78;
     const stepT = Math.min(1.6, Math.max(0.7, (dur * 0.72) / Math.max(1, msgs.length)));
@@ -9659,15 +9694,16 @@
     c.textAlign = 'center';
     c.fillText(sc.mood === 'idea' ? '💡' : (sc.mood === 'happy' ? '✨' : '❓'), figX, iconY);
 
-    // Speech Bubble on Right
-    if (sc.speech) {
+    // Speech Bubble on Right (universal fallback to highlight/body/subtitle)
+    const doodleSpeech = cleanMarkup(sc.speech || sc.highlight || sc.body || sc.subtitle || '');
+    if (doodleSpeech) {
       const spP = easeOutCubic(clamp((localT - 0.3) / 0.45, 0, 1));
       c.globalAlpha *= spP;
       const bw = W * (isPortrait ? 0.52 : 0.46);
       const bx = figX + figH * 0.28;
       const sFs = Math.round(clamp(W * (isPortrait ? 0.036 : 0.022), 14, 24));
       c.font = `700 ${sFs}px '${font}', sans-serif`;
-      const sLines = wrapText(c, sc.speech, bw - 28);
+      const sLines = wrapText(c, doodleSpeech, bw - 28);
       const bh = Math.max(60, sLines.length * sFs * 1.4 + 26);
       const by = hy - bh * 0.35;
       c.fillStyle = isLight ? '#ffffff' : 'rgba(30, 41, 59, 0.92)';
@@ -9752,7 +9788,7 @@
     curY += H * 0.045;
 
     // Animated iOS Checklist Items
-    const items = Array.isArray(sc.items) && sc.items.length ? sc.items : ['প্রথম অভ্যাস শুরু করুন', 'অপ্রয়োজনীয় ডিস্ট্র্যাকশন বন্ধ করুন', 'প্রতিদিন ধারাবাহিকতা বজায় রাখুন'];
+    const items = extractUniversalPoints(sc, 6);
     const iFs = Math.round(clamp(W * 0.042, 16, 38));
     const stepDur = Math.max(0.55, (dur * 0.78) / Math.max(1, items.length));
 
@@ -9911,34 +9947,56 @@
   }
 
   function drawTimelineScrollScene(c, W, H, sc, th, t, localT, dur, font) {
+    const isPortrait = H > W;
     const fade = easeOutCubic(clamp(localT / 0.4, 0, 1));
     const pad = Math.round(W * 0.07);
-    const events = Array.isArray(sc.events) && sc.events.length ? sc.events : [
-      { year: '৭৫০ খ্রি.', title: 'স্বর্ণযুগের সূচনা', sub: 'জ্ঞান-বিজ্ঞানের নতুন অধ্যায়' },
-      { year: '৮২০ খ্রি.', title: 'আল-খোয়ারিজমি', sub: 'বীজগণিত ও অ্যালগরিদম আবিষ্কার' },
-      { year: '১০২১ খ্রি.', title: 'ইবনে আল-হাইসাম', sub: 'আধুনিক আলোকবিজ্ঞান ও ক্যামেরা' },
-      { year: '১২৫৮ খ্রি.', title: 'ইতিহাসের মোড়', sub: 'যে জ্ঞান আজও পৃথিবীকে পথ দেখায়' }
-    ];
+    const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+    const toBn = (n) => String(n).replace(/\d/g, (d) => bnDigits[Number(d)]);
+    let events = Array.isArray(sc.events) && sc.events.length ? sc.events : [];
+    if (!events.length) {
+      const pts = extractUniversalPoints(sc, 4);
+      if (pts.length >= 2) {
+        events = pts.map((p, i) => ({ year: `পয়েন্ট ${toBn(i + 1)}`, title: p, sub: '' }));
+      } else {
+        // Pull up to 4 real scenes from the user's current project so timeline always reflects their own script
+        const allSc = Array.isArray(state.project?.scenes) ? state.project.scenes : [];
+        const curIdx = allSc.indexOf(sc);
+        const startIdx = curIdx >= 0 ? Math.max(0, Math.min(curIdx, Math.max(0, allSc.length - 4))) : 0;
+        const slice = allSc.slice(startIdx, startIdx + 4).filter((s) => cleanMarkup(s.title || s.subtitle || s.highlight));
+        if (slice.length >= 2) {
+          events = slice.map((s, i) => ({
+            year: `দৃশ্য ${toBn(startIdx + i + 1)}`,
+            title: cleanMarkup(s.title || s.highlight || s.subtitle || ''),
+            sub: cleanMarkup(s.highlight && s.highlight !== s.title ? s.highlight : (s.subtitle && s.subtitle !== s.title ? s.subtitle : ''))
+          }));
+        } else if (pts.length === 1) {
+          events = [{ year: 'মূল পয়েন্ট', title: pts[0], sub: cleanMarkup(sc.subtitle || '') }];
+        }
+      }
+    }
+    const hasSub = Boolean((sc.subtitle && sc.subtitle.trim()) || (state.srtEntries && state.srtEntries.length > 0));
 
     c.save();
     // Top Header Title
-    const topY = H * 0.11;
-    const tFs = Math.round(clamp(W * 0.056, 20, 52));
+    const topY = H * 0.105;
+    const tFs = Math.round(clamp(W * 0.054, 20, 50));
     c.globalAlpha = fade;
     c.textAlign = 'center'; c.textBaseline = 'middle';
     c.font = `800 ${tFs}px '${font}', sans-serif`;
     c.fillStyle = '#ffffff';
-    c.fillText(sc.title || 'ইতিহাসের টাইমলাইন', W * 0.5, topY);
+    const hdrTitle = cleanMarkup(sc.title || 'মূল পয়েন্টসমূহ');
+    const hdrLines = wrapText(c, hdrTitle, W - pad * 2).slice(0, 2);
+    hdrLines.forEach((ln, li) => c.fillText(ln, W * 0.5, topY + li * (tFs * 1.2)));
     if (sc.badge) {
       c.fillStyle = th.accent2 || '#facc15';
       c.font = `700 ${Math.round(tFs * 0.52)}px '${font}', sans-serif`;
-      c.fillText(sc.badge, W * 0.5, topY - tFs * 0.85);
+      c.fillText(cleanMarkup(sc.badge), W * 0.5, topY - tFs * 0.85);
     }
 
-    // Vertical Glowing Timeline Axis
+    // Vertical Glowing Timeline Axis (kept safely above bottom subtitles)
     const axisX = pad + W * 0.06;
-    const startY = H * 0.21;
-    const endY = H * 0.74;
+    const startY = H * (hdrLines.length > 1 ? 0.22 : 0.20);
+    const endY = isPortrait ? (hasSub ? H * 0.59 : H * 0.74) : (hasSub ? H * 0.67 : H * 0.78);
     const count = Math.min(events.length, 4);
     const span = count > 1 ? (endY - startY) / (count - 1) : 0;
     const lineProg = easeOutCubic(clamp(localT / (dur * 0.75), 0, 1));
@@ -9982,19 +10040,22 @@
         c.strokeStyle = 'rgba(245, 158, 11, 0.45)'; c.lineWidth = 1.6; c.stroke();
 
         // Year pill
+        const innerMaxW = cardW - 34;
         c.textAlign = 'left'; c.textBaseline = 'middle';
         c.fillStyle = '#fbbf24';
         c.font = `800 ${yFs}px '${font}', sans-serif`;
-        c.fillText(ev.year || '', cardX + 18, ny - ch * 0.24);
+        c.fillText(cleanMarkup(ev.year || ''), cardX + 18, ny - ch * 0.26, innerMaxW);
 
         c.fillStyle = '#ffffff';
         c.font = `800 ${hFs}px '${font}', sans-serif`;
-        c.fillText(ev.title || '', cardX + 18, ny + ch * 0.06);
+        const evTitle = cleanMarkup(ev.title || '');
+        const evSub = cleanMarkup(ev.sub || '');
+        c.fillText(evTitle, cardX + 18, evSub ? (ny + ch * 0.04) : (ny + ch * 0.14), innerMaxW);
 
-        if (ev.sub) {
+        if (evSub && evSub !== evTitle) {
           c.fillStyle = '#cbd5e1';
           c.font = `600 ${sFs}px '${font}', sans-serif`;
-          c.fillText(ev.sub, cardX + 18, ny + ch * 0.32);
+          c.fillText(evSub, cardX + 18, ny + ch * 0.32, innerMaxW);
         }
       }
       c.restore();
@@ -11877,7 +11938,7 @@
       c.font = `800 ${tFs}px '${font}', sans-serif`;
       c.fillStyle = '#111827'; c.textAlign = 'center'; c.textBaseline = 'middle';
       c.save(); c.translate(W * 0.5, H * 0.47); c.rotate(0.025);
-      c.fillText(sc.title || 'মূল শিরোনাম', 0, 2);
+      c.fillText(cleanMarkup(sc.title || 'মূল শিরোনাম'), 0, 2, bw * 0.88);
       c.restore();
 
       // Secondary red torn strip below if highlight exists
@@ -11888,7 +11949,7 @@
         c.font = `800 ${Math.round(tFs * 0.82)}px '${font}', sans-serif`;
         c.fillStyle = '#ffffff';
         c.save(); c.translate(W * 0.46, H * 0.575); c.rotate(-0.02);
-        c.fillText(sc.highlight, 0, 2);
+        c.fillText(cleanMarkup(sc.highlight), 0, 2, bw * 0.66);
         c.restore();
       }
       c.restore();
@@ -11921,7 +11982,7 @@
     // 3. Center Cutout Widget Area (around H * 0.52)
     const midY = H * 0.52;
     if (widget === 'pills') {
-      const pills = Array.isArray(sc.pills) && sc.pills.length ? sc.pills : (sc.items || ['পয়েন্ট ১', 'পয়েন্ট ২']);
+      const pills = Array.isArray(sc.pills) && sc.pills.length ? sc.pills.map(cleanMarkup) : extractUniversalPoints(sc, 2);
       const pCount = Math.min(pills.length, 2);
       const pw = W * 0.39, ph = H * 0.056, pGap = W * 0.04;
       const startX = W * 0.5 - (pCount * pw + (pCount - 1) * pGap) / 2;
@@ -11944,7 +12005,7 @@
         c.restore();
       });
     } else if (widget === 'checklist') {
-      const items = Array.isArray(sc.items) && sc.items.length ? sc.items : ['প্রথম ধাপ সম্পন্ন করুন', 'দ্বিতীয় ধাপ মনে রাখুন'];
+      const items = extractUniversalPoints(sc, 4);
       const cw = W * 0.68, ch = H * 0.062, cGap = H * 0.022;
       const y0 = midY - ((items.length - 1) * (ch + cGap)) / 2;
       const cFs = Math.round(clamp(W * 0.036, 14, 30));
@@ -12183,7 +12244,7 @@
 
     // 1. Top Bright Yellow Highlighter Pill Tag
     if (sc.badge || sc.title) {
-      const tag = sc.badge || sc.title;
+      const tag = cleanMarkup(sc.badge || sc.title);
       const tFs = Math.round(clamp(W * 0.034, 13, 30));
       c.font = `700 ${tFs}px '${font}', sans-serif`;
       const tw = Math.min(W * 0.86, c.measureText(tag).width + 44);
@@ -12636,11 +12697,16 @@
     // Mode B: VS Split Comparison (Red X vs Green Check)
     let leftItems = Array.isArray(sc.leftItems) ? sc.leftItems.filter(Boolean) : [];
     let rightItems = Array.isArray(sc.rightItems) ? sc.rightItems.filter(Boolean) : [];
-    if (!leftItems.length && !rightItems.length && Array.isArray(sc.items) && sc.items.length > 0) {
-      const cleanItems = sc.items.filter(Boolean);
-      const mid = Math.ceil(cleanItems.length / 2);
-      leftItems = cleanItems.slice(0, mid);
-      rightItems = cleanItems.slice(mid);
+    if (!leftItems.length && !rightItems.length) {
+      const cleanItems = extractUniversalPoints(sc, 4);
+      if (cleanItems.length >= 2) {
+        const mid = Math.ceil(cleanItems.length / 2);
+        leftItems = cleanItems.slice(0, mid);
+        rightItems = cleanItems.slice(mid);
+      } else if (cleanItems.length === 1) {
+        leftItems = [cleanMarkup(sc.title || cleanItems[0])];
+        rightItems = [cleanItems[0]];
+      }
     }
     const vsTitleParts = (!sc.leftTitle || !sc.rightTitle) && typeof sc.title === 'string' && /\s*(?:বনাম|\bvs\.?\b)\s*/i.test(sc.title)
       ? sc.title.split(/\s*(?:বনাম|\bvs\.?\b)\s*/i).map((s) => s.trim()).filter(Boolean)
@@ -13155,7 +13221,7 @@
     c.save();
     c.globalAlpha *= ent;
     const slideY = (1 - ent) * 18;
-    const titleStr = sc.title || '';
+    const titleStr = cleanMarkup(sc.title || '');
     const titleFs = Math.round(clamp(W * (isPortrait ? 0.072 : 0.046), 24, 62));
     c.font = `800 ${titleFs}px '${font}', sans-serif`;
     const titleW = c.measureText(titleStr).width;
@@ -13557,7 +13623,7 @@
       // High-impact Crimson Kinetic Display Headline + 32% Ghost Echo Layer
       const accent = sc.accentColor || '#A81818';
       const titleTxt = (sc.title || '').replace(/\[\[|\]\]/g, '').trim();
-      const bodyTxt = (sc.body || '').trim();
+      const bodyTxt = (sc.body || sc.highlight || sc.translation || sc.meaning || sc.subtitle || '').trim();
       const refTxt = (sc.reference || '').trim();
 
       if (titleTxt) {
@@ -13682,7 +13748,7 @@
       c.stroke();
 
       const titleTxt = (sc.title || '').replace(/\[\[|\]\]/g, '').trim();
-      const bodyTxt = (sc.body || '').trim();
+      const bodyTxt = (sc.body || sc.highlight || sc.translation || sc.meaning || sc.subtitle || '').trim();
 
       c.textAlign = 'center';
       c.textBaseline = 'middle';
@@ -13746,7 +13812,10 @@
       c.restore();
 
       const titleTxt = (sc.title || '').replace(/\[\[|\]\]/g, '').trim();
-      const bubbles = Array.isArray(sc.bubbles) ? sc.bubbles : [];
+      const rawAutoBubbles = Array.isArray(sc.items) && sc.items.length
+        ? sc.items.slice(0, 4).map((txt, idx) => ({ side: idx % 2 === 0 ? 'left' : 'right', text: String(txt) }))
+        : String(sc.body || sc.highlight || sc.subtitle || '').split(/[।!?\n]+/).map((s) => s.trim()).filter(Boolean).slice(0, 3).map((txt, idx) => ({ side: idx % 2 === 0 ? 'left' : 'right', text: txt }));
+      const bubbles = Array.isArray(sc.bubbles) && sc.bubbles.length ? sc.bubbles : rawAutoBubbles;
       const refTxt = (sc.reference || '').trim();
 
       let curY = fy + fh * 0.14;
@@ -13854,7 +13923,7 @@
 
       const accent = sc.accentColor || (isTeal ? '#0F5E63' : '#8C3B2B');
       const titleTxt = (sc.title || '').replace(/\[\[|\]\]/g, '').trim();
-      const bodyTxt = (sc.body || '').trim();
+      const bodyTxt = (sc.body || sc.highlight || sc.translation || sc.meaning || sc.subtitle || '').trim();
       const refTxt = (sc.reference || '').trim();
 
       c.save();
@@ -15524,7 +15593,7 @@
             state.project.subtitleStyle = srcProj.subtitleStyle;
             state.settings.subStyle = srcProj.subtitleStyle;
           }
-          const universalTypes = new Set(['news_doc', 'whiteboard_board', 'waqt_explainer', 'sketch_explainer', 'chat_story', 'doodle_story', 'ayah_scroll', 'quran_recite', 'paper_cutout', 'podcast_frame', 'polaroid_notebook', 'apple_notes', 'tweet_card', 'timeline_scroll', 'dark_quote', 'vs_split', 'kinetic_text', 'bangla_cartoon']);
+          const universalTypes = new Set(['news_doc', 'whiteboard_board', 'waqt_explainer', 'sketch_explainer', 'chat_story', 'doodle_story', 'ayah_scroll', 'quran_recite', 'paper_cutout', 'podcast_frame', 'polaroid_notebook', 'apple_notes', 'tweet_card', 'timeline_scroll', 'dark_quote', 'vs_split', 'kinetic_text', 'bangla_cartoon', 'zikrullah_card']);
           state.project.scenes.forEach((sc) => {
             if (refSc.bg) sc.bg = refSc.bg;
             if (refSc.enter && ['dip_to_white', 'red_blur_flash'].includes(refSc.enter)) sc.enter = refSc.enter;
@@ -15536,6 +15605,10 @@
               delete sc.docTheme;
               if (refSc.type && universalTypes.has(refSc.type)) sc.type = refSc.type;
               if (refSc.reciteStyle) sc.reciteStyle = refSc.reciteStyle; else delete sc.reciteStyle;
+              if (refSc.zStyle) sc.zStyle = refSc.zStyle; else delete sc.zStyle;
+              if (refSc.accentColor) sc.accentColor = refSc.accentColor;
+              if (refSc.bottomTone) sc.bottomTone = refSc.bottomTone; else delete sc.bottomTone;
+              if (refSc.silhouette) sc.silhouette = refSc.silhouette; else delete sc.silhouette;
               if (refSc.bannerColor) sc.bannerColor = refSc.bannerColor;
               if (refSc.spotlight) sc.spotlight = true; else delete sc.spotlight;
               if (refSc.cutoutWidget && !sc.cutoutWidget) sc.cutoutWidget = refSc.cutoutWidget;
