@@ -2752,9 +2752,8 @@ async function publishToTikTokNow() {
   btn.disabled = true;
   try {
     setTikTokLiveStatus('⏳ ধাপ ১/৩: ভিডিও Cloudflare R2-তে আপলোড হচ্ছে...');
-    const videoUrl = await uploadFileToR2(state.videoFile, 'video', (pct) => {
-      setTikTokLiveStatus(`⏳ ধাপ ১/৩: ভিডিও আপলোড হচ্ছে... <strong>${pct}%</strong>`);
-    });
+    const videoUrl = await uploadDirectIfNeeded(state.videoFile, 'video');
+    $('uploadProgressWrap').classList.remove('show');
 
     setTikTokLiveStatus(`⏳ ধাপ ২/৩: TikTok Content Posting API (${tt.post_mode === 'direct' ? 'Direct Post / video.publish' : 'Draft Inbox / video.upload'})-এ পাঠানো হচ্ছে...`);
     const pubRes = await fetch('/api/tiktok-publish-now', {
