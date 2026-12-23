@@ -501,16 +501,36 @@
             </div>
           </div>
 
-          <!-- Top-Right Auto Brand Watermark Toggle -->
+          <!-- Auto Brand Watermark Toggle + Better Position Selector -->
           <div class="bg-slate-950/80 border border-amber-500/30 rounded-xl p-2.5 space-y-1.5">
             <div class="flex items-center justify-between gap-2">
               <label class="flex items-center gap-1.5 text-[11px] font-semibold text-amber-300 cursor-pointer">
                 <input id="topRightBrandToggle" type="checkbox" class="accent-amber-400 rounded" />
-                <span>🏷️ টপ-রাইট অটো ব্র্যান্ড ওয়াটারমার্ক</span>
+                <span>🏷️ অটো ব্র্যান্ড ওয়াটারমার্ক</span>
               </label>
               <span class="text-[10px] text-slate-400">প্রতি সিনে</span>
             </div>
-            <input id="topRightBrandText" type="text" value="ALOR DASTAN" placeholder="ব্র্যান্ড নাম (যেমন: ALOR DASTAN)" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-amber-100" />
+            <div class="grid grid-cols-2 gap-1.5">
+              <input id="topRightBrandText" type="text" value="ALOR DASTAN" placeholder="ব্র্যান্ড নাম (যেমন: ALOR DASTAN)" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-amber-100" />
+              <select id="topRightBrandPos" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-1.5 py-1 text-[11px] text-amber-100" title="ওয়াটারমার্ক পজিশন">
+                <option value="top_right">↗️ উপরে ডানে (Top Right)</option>
+                <option value="top_left">↖️ উপরে বামে (Top Left)</option>
+                <option value="top_center">⬆️ উপরে মাঝে (Safe Top)</option>
+                <option value="above_subtitle">⭐ সাবটাইটেলের উপরে (Viral Best)</option>
+                <option value="center_subtle">🛡️ মাঝখানে হালকা (Anti-Copy)</option>
+                <option value="bottom_left">↙️ নিচে বামে (Safe Bottom)</option>
+                <option value="bottom_right">↘️ নিচে ডানে (Bottom Right)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Global Headline / Title On-Off Toggle -->
+          <div class="bg-slate-950/80 border border-emerald-500/30 rounded-xl px-2.5 py-2 flex items-center justify-between gap-2">
+            <label class="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-300 cursor-pointer">
+              <input id="showHeadlineToggle" type="checkbox" checked class="accent-emerald-400 rounded" />
+              <span>📰 সব সিনের হেডলাইন (শিরোনাম) দেখান</span>
+            </label>
+            <span class="text-[10px] text-slate-400">On / Off</span>
           </div>
 
           <!-- Active Scene Editor -->
@@ -3190,7 +3210,9 @@
       introThumbSec: 0.3,
       introThumbDataUrl: null,
       topRightBrandEnabled: false,
-      topRightBrandText: 'ALOR DASTAN'
+      topRightBrandText: 'ALOR DASTAN',
+      topRightBrandPos: 'top_right',
+      showHeadline: true
     },
     selectedSceneIdx: 0,
     isPlaying: false,
@@ -5302,7 +5324,7 @@
     } else if (type === 'qa') {
       const cw = box.w * 0.92, ch = box.h * 0.88, rx = cx - cw / 2, ry = cy - ch / 2;
       // Q&A Interactive Card (Question top, animated Answer reveal bottom)
-      const qTxt = sc.title || 'প্রশ্ন: সফলতার মূল চাবিকাঠি কী?';
+      const qTxt = state.settings.showHeadline === false ? '' : (sc.title || 'প্রশ্ন: সফলতার মূল চাবিকাঠি কী?');
       const aTxt = sc.extra || sc.subtitle || 'উত্তর: ধৈর্য, পরিশ্রম এবং আল্লাহর ওপর ভরসা।';
       const revealP = easeOutCubic(clamp((localT - 0.8) / 0.5, 0, 1));
       c.fillStyle = 'rgba(30, 41, 59, 0.94)'; c.strokeStyle = '#38bdf8'; c.lineWidth = 2.4;
@@ -5350,7 +5372,7 @@
     } else if (type === 'fact') {
       const cw = box.w * 0.92, ch = box.h * 0.88, rx = cx - cw / 2, ry = cy - ch / 2;
       // Bold Fact / Insight Card
-      const fTitle = sc.title || 'চমকপ্রদ তথ্য';
+      const fTitle = state.settings.showHeadline === false ? '' : (sc.title || 'চমকপ্রদ তথ্য');
       const fBody = sc.extra || sc.subtitle || 'প্রতিদিন মাত্র ১৫ মিনিট শেখা বছরে ৯০ ঘণ্টার সমান দক্ষতা তৈরি করে।';
       c.fillStyle = 'rgba(30, 27, 75, 0.94)'; c.strokeStyle = '#f59e0b'; c.lineWidth = 2.6;
       roundRect(c, rx + 12, ry + 12, cw - 24, ch - 24, 18 * u); c.fill(); c.stroke();
@@ -5369,7 +5391,7 @@
       roundRect(c, rx + 12, ry + 12, cw - 24, ch - 24, 20 * u); c.fill(); c.stroke();
       c.fillStyle = '#ffffff'; c.font = `800 ${Math.round(clamp(22 * u, 16, 30))}px '${font}', sans-serif`;
       c.textAlign = 'center'; c.textBaseline = 'middle';
-      c.fillText(cleanMarkup(sc.title || 'ভিডিওটি ভালো লাগলে সাথে থাকুন!'), cx, ry + ch * 0.30, cw - 44);
+      if (state.settings.showHeadline !== false) c.fillText(cleanMarkup(sc.title || 'ভিডিওটি ভালো লাগলে সাথে থাকুন!'), cx, ry + ch * 0.30, cw - 44);
       c.save(); c.translate(cx, ry + ch * 0.62); c.scale(pulse, pulse);
       const bw = Math.min(cw - 48, 280 * u), bh = 48 * u;
       c.fillStyle = '#dc2626'; c.strokeStyle = '#fef08a'; c.lineWidth = 2.5;
@@ -8001,6 +8023,7 @@
 
   // --- I. Kinetic Title with Inline [[Highlight]] Support (Learn with Fahad / Drishyokotha) ---
   function drawKineticTitle(c, tb, text, th, font, fs, localT, isLightBg, sc = null) {
+    if (state.settings.showHeadline === false || !text) return;
     const tp = easeOutCubic(Math.min(1, localT / 0.45));
     c.save();
     c.globalAlpha *= tp;
@@ -9779,7 +9802,7 @@
     const titleFs = Math.round(clamp(W * 0.062, 22, 58));
     c.font = `800 ${titleFs}px '${font}', sans-serif`;
     c.fillStyle = '#111827'; c.textAlign = 'left'; c.textBaseline = 'top';
-    const tLines = wrapText(c, sc.title || 'দৈনন্দিন চেকলিস্ট', W - pad * 2);
+    const tLines = state.settings.showHeadline === false ? [] : wrapText(c, sc.title || 'দৈনন্দিন চেকলিস্ট', W - pad * 2);
     c.globalAlpha = fade;
     tLines.forEach((ln) => { c.fillText(ln, pad, curY); curY += titleFs * 1.28; });
 
@@ -9985,7 +10008,7 @@
     c.textAlign = 'center'; c.textBaseline = 'middle';
     c.font = `800 ${tFs}px '${font}', sans-serif`;
     c.fillStyle = '#ffffff';
-    const hdrTitle = cleanMarkup(sc.title || 'মূল পয়েন্টসমূহ');
+    const hdrTitle = state.settings.showHeadline === false ? '' : cleanMarkup(sc.title || 'মূল পয়েন্টসমূহ');
     const hdrLines = wrapText(c, hdrTitle, W - pad * 2).slice(0, 2);
     hdrLines.forEach((ln, li) => c.fillText(ln, W * 0.5, topY + li * (tFs * 1.2)));
     if (sc.badge) {
@@ -11799,7 +11822,7 @@
     const maxW = W * 0.84;
 
     c.font = `800 ${qFs}px 'Noto Serif Bengali', '${font}', serif`;
-    const qLines = wrapText(c, sc.title || 'নীরবতা অনেক সময় সবচেয়ে বড় উত্তর।', maxW);
+    const qLines = state.settings.showHeadline === false ? [] : wrapText(c, sc.title || 'নীরবতা অনেক সময় সবচেয়ে বড় উত্তর।', maxW);
     c.font = `800 ${hFs}px 'Noto Serif Bengali', '${font}', serif`;
     const hLines = sc.highlight ? wrapText(c, sc.highlight, maxW) : [];
 
@@ -11939,7 +11962,7 @@
       c.font = `800 ${tFs}px '${font}', sans-serif`;
       c.fillStyle = '#111827'; c.textAlign = 'center'; c.textBaseline = 'middle';
       c.save(); c.translate(W * 0.5, H * 0.47); c.rotate(0.025);
-      c.fillText(cleanMarkup(sc.title || 'মূল শিরোনাম'), 0, 2, bw * 0.88);
+      if (state.settings.showHeadline !== false) c.fillText(cleanMarkup(sc.title || 'মূল শিরোনাম'), 0, 2, bw * 0.88);
       c.restore();
 
       // Secondary red torn strip below if highlight exists
@@ -13978,6 +14001,9 @@
   }
 
   function renderSingleScene(c, W, H, sc, scIdx, t, localT, dur, alpha) {
+    if (state.settings.showHeadline === false && sc && sc.title) {
+      sc = { ...sc, title: '' };
+    }
     const th = THEMES[state.project.theme] || THEMES.royal_gold;
     const font = state.settings.font || 'Hind Siliguri';
     const aspect = state.project.aspect || '9:16';
@@ -14316,30 +14342,54 @@
       if (brandLabel || state.logoImg) {
         const isVertW = H > W;
         const isZLetterbox = sc.type === 'zikrullah_card' && isVertW && (sc.zStyle === 'vintage_kinetic' || sc.zStyle === 'moody_dark');
-        const trX = W - Math.round(W * 0.055);
-        const trY = isZLetterbox ? Math.round((H - W) * 0.5 + W * 0.065) : Math.round(H * 0.075);
+        const pos = state.settings.topRightBrandPos || 'top_right';
         const isLightZ = sc.type === 'zikrullah_card' && (sc.zStyle === 'vintage_kinetic' || sc.zStyle === 'grid_quote' || sc.zStyle === 'chat_bubble');
+        const padX = Math.round(W * 0.055);
+        const topY = isZLetterbox ? Math.round((H - W) * 0.5 + W * 0.065) : Math.round(H * (isVertW ? 0.075 : 0.065));
+        const safeTopY = isZLetterbox ? Math.round((H - W) * 0.5 + W * 0.065) : Math.round(H * (isVertW ? 0.115 : 0.065));
+        const safeBotY = Math.round(H * (isVertW ? 0.745 : 0.925));
+        const aboveSubY = Math.round(H * (isVertW ? 0.715 : 0.79));
+        let anchorX = W - padX, anchorY = topY, alignMode = 'right';
+        if (pos === 'top_left') { anchorX = padX; anchorY = topY; alignMode = 'left'; }
+        else if (pos === 'top_center') { anchorX = W * 0.5; anchorY = safeTopY; alignMode = 'center'; }
+        else if (pos === 'above_subtitle') { anchorX = W * 0.5; anchorY = aboveSubY; alignMode = 'center'; }
+        else if (pos === 'center_subtle') { anchorX = W * 0.5; anchorY = H * 0.5; alignMode = 'center'; }
+        else if (pos === 'bottom_left') { anchorX = padX; anchorY = safeBotY; alignMode = 'left'; }
+        else if (pos === 'bottom_right') { anchorX = W - padX; anchorY = safeBotY; alignMode = 'right'; }
+
         c.save();
         if (state.logoImg) {
-          const lh = Math.max(26, Math.round(W * 0.055));
+          const lh = Math.max(26, Math.round(W * (pos === 'center_subtle' ? 0.11 : 0.055)));
           const lw = (state.logoImg.naturalWidth / Math.max(1, state.logoImg.naturalHeight)) * lh;
-          c.globalAlpha *= 0.90;
-          c.drawImage(state.logoImg, trX - lw, trY - lh * 0.5, lw, lh);
+          c.globalAlpha *= (pos === 'center_subtle' ? 0.26 : 0.90);
+          const drawX = alignMode === 'right' ? (anchorX - lw) : (alignMode === 'center' ? (anchorX - lw * 0.5) : anchorX);
+          c.drawImage(state.logoImg, drawX, anchorY - lh * 0.5, lw, lh);
         } else if (brandLabel) {
-          const bfs = Math.round(clamp(W * 0.026, 12, 22));
-          c.font = `800 ${bfs}px 'Inter', '${font}', sans-serif`;
-          const tw = c.measureText(brandLabel).width + 20;
-          const bh = bfs + 12;
-          c.fillStyle = isLightZ ? 'rgba(28, 25, 23, 0.78)' : 'rgba(15, 23, 42, 0.68)';
-          roundRect(c, trX - tw, trY - bh * 0.5, tw, bh, 8);
-          c.fill();
-          c.strokeStyle = isLightZ ? 'rgba(255,255,255,0.22)' : 'rgba(251, 191, 36, 0.45)';
-          c.lineWidth = 1;
-          c.stroke();
-          c.fillStyle = isLightZ ? '#f8fafc' : '#fde68a';
-          c.textAlign = 'center';
-          c.textBaseline = 'middle';
-          c.fillText(brandLabel, trX - tw * 0.5, trY + 1);
+          if (pos === 'center_subtle') {
+            const bfs = Math.round(clamp(W * 0.052, 20, 48));
+            c.font = `900 ${bfs}px 'Inter', '${font}', sans-serif`;
+            c.globalAlpha *= 0.24;
+            c.fillStyle = isLightZ ? '#0f172a' : '#ffffff';
+            c.textAlign = 'center';
+            c.textBaseline = 'middle';
+            c.fillText(brandLabel, anchorX, anchorY);
+          } else {
+            const bfs = Math.round(clamp(W * 0.026, 12, 22));
+            c.font = `800 ${bfs}px 'Inter', '${font}', sans-serif`;
+            const tw = c.measureText(brandLabel).width + 20;
+            const bh = bfs + 12;
+            const bx = alignMode === 'right' ? (anchorX - tw) : (alignMode === 'center' ? (anchorX - tw * 0.5) : anchorX);
+            c.fillStyle = isLightZ ? 'rgba(28, 25, 23, 0.78)' : 'rgba(15, 23, 42, 0.68)';
+            roundRect(c, bx, anchorY - bh * 0.5, tw, bh, 8);
+            c.fill();
+            c.strokeStyle = isLightZ ? 'rgba(255,255,255,0.22)' : 'rgba(251, 191, 36, 0.45)';
+            c.lineWidth = 1;
+            c.stroke();
+            c.fillStyle = isLightZ ? '#f8fafc' : '#fde68a';
+            c.textAlign = 'center';
+            c.textBaseline = 'middle';
+            c.fillText(brandLabel, bx + tw * 0.5, anchorY + 1);
+          }
         }
         c.restore();
       }
@@ -15496,6 +15546,8 @@
     if ($('introThumbToggle')) $('introThumbToggle').checked = Boolean(state.settings.introThumbEnabled);
     if ($('topRightBrandToggle')) $('topRightBrandToggle').checked = Boolean(state.settings.topRightBrandEnabled);
     if ($('topRightBrandText')) $('topRightBrandText').value = state.settings.topRightBrandText || 'ALOR DASTAN';
+    if ($('topRightBrandPos')) $('topRightBrandPos').value = state.settings.topRightBrandPos || 'top_right';
+    if ($('showHeadlineToggle')) $('showHeadlineToggle').checked = state.settings.showHeadline !== false;
     if ($('introThumbSec')) $('introThumbSec').value = String(state.settings.introThumbSec ?? 0.3);
     if ($('introThumbStatus')) $('introThumbStatus').textContent = state.introThumbImg ? '✓ সেট হয়েছে' : 'থাম্বনেইল নেই';
 
@@ -16056,6 +16108,18 @@
     if ($('topRightBrandText')) {
       $('topRightBrandText').oninput = () => {
         state.settings.topRightBrandText = $('topRightBrandText').value;
+        drawPreviewNow(); autoSaveWorkspace();
+      };
+    }
+    if ($('topRightBrandPos')) {
+      $('topRightBrandPos').onchange = () => {
+        state.settings.topRightBrandPos = $('topRightBrandPos').value || 'top_right';
+        drawPreviewNow(); autoSaveWorkspace();
+      };
+    }
+    if ($('showHeadlineToggle')) {
+      $('showHeadlineToggle').onchange = () => {
+        state.settings.showHeadline = $('showHeadlineToggle').checked;
         drawPreviewNow(); autoSaveWorkspace();
       };
     }
