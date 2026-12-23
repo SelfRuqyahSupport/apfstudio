@@ -549,6 +549,36 @@
   .date-group-body .queue-item { margin-bottom: 8px; }
   .date-group-body .queue-item:last-child { margin-bottom: 0; }
 
+  /* Quick Copy Buttons & Caption Modal */
+  .btn-tt-copy { border-color: rgba(0,229,221,0.45); color: #5eead4; background: rgba(0,229,221,0.07); }
+  .btn-tt-copy:hover { border-color: rgba(0,229,221,0.8); background: rgba(0,229,221,0.16); }
+  body.light-theme .btn-tt-copy { color: #0f766e; border-color: rgba(13,148,136,0.42); background: rgba(13,148,136,0.08); }
+  body.light-theme .btn-tt-copy:hover { background: rgba(13,148,136,0.16); }
+  .caption-modal { max-width: 600px; max-height: 86vh; overflow-y: auto; }
+  .cap-block {
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 11px;
+    padding: 11px 12px; margin-bottom: 10px;
+  }
+  .cap-block-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 7px; flex-wrap: wrap;
+  }
+  .cap-block-title { font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+  .cap-pre {
+    margin: 0; white-space: pre-wrap; word-break: break-word;
+    font-family: inherit; font-size: 12.5px; line-height: 1.5;
+    color: var(--text); background: rgba(0,0,0,0.22);
+    border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px;
+    max-height: 140px; overflow-y: auto;
+  }
+  body.light-theme .cap-pre { background: #ffffff; }
+  .tt-cap-warn {
+    display: none; margin-top: 10px; padding: 9px 12px; border-radius: 10px;
+    font-size: 12px; line-height: 1.5;
+    background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.45); color: #fde68a;
+  }
+  body.light-theme .tt-cap-warn { background: rgba(217,119,6,0.10); border-color: rgba(180,83,9,0.40); color: #92400e; }
+
 </style>
 </head>
 <body>
@@ -899,6 +929,8 @@
           </label>
         </div>
 
+        <div class="tt-cap-warn" id="ttDraftCapWarn"></div>
+
         <!-- Live TikTok Publish / Draft Upload Action -->
         <div class="tt-audit-box" id="ttLiveActionRow" style="margin-top:12px;">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
@@ -910,7 +942,7 @@
             </div>
             <button class="btn btn-primary btn-sm" id="btnPublishTikTokNow" type="button">🚀 Publish to TikTok Now</button>
           </div>
-          <div id="ttLiveStatusBox" style="display:none;margin-top:10px;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--panel-2);font-size:12px;line-height:1.5;"></div>
+          <div id="ttLiveStatusBox" style="display:none;margin-top:10px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);font-size:12px;line-height:1.5;"></div>
         </div>
       </div>
 
@@ -1059,6 +1091,19 @@
     <div class="modal-footer">
       <button class="btn" id="btnCancelRetry" type="button">বাতিল</button>
       <button class="btn btn-primary" id="btnConfirmRetry" type="button">🔄 রিট্রাই শিডিউল করুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 5: All-Platform Captions & Media Quick-Copy -->
+<div class="modal-backdrop" id="captionModal">
+  <div class="modal caption-modal">
+    <h3 id="captionModalTitle">📄 সব প্ল্যাটফর্মের ক্যাপশন</h3>
+    <p class="sub" id="captionModalSub">যেকোনো প্ল্যাটফর্মের ক্যাপশন ও হ্যাশট্যাগ ১ ক্লিকে কপি করুন।</p>
+    <div id="captionModalMedia" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;"></div>
+    <div id="captionModalBody"></div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" id="btnCloseCaptionModal" type="button">বন্ধ করুন</button>
     </div>
   </div>
 </div>
@@ -2100,6 +2145,8 @@ function renderQueueItemCard(item, statusTextMap) {
         ${errors.length ? `<div class="err-box">${errors.join('<br>')}</div>` : ''}
       </div>
       <div class="queue-actions">
+        ${(item.tiktok?.caption || item.tiktok?.tags) ? `<button class="btn btn-sm btn-tt-copy" type="button" onclick="copyPlatformCaption('${escapeHtml(item.id)}', 'tiktok')" title="TikTok ক্যাপশন ও হ্যাশট্যাগ কপি করুন">📋 TikTok কপি</button>` : ''}
+        <button class="btn btn-sm" type="button" onclick="openCaptionModal('${escapeHtml(item.id)}')" title="সব প্ল্যাটফর্মের ক্যাপশন ও মিডিয়া দেখুন">📄 ক্যাপশন</button>
         ${canRetry ? `<button class="btn btn-sm" style="border-color:rgba(245,185,66,0.55);color:var(--gold);" type="button" onclick="openRetryModal('${escapeHtml(item.id)}')">🔄 রিট্রাই</button>` : ''}
         ${canEdit ? `<button class="btn btn-sm" type="button" onclick="openEditModal('${escapeHtml(item.id)}')">✏️ সময় বদলান</button>` : ''}
         <button class="btn btn-sm btn-danger" type="button" onclick="openDeleteModal('${escapeHtml(item.id)}')">🗑️ মুছুন</button>
@@ -2110,6 +2157,7 @@ function renderQueueItemCard(item, statusTextMap) {
 
 function renderQueue(items) {
   state.queueItems = items || [];
+  if (typeof updateTikTokDraftCapWarning === 'function') updateTikTokDraftCapWarning();
   $('queueCount').textContent = String(state.queueItems.length);
   const box = $('queueContainer');
 
@@ -2186,7 +2234,7 @@ function renderQueue(items) {
     : '';
 
   box.innerHTML = toolbar + sortedKeys.map(key => {
-    const list = groupsMap.get(key).sort((a, b) => new Date(b.schedule_at || b.created_at) - new Date(a.schedule_at || a.created_at));
+    const list = groupsMap.get(key);
     const isOpen = openSet.has(key);
     const okCount = list.filter(x => x.status === 'published').length;
     const partCount = list.filter(x => x.status === 'partial' || x.status === 'failed').length;
@@ -2544,6 +2592,7 @@ function syncTikTokModeUi() {
       ? 'বর্তমান মোড: Direct Post (video.publish) — সরাসরি আপনার TikTok প্রোফাইলে পাবলিশ হবে'
       : 'বর্তমান মোড: Draft / Inbox (video.upload) — সরাসরি আপনার TikTok Drafts / Inbox-এ আপলোড হবে';
   }
+  if (typeof updateTikTokDraftCapWarning === 'function') updateTikTokDraftCapWarning();
   if ($('btnPublishTikTokNow')) {
     $('btnPublishTikTokNow').textContent = isDirect
       ? '🚀 Direct Post to TikTok Now'
@@ -2760,7 +2809,7 @@ function setTikTokLiveStatus(htmlMsg, tone = 'info') {
   const box = $('ttLiveStatusBox');
   if (!box) return;
   box.style.display = 'block';
-  box.style.borderColor = tone === 'ok' ? 'rgba(34,197,94,0.5)' : tone === 'err' ? 'rgba(239,68,68,0.5)' : 'var(--border)';
+  box.style.borderColor = tone === 'ok' ? 'rgba(34,197,94,0.5)' : tone === 'err' ? 'rgba(239,68,68,0.5)' : 'var(--line)';
   box.innerHTML = htmlMsg;
 }
 
@@ -2879,6 +2928,193 @@ async function publishToTikTokNow() {
 
 $('btnConnectTikTok').addEventListener('click', startTikTokOAuth);
 $('btnPublishTikTokNow').addEventListener('click', publishToTikTokNow);
+
+/* ==================== QUICK CAPTION COPY, DETAILS MODAL & TIKTOK 24H CAP WARNING ==================== */
+async function copyTextToClipboard(text, successMsg) {
+  const val = String(text || '').trim();
+  if (!val) return showToast('কপি করার মতো কোনো টেক্সট নেই।');
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(val);
+    } else {
+      throw new Error('fallback');
+    }
+    showToast(successMsg || '📋 কপি হয়েছে!');
+  } catch {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = val;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(successMsg || '📋 কপি হয়েছে!');
+    } catch {
+      showToast('❌ কপি করা যায়নি — ম্যানুয়ালি সিলেক্ট করে কপি করুন।');
+    }
+  }
+}
+
+function combineCaptionAndTags(caption, tags) {
+  const c = String(caption || '').trim();
+  const t = Array.isArray(tags) ? tags.join(' ').trim() : String(tags || '').trim();
+  if (c && t) {
+    // Avoid duplicating hashtags if tags are already inside caption
+    const firstTag = t.split(/\s+/)[0];
+    if (firstTag && c.includes(firstTag)) return c;
+    return `${c}\n\n${t}`;
+  }
+  return c || t;
+}
+
+window.copyPlatformCaption = function(id, platform) {
+  const item = state.queueItems.find(x => String(x.id) === String(id));
+  if (!item) return showToast('পোস্টটি পাওয়া যায়নি।');
+  if (platform === 'tiktok') {
+    const txt = combineCaptionAndTags(item.tiktok?.caption, item.tiktok?.tags);
+    return copyTextToClipboard(txt, '📋 TikTok ক্যাপশন ও হ্যাশট্যাগ কপি হয়েছে!');
+  }
+  if (platform === 'facebook') {
+    const txt = combineCaptionAndTags(item.facebook?.caption, item.facebook?.tags);
+    return copyTextToClipboard(txt, '📋 Facebook ক্যাপশন কপি হয়েছে!');
+  }
+  if (platform === 'instagram') {
+    const txt = combineCaptionAndTags(item.instagram?.caption, item.instagram?.tags);
+    return copyTextToClipboard(txt, '📋 Instagram ক্যাপশন কপি হয়েছে!');
+  }
+  if (platform === 'yt_title') {
+    return copyTextToClipboard(item.youtube?.title || '', '📋 YouTube টাইটেল কপি হয়েছে!');
+  }
+  if (platform === 'yt_desc') {
+    return copyTextToClipboard(item.youtube?.description || '', '📋 YouTube ডেসক্রিপশন কপি হয়েছে!');
+  }
+  if (platform === 'yt_tags') {
+    const tags = Array.isArray(item.youtube?.tags) ? item.youtube.tags.join(', ') : (item.youtube?.tags || '');
+    return copyTextToClipboard(tags, '📋 YouTube ট্যাগ কপি হয়েছে!');
+  }
+};
+
+window.openCaptionModal = function(id) {
+  const item = state.queueItems.find(x => String(x.id) === String(id));
+  if (!item) return;
+  $('captionModalTitle').textContent = `📄 ${item.title || 'পোস্টের ক্যাপশন'}`;
+  $('captionModalSub').textContent = `শিডিউল সময়: ${shortBnTime(item.schedule_at || item.created_at)}`;
+
+  const mediaParts = [];
+  if (item.video_url) {
+    mediaParts.push(`<a class="btn btn-sm" href="${escapeHtml(item.video_url)}" target="_blank" rel="noopener">🎬 অরিজিনাল MP4 খুলুন</a>`);
+  }
+  if (item.thumb_url) {
+    mediaParts.push(`<a class="btn btn-sm" href="${escapeHtml(item.thumb_url)}" target="_blank" rel="noopener">🖼️ থাম্বনেইল খুলুন</a>`);
+  }
+  $('captionModalMedia').innerHTML = mediaParts.join('');
+  $('captionModalMedia').style.display = mediaParts.length ? 'flex' : 'none';
+
+  const blocks = [];
+  const eid = escapeHtml(item.id);
+
+  const ttFull = combineCaptionAndTags(item.tiktok?.caption, item.tiktok?.tags);
+  if (ttFull) {
+    blocks.push(`
+      <div class="cap-block">
+        <div class="cap-block-head">
+          <span class="cap-block-title"><span class="badge-dot" style="background:var(--tt);"></span>TikTok</span>
+          <button class="btn btn-sm btn-tt-copy" type="button" onclick="copyPlatformCaption('${eid}', 'tiktok')">📋 কপি</button>
+        </div>
+        <pre class="cap-pre">${escapeHtml(ttFull)}</pre>
+      </div>
+    `);
+  }
+
+  const fbFull = combineCaptionAndTags(item.facebook?.caption, item.facebook?.tags);
+  if (fbFull) {
+    blocks.push(`
+      <div class="cap-block">
+        <div class="cap-block-head">
+          <span class="cap-block-title"><span class="badge-dot" style="background:var(--fb);"></span>Facebook Reels</span>
+          <button class="btn btn-sm" type="button" onclick="copyPlatformCaption('${eid}', 'facebook')">📋 কপি</button>
+        </div>
+        <pre class="cap-pre">${escapeHtml(fbFull)}</pre>
+      </div>
+    `);
+  }
+
+  const ytTitle = (item.youtube?.title || '').trim();
+  const ytDesc = (item.youtube?.description || '').trim();
+  const ytTags = Array.isArray(item.youtube?.tags) ? item.youtube.tags.join(', ') : (item.youtube?.tags || '').trim();
+  if (ytTitle || ytDesc || ytTags) {
+    const ytCombined = [ytTitle ? `Title: ${ytTitle}` : '', ytDesc, ytTags ? `Tags: ${ytTags}` : ''].filter(Boolean).join('\n\n');
+    blocks.push(`
+      <div class="cap-block">
+        <div class="cap-block-head">
+          <span class="cap-block-title"><span class="badge-dot" style="background:var(--yt);"></span>YouTube Shorts</span>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            ${ytTitle ? `<button class="btn btn-sm" type="button" onclick="copyPlatformCaption('${eid}', 'yt_title')">📋 টাইটেল</button>` : ''}
+            ${ytDesc ? `<button class="btn btn-sm" type="button" onclick="copyPlatformCaption('${eid}', 'yt_desc')">📋 ডেসক্রিপশন</button>` : ''}
+            ${ytTags ? `<button class="btn btn-sm" type="button" onclick="copyPlatformCaption('${eid}', 'yt_tags')">📋 ট্যাগ</button>` : ''}
+          </div>
+        </div>
+        <pre class="cap-pre">${escapeHtml(ytCombined)}</pre>
+      </div>
+    `);
+  }
+
+  const igFull = combineCaptionAndTags(item.instagram?.caption, item.instagram?.tags);
+  if (igFull) {
+    blocks.push(`
+      <div class="cap-block">
+        <div class="cap-block-head">
+          <span class="cap-block-title"><span class="badge-dot" style="background:var(--ig);"></span>Instagram Reels</span>
+          <button class="btn btn-sm" type="button" onclick="copyPlatformCaption('${eid}', 'instagram')">📋 কপি</button>
+        </div>
+        <pre class="cap-pre">${escapeHtml(igFull)}</pre>
+      </div>
+    `);
+  }
+
+  $('captionModalBody').innerHTML = blocks.length
+    ? blocks.join('')
+    : '<div class="empty-state">এই পোস্টে কোনো ক্যাপশন সেভ করা নেই।</div>';
+
+  $('captionModal').classList.add('open');
+};
+
+$('btnCloseCaptionModal').addEventListener('click', () => $('captionModal').classList.remove('open'));
+$('captionModal').addEventListener('click', (e) => {
+  if (e.target === $('captionModal')) $('captionModal').classList.remove('open');
+});
+
+function updateTikTokDraftCapWarning() {
+  const box = $('ttDraftCapWarn');
+  if (!box) return;
+  const isInbox = ($('ttPostMode')?.value || 'inbox') === 'inbox';
+  if (!isInbox) {
+    box.style.display = 'none';
+    return;
+  }
+  const now = Date.now();
+  const cutoff = now - 24 * 60 * 60 * 1000;
+  let recentCount = 0;
+  for (const item of (state.queueItems || [])) {
+    if (!item?.tiktok?.enabled) continue;
+    const mode = item.tiktok?.post_mode || 'inbox';
+    if (mode !== 'inbox') continue;
+    const tStr = item.tiktok?.schedule_at || item.schedule_at || item.created_at;
+    const ts = new Date(tStr).getTime();
+    if (!Number.isNaN(ts) && ts >= cutoff && ts <= now + 60 * 60 * 1000) {
+      const pr = item.publish_results?.tiktok;
+      if (!pr || pr.ok === true || pr.pending) recentCount++;
+    }
+  }
+  if (recentCount >= 4) {
+    box.style.display = 'block';
+    box.innerHTML = `⚠️ <strong>TikTok Draft লিমিট সতর্কতা:</strong> গত ২৪ ঘণ্টায় প্রায় <strong>${recentCount}টি</strong> TikTok Draft পাঠানো/শিডিউল হয়েছে (TikTok API লিমিট: ২৪ ঘণ্টায় সর্বোচ্চ ৫টি পেন্ডিং ড্রাফট)। <code>spam_risk_too_many_pending_share</code> এড়াতে আগে TikTok অ্যাপের Inbox/Drafts থেকে আগেরগুলো পাবলিশ বা ডিলিট করে নিন।`;
+  } else {
+    box.style.display = 'none';
+  }
+}
 
 syncTikTokModeUi();
 syncTikTokCommercialUi();
