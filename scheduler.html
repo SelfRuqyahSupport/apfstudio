@@ -4,6 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>2DFStudio Scheduler — ৪ প্ল্যাটফর্ম অটো-পাবলিশার</title>
+<link rel="icon" type="image/png" href="/app-icon.png" />
+<link rel="shortcut icon" type="image/png" href="/app-icon.png" />
+<link rel="apple-touch-icon" href="/app-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet" />
@@ -549,42 +552,12 @@
   .date-group-body .queue-item { margin-bottom: 8px; }
   .date-group-body .queue-item:last-child { margin-bottom: 0; }
 
-  /* Quick Copy Buttons & Caption Modal */
-  .btn-tt-copy { border-color: rgba(0,229,221,0.45); color: #5eead4; background: rgba(0,229,221,0.07); }
-  .btn-tt-copy:hover { border-color: rgba(0,229,221,0.8); background: rgba(0,229,221,0.16); }
-  body.light-theme .btn-tt-copy { color: #0f766e; border-color: rgba(13,148,136,0.42); background: rgba(13,148,136,0.08); }
-  body.light-theme .btn-tt-copy:hover { background: rgba(13,148,136,0.16); }
-  .caption-modal { max-width: 600px; max-height: 86vh; overflow-y: auto; }
-  .cap-block {
-    background: var(--panel2); border: 1px solid var(--line); border-radius: 11px;
-    padding: 11px 12px; margin-bottom: 10px;
-  }
-  .cap-block-head {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    margin-bottom: 7px; flex-wrap: wrap;
-  }
-  .cap-block-title { font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
-  .cap-pre {
-    margin: 0; white-space: pre-wrap; word-break: break-word;
-    font-family: inherit; font-size: 12.5px; line-height: 1.5;
-    color: var(--text); background: rgba(0,0,0,0.22);
-    border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px;
-    max-height: 140px; overflow-y: auto;
-  }
-  body.light-theme .cap-pre { background: #ffffff; }
-  .tt-cap-warn {
-    display: none; margin-top: 10px; padding: 9px 12px; border-radius: 10px;
-    font-size: 12px; line-height: 1.5;
-    background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.45); color: #fde68a;
-  }
-  body.light-theme .tt-cap-warn { background: rgba(217,119,6,0.10); border-color: rgba(180,83,9,0.40); color: #92400e; }
-
 </style>
 </head>
 <body>
 <header>
   <div class="brand">
-    <div class="logo-badge">2D</div>
+    <img src="/app-icon.png" alt="2DFStudio Scheduler" class="logo-badge" style="padding:0;object-fit:cover;" />
     <div>
       <h1>2DFStudio Scheduler</h1>
       <p>ZIP অটো-ফিলাপ • অরিজিনাল 1080×1920 • ৪ প্ল্যাটফর্ম ক্রিয়েটর অটো-পাবলিশার</p>
@@ -929,8 +902,6 @@
           </label>
         </div>
 
-        <div class="tt-cap-warn" id="ttDraftCapWarn"></div>
-
         <!-- Live TikTok Publish / Draft Upload Action -->
         <div class="tt-audit-box" id="ttLiveActionRow" style="margin-top:12px;">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
@@ -942,7 +913,7 @@
             </div>
             <button class="btn btn-primary btn-sm" id="btnPublishTikTokNow" type="button">🚀 Publish to TikTok Now</button>
           </div>
-          <div id="ttLiveStatusBox" style="display:none;margin-top:10px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);font-size:12px;line-height:1.5;"></div>
+          <div id="ttLiveStatusBox" style="display:none;margin-top:10px;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--panel-2);font-size:12px;line-height:1.5;"></div>
         </div>
       </div>
 
@@ -1091,19 +1062,6 @@
     <div class="modal-footer">
       <button class="btn" id="btnCancelRetry" type="button">বাতিল</button>
       <button class="btn btn-primary" id="btnConfirmRetry" type="button">🔄 রিট্রাই শিডিউল করুন</button>
-    </div>
-  </div>
-</div>
-
-<!-- Modal 5: All-Platform Captions & Media Quick-Copy -->
-<div class="modal-backdrop" id="captionModal">
-  <div class="modal caption-modal">
-    <h3 id="captionModalTitle">📄 সব প্ল্যাটফর্মের ক্যাপশন</h3>
-    <p class="sub" id="captionModalSub">যেকোনো প্ল্যাটফর্মের ক্যাপশন ও হ্যাশট্যাগ ১ ক্লিকে কপি করুন।</p>
-    <div id="captionModalMedia" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;"></div>
-    <div id="captionModalBody"></div>
-    <div class="modal-footer">
-      <button class="btn btn-primary" id="btnCloseCaptionModal" type="button">বন্ধ করুন</button>
     </div>
   </div>
 </div>
@@ -1540,10 +1498,14 @@ function attachThumbFile(file, labelName, isManual = true) {
 }
 
 $('mp4Input').addEventListener('change', (e) => {
-  if (e.target.files[0]) { attachVideoFile(e.target.files[0]); showToast('অরিজিনাল ভিডিও যুক্ত হয়েছে — ০.১২s থাম্বনেইল অটো নেওয়া হচ্ছে!'); }
+  const f = e.target.files[0];
+  e.target.value = '';
+  if (f) { attachVideoFile(f); showToast('অরিজিনাল ভিডিও যুক্ত হয়েছে — ০.১২s থাম্বনেইল অটো নেওয়া হচ্ছে!'); }
 });
 $('thumbInput').addEventListener('change', (e) => {
-  if (e.target.files[0]) { attachThumbFile(e.target.files[0], e.target.files[0].name, true); showToast('কাস্টম থাম্বনেইল যুক্ত হয়েছে!'); }
+  const f = e.target.files[0];
+  e.target.value = '';
+  if (f) { attachThumbFile(f, f.name, true); showToast('কাস্টম থাম্বনেইল যুক্ত হয়েছে!'); }
 });
 $('btnRecaptureThumb').addEventListener('click', () => autoCaptureThumbFromCurrentVideo(true));
 
@@ -1565,26 +1527,46 @@ function applyMetadataObject(meta) {
     }
   };
 
-  const fb = meta.facebook || meta.fb || {};
+  const plats = (meta.platforms && typeof meta.platforms === 'object') ? meta.platforms : {};
+  const fmtSpaceTags = (rawTags, rawHashtags, fallbackText = '') => {
+    const srcVal = rawTags ?? rawHashtags;
+    if (Array.isArray(srcVal)) return srcVal.join(' ');
+    if (typeof srcVal === 'string' && srcVal.trim()) return srcVal.trim();
+    const extracted = String(fallbackText || '').match(/#[\p{L}\p{M}\p{N}_]+/gu);
+    return extracted ? extracted.join(' ') : '';
+  };
+
+  const fb = plats.facebook || plats.facebook_reels || plats.fb || meta.facebook || meta.facebook_reels || meta.fb || {};
   if (typeof fb.enabled === 'boolean' && state.connectedPlatforms.facebook) $('fbEnabled').checked = fb.enabled;
-  if (fb.caption) $('fbCaption').value = fb.caption;
-  if (fb.tags || fb.hashtags) $('fbTags').value = Array.isArray(fb.tags) ? fb.tags.join(' ') : (fb.tags || fb.hashtags);
+  if (fb.caption || fb.description) $('fbCaption').value = fb.caption || fb.description;
+  const fbTagStr = fmtSpaceTags(fb.tags, fb.hashtags, fb.caption);
+  if (fbTagStr) $('fbTags').value = fbTagStr;
   setPlatTime(fb, 'fbTime');
 
-  const yt = meta.youtube || meta.yt || {};
+  const yt = plats.youtube || plats.youtube_shorts || plats.yt || meta.youtube || meta.youtube_shorts || meta.yt || {};
   if (typeof yt.enabled === 'boolean' && state.connectedPlatforms.youtube) $('ytEnabled').checked = yt.enabled;
   if (yt.title) $('ytTitle').value = yt.title.slice(0, 100);
-  if (yt.description) $('ytDesc').value = yt.description;
-  if (yt.tags) $('ytTags').value = Array.isArray(yt.tags) ? yt.tags.join(', ') : yt.tags;
+  if (yt.description || yt.caption) $('ytDesc').value = yt.description || yt.caption;
+  if (yt.tags || yt.hashtags) {
+    const tSrc = yt.tags || yt.hashtags;
+    $('ytTags').value = Array.isArray(tSrc) ? tSrc.join(', ') : String(tSrc);
+  }
   if (yt.categoryId) $('ytCategory').value = String(yt.categoryId);
   $('ytPrivacy').value = 'private'; // Always default to Private; switch manually if needed
-  if (yt.playlistId) $('ytPlaylist').value = yt.playlistId;
+  if (yt.playlistId) {
+    $('ytPlaylist').value = yt.playlistId;
+  } else if (yt.playlist && $('ytPlaylist')) {
+    const want = String(yt.playlist).trim().toLowerCase();
+    const matchOpt = [...$('ytPlaylist').options].find(o => o.value && (o.textContent.trim().toLowerCase().includes(want) || want.includes(o.textContent.trim().toLowerCase())));
+    if (matchOpt) $('ytPlaylist').value = matchOpt.value;
+  }
   setPlatTime(yt, 'ytTime');
 
-  const tt = meta.tiktok || meta.tt || {};
+  const tt = plats.tiktok || plats.tt || meta.tiktok || meta.tt || {};
   if (typeof tt.enabled === 'boolean' && state.connectedPlatforms.tiktok) $('ttEnabled').checked = tt.enabled;
-  if (tt.caption) $('ttCaption').value = tt.caption;
-  if (tt.tags || tt.hashtags) $('ttTags').value = Array.isArray(tt.tags) ? tt.tags.join(' ') : (tt.tags || tt.hashtags);
+  if (tt.caption || tt.description) $('ttCaption').value = tt.caption || tt.description;
+  const ttTagStr = fmtSpaceTags(tt.tags, tt.hashtags, tt.caption);
+  if (ttTagStr) $('ttTags').value = ttTagStr;
   if (tt.post_mode) {
     $('ttPostMode').value = tt.post_mode;
   } else if (tt.privacy && tt.privacy !== 'SELF_ONLY') {
@@ -1594,10 +1576,11 @@ function applyMetadataObject(meta) {
   if (tt.privacy && $('ttPostMode').value === 'direct') $('ttPrivacy').value = tt.privacy;
   setPlatTime(tt, 'ttTime');
 
-  const ig = meta.instagram || meta.ig || {};
+  const ig = plats.instagram || plats.instagram_reels || plats.ig || meta.instagram || meta.instagram_reels || meta.ig || {};
   if (typeof ig.enabled === 'boolean' && state.connectedPlatforms.instagram) $('igEnabled').checked = ig.enabled;
-  if (ig.caption) $('igCaption').value = ig.caption;
-  if (ig.tags || ig.hashtags) $('igTags').value = Array.isArray(ig.tags) ? ig.tags.join(' ') : (ig.tags || ig.hashtags);
+  if (ig.caption || ig.description) $('igCaption').value = ig.caption || ig.description;
+  const igTagStr = fmtSpaceTags(ig.tags, ig.hashtags, ig.caption);
+  if (igTagStr) $('igTags').value = igTagStr;
   setPlatTime(ig, 'igTime');
 
   if (hasDistinctTime) setScheduleMode('custom');
@@ -1618,7 +1601,7 @@ function parseCaptionsTxt(raw) {
     sections[cur] += line + '\n';
   }
   const clean = s => s.trim();
-  const extractTags = s => (s.match(/#[\p{L}\p{N}_]+/gu) || []).join(' ');
+  const extractTags = s => (s.match(/#[\p{L}\p{M}\p{N}_]+/gu) || []).join(' ');
   if (clean(sections.fb)) { $('fbCaption').value = clean(sections.fb); if (extractTags(sections.fb)) $('fbTags').value = extractTags(sections.fb); }
   if (clean(sections.yt)) {
     const ytLines = clean(sections.yt).split('\n').filter(Boolean);
@@ -1651,8 +1634,9 @@ async function handleZipFile(file) {
     const capName = names.find(n => /(^|\/)captions\.txt$/i.test(n));
     if (capName) {
       const txt = await zip.files[capName].async('text');
-      if (!metaName) parseCaptionsTxt(txt);
-      setChip('chipCap', 'chipCapVal', metaName ? 'ব্যাকআপ ✓' : 'অটো-ফিল ✓', true);
+      const hasAnyCaption = Boolean($('fbCaption').value.trim() || $('ytTitle').value.trim() || $('ttCaption').value.trim() || $('igCaption').value.trim());
+      if (!metaName || !hasAnyCaption) parseCaptionsTxt(txt);
+      setChip('chipCap', 'chipCapVal', (metaName && hasAnyCaption) ? 'ব্যাকআপ ✓' : 'অটো-ফিল ✓', true);
       filled = true;
     } else setChip('chipCap', 'chipCapVal', 'নেই', false);
 
@@ -1677,7 +1661,7 @@ async function handleZipFile(file) {
 }
 
 const zipDrop = $('zipDrop');
-$('zipInput').addEventListener('change', (e) => { if (e.target.files[0]) handleZipFile(e.target.files[0]); });
+$('zipInput').addEventListener('change', (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) handleZipFile(f); });
 ['dragenter', 'dragover'].forEach(evt => zipDrop.addEventListener(evt, (e) => { e.preventDefault(); zipDrop.classList.add('drag'); }));
 ['dragleave', 'drop'].forEach(evt => zipDrop.addEventListener(evt, (e) => { e.preventDefault(); zipDrop.classList.remove('drag'); }));
 zipDrop.addEventListener('drop', (e) => {
@@ -1797,14 +1781,14 @@ $('btnExportJson').addEventListener('click', () => {
   showToast('metadata.json ডাউনলোড হয়েছে!');
 });
 
-$('btnClearForm').addEventListener('click', () => {
+function resetSchedulerForm(silent = false) {
   ['masterText','masterTags','projectTitle','fbCaption','fbTags','fbTime','ytTitle','ytDesc','ytTags','ytTime','ttCaption','ttTags','ttTime','igCaption','igTags','igTime']
-    .forEach(id => { $(id).value = ''; });
-  if (state.videoUrl) URL.revokeObjectURL(state.videoUrl);
-  if (state.thumbUrl) URL.revokeObjectURL(state.thumbUrl);
+    .forEach(id => { if ($(id)) $(id).value = ''; });
+  if (state.videoUrl) { try { URL.revokeObjectURL(state.videoUrl); } catch {} }
+  if (state.thumbUrl) { try { URL.revokeObjectURL(state.thumbUrl); } catch {} }
   state.videoFile = state.videoUrl = state.videoMeta = state.thumbFile = state.thumbUrl = state.metaJson = null;
   state.thumbManual = false;
-  ['zipInput','mp4Input','thumbInput'].forEach(id => { $(id).value = ''; });
+  ['zipInput','mp4Input','thumbInput'].forEach(id => { if ($(id)) $(id).value = ''; });
   $('videoPreviewBox').innerHTML = '<span>ভিডিও প্রিভিউ নেই</span>';
   $('thumbPreviewBox').innerHTML = '<span>থাম্বনেইল প্রিভিউ নেই</span>';
   $('qualityBox').className = 'quality-box';
@@ -1819,13 +1803,16 @@ $('btnClearForm').addEventListener('click', () => {
   if ($('ttPrivacy')) $('ttPrivacy').value = '';
   ['ttAllowComment','ttAllowDuet','ttAllowStitch','ttCommercialToggle','ttBrandOrganic','ttBrandContent','ttMusicConsent']
     .forEach(id => { if ($(id)) $(id).checked = false; });
+  if ($('uploadProgressFill')) $('uploadProgressFill').style.width = '0%';
+  if ($('uploadProgressPct')) $('uploadProgressPct').textContent = '0%';
   syncTikTokModeUi();
   syncTikTokCommercialUi();
   initDefaultSchedule();
   syncTabChecks();
   syncCounters();
-  showToast('ফর্ম ও সিলেক্ট করা ফাইল পরিষ্কার হয়েছে।');
-});
+  if (!silent) showToast('ফর্ম ও সিলেক্ট করা ফাইল পরিষ্কার হয়েছে।');
+}
+$('btnClearForm').addEventListener('click', () => resetSchedulerForm(false));
 
 /* ==================== UPLOAD WITH LIVE PROGRESS BAR ==================== */
 function putWithProgress(url, file, onProgress) {
@@ -1973,7 +1960,8 @@ $('btnSchedule').addEventListener('click', async () => {
       const out = await res.json().catch(() => ({}));
       if (res.status === 401) throw new Error('Admin PIN ভুল — আবার আনলক করুন।');
       if (!res.ok) throw new Error(out.error || 'শিডিউল সেভ ব্যর্থ');
-      showToast('✅ ক্লাউড কিউতে শিডিউল হয়েছে—নির্ধারিত সময়ে অটো পোস্ট হবে!');
+      showToast('✅ ক্লাউড কিউতে শিডিউল হয়েছে! এখন রিফ্রেশ ছাড়াই পরের ভিডিও আপলোড করতে পারবেন।');
+      resetSchedulerForm(true);
       await loadQueue();
     } else {
       const local = getLocalQueue();
@@ -2145,8 +2133,6 @@ function renderQueueItemCard(item, statusTextMap) {
         ${errors.length ? `<div class="err-box">${errors.join('<br>')}</div>` : ''}
       </div>
       <div class="queue-actions">
-        ${(item.tiktok?.caption || item.tiktok?.tags) ? `<button class="btn btn-sm btn-tt-copy" type="button" onclick="copyPlatformCaption('${escapeHtml(item.id)}', 'tiktok')" title="TikTok ক্যাপশন ও হ্যাশট্যাগ কপি করুন">📋 TikTok কপি</button>` : ''}
-        <button class="btn btn-sm" type="button" onclick="openCaptionModal('${escapeHtml(item.id)}')" title="সব প্ল্যাটফর্মের ক্যাপশন ও মিডিয়া দেখুন">📄 ক্যাপশন</button>
         ${canRetry ? `<button class="btn btn-sm" style="border-color:rgba(245,185,66,0.55);color:var(--gold);" type="button" onclick="openRetryModal('${escapeHtml(item.id)}')">🔄 রিট্রাই</button>` : ''}
         ${canEdit ? `<button class="btn btn-sm" type="button" onclick="openEditModal('${escapeHtml(item.id)}')">✏️ সময় বদলান</button>` : ''}
         <button class="btn btn-sm btn-danger" type="button" onclick="openDeleteModal('${escapeHtml(item.id)}')">🗑️ মুছুন</button>
@@ -2157,7 +2143,6 @@ function renderQueueItemCard(item, statusTextMap) {
 
 function renderQueue(items) {
   state.queueItems = items || [];
-  if (typeof updateTikTokDraftCapWarning === 'function') updateTikTokDraftCapWarning();
   $('queueCount').textContent = String(state.queueItems.length);
   const box = $('queueContainer');
 
@@ -2234,7 +2219,7 @@ function renderQueue(items) {
     : '';
 
   box.innerHTML = toolbar + sortedKeys.map(key => {
-    const list = groupsMap.get(key);
+    const list = groupsMap.get(key).sort((a, b) => new Date(b.schedule_at || b.created_at) - new Date(a.schedule_at || a.created_at));
     const isOpen = openSet.has(key);
     const okCount = list.filter(x => x.status === 'published').length;
     const partCount = list.filter(x => x.status === 'partial' || x.status === 'failed').length;
@@ -2592,7 +2577,6 @@ function syncTikTokModeUi() {
       ? 'বর্তমান মোড: Direct Post (video.publish) — সরাসরি আপনার TikTok প্রোফাইলে পাবলিশ হবে'
       : 'বর্তমান মোড: Draft / Inbox (video.upload) — সরাসরি আপনার TikTok Drafts / Inbox-এ আপলোড হবে';
   }
-  if (typeof updateTikTokDraftCapWarning === 'function') updateTikTokDraftCapWarning();
   if ($('btnPublishTikTokNow')) {
     $('btnPublishTikTokNow').textContent = isDirect
       ? '🚀 Direct Post to TikTok Now'
@@ -2809,7 +2793,7 @@ function setTikTokLiveStatus(htmlMsg, tone = 'info') {
   const box = $('ttLiveStatusBox');
   if (!box) return;
   box.style.display = 'block';
-  box.style.borderColor = tone === 'ok' ? 'rgba(34,197,94,0.5)' : tone === 'err' ? 'rgba(239,68,68,0.5)' : 'var(--line)';
+  box.style.borderColor = tone === 'ok' ? 'rgba(34,197,94,0.5)' : tone === 'err' ? 'rgba(239,68,68,0.5)' : 'var(--border)';
   box.innerHTML = htmlMsg;
 }
 
@@ -2928,193 +2912,6 @@ async function publishToTikTokNow() {
 
 $('btnConnectTikTok').addEventListener('click', startTikTokOAuth);
 $('btnPublishTikTokNow').addEventListener('click', publishToTikTokNow);
-
-/* ==================== QUICK CAPTION COPY, DETAILS MODAL & TIKTOK 24H CAP WARNING ==================== */
-async function copyTextToClipboard(text, successMsg) {
-  const val = String(text || '').trim();
-  if (!val) return showToast('কপি করার মতো কোনো টেক্সট নেই।');
-  try {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      await navigator.clipboard.writeText(val);
-    } else {
-      throw new Error('fallback');
-    }
-    showToast(successMsg || '📋 কপি হয়েছে!');
-  } catch {
-    try {
-      const ta = document.createElement('textarea');
-      ta.value = val;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      showToast(successMsg || '📋 কপি হয়েছে!');
-    } catch {
-      showToast('❌ কপি করা যায়নি — ম্যানুয়ালি সিলেক্ট করে কপি করুন।');
-    }
-  }
-}
-
-function combineCaptionAndTags(caption, tags) {
-  const c = String(caption || '').trim();
-  const t = Array.isArray(tags) ? tags.join(' ').trim() : String(tags || '').trim();
-  if (c && t) {
-    // Avoid duplicating hashtags if tags are already inside caption
-    const firstTag = t.split(/\s+/)[0];
-    if (firstTag && c.includes(firstTag)) return c;
-    return `${c}\n\n${t}`;
-  }
-  return c || t;
-}
-
-window.copyPlatformCaption = function(id, platform) {
-  const item = state.queueItems.find(x => String(x.id) === String(id));
-  if (!item) return showToast('পোস্টটি পাওয়া যায়নি।');
-  if (platform === 'tiktok') {
-    const txt = combineCaptionAndTags(item.tiktok?.caption, item.tiktok?.tags);
-    return copyTextToClipboard(txt, '📋 TikTok ক্যাপশন ও হ্যাশট্যাগ কপি হয়েছে!');
-  }
-  if (platform === 'facebook') {
-    const txt = combineCaptionAndTags(item.facebook?.caption, item.facebook?.tags);
-    return copyTextToClipboard(txt, '📋 Facebook ক্যাপশন কপি হয়েছে!');
-  }
-  if (platform === 'instagram') {
-    const txt = combineCaptionAndTags(item.instagram?.caption, item.instagram?.tags);
-    return copyTextToClipboard(txt, '📋 Instagram ক্যাপশন কপি হয়েছে!');
-  }
-  if (platform === 'yt_title') {
-    return copyTextToClipboard(item.youtube?.title || '', '📋 YouTube টাইটেল কপি হয়েছে!');
-  }
-  if (platform === 'yt_desc') {
-    return copyTextToClipboard(item.youtube?.description || '', '📋 YouTube ডেসক্রিপশন কপি হয়েছে!');
-  }
-  if (platform === 'yt_tags') {
-    const tags = Array.isArray(item.youtube?.tags) ? item.youtube.tags.join(', ') : (item.youtube?.tags || '');
-    return copyTextToClipboard(tags, '📋 YouTube ট্যাগ কপি হয়েছে!');
-  }
-};
-
-window.openCaptionModal = function(id) {
-  const item = state.queueItems.find(x => String(x.id) === String(id));
-  if (!item) return;
-  $('captionModalTitle').textContent = `📄 ${item.title || 'পোস্টের ক্যাপশন'}`;
-  $('captionModalSub').textContent = `শিডিউল সময়: ${shortBnTime(item.schedule_at || item.created_at)}`;
-
-  const mediaParts = [];
-  if (item.video_url) {
-    mediaParts.push(`<a class="btn btn-sm" href="${escapeHtml(item.video_url)}" target="_blank" rel="noopener">🎬 অরিজিনাল MP4 খুলুন</a>`);
-  }
-  if (item.thumb_url) {
-    mediaParts.push(`<a class="btn btn-sm" href="${escapeHtml(item.thumb_url)}" target="_blank" rel="noopener">🖼️ থাম্বনেইল খুলুন</a>`);
-  }
-  $('captionModalMedia').innerHTML = mediaParts.join('');
-  $('captionModalMedia').style.display = mediaParts.length ? 'flex' : 'none';
-
-  const blocks = [];
-  const eid = escapeHtml(item.id);
-
-  const ttFull = combineCaptionAndTags(item.tiktok?.caption, item.tiktok?.tags);
-  if (ttFull) {
-    blocks.push(`
-      <div class="cap-block">
-        <div class="cap-block-head">
-          <span class="cap-block-title"><span class="badge-dot" style="background:var(--tt);"></span>TikTok</span>
-          <button class="btn btn-sm btn-tt-copy" type="button" onclick="copyPlatformCaption('${eid}', 'tiktok')">📋 কপি</button>
-        </div>
-        <pre class="cap-pre">${escapeHtml(ttFull)}</pre>
-      </div>
-    `);
-  }
-
-  const fbFull = combineCaptionAndTags(item.facebook?.caption, item.facebook?.tags);
-  if (fbFull) {
-    blocks.push(`
-      <div class="cap-block">
-        <div class="cap-block-head">
-          <span class="cap-block-title"><span class="badge-dot" style="background:var(--fb);"></span>Facebook Reels</span>
-          <button class="btn btn-sm" type="button" onclick="copyPlatformCaption('${eid}', 'facebook')">📋 কপি</button>
-        </div>
-        <pre class="cap-pre">${escapeHtml(fbFull)}</pre>
-      </div>
-    `);
-  }
-
-  const ytTitle = (item.youtube?.title || '').trim();
-  const ytDesc = (item.youtube?.description || '').trim();
-  const ytTags = Array.isArray(item.youtube?.tags) ? item.youtube.tags.join(', ') : (item.youtube?.tags || '').trim();
-  if (ytTitle || ytDesc || ytTags) {
-    const ytCombined = [ytTitle ? `Title: ${ytTitle}` : '', ytDesc, ytTags ? `Tags: ${ytTags}` : ''].filter(Boolean).join('\n\n');
-    blocks.push(`
-      <div class="cap-block">
-        <div class="cap-block-head">
-          <span class="cap-block-title"><span class="badge-dot" style="background:var(--yt);"></span>YouTube Shorts</span>
-          <div style="display:flex;gap:5px;flex-wrap:wrap;">
-            ${ytTitle ? `<button class="btn btn-sm" type="button" onclick="copyPlatformCaption('${eid}', 'yt_title')">📋 টাইটেল</button>` : ''}
-            ${ytDesc ? `<button class="btn btn-sm" type="button" onclick="copyPlatformCaption('${eid}', 'yt_desc')">📋 ডেসক্রিপশন</button>` : ''}
-            ${ytTags ? `<button class="btn btn-sm" type="button" onclick="copyPlatformCaption('${eid}', 'yt_tags')">📋 ট্যাগ</button>` : ''}
-          </div>
-        </div>
-        <pre class="cap-pre">${escapeHtml(ytCombined)}</pre>
-      </div>
-    `);
-  }
-
-  const igFull = combineCaptionAndTags(item.instagram?.caption, item.instagram?.tags);
-  if (igFull) {
-    blocks.push(`
-      <div class="cap-block">
-        <div class="cap-block-head">
-          <span class="cap-block-title"><span class="badge-dot" style="background:var(--ig);"></span>Instagram Reels</span>
-          <button class="btn btn-sm" type="button" onclick="copyPlatformCaption('${eid}', 'instagram')">📋 কপি</button>
-        </div>
-        <pre class="cap-pre">${escapeHtml(igFull)}</pre>
-      </div>
-    `);
-  }
-
-  $('captionModalBody').innerHTML = blocks.length
-    ? blocks.join('')
-    : '<div class="empty-state">এই পোস্টে কোনো ক্যাপশন সেভ করা নেই।</div>';
-
-  $('captionModal').classList.add('open');
-};
-
-$('btnCloseCaptionModal').addEventListener('click', () => $('captionModal').classList.remove('open'));
-$('captionModal').addEventListener('click', (e) => {
-  if (e.target === $('captionModal')) $('captionModal').classList.remove('open');
-});
-
-function updateTikTokDraftCapWarning() {
-  const box = $('ttDraftCapWarn');
-  if (!box) return;
-  const isInbox = ($('ttPostMode')?.value || 'inbox') === 'inbox';
-  if (!isInbox) {
-    box.style.display = 'none';
-    return;
-  }
-  const now = Date.now();
-  const cutoff = now - 24 * 60 * 60 * 1000;
-  let recentCount = 0;
-  for (const item of (state.queueItems || [])) {
-    if (!item?.tiktok?.enabled) continue;
-    const mode = item.tiktok?.post_mode || 'inbox';
-    if (mode !== 'inbox') continue;
-    const tStr = item.tiktok?.schedule_at || item.schedule_at || item.created_at;
-    const ts = new Date(tStr).getTime();
-    if (!Number.isNaN(ts) && ts >= cutoff && ts <= now + 60 * 60 * 1000) {
-      const pr = item.publish_results?.tiktok;
-      if (!pr || pr.ok === true || pr.pending) recentCount++;
-    }
-  }
-  if (recentCount >= 4) {
-    box.style.display = 'block';
-    box.innerHTML = `⚠️ <strong>TikTok Draft লিমিট সতর্কতা:</strong> গত ২৪ ঘণ্টায় প্রায় <strong>${recentCount}টি</strong> TikTok Draft পাঠানো/শিডিউল হয়েছে (TikTok API লিমিট: ২৪ ঘণ্টায় সর্বোচ্চ ৫টি পেন্ডিং ড্রাফট)। <code>spam_risk_too_many_pending_share</code> এড়াতে আগে TikTok অ্যাপের Inbox/Drafts থেকে আগেরগুলো পাবলিশ বা ডিলিট করে নিন।`;
-  } else {
-    box.style.display = 'none';
-  }
-}
 
 syncTikTokModeUi();
 syncTikTokCommercialUi();
