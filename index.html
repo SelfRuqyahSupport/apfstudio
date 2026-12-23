@@ -1473,7 +1473,7 @@
             ⚠️ অনুরোধ: যেকোনো অর্থ পাঠানোর আগে আমাদের অফিসিয়াল পেজ ও কার্যক্রম ভালোভাবে দেখে, বুঝে ও যাচাই করে স্বেচ্ছায় দান করুন।
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <a id="donateOfficialLink" href="https://alor-pothik-shomaj-shongho.vercel.app/donate" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs inline-flex items-center gap-1.5 transition">
+            <a id="donateOfficialLink" href="https://alorpothik.vercel.app/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs inline-flex items-center gap-1.5 transition">
               🌐 আলোর পথিক ডোনেট পেজ খুলুন
             </a>
             <a id="donateFbLink" href="https://www.facebook.com/AloorPothiksomaj" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs inline-flex items-center gap-1.5 transition">
@@ -1490,7 +1490,7 @@
           <div id="donateAdminFields" class="hidden pt-2.5 border-t border-slate-800 space-y-2">
             <div class="text-[11px] font-bold text-amber-300">🔧 অ্যাডমিন: ডোনেট তথ্য ও অ্যাকাউন্ট ম্যানেজ</div>
             <textarea id="donateTextInput" rows="3" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-xs text-white" placeholder="ডোনেট পেজের লেখা লিখুন..."></textarea>
-            <input id="donateUrlInput" type="url" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-mono" placeholder="https://alor-pothik-shomaj-shongho.vercel.app/donate" />
+            <input id="donateUrlInput" type="url" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-mono" placeholder="https://alorpothik.vercel.app/" />
 
             <div class="rounded-lg bg-slate-900/90 border border-slate-700/80 p-2.5 space-y-2">
               <div class="text-[11px] font-semibold text-emerald-300">+ নতুন অ্যাকাউন্ট যোগ করুন</div>
@@ -1518,7 +1518,7 @@
         <!-- Admin PIN Unlock Footer -->
         <div class="pt-1 space-y-2">
           <div class="flex items-center justify-between gap-2">
-            <span id="modalAdminHint" class="text-[10px] text-slate-400">🔒 শুধু অ্যাডমিন PIN দিয়ে নোটিশ ও কন্টাক্ট পরিবর্তন করতে পারবেন।</span>
+            <span id="modalAdminHint" class="text-[10px] text-slate-400">🔒 শুধু অ্যাডমিন Gmail ও Password দিয়ে নোটিশ, ডোনেট ও কন্টাক্ট পরিবর্তন করতে পারবেন।</span>
             <button id="modalAdminUnlockBtn" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-semibold text-[11px]">🔒 Admin এডিট</button>
           </div>
           <div id="firebaseAdminBox" class="hidden bg-slate-950/80 border border-emerald-500/30 rounded-xl p-2.5 space-y-1.5">
@@ -1553,18 +1553,21 @@
     </div>
   </div>
 
-  <!-- UNIFIED GLOBAL ADMIN LOGIN MODAL -->
+  <!-- UNIFIED GLOBAL ADMIN LOGIN MODAL (Firebase Gmail & Password) -->
   <div id="globalAdminModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-xs bg-slate-900 border border-amber-500/40 rounded-2xl p-4 shadow-2xl space-y-3">
+    <div class="w-full max-w-sm bg-slate-900 border border-amber-500/40 rounded-2xl p-4 shadow-2xl space-y-3">
       <div class="flex items-center justify-between">
-        <h3 class="text-sm font-bold text-amber-300">🔐 অ্যাডমিন লগইন</h3>
+        <h3 class="text-sm font-bold text-amber-300">🔐 অ্যাডমিন লগইন (Gmail ও Password)</h3>
         <button id="globalAdminCloseBtn" class="px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs">✕</button>
       </div>
-      <p class="text-[11px] text-slate-400">একবার PIN দিলেই নোটিশ, কন্টাক্ট, AI স্কিল ও আলোর বার্তা—সব একসাথে এডিট করতে পারবেন।</p>
-      <input id="globalAdminPinInput" type="password" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-amber-500" placeholder="অ্যাডমিন PIN দিন..." />
+      <p class="text-[11px] text-slate-400">Firebase অ্যাডমিন Gmail ও Password দিয়ে একবার লগইন করলেই নোটিশ, ডোনেট, কন্টাক্ট, AI স্কিল, আলোর বার্তা ও লাইভ সিঙ্ক—সব একসাথে আনলক হবে।</p>
+      <div class="space-y-2">
+        <input id="globalAdminEmailInput" type="email" autocomplete="username" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-amber-500" placeholder="অ্যাডমিন Gmail লিখুন..." />
+        <input id="globalAdminPassInput" type="password" autocomplete="current-password" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-amber-500" placeholder="পাসওয়ার্ড লিখুন..." />
+      </div>
       <div class="flex items-center justify-end gap-2">
         <button id="globalAdminCancelBtn" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold">বাতিল</button>
-        <button id="globalAdminSubmitBtn" class="px-4 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold">🔓 আনলক করুন</button>
+        <button id="globalAdminSubmitBtn" class="px-4 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold">🔓 লগইন ও আনলক</button>
       </div>
     </div>
   </div>
@@ -16327,17 +16330,40 @@
     /*__2DF_SKILL_START__*/const DEFAULT_AI_SKILL = "---\nname: alorpothik-2dfstudio-producer\ndescription: Produce 9:16 and 16:9 short-form and explainer video content (voice scripts, 100% synced 2DFStudio v9.0 JSON including Universal Infinite Whiteboard Camera-Pan with 4-step voice-synced stairs, Hadis1M Mosque Silhouette, Kidspare Hand-Drawn Sketch, Documentary Newspaper Highlighter with 8 docTheme palettes & in-card video clips, Chat Story, Stick-Figure Doodle, Arabic-Bangla Calligraphy Scroll, and VS Split/Ranking models, SRT subtitles, thumbnails, and captions) for the Alorpothik (আলোর পথিক) brand on Facebook Reels, YouTube Shorts, and TikTok.\n---\n# Alorpothik 2DFStudio v9.0 Producer\n\nCreate complete 9:16 short-form and 16:9 explainer video packages (`project.json`, `subtitles.srt`, `intro.png`, captions) for 2DFStudio v9.0 (`apfstudio.vercel.app`).\n\n## Defaults & Rules\n- `aspect`: `\"9:16\"` (or `\"16:9\"`), `watermark`: `\"\"` (always empty), `storyMode`: `false`.\n- **11 Pro Themes**: `royal_gold`, `emerald_islamic`, `cosmic_space`, `bronze_mech`, `twilight_sunset`, `teal_medical`, `midnight_dark`, `minimal_light`, `clean_light`, `editorial_crimson`, `warm_olive_doc`.\n- **3-Second Viral Hook**: Split opening into punchy `2.5-3.5s` curiosity-gap beats (`hook` -> `title_banner`) with `sfx` (`whoosh`, `pop`, `chime`).\n- When MP3 is provided, detect pauses via `ffmpeg silencedetect` (`-34dB`, `d=0.22`), lock scene start times to `silence_end`, and package 1-click `.zip` (`project.json` + `subtitles.srt` + `1.png..N.png` or muted H.264 `1.mp4..N.mp4` + `intro.png`).\n\n## 8 Dedicated Universal Viral Models (`character: { \"preset\": \"faceless\" }`)\n1. **Universal Infinite Whiteboard (`whiteboard_board` + `whiteboard_paper`, `theme: \"minimal_light\"`, `subtitleStyle: \"tape_note\"`, `camera: \"static\"`)**: `boardRole`: `hook` | `stairs` (dynamic 3 or 4 steps via `stepLabels` + exact voice-synced `stepAt: [0.04, 0.26, 0.31, 0.36]` + immediate top `highlight`) | `title_banner` | `card` (`ribbon`, `figure`, `speech`, `items`, `flowIcons`, `flow`, `highlight`) | `overview` (auto-wrapped concise CTA `title`).\n2. **Documentary Newspaper Highlighter (`news_doc`)**: `source`, `date`, `title`, `highlight`, `items`, framed in-card photo/video clip (`1.mp4..N.mp4`), and **13 `docTheme` palettes**: `vintage`, `dark_breaking`, `cyber_intel`, `royal_emerald`, `noir_gold`, `royal_purple`, `sunset_amber`, `apple_frost`, `editorial_red`, `crimson_duotone`, `halftone_yellow`, `olive_archive`, `red_splash_collage`.\n3. **Hadis1M Mosque Silhouette (`waqt_explainer` + `mosque_sky`)**: `skyMood`, `badge`, `icon`, `title`, `meaningLabel`, `meaning`, `gridCards`, `highlight`, `items`, `timelineSteps`, `activeStep`.\n4. **Kidspare Hand-Drawn Sketch (`sketch_explainer` + `paper_sketch`, `subtitleStyle: \"cream_card\"`)**: `sketchScene`, `badge`, `title`, `titleAccent`, `items`.\n5. **Chat & Notification Story (`chat_story` + `chat_dark`)**: `contactName`, `statusText`, `notification`, `messages`.\n6. **Stick-Figure Doodle (`doodle_story` + `chalk_board`)**: `mood`, `title`, `speech`, `items`.\n7. **Arabic-Bangla Calligraphy Scroll (`ayah_scroll` + `lantern_night`)**: `badge`, `arabic`, `translation`, `reference`.\n8. **VS Split & Ranking (`vs_split` + `neon_split`)**: `title`, `leftTitle`, `leftItems`, `rightTitle`, `rightItems` OR `ranks`.\n";/*__2DF_SKILL_END__*/
 
     if ($('aiSkillTextarea')) {
-      const ADMIN_PIN_SHA256 = '158a323a7ba44870f23d96f1516dd70aa48e9a72db4ebb026b0a89e212a208ab';
-      const verifyAdminPinHash = async (pinStr) => {
-        if (!pinStr) return false;
-        if (window.crypto && crypto.subtle) {
-          const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(pinStr));
-          const hex = Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
-          return hex === ADMIN_PIN_SHA256;
+      const DEFAULT_FIREBASE_API_KEY = 'AIzaSyC3t0o6tP_HXNd2XxkmBvl6ROBVWVsUMlQ';
+      const ALLOWED_ADMIN_UIDS = new Set([
+        'uT56bw1QRNbDPvQSj5SDuz9Pf4l2',
+        'RTenbWIvhiMFM6ewriTHZdczPwb2'
+      ]);
+      window.__FIREBASE_API_KEY = DEFAULT_FIREBASE_API_KEY;
+      window.__ALLOWED_ADMIN_UIDS = ALLOWED_ADMIN_UIDS;
+      const signInAdminWithFirebase = async (email, password) => {
+        const apiKey = (($('fbApiKeyInput')?.value || '').trim()) || DEFAULT_FIREBASE_API_KEY;
+        const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${encodeURIComponent(apiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password, returnSecureToken: true })
+        });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok || !d.idToken) {
+          const code = d?.error?.message || 'LOGIN_FAILED';
+          if (code.includes('INVALID_LOGIN_CREDENTIALS') || code.includes('INVALID_PASSWORD') || code.includes('EMAIL_NOT_FOUND')) {
+            throw new Error('ভুল Gmail বা Password!');
+          }
+          if (code.includes('TOO_MANY_ATTEMPTS')) {
+            throw new Error('অনেকবার ভুল চেষ্টা হয়েছে—কিছুক্ষণ পর আবার চেষ্টা করুন।');
+          }
+          throw new Error(code);
         }
-        return false;
+        if (!d.localId || !ALLOWED_ADMIN_UIDS.has(d.localId)) {
+          throw new Error('এই অ্যাকাউন্টের অ্যাডমিন অনুমতি নেই (অননুমোদিত UID)!');
+        }
+        sessionStorage.setItem('2df_fb_id_token', d.idToken);
+        sessionStorage.setItem('2df_fb_admin_email', d.email || email);
+        sessionStorage.setItem('2df_fb_admin_uid', d.localId);
+        return d;
       };
-      window.__verifyAdminPinHash = verifyAdminPinHash;
+      window.__signInAdminWithFirebase = signInAdminWithFirebase;
       let isSkillUnlocked = false;
       const setSkillLockState = (unlocked) => {
         isSkillUnlocked = unlocked;
@@ -16369,29 +16395,16 @@
       if ($('unlockAiSkillBtn')) {
         $('unlockAiSkillBtn').onclick = () => {
           if (isSkillUnlocked) {
-            setSkillLockState(false);
-            if ($('aiSkillPinBox')) $('aiSkillPinBox').classList.add('hidden');
-            showToast('🔒 স্কিল বক্স লক করা হয়েছে।');
+            if (typeof window.__setGlobalAdmin === 'function') window.__setGlobalAdmin(false);
+            else setSkillLockState(false);
+            showToast('🔒 অ্যাডমিন মোড লক করা হয়েছে।');
             return;
           }
-          if ($('aiSkillPinBox')) {
-            $('aiSkillPinBox').classList.toggle('hidden');
-            if (!$('aiSkillPinBox').classList.contains('hidden') && $('aiSkillPinInput')) {
-              $('aiSkillPinInput').value = '';
-              $('aiSkillPinInput').focus();
-            }
-          }
+          if (typeof window.__openGlobalAdminLogin === 'function') window.__openGlobalAdminLogin();
         };
       }
       const tryUnlockSkill = async () => {
-        const pin = ($('aiSkillPinInput')?.value || '').trim();
-        if (await verifyAdminPinHash(pin)) {
-          setSkillLockState(true);
-          if ($('aiSkillPinBox')) $('aiSkillPinBox').classList.add('hidden');
-          showToast('🔓 অ্যাডমিন আনলক সম্পন্ন!');
-        } else {
-          showToast('✕ ভুল PIN! এডিট করার অনুমতি নেই।', true);
-        }
+        if (typeof window.__openGlobalAdminLogin === 'function') window.__openGlobalAdminLogin();
       };
       if ($('aiSkillPinSubmitBtn')) $('aiSkillPinSubmitBtn').onclick = tryUnlockSkill;
       if ($('aiSkillPinInput')) $('aiSkillPinInput').onkeydown = (e) => { if (e.key === 'Enter') tryUnlockSkill(); };
@@ -16454,12 +16467,12 @@
     };
     const DEFAULT_STUDIO_DONATE = {
       text: "এই 2DFStudio প্ল্যাটফর্মটি তৈরি করা হয়েছে দ্বীনের কাজ ও ইসলামিক দাওয়াহ ছড়িয়ে দেওয়ার উদ্দেশ্যে—আমাদের সামাজিক ও দাওয়াহ সংগঠন ‘আলোর পথিক (Alor Pothik)’-এর উদ্যোগে।\n\nআপনি চাইলে আমাদের দাওয়াহ ও সমাজসেবামূলক কাজে সামর্থ্য অনুযায়ী সহযোগিতা করতে পারেন। আপনার প্রতিটি সহযোগিতা ভিডিও কনটেন্ট, দাওয়াহ প্রচার ও মানুষের কল্যাণে ব্যয় করা হয়।",
-      officialUrl: "https://alor-pothik-shomaj-shongho.vercel.app/donate",
+      officialUrl: "https://alorpothik.vercel.app/",
       accounts: []
     };
     const DEFAULT_FIREBASE_DB_URL = 'https://apfstudio-default-rtdb.asia-southeast1.firebasedatabase.app';
     /*__2DF_INFO_END__*/
-    const ADMIN_INFO_PIN_SHA256 = '158a323a7ba44870f23d96f1516dd70aa48e9a72db4ebb026b0a89e212a208ab';
+    // Admin auth now uses Firebase Email & Password (no hardcoded PIN)
     const getFirebaseDbUrl = () => {
       try {
         const u = (localStorage.getItem('2dfstudio_firebase_url') || DEFAULT_FIREBASE_DB_URL || '').trim();
@@ -16495,6 +16508,11 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
         });
+        if (res.status === 401) {
+          try { sessionStorage.removeItem('2df_fb_id_token'); sessionStorage.removeItem('2df_fb_admin_uid'); } catch (e) {}
+          if (typeof window.__setGlobalAdmin === 'function') window.__setGlobalAdmin(false);
+          throw new Error('লগইন সেশনের মেয়াদ শেষ (১ ঘণ্টা)—আবার অ্যাডমিন লগইন করুন!');
+        }
         if (!res.ok) throw new Error('HTTP ' + res.status);
         if (!silent) showToast('🔥 Google Firebase-এ লাইভ আপডেট হয়েছে!');
         return true;
@@ -16557,7 +16575,7 @@
           const parsed = JSON.parse(raw);
           return {
             text: (typeof parsed.text === 'string' && parsed.text.trim()) ? parsed.text : DEFAULT_STUDIO_DONATE.text,
-            officialUrl: (typeof parsed.officialUrl === 'string' && parsed.officialUrl.trim()) ? parsed.officialUrl.trim() : DEFAULT_STUDIO_DONATE.officialUrl,
+            officialUrl: (typeof parsed.officialUrl === 'string' && parsed.officialUrl.trim() && !parsed.officialUrl.includes('alor-pothik-shomaj-shongho.vercel.app')) ? parsed.officialUrl.trim() : DEFAULT_STUDIO_DONATE.officialUrl,
             accounts: Array.isArray(parsed.accounts) ? parsed.accounts : []
           };
         }
@@ -16894,30 +16912,11 @@
           showToast('🔒 অ্যাডমিন এডিট লক করা হয়েছে।');
           return;
         }
-        if ($('modalAdminPinBox')) {
-          $('modalAdminPinBox').classList.toggle('hidden');
-          if (!$('modalAdminPinBox').classList.contains('hidden') && $('modalAdminPinInput')) {
-            $('modalAdminPinInput').value = '';
-            $('modalAdminPinInput').focus();
-          }
-        }
+        if (typeof window.__openGlobalAdminLogin === 'function') window.__openGlobalAdminLogin();
       };
     }
     const tryUnlockInfoAdmin = async () => {
-      const pin = ($('modalAdminPinInput')?.value || '').trim();
-      let okPin = false;
-      if (pin && window.crypto && crypto.subtle) {
-        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(pin));
-        const hex = Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
-        okPin = hex === ADMIN_INFO_PIN_SHA256;
-      }
-      if (okPin) {
-        setModalAdminState(true);
-        if ($('modalAdminPinBox')) $('modalAdminPinBox').classList.add('hidden');
-        showToast('🔓 অ্যাডমিন আনলক সম্পন্ন!');
-      } else {
-        showToast('✕ ভুল PIN! এডিট করার অনুমতি নেই।', true);
-      }
+      if (typeof window.__openGlobalAdminLogin === 'function') window.__openGlobalAdminLogin();
     };
     if ($('modalAdminPinSubmitBtn')) $('modalAdminPinSubmitBtn').onclick = tryUnlockInfoAdmin;
     if ($('modalAdminPinInput')) $('modalAdminPinInput').onkeydown = (e) => { if (e.key === 'Enter') tryUnlockInfoAdmin(); };
@@ -18423,26 +18422,11 @@
         }
         if ($('alorBartaBodyWrap')) $('alorBartaBodyWrap').classList.remove('hidden');
         collapsed = false;
-        if ($('alorBartaPinBox')) {
-          $('alorBartaPinBox').classList.toggle('hidden');
-          if (!$('alorBartaPinBox').classList.contains('hidden') && $('alorBartaPinInput')) {
-            $('alorBartaPinInput').value = '';
-            $('alorBartaPinInput').focus();
-          }
-        }
+        if (typeof window.__openGlobalAdminLogin === 'function') window.__openGlobalAdminLogin();
       };
     }
     const tryUnlockAlorBarta = async () => {
-      const pin = ($('alorBartaPinInput')?.value || '').trim();
-      const ok = typeof window.__verifyAdminPinHash === 'function' ? await window.__verifyAdminPinHash(pin) : false;
-      if (ok) {
-        isAlorBartaAdmin = true;
-        if ($('alorBartaPinBox')) $('alorBartaPinBox').classList.add('hidden');
-        openAlorBartaAdmin();
-        showToast('🔓 আলোর বার্তা অ্যাডমিন আনলক হয়েছে!');
-      } else {
-        showToast('❌ ভুল অ্যাডমিন PIN!', true);
-      }
+      if (typeof window.__openGlobalAdminLogin === 'function') window.__openGlobalAdminLogin();
     };
     if ($('alorBartaPinSubmitBtn')) $('alorBartaPinSubmitBtn').onclick = tryUnlockAlorBarta;
     if ($('alorBartaPinInput')) $('alorBartaPinInput').onkeydown = (e) => { if (e.key === 'Enter') tryUnlockAlorBarta(); };
@@ -18514,11 +18498,14 @@
 
       const openLoginModal = () => {
         if ($('globalAdminModal')) $('globalAdminModal').classList.remove('hidden');
-        if ($('globalAdminPinInput')) {
-          $('globalAdminPinInput').value = '';
-          setTimeout(() => $('globalAdminPinInput').focus(), 40);
+        if ($('globalAdminEmailInput')) {
+          const savedEmail = sessionStorage.getItem('2df_fb_admin_email') || '';
+          if (savedEmail && !$('globalAdminEmailInput').value) $('globalAdminEmailInput').value = savedEmail;
+          setTimeout(() => ($('globalAdminEmailInput').value ? $('globalAdminPassInput') : $('globalAdminEmailInput'))?.focus(), 40);
         }
+        if ($('globalAdminPassInput')) $('globalAdminPassInput').value = '';
       };
+      window.__openGlobalAdminLogin = openLoginModal;
       const closeLoginModal = () => {
         if ($('globalAdminModal')) $('globalAdminModal').classList.add('hidden');
       };
@@ -18526,8 +18513,9 @@
       if ($('globalAdminBtn')) {
         $('globalAdminBtn').onclick = () => {
           if (globalUnlocked) {
+            try { sessionStorage.removeItem('2df_fb_id_token'); sessionStorage.removeItem('2df_fb_admin_uid'); } catch (e) {}
             setGlobalAdmin(false);
-            showToast('🔒 অ্যাডমিন মোড লক করা হয়েছে।');
+            showToast('🔒 অ্যাডমিন লগআউট ও লক করা হয়েছে।');
           } else {
             openLoginModal();
           }
@@ -18540,18 +18528,36 @@
       }
 
       const tryGlobalUnlock = async () => {
-        const pin = ($('globalAdminPinInput')?.value || '').trim();
-        const ok = typeof window.__verifyAdminPinHash === 'function' ? await window.__verifyAdminPinHash(pin) : false;
-        if (ok) {
+        const email = ($('globalAdminEmailInput')?.value || '').trim();
+        const password = ($('globalAdminPassInput')?.value || '').trim();
+        if (!email || !password) {
+          showToast('⚠️ অ্যাডমিন Gmail এবং Password দুটোই দিন!', true);
+          return;
+        }
+        const btn = $('globalAdminSubmitBtn');
+        if (btn) { btn.disabled = true; btn.textContent = '⏳ যাচাই হচ্ছে...'; }
+        try {
+          const d = await window.__signInAdminWithFirebase(email, password);
           closeLoginModal();
           setGlobalAdmin(true);
-          showToast('🔓 অ্যাডমিন আনলক! এখন নোটিশ, কন্টাক্ট, স্কিল ও আলোর বার্তা সব এডিট করতে পারবেন।');
-        } else {
-          showToast('❌ ভুল অ্যাডমিন PIN!', true);
+          showToast(`🔓 লগইন সফল (${d.email || email})! নোটিশ, ডোনেট, স্কিল ও Firebase সিঙ্ক আনলক হয়েছে।`);
+        } catch (err) {
+          showToast('❌ ' + (err.message || 'লগইন ব্যর্থ হয়েছে!'), true);
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = '🔓 লগইন ও আনলক'; }
         }
       };
       if ($('globalAdminSubmitBtn')) $('globalAdminSubmitBtn').onclick = tryGlobalUnlock;
-      if ($('globalAdminPinInput')) $('globalAdminPinInput').onkeydown = (e) => { if (e.key === 'Enter') tryGlobalUnlock(); };
+      if ($('globalAdminEmailInput')) $('globalAdminEmailInput').onkeydown = (e) => { if (e.key === 'Enter') $('globalAdminPassInput')?.focus(); };
+      if ($('globalAdminPassInput')) $('globalAdminPassInput').onkeydown = (e) => { if (e.key === 'Enter') tryGlobalUnlock(); };
+
+      // Auto-restore active admin session in current tab
+      try {
+        if (sessionStorage.getItem('2df_fb_id_token') && window.__ALLOWED_ADMIN_UIDS?.has(sessionStorage.getItem('2df_fb_admin_uid'))) setGlobalAdmin(true);
+      } catch (e) {}
+      if ($('fbApiKeyInput') && !$('fbApiKeyInput').value && window.__FIREBASE_API_KEY) {
+        $('fbApiKeyInput').value = window.__FIREBASE_API_KEY;
+      }
     })();
   };
   if (document.readyState === 'loading') {
