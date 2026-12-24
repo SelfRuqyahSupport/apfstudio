@@ -552,6 +552,39 @@
   .date-group-body .queue-item { margin-bottom: 8px; }
   .date-group-body .queue-item:last-child { margin-bottom: 0; }
 
+
+  /* Caption & Media Details Modal */
+  #detailsModal .modal { max-width: 620px; max-height: 88vh; overflow-y: auto; }
+  .detail-media-bar {
+    display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+    padding: 12px; border-radius: 12px;
+    background: rgba(15, 23, 42, 0.55); border: 1px solid var(--border);
+    margin-bottom: 14px;
+  }
+  .detail-thumb-img {
+    width: 72px; height: 128px; object-fit: cover; border-radius: 8px;
+    border: 1px solid var(--border); background: #000; flex-shrink: 0;
+  }
+  .detail-media-actions { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; }
+  .detail-plat-card {
+    padding: 12px; border-radius: 12px; margin-bottom: 10px;
+    background: rgba(15, 23, 42, 0.48); border: 1px solid var(--border);
+  }
+  .detail-plat-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    flex-wrap: wrap; margin-bottom: 8px;
+  }
+  .detail-plat-title { font-size: 13px; font-weight: 700; color: var(--text); }
+  .detail-copy-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .detail-text {
+    font-size: 12px; line-height: 1.55; color: var(--muted);
+    white-space: pre-wrap; word-break: break-word;
+    background: rgba(2, 6, 23, 0.45); border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 8px; padding: 8px 10px; max-height: 150px; overflow-y: auto;
+  }
+  body.day-mode .detail-media-bar, body.day-mode .detail-plat-card { background: rgba(15, 23, 42, 0.04); }
+  body.day-mode .detail-text { background: rgba(15, 23, 42, 0.05); color: #1e293b; }
+
 </style>
 </head>
 <body>
@@ -1061,6 +1094,18 @@
     <div class="modal-footer">
       <button class="btn" id="btnCancelRetry" type="button">বাতিল</button>
       <button class="btn btn-primary" id="btnConfirmRetry" type="button">🔄 রিট্রাই শিডিউল করুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 5: Caption Copy & Thumbnail/Video Download -->
+<div class="modal-backdrop" id="detailsModal">
+  <div class="modal">
+    <h3 id="detailsModalTitle">📋 ক্যাপশন ও মিডিয়া</h3>
+    <div id="detailsMediaBar" class="detail-media-bar" style="display:none;"></div>
+    <div id="detailsPlatformsBody"></div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" id="btnCloseDetailsModal" type="button">বন্ধ করুন</button>
     </div>
   </div>
 </div>
@@ -1967,7 +2012,7 @@ $('btnSchedule').addEventListener('click', async () => {
   }
   if (state.backendLive && !getActivePin()) {
     $('btnPinModal').click();
-    return showToast('🔒 আগে Admin PIN দিয়ে আনলক করুন।');
+    return showToast('🔒 আগে অ্যাডমিন লগইন করুন।');
   }
   const btn = $('btnSchedule');
   btn.disabled = true;
@@ -2163,6 +2208,8 @@ function renderQueueItemCard(item, statusTextMap) {
         ${errors.length ? `<div class="err-box">${errors.join('<br>')}</div>` : ''}
       </div>
       <div class="queue-actions">
+        <button class="btn btn-sm" style="border-color:rgba(96,165,250,0.45);color:#93c5fd;" type="button" onclick="openDetailsModal('${escapeHtml(item.id)}')">📋 ক্যাপশন</button>
+        ${item.thumb_url ? `<button class="btn btn-sm" style="border-color:rgba(52,211,153,0.45);color:#6ee7b7;" type="button" onclick="downloadQueueThumb('${escapeHtml(item.id)}')">🖼️ থাম্বনেইল</button>` : ''}
         ${canRetry ? `<button class="btn btn-sm" style="border-color:rgba(245,185,66,0.55);color:var(--gold);" type="button" onclick="openRetryModal('${escapeHtml(item.id)}')">🔄 রিট্রাই</button>` : ''}
         ${canEdit ? `<button class="btn btn-sm" type="button" onclick="openEditModal('${escapeHtml(item.id)}')">✏️ সময় বদলান</button>` : ''}
         <button class="btn btn-sm btn-danger" type="button" onclick="openDeleteModal('${escapeHtml(item.id)}')">🗑️ মুছুন</button>
@@ -2177,7 +2224,7 @@ function renderQueue(items) {
   const box = $('queueContainer');
 
   if (state.backendLive && !getActivePin()) {
-    box.innerHTML = `<div class="empty-state">🔒 ক্লাউড শিডিউল কিউ দেখতে ওপরে <strong>Admin লকড</strong> বাটনে ক্লিক করে PIN দিন।</div>`;
+    box.innerHTML = `<div class="empty-state">🔒 ক্লাউড শিডিউল কিউ দেখতে ওপরে <strong>Admin লকড</strong> বাটনে ক্লিক করে লগইন করুন।</div>`;
     return;
   }
   if (!state.queueItems.length) {
@@ -2354,7 +2401,7 @@ window.openEditModal = function(id) {
   if (!item) return;
   if (!getActivePin()) {
     $('btnPinModal').click();
-    return showToast('🔒 আগে Admin PIN দিয়ে আনলক করুন।');
+    return showToast('🔒 আগে অ্যাডমিন লগইন করুন।');
   }
   state.pendingEditItem = item;
   $('editTitleInput').value = item.title || '';
@@ -2414,7 +2461,7 @@ window.openRetryModal = function(id) {
   if (!item) return;
   if (!getActivePin()) {
     $('btnPinModal').click();
-    return showToast('🔒 আগে Admin PIN দিয়ে আনলক করুন।');
+    return showToast('🔒 আগে অ্যাডমিন লগইন করুন।');
   }
   state.pendingRetryItem = item;
   $('retryTargetTitle').textContent = item.title || 'শিরোনামহীন পোস্ট';
@@ -2489,6 +2536,188 @@ $('btnConfirmRetry').addEventListener('click', async () => {
   }
 });
 
+
+/* ==================== CAPTION COPY & THUMBNAIL DOWNLOAD ==================== */
+window.copyTextSafe = async function(text, label = 'টেক্সট') {
+  const clean = String(text || '').trim();
+  if (!clean) return showToast(`⚠️ ${label} ফাঁকা আছে।`);
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(clean);
+      showToast(`✅ ${label} কপি হয়েছে!`);
+      return;
+    }
+  } catch {}
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = clean;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    showToast(ok ? `✅ ${label} কপি হয়েছে!` : '❌ কপি করা যায়নি — ম্যানুয়ালি সিলেক্ট করে কপি করুন।');
+  } catch {
+    showToast('❌ কপি করা যায়নি — ম্যানুয়ালি সিলেক্ট করে কপি করুন।');
+  }
+};
+
+function sanitizeDownloadName(title, suffix) {
+  const base = String(title || 'apfstudio_post')
+    .replace(/[\\/:*?"<>|\r\n]+/g, ' ')
+    .trim()
+    .replace(/\s+/g, '_')
+    .slice(0, 55) || 'apfstudio_post';
+  return base + suffix;
+}
+
+window.downloadMediaAsset = async function(url, filename, label = 'ফাইল') {
+  if (!url) return showToast(`⚠️ ${label} লিংক পাওয়া যায়নি।`);
+  showToast(`⏳ ${label} ডাউনলোড হচ্ছে...`);
+  try {
+    const res = await fetch(url, { mode: 'cors' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const blob = await res.blob();
+    const blobUrl = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = blobUrl;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => { try { URL.revokeObjectURL(blobUrl); } catch {} }, 4000);
+    showToast(`✅ ${label} ডাউনলোড হয়েছে!`);
+  } catch {
+    // Fallback if R2 bucket CORS blocks direct fetch: open in new tab so user can save directly
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    showToast(`🔗 ${label} নতুন ট্যাবে খোলা হয়েছে — সেখান থেকে Save করুন।`);
+  }
+};
+
+window.downloadQueueThumb = function(id) {
+  const item = state.queueItems.find(x => x.id === id);
+  if (!item || !item.thumb_url) return showToast('⚠️ এই পোস্টে কোনো থাম্বনেইল নেই।');
+  const ext = /\.png(\?|$)/i.test(item.thumb_url) ? '.png' : '.jpg';
+  window.downloadMediaAsset(item.thumb_url, sanitizeDownloadName(item.title, '_thumb' + ext), 'থাম্বনেইল');
+};
+
+let detailsCopyStore = {};
+
+window.copyStoredDetail = function(key, label) {
+  window.copyTextSafe(detailsCopyStore[key] || '', label);
+};
+
+window.openDetailsModal = function(id) {
+  const item = state.queueItems.find(x => x.id === id);
+  if (!item) return;
+  detailsCopyStore = {};
+  $('detailsModalTitle').textContent = '📋 ' + (item.title || 'ক্যাপশন ও মিডিয়া');
+
+  // Media preview & download bar
+  const mediaBar = $('detailsMediaBar');
+  const mediaParts = [];
+  if (item.thumb_url) {
+    const ext = /\.png(\?|$)/i.test(item.thumb_url) ? '.png' : '.jpg';
+    const thumbName = sanitizeDownloadName(item.title, '_thumb' + ext);
+    detailsCopyStore.__thumbUrl = item.thumb_url;
+    detailsCopyStore.__thumbName = thumbName;
+    mediaParts.push(`<img class="detail-thumb-img" src="${escapeHtml(item.thumb_url)}" alt="Thumbnail" />`);
+  }
+  const mediaBtns = [];
+  if (item.thumb_url) {
+    mediaBtns.push(`<button class="btn btn-sm btn-primary" type="button" onclick="downloadMediaAsset(detailsCopyStore.__thumbUrl, detailsCopyStore.__thumbName, 'থাম্বনেইল')">🖼️ থাম্বনেইল ডাউনলোড</button>`);
+  }
+  if (item.video_url) {
+    const vidName = sanitizeDownloadName(item.title, '.mp4');
+    detailsCopyStore.__videoUrl = item.video_url;
+    detailsCopyStore.__videoName = vidName;
+    mediaBtns.push(`<button class="btn btn-sm" type="button" onclick="downloadMediaAsset(detailsCopyStore.__videoUrl, detailsCopyStore.__videoName, 'ভিডিও')">🎬 ভিডিও ডাউনলোড</button>`);
+  }
+  if (mediaBtns.length) {
+    mediaBar.style.display = 'flex';
+    mediaBar.innerHTML = mediaParts.join('') + `<div class="detail-media-actions">${mediaBtns.join('')}</div>`;
+  } else {
+    mediaBar.style.display = 'none';
+    mediaBar.innerHTML = '';
+  }
+
+  // Platform caption cards
+  const blocks = [];
+  const addSimplePlat = (key, label, color, obj) => {
+    const cap = String(obj?.caption || '').trim();
+    const tags = Array.isArray(obj?.tags) ? obj.tags.join(' ') : String(obj?.tags || '').trim();
+    const full = [cap, tags].filter(Boolean).join('\n\n');
+    if (!full) return;
+    detailsCopyStore[key + '_full'] = full;
+    detailsCopyStore[key + '_cap'] = cap;
+    detailsCopyStore[key + '_tags'] = tags;
+    blocks.push(`
+      <div class="detail-plat-card">
+        <div class="detail-plat-head">
+          <span class="detail-plat-title" style="color:${color};">${label}</span>
+          <div class="detail-copy-row">
+            <button class="btn btn-sm btn-primary" type="button" onclick="copyStoredDetail('${key}_full', '${label} ক্যাপশন')">📋 কপি (সব)</button>
+            ${cap && tags ? `<button class="btn btn-sm" type="button" onclick="copyStoredDetail('${key}_cap', '${label} শুধু ক্যাপশন')">শুধু ক্যাপশন</button>` : ''}
+            ${tags ? `<button class="btn btn-sm" type="button" onclick="copyStoredDetail('${key}_tags', '${label} হ্যাশট্যাগ')"># ট্যাগ</button>` : ''}
+          </div>
+        </div>
+        <div class="detail-text">${escapeHtml(full)}</div>
+      </div>
+    `);
+  };
+
+  addSimplePlat('fb', 'Facebook Reels', '#93c5fd', item.facebook);
+
+  // YouTube card (title + description + tags)
+  const yt = item.youtube || {};
+  const ytTitle = String(yt.title || '').trim();
+  const ytDesc = String(yt.description || '').trim();
+  const ytTags = Array.isArray(yt.tags) ? yt.tags.join(', ') : String(yt.tags || '').trim();
+  const ytFull = [ytTitle, ytDesc, ytTags ? ('Tags: ' + ytTags) : ''].filter(Boolean).join('\n\n');
+  if (ytFull) {
+    detailsCopyStore.yt_title = ytTitle;
+    detailsCopyStore.yt_desc = ytDesc;
+    detailsCopyStore.yt_tags = ytTags;
+    detailsCopyStore.yt_full = ytFull;
+    blocks.push(`
+      <div class="detail-plat-card">
+        <div class="detail-plat-head">
+          <span class="detail-plat-title" style="color:#fca5a5;">YouTube Shorts</span>
+          <div class="detail-copy-row">
+            ${ytTitle ? `<button class="btn btn-sm btn-primary" type="button" onclick="copyStoredDetail('yt_title', 'YouTube টাইটেল')">📋 টাইটেল</button>` : ''}
+            ${ytDesc ? `<button class="btn btn-sm" type="button" onclick="copyStoredDetail('yt_desc', 'YouTube ডেসক্রিপশন')">📋 ডেসক্রিপশন</button>` : ''}
+            ${ytTags ? `<button class="btn btn-sm" type="button" onclick="copyStoredDetail('yt_tags', 'YouTube ট্যাগ')"># ট্যাগ</button>` : ''}
+            <button class="btn btn-sm" type="button" onclick="copyStoredDetail('yt_full', 'YouTube সব তথ্য')">সব কপি</button>
+          </div>
+        </div>
+        <div class="detail-text">${escapeHtml(ytFull)}</div>
+      </div>
+    `);
+  }
+
+  addSimplePlat('tt', 'TikTok', '#99f6e4', item.tiktok);
+  addSimplePlat('ig', 'Instagram Reels', '#f9a8d4', item.instagram);
+
+  $('detailsPlatformsBody').innerHTML = blocks.length
+    ? blocks.join('')
+    : '<div class="empty-state">এই পোস্টে কোনো ক্যাপশন সংরক্ষিত নেই।</div>';
+
+  $('detailsModal').classList.add('open');
+};
+
+$('btnCloseDetailsModal').addEventListener('click', () => $('detailsModal').classList.remove('open'));
+$('detailsModal').addEventListener('click', (e) => { if (e.target === $('detailsModal')) $('detailsModal').classList.remove('open'); });
+
 async function loadQueue() {
   if (state.backendLive) {
     if (!getActivePin()) {
@@ -2499,7 +2728,7 @@ async function loadQueue() {
       const res = await fetch('/api/queue', { headers: getAdminHeaders() });
       if (res.status === 401) {
         lockPin(false);
-        showToast('❌ ভুল Admin PIN — আবার সঠিক PIN দিন।');
+        showToast('❌ অ্যাডমিন সেশন শেষ — আবার লগইন করুন।');
         renderQueue([]);
         return;
       }
@@ -2842,7 +3071,7 @@ async function publishToTikTokNow() {
   }
   if (!getActivePin()) {
     $('btnPinModal').click();
-    return showToast('🔒 আগে Admin PIN দিয়ে আনলক করুন।');
+    return showToast('🔒 আগে অ্যাডমিন লগইন করুন।');
   }
   if (!state.videoFile) {
     return showToast('আগে একটি অরিজিনাল MP4 ভিডিও যুক্ত করুন।');
