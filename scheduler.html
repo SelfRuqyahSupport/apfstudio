@@ -554,7 +554,20 @@
 
 
   /* Caption & Media Details Modal */
-  #detailsModal .modal { max-width: 620px; max-height: 88vh; overflow-y: auto; }
+  #detailsModal .modal {
+    max-width: 640px; max-height: 88vh; overflow-y: auto;
+    scrollbar-width: thin; scrollbar-color: rgba(148,163,184,0.35) transparent;
+  }
+  #detailsModal .modal::-webkit-scrollbar,
+  .detail-text::-webkit-scrollbar { width: 6px; height: 6px; }
+  #detailsModal .modal::-webkit-scrollbar-thumb,
+  .detail-text::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.35); border-radius: 999px; }
+  .detail-modal-head {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+    margin-bottom: 12px;
+  }
+  .detail-modal-head h3 { margin: 0; line-height: 1.35; }
+  .detail-head-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
   .detail-media-bar {
     display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
     padding: 12px; border-radius: 12px;
@@ -574,16 +587,113 @@
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
     flex-wrap: wrap; margin-bottom: 8px;
   }
-  .detail-plat-title { font-size: 13px; font-weight: 700; color: var(--text); }
+  .detail-plat-title { font-size: 13px; font-weight: 700; }
+  .detail-plat-title.plat-fb { color: #93c5fd; }
+  .detail-plat-title.plat-yt { color: #fca5a5; }
+  .detail-plat-title.plat-tt { color: #99f6e4; }
+  .detail-plat-title.plat-ig { color: #f9a8d4; }
   .detail-copy-row { display: flex; flex-wrap: wrap; gap: 6px; }
   .detail-text {
-    font-size: 12px; line-height: 1.55; color: var(--muted);
+    font-size: 12.5px; line-height: 1.6; color: #e2e8f0;
     white-space: pre-wrap; word-break: break-word;
-    background: rgba(2, 6, 23, 0.45); border: 1px solid rgba(148, 163, 184, 0.16);
-    border-radius: 8px; padding: 8px 10px; max-height: 150px; overflow-y: auto;
+    background: rgba(2, 6, 23, 0.55); border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 8px; padding: 10px 12px; max-height: 170px; overflow-y: auto;
+    scrollbar-width: thin; scrollbar-color: rgba(148,163,184,0.35) transparent;
   }
-  body.day-mode .detail-media-bar, body.day-mode .detail-plat-card { background: rgba(15, 23, 42, 0.04); }
-  body.day-mode .detail-text { background: rgba(15, 23, 42, 0.05); color: #1e293b; }
+  .btn-cap { border-color: rgba(96,165,250,0.45); color: #93c5fd; }
+  .btn-thumb { border-color: rgba(52,211,153,0.45); color: #6ee7b7; }
+  .empty-login-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+
+  /* Light / Day Mode overrides for Details Modal & Queue Action Buttons */
+  body.light-theme .detail-media-bar,
+  body.light-theme .detail-plat-card {
+    background: #f8fafc; border-color: rgba(15, 23, 42, 0.14);
+  }
+  body.light-theme .detail-text {
+    background: #ffffff; color: #0f172a; border-color: rgba(15, 23, 42, 0.14);
+  }
+  body.light-theme .detail-plat-title.plat-fb { color: #1d4ed8; }
+  body.light-theme .detail-plat-title.plat-yt { color: #be123c; }
+  body.light-theme .detail-plat-title.plat-tt { color: #0f766e; }
+  body.light-theme .detail-plat-title.plat-ig { color: #be185d; }
+  body.light-theme .btn-cap { border-color: rgba(29,78,216,0.35); color: #1d4ed8; background: rgba(59,130,246,0.08); }
+  body.light-theme .btn-thumb { border-color: rgba(22,163,74,0.38); color: #15803d; background: rgba(22,163,74,0.08); }
+
+
+  /* Pro Queue Dashboard: Stats Bar, Search & Filter, Card Mini-Thumb, Lightbox */
+  .queue-stats-bar {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 600px) { .queue-stats-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .qstat-card {
+    padding: 10px 12px; border-radius: 12px; cursor: pointer;
+    background: rgba(15, 23, 42, 0.52); border: 1px solid var(--border);
+    transition: transform .14s ease, border-color .14s ease;
+    text-align: left;
+  }
+  .qstat-card:hover { transform: translateY(-1px); border-color: rgba(245,185,66,0.45); }
+  .qstat-num { font-size: 18px; font-weight: 800; line-height: 1.1; color: var(--text); }
+  .qstat-lbl { font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .qstat-card.st-ok .qstat-num { color: #4ade80; }
+  .qstat-card.st-wait .qstat-num { color: var(--gold); }
+  .qstat-card.st-fail .qstat-num { color: #f87171; }
+
+  .queue-filter-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    margin-bottom: 12px;
+  }
+  .queue-search-wrap { flex: 1 1 200px; position: relative; }
+  .queue-search-wrap input {
+    width: 100%; padding: 8px 12px 8px 32px; font-size: 12.5px; border-radius: 10px;
+  }
+  .queue-search-ico {
+    position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+    font-size: 13px; opacity: 0.65; pointer-events: none;
+  }
+  .filter-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .fchip {
+    padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+    border: 1px solid var(--border); background: rgba(15, 23, 42, 0.45);
+    color: var(--muted); cursor: pointer; transition: all .14s ease;
+  }
+  .fchip:hover { color: var(--text); border-color: rgba(245,185,66,0.45); }
+  .fchip.active {
+    background: var(--gold); color: #0f172a; border-color: var(--gold);
+  }
+
+  .queue-item-left { display: flex; gap: 11px; align-items: flex-start; flex: 1; min-width: 0; }
+  .queue-mini-thumb {
+    width: 44px; height: 78px; object-fit: cover; border-radius: 8px; flex-shrink: 0;
+    border: 1px solid var(--border); background: #000; cursor: zoom-in;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .queue-mini-thumb:hover { transform: scale(1.05); box-shadow: 0 4px 14px rgba(0,0,0,0.4); }
+  .detail-thumb-img { cursor: zoom-in; }
+  a.mini-tag { text-decoration: none; cursor: pointer; transition: filter .14s ease; }
+  a.mini-tag:hover { filter: brightness(1.15); text-decoration: underline; }
+
+  /* Full-Screen Thumbnail Lightbox */
+  #thumbLightboxModal .modal {
+    max-width: 460px; padding: 14px; text-align: center;
+  }
+  .lightbox-img-wrap {
+    background: #000; border-radius: 12px; overflow: hidden;
+    border: 1px solid var(--border); margin: 10px 0 12px;
+    display: flex; align-items: center; justify-content: center;
+    max-height: 70vh;
+  }
+  .lightbox-img-wrap img {
+    max-width: 100%; max-height: 70vh; object-fit: contain; display: block;
+  }
+
+  /* Light / Day Mode overrides for Pro Queue UI */
+  body.light-theme .qstat-card { background: #ffffff; border-color: rgba(15, 23, 42, 0.14); }
+  body.light-theme .qstat-card.st-ok .qstat-num { color: #15803d; }
+  body.light-theme .qstat-card.st-wait .qstat-num { color: #b45309; }
+  body.light-theme .qstat-card.st-fail .qstat-num { color: #b91c1c; }
+  body.light-theme .fchip { background: #ffffff; color: #334155; border-color: rgba(15, 23, 42, 0.16); }
+  body.light-theme .fchip.active { background: #b45309; color: #ffffff; border-color: #b45309; }
 
 </style>
 </head>
@@ -636,7 +746,7 @@
       <label class="dropzone secondary" id="mp4Drop">
         <input type="file" id="mp4Input" accept="video/mp4,video/quicktime,video/*" />
         <div class="title" style="font-size:13px;">🎬 1080×1920 MP4 বাছাই করুন</div>
-        <div class="sub">কোনো রি-কম্প্রেশন ছাড়াই অরিজিনাল ফাইল R2-তে আপলোড হবে</div>
+        <div class="sub">কোনো রি-কম্প্রেশন ছাড়াই অরিজিনাল ফাইল ক্লাউডে আপলোড হবে</div>
       </label>
 
       <div class="preview-wrap">
@@ -702,22 +812,22 @@
         <div id="customTimesWrap" style="display:none;">
           <div class="custom-times-grid">
             <div class="ctime-card">
-              <label><span style="color:#93c5fd;">● Facebook Reels</span></label>
+              <label><span class="detail-plat-title plat-fb">● Facebook Reels</span></label>
               <input type="datetime-local" id="fbTime" />
               <div class="mini-prev" id="fbTimePrev">—</div>
             </div>
             <div class="ctime-card">
-              <label><span style="color:#fca5a5;">● YouTube Shorts</span></label>
+              <label><span class="detail-plat-title plat-yt">● YouTube Shorts</span></label>
               <input type="datetime-local" id="ytTime" />
               <div class="mini-prev" id="ytTimePrev">—</div>
             </div>
             <div class="ctime-card">
-              <label><span style="color:#99f6e4;">● TikTok</span></label>
+              <label><span class="detail-plat-title plat-tt">● TikTok</span></label>
               <input type="datetime-local" id="ttTime" />
               <div class="mini-prev" id="ttTimePrev">—</div>
             </div>
             <div class="ctime-card">
-              <label><span style="color:#f9a8d4;">● Instagram Reels</span></label>
+              <label><span class="detail-plat-title plat-ig">● Instagram Reels</span></label>
               <input type="datetime-local" id="igTime" />
               <div class="mini-prev" id="igTimePrev">—</div>
             </div>
@@ -733,7 +843,7 @@
         <!-- Quick Smart Slots -->
         <div class="slots">
           <span style="font-size:12px;color:var(--muted);">দ্রুত স্লট:</span>
-          <button class="slot-btn" type="button" id="btnNowSlot">⚡ এখনই (টেস্ট)</button>
+          <button class="slot-btn" type="button" id="btnNowSlot">⚡ এখনই প্রকাশ</button>
           <button class="slot-btn" type="button" data-slot="09:00">সকাল ৯:০০</button>
           <button class="slot-btn" type="button" data-slot="15:30">বিকেল ৩:৩০</button>
           <button class="slot-btn" type="button" data-slot="21:00">রাত ৯:০০</button>
@@ -977,7 +1087,7 @@
 
       <div class="action-bar">
         <div style="font-size:12px;color:var(--muted);" id="uploadHint">
-          অরিজিনাল MP4 সরাসরি Cloudflare R2-তে আপলোড হয়ে শিডিউল হবে।
+          অরিজিনাল MP4 সরাসরি ক্লাউডে আপলোড হয়ে শিডিউল হবে।
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn" id="btnClearForm" type="button">রিসেট</button>
@@ -992,6 +1102,19 @@
         <span><span class="step-badge">৪</span>শিডিউল কিউ (<span id="queueCount">0</span>)</span>
         <button class="btn btn-sm" id="btnRefreshQueue" type="button">↻ রিফ্রেশ</button>
       </h2>
+      <div id="queueStatsBar" class="queue-stats-bar" style="display:none;"></div>
+      <div id="queueFilterBar" class="queue-filter-bar" style="display:none;">
+        <div class="queue-search-wrap">
+          <span class="queue-search-ico">🔍</span>
+          <input type="text" id="queueSearchInput" placeholder="পর্বের নাম, ক্যাপশন বা ট্যাগ খুঁজুন..." />
+        </div>
+        <div class="filter-chips" id="queueFilterChips">
+          <button class="fchip active" type="button" data-filter="all">সব</button>
+          <button class="fchip" type="button" data-filter="scheduled">⏳ শিডিউল্ড</button>
+          <button class="fchip" type="button" data-filter="published">✅ পাবলিশড</button>
+          <button class="fchip" type="button" data-filter="failed">⚠️ ফেইলড</button>
+        </div>
+      </div>
       <div id="queueContainer" class="queue-list">
         <div class="empty-state">এখনও কোনো পোস্ট শিডিউল করা হয়নি। বাম পাশে <strong>.zip</strong> ফাইল ছেড়ে শুরু করুন।</div>
       </div>
@@ -1065,10 +1188,10 @@
     <div class="form-row">
       <label>আলাদা আলাদা সময় (ঐচ্ছিক — ফাঁকা রাখলে মূল সময় নেবে)</label>
       <div class="custom-times-grid" style="margin-top:4px;">
-        <div><label style="font-size:11px;color:#93c5fd;">Facebook</label><input type="datetime-local" id="editFbTime" /></div>
-        <div><label style="font-size:11px;color:#fca5a5;">YouTube</label><input type="datetime-local" id="editYtTime" /></div>
-        <div><label style="font-size:11px;color:#99f6e4;">TikTok</label><input type="datetime-local" id="editTtTime" /></div>
-        <div><label style="font-size:11px;color:#f9a8d4;">Instagram</label><input type="datetime-local" id="editIgTime" /></div>
+        <div><label class="detail-plat-title plat-fb" style="font-size:11px;">Facebook</label><input type="datetime-local" id="editFbTime" /></div>
+        <div><label class="detail-plat-title plat-yt" style="font-size:11px;">YouTube</label><input type="datetime-local" id="editYtTime" /></div>
+        <div><label class="detail-plat-title plat-tt" style="font-size:11px;">TikTok</label><input type="datetime-local" id="editTtTime" /></div>
+        <div><label class="detail-plat-title plat-ig" style="font-size:11px;">Instagram</label><input type="datetime-local" id="editIgTime" /></div>
       </div>
     </div>
     <div class="modal-footer">
@@ -1101,11 +1224,34 @@
 <!-- Modal 5: Caption Copy & Thumbnail/Video Download -->
 <div class="modal-backdrop" id="detailsModal">
   <div class="modal">
-    <h3 id="detailsModalTitle">📋 ক্যাপশন ও মিডিয়া</h3>
+    <div class="detail-modal-head">
+      <h3 id="detailsModalTitle">📋 ক্যাপশন ও মিডিয়া</h3>
+      <div class="detail-head-actions">
+        <button class="btn btn-sm" id="btnDetailsThemeToggle" type="button" title="Dark / Day মোড">☀️</button>
+        <button class="btn btn-sm" id="btnCloseDetailsTop" type="button" title="বন্ধ করুন">✕</button>
+      </div>
+    </div>
     <div id="detailsMediaBar" class="detail-media-bar" style="display:none;"></div>
     <div id="detailsPlatformsBody"></div>
     <div class="modal-footer">
       <button class="btn btn-primary" id="btnCloseDetailsModal" type="button">বন্ধ করুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 6: Full-Size Thumbnail Lightbox Preview -->
+<div class="modal-backdrop" id="thumbLightboxModal">
+  <div class="modal">
+    <div class="detail-modal-head">
+      <h3 id="lightboxTitle" style="font-size:14px;">🖼️ থাম্বনেইল প্রিভিউ</h3>
+      <button class="btn btn-sm" id="btnCloseLightboxTop" type="button" title="বন্ধ করুন">✕</button>
+    </div>
+    <div class="lightbox-img-wrap">
+      <img id="lightboxImg" src="" alt="Full Thumbnail Preview" />
+    </div>
+    <div class="modal-footer" style="justify-content:space-between;">
+      <button class="btn btn-primary" id="btnLightboxDownload" type="button">🖼️ থাম্বনেইল ডাউনলোড</button>
+      <button class="btn" id="btnCloseLightbox" type="button">বন্ধ করুন</button>
     </div>
   </div>
 </div>
@@ -1404,7 +1550,7 @@ $('btnNowSlot').addEventListener('click', () => {
     ['fbTime', 'ytTime', 'ttTime', 'igTime'].forEach(id => { $(id).value = toLocalInputValue(d); });
   }
   refreshTimePreviews();
-  showToast('⚡ এখনই টেস্ট করার জন্য সময় সেট হয়েছে!');
+  showToast('⚡ এখনই প্রকাশের জন্য সময় সেট হয়েছে!');
 });
 
 document.querySelectorAll('.slot-btn[data-slot]').forEach(btn => {
@@ -1962,7 +2108,7 @@ async function uploadDirectIfNeeded(file, kind) {
     headers: getAdminHeaders({ 'Content-Type': 'application/json' }),
     body: JSON.stringify({ fileName: file.name, contentType: file.type || 'application/octet-stream', kind }),
   });
-  if (res.status === 401) throw new Error('Admin PIN ভুল বা লকড — আগে 🔒 বাটনে ক্লিক করে আনলক করুন।');
+  if (res.status === 401) throw new Error('অ্যাডমিন সেশন শেষ বা লকড — আবার লগইন করুন।');
   if (!res.ok) throw new Error('Signed upload URL পাওয়া যায়নি');
   const data = await res.json();
   if (!data.signedUrl) throw new Error(data.error || 'স্টোরেজ কনফিগার করা হয়নি');
@@ -2083,6 +2229,8 @@ function applySchedulerTheme(mode) {
   document.body.classList.toggle('light-theme', isLight);
   const btn = $('btnThemeToggle');
   if (btn) btn.textContent = isLight ? '🌙 ডার্ক মোড' : '☀️ ডে মোড';
+  const mBtn = $('btnDetailsThemeToggle');
+  if (mBtn) mBtn.textContent = isLight ? '🌙' : '☀️';
   try { localStorage.setItem(THEME_KEY, isLight ? 'light' : 'dark'); } catch {}
 }
 (function initTheme() {
@@ -2187,7 +2335,21 @@ function renderQueueItemCard(item, statusTextMap) {
     const extraStr = extras.length ? ` ${extras.join(' ')}` : '';
     const pTime = isDifferentTime(item[key]?.schedule_at, item.schedule_at)
       ? ` (${shortBnTime(item[key].schedule_at)})` : '';
-    platTags.push(`<span class="mini-tag ${cls}">${label}${mark}${extraStr}${pTime}</span>`);
+    let liveUrl = '';
+    if (r?.ok === true) {
+      if (r.url || r.permalink_url || r.permalink || r.share_url) {
+        liveUrl = r.url || r.permalink_url || r.permalink || r.share_url;
+      } else if (key === 'youtube' && r.id) {
+        liveUrl = `https://youtube.com/shorts/${encodeURIComponent(r.id)}`;
+      } else if (key === 'facebook' && r.id) {
+        liveUrl = `https://www.facebook.com/reel/${encodeURIComponent(r.id)}`;
+      }
+    }
+    if (liveUrl) {
+      platTags.push(`<a class="mini-tag ${cls}" href="${escapeHtml(liveUrl)}" target="_blank" rel="noopener noreferrer" title="${label} লাইভ পোস্ট দেখুন">${label}${mark}${extraStr}${pTime} ↗</a>`);
+    } else {
+      platTags.push(`<span class="mini-tag ${cls}">${label}${mark}${extraStr}${pTime}</span>`);
+    }
   });
 
   const failedKeys = platDefs
@@ -2198,6 +2360,8 @@ function renderQueueItemCard(item, statusTextMap) {
 
   return `
     <div class="queue-item">
+      <div class="queue-item-left">
+        ${item.thumb_url ? `<img class="queue-mini-thumb" src="${escapeHtml(item.thumb_url)}" alt="Thumb" loading="lazy" title="বড় করে দেখতে ক্লিক করুন" onclick="openThumbLightbox('${escapeHtml(item.id)}')" />` : ''}
       <div class="queue-meta">
         <h3>${escapeHtml(item.title || 'শিরোনামহীন পোস্ট')}</h3>
         <p>সময়: <strong>${baseStr}</strong>${item.video_meta ? ` • ${item.video_meta.width}×${item.video_meta.height} (${item.video_meta.sizeMB} MB)` : ''}</p>
@@ -2207,9 +2371,10 @@ function renderQueueItemCard(item, statusTextMap) {
         </div>
         ${errors.length ? `<div class="err-box">${errors.join('<br>')}</div>` : ''}
       </div>
+      </div>
       <div class="queue-actions">
-        <button class="btn btn-sm" style="border-color:rgba(96,165,250,0.45);color:#93c5fd;" type="button" onclick="openDetailsModal('${escapeHtml(item.id)}')">📋 ক্যাপশন</button>
-        ${item.thumb_url ? `<button class="btn btn-sm" style="border-color:rgba(52,211,153,0.45);color:#6ee7b7;" type="button" onclick="downloadQueueThumb('${escapeHtml(item.id)}')">🖼️ থাম্বনেইল</button>` : ''}
+        <button class="btn btn-sm btn-cap" type="button" onclick="openDetailsModal('${escapeHtml(item.id)}')">📋 ক্যাপশন</button>
+        ${item.thumb_url ? `<button class="btn btn-sm btn-thumb" type="button" onclick="downloadQueueThumb('${escapeHtml(item.id)}')">🖼️ থাম্বনেইল</button>` : ''}
         ${canRetry ? `<button class="btn btn-sm" style="border-color:rgba(245,185,66,0.55);color:var(--gold);" type="button" onclick="openRetryModal('${escapeHtml(item.id)}')">🔄 রিট্রাই</button>` : ''}
         ${canEdit ? `<button class="btn btn-sm" type="button" onclick="openEditModal('${escapeHtml(item.id)}')">✏️ সময় বদলান</button>` : ''}
         <button class="btn btn-sm btn-danger" type="button" onclick="openDeleteModal('${escapeHtml(item.id)}')">🗑️ মুছুন</button>
@@ -2218,17 +2383,79 @@ function renderQueueItemCard(item, statusTextMap) {
   `;
 }
 
+state.queueFilter = state.queueFilter || 'all';
+state.queueSearch = state.queueSearch || '';
+
+window.setQueueFilter = function(f) {
+  state.queueFilter = f || 'all';
+  document.querySelectorAll('#queueFilterChips .fchip').forEach(b => {
+    b.classList.toggle('active', b.dataset.filter === state.queueFilter);
+  });
+  renderQueue(state.queueItems);
+};
+
 function renderQueue(items) {
   state.queueItems = items || [];
   $('queueCount').textContent = String(state.queueItems.length);
   const box = $('queueContainer');
+  const statsBar = $('queueStatsBar');
+  const filterBar = $('queueFilterBar');
 
   if (state.backendLive && !getActivePin()) {
-    box.innerHTML = `<div class="empty-state">🔒 ক্লাউড শিডিউল কিউ দেখতে ওপরে <strong>Admin লকড</strong> বাটনে ক্লিক করে লগইন করুন।</div>`;
+    if (statsBar) statsBar.style.display = 'none';
+    if (filterBar) filterBar.style.display = 'none';
+    box.innerHTML = `<div class="empty-state"><div class="empty-login-wrap"><div>🔒 ক্লাউড শিডিউল কিউ দেখতে অ্যাডমিন অ্যাকাউন্ট দিয়ে লগইন করুন।</div><button class="btn btn-sm btn-primary" type="button" onclick="$('btnPinModal').click()">🔓 Admin লগইন করুন</button></div></div>`;
     return;
   }
   if (!state.queueItems.length) {
+    if (statsBar) statsBar.style.display = 'none';
+    if (filterBar) filterBar.style.display = 'none';
     box.innerHTML = `<div class="empty-state">এখনও কোনো পোস্ট শিডিউল করা হয়নি। বাম পাশে <strong>.zip</strong> ফাইল ছেড়ে শুরু করুন।</div>`;
+    return;
+  }
+
+  // Render Mini Stats Bar
+  const todayStrKey = localDateKey(new Date().toISOString());
+  const totalCnt = state.queueItems.length;
+  const todayCnt = state.queueItems.filter(x => localDateKey(x.schedule_at || x.created_at) === todayStrKey).length;
+  const pubCnt = state.queueItems.filter(x => x.status === 'published').length;
+  const failCnt = state.queueItems.filter(x => x.status === 'failed' || x.status === 'partial').length;
+  const schedCnt = state.queueItems.filter(x => x.status === 'scheduled' || x.status === 'local_draft').length;
+
+  if (statsBar) {
+    statsBar.style.display = 'grid';
+    statsBar.innerHTML = `
+      <button type="button" class="qstat-card" onclick="setQueueFilter('all')"><div class="qstat-num">${totalCnt}</div><div class="qstat-lbl">মোট পোস্ট (আজ ${todayCnt})</div></button>
+      <button type="button" class="qstat-card st-wait" onclick="setQueueFilter('scheduled')"><div class="qstat-num">${schedCnt}</div><div class="qstat-lbl">⏳ শিডিউল্ড</div></button>
+      <button type="button" class="qstat-card st-ok" onclick="setQueueFilter('published')"><div class="qstat-num">${pubCnt}</div><div class="qstat-lbl">✅ পাবলিশড</div></button>
+      <button type="button" class="qstat-card st-fail" onclick="setQueueFilter('failed')"><div class="qstat-num">${failCnt}</div><div class="qstat-lbl">⚠️ ফেইলড / আংশিক</div></button>
+    `;
+  }
+  if (filterBar) filterBar.style.display = 'flex';
+
+  // Apply Search & Status Filter
+  const q = (state.queueSearch || '').trim().toLowerCase();
+  const f = state.queueFilter || 'all';
+  const filteredItems = state.queueItems.filter(item => {
+    const st = item.status || 'local_draft';
+    if (f === 'published' && st !== 'published') return false;
+    if (f === 'scheduled' && st !== 'scheduled' && st !== 'local_draft') return false;
+    if (f === 'failed' && st !== 'failed' && st !== 'partial') return false;
+    if (q) {
+      const hay = [
+        item.title,
+        item.facebook?.caption, item.facebook?.tags,
+        item.youtube?.title, item.youtube?.description, Array.isArray(item.youtube?.tags) ? item.youtube.tags.join(' ') : item.youtube?.tags,
+        item.tiktok?.caption, item.tiktok?.tags,
+        item.instagram?.caption, item.instagram?.tags
+      ].filter(Boolean).join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (!filteredItems.length) {
+    box.innerHTML = `<div class="empty-state">🔍 এই ফিল্টার বা সার্চে কোনো পোস্ট পাওয়া যায়নি। <button class="btn btn-sm" style="margin-left:8px;" type="button" onclick="resetQueueFilters()">সব দেখান</button></div>`;
     return;
   }
 
@@ -2243,7 +2470,7 @@ function renderQueue(items) {
   // Group items by local calendar date:
   // 1) Today first, 2) Upcoming dates ascending (nearest first), 3) Past dates descending (most recent first)
   const groupsMap = new Map();
-  state.queueItems.forEach(item => {
+  filteredItems.forEach(item => {
     const key = localDateKey(item.schedule_at || item.created_at);
     if (!groupsMap.has(key)) groupsMap.set(key, []);
     groupsMap.get(key).push(item);
@@ -2297,7 +2524,7 @@ function renderQueue(items) {
 
   box.innerHTML = toolbar + sortedKeys.map(key => {
     const list = groupsMap.get(key).sort((a, b) => new Date(b.schedule_at || b.created_at) - new Date(a.schedule_at || a.created_at));
-    const isOpen = openSet.has(key);
+    const isOpen = (q || f !== 'all') ? true : openSet.has(key);
     const okCount = list.filter(x => x.status === 'published').length;
     const partCount = list.filter(x => x.status === 'partial' || x.status === 'failed').length;
     const pendCount = list.filter(x => x.status === 'scheduled' || x.status === 'local_draft').length;
@@ -2443,7 +2670,7 @@ $('btnSaveEdit').addEventListener('click', async () => {
       }),
     });
     const out = await res.json().catch(() => ({}));
-    if (res.status === 401) throw new Error('Admin PIN ভুল বা লকড।');
+    if (res.status === 401) throw new Error('অ্যাডমিন সেশন শেষ — আবার লগইন করুন।');
     if (!res.ok) throw new Error(out.error || 'সময় আপডেট ব্যর্থ (api/queue.js আপডেট আছে কি?)');
     $('editModal').classList.remove('open');
     state.pendingEditItem = null;
@@ -2523,7 +2750,7 @@ $('btnConfirmRetry').addEventListener('click', async () => {
       body: JSON.stringify(payload),
     });
     const out = await res.json().catch(() => ({}));
-    if (res.status === 401) throw new Error('Admin PIN ভুল বা লকড।');
+    if (res.status === 401) throw new Error('অ্যাডমিন সেশন শেষ — আবার লগইন করুন।');
     if (!res.ok) throw new Error(out.error || 'রিট্রাই শিডিউল ব্যর্থ হয়েছে');
     $('retryModal').classList.remove('open');
     state.pendingRetryItem = null;
@@ -2631,7 +2858,7 @@ window.openDetailsModal = function(id) {
     const thumbName = sanitizeDownloadName(item.title, '_thumb' + ext);
     detailsCopyStore.__thumbUrl = item.thumb_url;
     detailsCopyStore.__thumbName = thumbName;
-    mediaParts.push(`<img class="detail-thumb-img" src="${escapeHtml(item.thumb_url)}" alt="Thumbnail" />`);
+    mediaParts.push(`<img class="detail-thumb-img" src="${escapeHtml(item.thumb_url)}" alt="Thumbnail" title="বড় করে দেখতে ক্লিক করুন" onclick="openThumbLightbox('${escapeHtml(item.id)}')" />`);
   }
   const mediaBtns = [];
   if (item.thumb_url) {
@@ -2664,7 +2891,7 @@ window.openDetailsModal = function(id) {
     blocks.push(`
       <div class="detail-plat-card">
         <div class="detail-plat-head">
-          <span class="detail-plat-title" style="color:${color};">${label}</span>
+          <span class="detail-plat-title plat-${key}">${label}</span>
           <div class="detail-copy-row">
             <button class="btn btn-sm btn-primary" type="button" onclick="copyStoredDetail('${key}_full', '${label} ক্যাপশন')">📋 কপি (সব)</button>
             ${cap && tags ? `<button class="btn btn-sm" type="button" onclick="copyStoredDetail('${key}_cap', '${label} শুধু ক্যাপশন')">শুধু ক্যাপশন</button>` : ''}
@@ -2692,7 +2919,7 @@ window.openDetailsModal = function(id) {
     blocks.push(`
       <div class="detail-plat-card">
         <div class="detail-plat-head">
-          <span class="detail-plat-title" style="color:#fca5a5;">YouTube Shorts</span>
+          <span class="detail-plat-title plat-yt">YouTube Shorts</span>
           <div class="detail-copy-row">
             ${ytTitle ? `<button class="btn btn-sm btn-primary" type="button" onclick="copyStoredDetail('yt_title', 'YouTube টাইটেল')">📋 টাইটেল</button>` : ''}
             ${ytDesc ? `<button class="btn btn-sm" type="button" onclick="copyStoredDetail('yt_desc', 'YouTube ডেসক্রিপশন')">📋 ডেসক্রিপশন</button>` : ''}
@@ -2716,6 +2943,50 @@ window.openDetailsModal = function(id) {
 };
 
 $('btnCloseDetailsModal').addEventListener('click', () => $('detailsModal').classList.remove('open'));
+$('btnCloseDetailsTop').addEventListener('click', () => $('detailsModal').classList.remove('open'));
+$('btnDetailsThemeToggle').addEventListener('click', () => $('btnThemeToggle')?.click());
+
+window.resetQueueFilters = function() {
+  state.queueSearch = '';
+  if ($('queueSearchInput')) $('queueSearchInput').value = '';
+  window.setQueueFilter('all');
+};
+
+$('queueSearchInput')?.addEventListener('input', (e) => {
+  state.queueSearch = e.target.value || '';
+  renderQueue(state.queueItems);
+});
+document.querySelectorAll('#queueFilterChips .fchip').forEach(btn => {
+  btn.addEventListener('click', () => window.setQueueFilter(btn.dataset.filter));
+});
+
+let lightboxMedia = { url: '', filename: '' };
+window.openThumbLightbox = function(id) {
+  const item = state.queueItems.find(x => x.id === id);
+  if (!item || !item.thumb_url) return;
+  const ext = /\.png(\?|$)/i.test(item.thumb_url) ? '.png' : '.jpg';
+  lightboxMedia = {
+    url: item.thumb_url,
+    filename: sanitizeDownloadName(item.title, '_thumb' + ext),
+  };
+  $('lightboxTitle').textContent = '🖼️ ' + (item.title || 'থাম্বনেইল প্রিভিউ');
+  $('lightboxImg').src = item.thumb_url;
+  $('thumbLightboxModal').classList.add('open');
+};
+const closeLightbox = () => $('thumbLightboxModal').classList.remove('open');
+$('btnCloseLightbox')?.addEventListener('click', closeLightbox);
+$('btnCloseLightboxTop')?.addEventListener('click', closeLightbox);
+$('thumbLightboxModal')?.addEventListener('click', (e) => { if (e.target === $('thumbLightboxModal')) closeLightbox(); });
+$('btnLightboxDownload')?.addEventListener('click', () => {
+  if (lightboxMedia.url) window.downloadMediaAsset(lightboxMedia.url, lightboxMedia.filename, 'থাম্বনেইল');
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    ['thumbLightboxModal', 'detailsModal', 'pinModal', 'deleteModal', 'editModal', 'retryModal']
+      .forEach(id => $(id)?.classList.remove('open'));
+  }
+});
 $('detailsModal').addEventListener('click', (e) => { if (e.target === $('detailsModal')) $('detailsModal').classList.remove('open'); });
 
 async function loadQueue() {
@@ -2811,7 +3082,7 @@ async function loadYouTubePlaylists(showFeedback = true) {
     const res = await fetch('/api/youtube-playlists', { headers: getAdminHeaders() });
     const data = await res.json().catch(() => ({}));
     if (res.status === 401) {
-      hint.textContent = 'Admin PIN দিন';
+      hint.textContent = 'লগইন প্রয়োজন';
       return;
     }
     if (data.needsScope) {
@@ -3101,7 +3372,7 @@ async function publishToTikTokNow() {
   const btn = $('btnPublishTikTokNow');
   btn.disabled = true;
   try {
-    setTikTokLiveStatus('⏳ ধাপ ১/৩: ভিডিও Cloudflare R2-তে আপলোড হচ্ছে...');
+    setTikTokLiveStatus('⏳ ধাপ ১/৩: ভিডিও ক্লাউডে আপলোড হচ্ছে...');
     const videoUrl = await uploadDirectIfNeeded(state.videoFile, 'video');
     $('uploadProgressWrap').classList.remove('show');
 
