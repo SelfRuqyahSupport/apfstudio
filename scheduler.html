@@ -565,7 +565,7 @@
   </div>
   <div class="header-actions">
     <span class="pill" id="backendPill"><span class="dot"></span><span id="backendStatusText">মোড যাচাই হচ্ছে...</span></span>
-    <button class="pin-btn" id="btnPinModal" type="button" title="Admin PIN ও অটো-লক সেটিংস">
+    <button class="pin-btn" id="btnPinModal" type="button" title="অ্যাডমিন Gmail ও Password লগইন ও অটো-লক সেটিংস">
       <span id="pinBtnIcon">🔒</span>
       <span id="pinBtnText">Admin লকড</span>
     </button>
@@ -974,14 +974,18 @@
   </div>
 </footer>
 
-<!-- Modal 1: Admin PIN & Auto-Lock Settings -->
+<!-- Modal 1: Admin Firebase Gmail & Password Login & Auto-Lock Settings -->
 <div class="modal-backdrop" id="pinModal">
   <div class="modal">
-    <h3>🔐 Admin PIN ও অটো-লক সেটিংস</h3>
-    <p class="sub">ক্লাউড কিউ দেখা, পোস্ট শিডিউল, রিশিডিউল ও মোছার জন্য Admin PIN প্রয়োজন। নির্ধারিত সময় নিষ্ক্রিয় থাকলে PIN নিজে থেকেই লক হয়ে যাবে।</p>
+    <h3>🔐 অ্যাডমিন লগইন (Gmail ও Password)</h3>
+    <p class="sub">ক্লাউড কিউ দেখা, পোস্ট শিডিউল, রিশিডিউল ও মোছার জন্য অনুমোদিত Firebase অ্যাডমিন Gmail ও Password দিয়ে লগইন করুন।</p>
     <div class="form-row">
-      <label>Admin PIN</label>
-      <input type="password" id="pinModalInput" placeholder="আপনার Vercel ADMIN_PIN লিখুন" autocomplete="off" />
+      <label>অ্যাডমিন Gmail</label>
+      <input type="email" id="adminEmailInput" placeholder="আপনার অ্যাডমিন Gmail লিখুন" autocomplete="username" />
+    </div>
+    <div class="form-row">
+      <label>পাসওয়ার্ড</label>
+      <input type="password" id="adminPassInput" placeholder="পাসওয়ার্ড লিখুন" autocomplete="current-password" />
     </div>
     <div class="form-row">
       <label>অটো-লক টাইমার (নিষ্ক্রিয় থাকলে)</label>
@@ -993,22 +997,18 @@
       </select>
     </div>
     <div class="modal-footer">
-      <button class="btn btn-danger" id="btnLockNow" type="button" style="margin-right:auto;display:none;">🔒 এখনই লক করুন</button>
+      <button class="btn btn-danger" id="btnLockNow" type="button" style="margin-right:auto;display:none;">🔒 লগআউট / লক</button>
       <button class="btn" id="btnClosePinModal" type="button">বাতিল</button>
-      <button class="btn btn-primary" id="btnSavePin" type="button">🔓 আনলক ও সেভ করুন</button>
+      <button class="btn btn-primary" id="btnSavePin" type="button">🔓 লগইন ও আনলক</button>
     </div>
   </div>
 </div>
 
-<!-- Modal 2: PIN-Protected Delete Confirmation -->
+<!-- Modal 2: Admin Delete Confirmation -->
 <div class="modal-backdrop" id="deleteModal">
   <div class="modal">
     <h3>⚠️ পোস্টটি নিশ্চিতভাবে মুছবেন?</h3>
-    <p class="sub">পোস্ট: <strong id="deleteTargetTitle" style="color:#fff;">—</strong><br>ভুল করে মোছা ঠেকাতে নিচে আপনার <strong>Admin PIN</strong> লিখে কনফার্ম করুন।</p>
-    <div class="form-row">
-      <label>কনফার্ম করতে Admin PIN লিখুন</label>
-      <input type="password" id="deletePinInput" placeholder="Admin PIN" autocomplete="off" />
-    </div>
+    <p class="sub">পোস্ট: <strong id="deleteTargetTitle" style="color:#fff;">—</strong><br>মুছে ফেললে ক্লাউড কিউ থেকে পোস্টটি স্থায়ীভাবে সরে যাবে।</p>
     <div class="modal-footer">
       <button class="btn" id="btnCancelDelete" type="button">বাতিল</button>
       <button class="btn btn-danger" id="btnConfirmDelete" type="button">🗑️ নিশ্চিত মুছুন</button>
@@ -1135,10 +1135,11 @@ function normalizePin(raw) {
   const bn = '০১২৩৪৫৬৭৮৯';
   return String(raw || '').trim().replace(/[০-৯]/g, (d) => String(bn.indexOf(d)));
 }
-function setActivePin(pin, mins) {
-  const cleanPin = normalizePin(pin);
+function setActivePin(token, mins, email = '') {
+  const cleanTok = String(token || '').trim();
   localStorage.setItem(AUTOLOCK_MINS_KEY, String(mins));
-  sessionStorage.setItem(SESSION_PIN_KEY, cleanPin);
+  sessionStorage.setItem(SESSION_PIN_KEY, cleanTok);
+  if (email) sessionStorage.setItem('apf_admin_email_v1', email);
   if (mins > 0) {
     sessionStorage.setItem(SESSION_EXP_KEY, String(Date.now() + mins * 60 * 1000));
   } else {
@@ -1152,13 +1153,12 @@ function lockPin(isAuto = false) {
   updatePinUi();
   if (state.backendLive) renderQueue([]);
   if (isAuto) {
-    showToast('🔒 নিষ্ক্রিয় থাকায় Admin PIN অটো-লক হয়েছে।');
+    showToast('🔒 নিষ্ক্রিয় থাকায় অ্যাডমিন সেশন অটো-লক হয়েছে।');
   }
 }
-function getAdminHeaders(extra = {}, explicitPin = null) {
-  const pin = normalizePin(explicitPin !== null ? explicitPin : getActivePin());
-  if (/[^\x00-\xFF]/.test(pin)) return { ...extra };
-  return pin ? { ...extra, 'x-admin-pin': pin } : { ...extra };
+function getAdminHeaders(extra = {}, explicitToken = null) {
+  const tok = String(explicitToken !== null ? explicitToken : getActivePin() || '').trim();
+  return tok ? { ...extra, 'x-admin-token': tok, Authorization: 'Bearer ' + tok } : { ...extra };
 }
 function updatePinUi() {
   const pin = (sessionStorage.getItem(SESSION_PIN_KEY) || '').trim();
@@ -1195,34 +1195,65 @@ setInterval(updatePinUi, 1000);
 
 $('btnPinModal').addEventListener('click', () => {
   const active = getActivePin();
-  $('pinModalInput').value = '';
+  const savedEmail = sessionStorage.getItem('apf_admin_email_v1') || '';
+  if (savedEmail && !$('adminEmailInput').value) $('adminEmailInput').value = savedEmail;
+  $('adminPassInput').value = '';
   $('autoLockSelect').value = String(getAutoLockMins());
   $('btnLockNow').style.display = active ? 'inline-flex' : 'none';
   $('pinModal').classList.add('open');
-  setTimeout(() => $('pinModalInput').focus(), 60);
+  setTimeout(() => ($('adminEmailInput').value ? $('adminPassInput') : $('adminEmailInput')).focus(), 60);
 });
 $('btnClosePinModal').addEventListener('click', () => $('pinModal').classList.remove('open'));
 $('btnLockNow').addEventListener('click', () => {
   lockPin(false);
   $('pinModal').classList.remove('open');
-  showToast('🔒 Admin সেশন লক করা হয়েছে।');
+  showToast('🔒 অ্যাডমিন সেশন লগআউট ও লক করা হয়েছে।');
 });
-$('pinModalInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('btnSavePin').click(); });
-$('deletePinInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('btnConfirmDelete').click(); });
+$('adminEmailInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('adminPassInput').focus(); });
+$('adminPassInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('btnSavePin').click(); });
 $('btnSavePin').addEventListener('click', async () => {
-  const pin = normalizePin($('pinModalInput').value) || getActivePin();
+  const email = $('adminEmailInput').value.trim();
+  const password = $('adminPassInput').value.trim();
   const mins = Number($('autoLockSelect').value);
-  if (!pin) return showToast('আগে আপনার Admin PIN লিখুন।');
-  if (/[^\x00-\xFF]/.test(pin)) return showToast('❌ PIN শুধু ইংরেজি সংখ্যা বা অক্ষরে দিন।');
-  setActivePin(pin, mins);
-  $('pinModal').classList.remove('open');
-  showToast(mins > 0 ? `🔓 আনলক হয়েছে (${mins} মিনিট অটো-লক চালু)।` : '🔓 এই সেশনের জন্য আনলক হয়েছে।');
-  await loadQueue();
-  loadYouTubePlaylists(false);
-  if (state.pendingTikTokCode) {
-    completeTikTokOAuth(state.pendingTikTokCode);
-  } else if (state.connectedPlatforms.tiktok) {
-    loadTikTokCreatorInfo(false);
+  const existingTok = getActivePin();
+
+  // Allow updating just auto-lock timer if already logged in and password left blank
+  if (!password && existingTok) {
+    setActivePin(existingTok, mins);
+    $('pinModal').classList.remove('open');
+    showToast(mins > 0 ? `🔓 অটো-লক টাইমার আপডেট হয়েছে (${mins} মিনিট)।` : '🔓 সেশন আনলক আপডেট হয়েছে।');
+    return;
+  }
+
+  if (!email || !password) return showToast('⚠️ অ্যাডমিন Gmail এবং Password দুটোই দিন।');
+  const btn = $('btnSavePin');
+  btn.disabled = true;
+  btn.textContent = '⏳ যাচাই হচ্ছে...';
+  try {
+    const res = await fetch('/api/firebase-login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password }),
+    });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok || !out.token) {
+      throw new Error(out.error || 'লগইন ব্যর্থ হয়েছে');
+    }
+    setActivePin(out.token, mins, out.email || email);
+    $('pinModal').classList.remove('open');
+    showToast(`🔓 লগইন সফল (${out.email || email})!`);
+    await loadQueue();
+    loadYouTubePlaylists(false);
+    if (state.pendingTikTokCode) {
+      completeTikTokOAuth(state.pendingTikTokCode);
+    } else if (state.connectedPlatforms.tiktok) {
+      loadTikTokCreatorInfo(false);
+    }
+  } catch (err) {
+    showToast('❌ ' + (err.message || err));
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '🔓 লগইন ও আনলক';
   }
 });
 
@@ -1958,7 +1989,7 @@ $('btnSchedule').addEventListener('click', async () => {
         body: JSON.stringify(payload),
       });
       const out = await res.json().catch(() => ({}));
-      if (res.status === 401) throw new Error('Admin PIN ভুল — আবার আনলক করুন।');
+      if (res.status === 401) throw new Error('অ্যাডমিন সেশন শেষ বা অবৈধ — আবার Gmail ও Password দিয়ে লগইন করুন।');
       if (!res.ok) throw new Error(out.error || 'শিডিউল সেভ ব্যর্থ');
       showToast('✅ ক্লাউড কিউতে শিডিউল হয়েছে! এখন রিফ্রেশ ছাড়াই পরের ভিডিও আপলোড করতে পারবেন।');
       resetSchedulerForm(true);
@@ -2251,11 +2282,14 @@ function renderQueue(items) {
 window.openDeleteModal = function(id) {
   const item = state.queueItems.find(x => String(x.id) === String(id));
   if (!item) return;
+  if (state.backendLive && !getActivePin()) {
+    $('btnPinModal').click();
+    showToast('🔒 পোস্ট মুছতে আগে অ্যাডমিন Gmail ও Password দিয়ে লগইন করুন।');
+    return;
+  }
   state.pendingDeleteItem = item;
   $('deleteTargetTitle').textContent = item.title || 'শিরোনামহীন পোস্ট';
-  $('deletePinInput').value = '';
   $('deleteModal').classList.add('open');
-  setTimeout(() => $('deletePinInput').focus(), 60);
 };
 $('btnCancelDelete').addEventListener('click', () => {
   state.pendingDeleteItem = null;
@@ -2264,19 +2298,25 @@ $('btnCancelDelete').addEventListener('click', () => {
 $('btnConfirmDelete').addEventListener('click', async () => {
   const item = state.pendingDeleteItem;
   if (!item) return;
-  const typedPin = $('deletePinInput').value.trim();
 
   if (state.backendLive) {
-    if (!typedPin) return showToast('মোছার আগে Admin PIN লিখুন।');
+    if (!getActivePin()) {
+      $('deleteModal').classList.remove('open');
+      $('btnPinModal').click();
+      return showToast('🔒 আগে অ্যাডমিন লগইন করুন।');
+    }
     const btn = $('btnConfirmDelete');
     btn.disabled = true;
     try {
       const res = await fetch(`/api/queue?id=${encodeURIComponent(item.id)}`, {
         method: 'DELETE',
-        headers: getAdminHeaders({}, typedPin),
+        headers: getAdminHeaders(),
       });
       if (res.status === 401) {
-        showToast('❌ ভুল Admin PIN — পোস্ট মোছা যায়নি!');
+        lockPin(false);
+        $('deleteModal').classList.remove('open');
+        $('btnPinModal').click();
+        showToast('❌ অ্যাডমিন সেশন শেষ হয়েছে—আবার লগইন করুন!');
         btn.disabled = false;
         return;
       }
@@ -2532,7 +2572,7 @@ async function checkHealth() {
 async function loadYouTubePlaylists(showFeedback = true) {
   if (!state.backendLive) return;
   if (!getActivePin()) {
-    if (showFeedback) { $('btnPinModal').click(); showToast('🔒 Playlist লোড করতে আগে Admin PIN দিন।'); }
+    if (showFeedback) { $('btnPinModal').click(); showToast('🔒 Playlist লোড করতে আগে অ্যাডমিন লগইন করুন।'); }
     return;
   }
   const hint = $('ytPlaylistHint');
@@ -2614,7 +2654,7 @@ $('ttBrandContent').addEventListener('change', syncTikTokCommercialUi);
 async function loadTikTokCreatorInfo(showFeedback = true) {
   if (!state.backendLive) return;
   if (!getActivePin()) {
-    if (showFeedback) { $('btnPinModal').click(); showToast('🔒 Creator Info লোড করতে আগে Admin PIN দিন।'); }
+    if (showFeedback) { $('btnPinModal').click(); showToast('🔒 Creator Info লোড করতে আগে অ্যাডমিন লগইন করুন।'); }
     return;
   }
   $('ttCreatorMeta').textContent = 'TikTok Creator Info লোড হচ্ছে...';
@@ -2706,7 +2746,7 @@ async function startTikTokOAuth() {
   }
   if (!getActivePin()) {
     $('btnPinModal').click();
-    return showToast('🔒 TikTok কানেক্ট করতে আগে Admin PIN দিন।');
+    return showToast('🔒 TikTok কানেক্ট করতে আগে অ্যাডমিন লগইন করুন।');
   }
   const btn = $('btnConnectTikTok');
   btn.disabled = true;
@@ -2737,7 +2777,7 @@ async function completeTikTokOAuth(code) {
   if (!getActivePin()) {
     state.pendingTikTokCode = code;
     $('btnPinModal').click();
-    showToast('🔒 TikTok লগইন সম্পন্ন করতে Admin PIN দিন।');
+    showToast('🔒 TikTok লগইন সম্পন্ন করতে অ্যাডমিন লগইন করুন।');
     return;
   }
   state.pendingTikTokCode = null;
