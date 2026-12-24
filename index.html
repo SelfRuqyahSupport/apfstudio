@@ -1269,7 +1269,7 @@
             <button id="alorBartaPlayBtn" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold" title="অটো-প্লে চালু/বিরতি">⏸</button>
             <button id="alorBartaNextBtn" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-bold" title="পরের বার্তা">▶</button>
             <button id="alorBartaCopyBtn" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 text-xs font-bold" title="বার্তাটি কপি করুন">📋</button>
-            <button id="alorBartaAdminBtn" class="hidden px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold" title="Firebase অ্যাডমিন কন্ট্রোল">⚙️</button>
+            <button id="alorBartaAdminBtn" class="hidden px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold" title="অ্যাডমিন কন্ট্রোল">⚙️</button>
             <button id="alorBartaToggleBtn" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold" title="ছোট/বড় করুন">▾</button>
           </div>
         </div>
@@ -1291,7 +1291,7 @@
           <!-- Inline Firebase Admin Editor for Alor Barta -->
           <div id="alorBartaAdminPanel" class="hidden bg-slate-900/95 border border-amber-500/40 rounded-xl p-3 space-y-2.5 text-xs">
             <div class="flex items-center justify-between gap-2">
-              <span class="font-bold text-amber-300">🔥 আলোর বার্তা — Firebase লাইভ কন্ট্রোল</span>
+              <span class="font-bold text-amber-300">✨ আলোর বার্তা — লাইভ কন্ট্রোল</span>
               <button id="alorBartaAdminCloseBtn" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px]">✕ বন্ধ</button>
             </div>
             <div class="space-y-1">
@@ -1315,7 +1315,7 @@
               <span class="text-[10px] text-slate-400">বর্তমান সাইজ ও 🎨 থিমও ডিফল্ট হিসেবে সেভ হবে</span>
               <div class="flex items-center gap-1.5">
                 <button id="alorBartaResetRemoteBtn" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px]">↺ রিসেট</button>
-                <button id="alorBartaSaveFirebaseBtn" class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[11px]">🔥 Firebase-এ সেভ</button>
+                <button id="alorBartaSaveFirebaseBtn" class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[11px]">☁️ লাইভ সেভ</button>
               </div>
             </div>
           </div>
@@ -1518,25 +1518,25 @@
         <!-- Admin PIN Unlock Footer -->
         <div class="pt-1 space-y-2">
           <div class="flex items-center justify-between gap-2">
-            <span id="modalAdminHint" class="text-[10px] text-slate-400">🔒 শুধু অ্যাডমিন Gmail ও Password দিয়ে নোটিশ, ডোনেট ও কন্টাক্ট পরিবর্তন করতে পারবেন।</span>
+            <span id="modalAdminHint" class="text-[10px] text-slate-400">🔒 শুধু অনুমোদিত অ্যাডমিন লগইন করে নোটিশ, ডোনেট ও কন্টাক্ট পরিবর্তন করতে পারবেন।</span>
             <button id="modalAdminUnlockBtn" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-semibold text-[11px]">🔒 Admin এডিট</button>
           </div>
           <div id="firebaseAdminBox" class="hidden bg-slate-950/80 border border-emerald-500/30 rounded-xl p-2.5 space-y-1.5">
-            <div class="text-[11px] font-bold text-emerald-300">🔥 Google Firebase লাইভ সিঙ্ক (সবার জন্য অটো-আপডেট)</div>
+            <div class="text-[11px] font-bold text-emerald-300">☁️ ক্লাউড লাইভ সিঙ্ক (সবার জন্য অটো-আপডেট)</div>
             <div class="flex items-center gap-1.5">
               <input id="firebaseDbUrlInput" type="url" class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-white font-mono" placeholder="https://your-project-default-rtdb.firebaseio.com" />
               <button id="saveFirebaseUrlBtn" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px]">🔥 কানেক্ট</button>
             </div>
-            <div id="firebaseStatusHint" class="text-[10px] text-slate-400">Firebase Realtime DB URL দিলে সেভ করার সাথে সাথেই সব ভিজিটর লাইভ আপডেট পাবে।</div>
+            <div id="firebaseStatusHint" class="text-[10px] text-slate-400">লাইভ ডাটাবেস URL দিলে সেভ করার সাথে সাথেই সব ভিজিটর লাইভ আপডেট পাবে।</div>
             <details class="pt-1 border-t border-slate-800/80">
-              <summary class="text-[10px] text-emerald-300 cursor-pointer font-semibold">🔐 Firebase Auth লগইন (ঐচ্ছিক — Rules লক থাকলে)</summary>
+              <summary class="text-[10px] text-emerald-300 cursor-pointer font-semibold">🔐 অ্যাডমিন Auth লগইন (ঐচ্ছিক)</summary>
               <div class="mt-1.5 space-y-1.5">
                 <input id="fbApiKeyInput" type="password" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-[10px] text-white font-mono" placeholder="Firebase Web API Key (AIza...)..." />
                 <div class="grid grid-cols-2 gap-1.5">
                   <input id="fbAdminEmailInput" type="email" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-[10px] text-white" placeholder="Admin Email..." />
                   <input id="fbAdminPassInput" type="password" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-[10px] text-white" placeholder="Password..." />
                 </div>
-                <button id="fbAuthSignInBtn" class="px-2.5 py-1 rounded bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-[10px]">🔑 Firebase লগইন</button>
+                <button id="fbAuthSignInBtn" class="px-2.5 py-1 rounded bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-[10px]">🔑 অ্যাডমিন লগইন</button>
               </div>
             </details>
           </div>
@@ -1553,16 +1553,16 @@
     </div>
   </div>
 
-  <!-- UNIFIED GLOBAL ADMIN LOGIN MODAL (Firebase Gmail & Password) -->
+  <!-- UNIFIED GLOBAL ADMIN LOGIN MODAL -->
   <div id="globalAdminModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-sm bg-slate-900 border border-amber-500/40 rounded-2xl p-4 shadow-2xl space-y-3">
       <div class="flex items-center justify-between">
-        <h3 class="text-sm font-bold text-amber-300">🔐 অ্যাডমিন লগইন (Gmail ও Password)</h3>
+        <h3 class="text-sm font-bold text-amber-300">🔐 অ্যাডমিন লগইন</h3>
         <button id="globalAdminCloseBtn" class="px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs">✕</button>
       </div>
-      <p class="text-[11px] text-slate-400">Firebase অ্যাডমিন Gmail ও Password দিয়ে একবার লগইন করলেই নোটিশ, ডোনেট, কন্টাক্ট, AI স্কিল, আলোর বার্তা ও লাইভ সিঙ্ক—সব একসাথে আনলক হবে।</p>
+      <p class="text-[11px] text-slate-400">অ্যাডমিন অ্যাকাউন্ট দিয়ে একবার লগইন করলেই নোটিশ, ডোনেট, কন্টাক্ট, AI স্কিল, আলোর বার্তা ও লাইভ সিঙ্ক—সব একসাথে আনলক হবে।</p>
       <div class="space-y-2">
-        <input id="globalAdminEmailInput" type="email" autocomplete="username" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-amber-500" placeholder="অ্যাডমিন Gmail লিখুন..." />
+        <input id="globalAdminEmailInput" type="email" autocomplete="username" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-amber-500" placeholder="ইমেইল লিখুন..." />
         <input id="globalAdminPassInput" type="password" autocomplete="current-password" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-amber-500" placeholder="পাসওয়ার্ড লিখুন..." />
       </div>
       <div class="flex items-center justify-end gap-2">
@@ -16348,7 +16348,7 @@
         if (!r.ok || !d.idToken) {
           const code = d?.error?.message || 'LOGIN_FAILED';
           if (code.includes('INVALID_LOGIN_CREDENTIALS') || code.includes('INVALID_PASSWORD') || code.includes('EMAIL_NOT_FOUND')) {
-            throw new Error('ভুল Gmail বা Password!');
+            throw new Error('ভুল ইমেইল বা পাসওয়ার্ড!');
           }
           if (code.includes('TOO_MANY_ATTEMPTS')) {
             throw new Error('অনেকবার ভুল চেষ্টা হয়েছে—কিছুক্ষণ পর আবার চেষ্টা করুন।');
@@ -16514,10 +16514,10 @@
           throw new Error('লগইন সেশনের মেয়াদ শেষ (১ ঘণ্টা)—আবার অ্যাডমিন লগইন করুন!');
         }
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        if (!silent) showToast('🔥 Google Firebase-এ লাইভ আপডেট হয়েছে!');
+        if (!silent) showToast('☁️ লাইভ আপডেট সম্পন্ন হয়েছে!');
         return true;
       } catch (err) {
-        if (!silent) showToast('✕ Firebase সিঙ্ক এরর: ' + err.message, true);
+        if (!silent) showToast('✕ লাইভ সিঙ্ক এরর: ' + err.message, true);
         return false;
       }
     };
@@ -17052,9 +17052,9 @@
           const d = await r.json();
           if (!r.ok || !d.idToken) throw new Error(d.error?.message || 'লগইন ব্যর্থ');
           sessionStorage.setItem('2df_fb_id_token', d.idToken);
-          showToast('🔑 Firebase Auth লগইন সফল! এখন Rules-এ "auth != null" চালু রাখতে পারবেন।');
+          showToast('🔑 অ্যাডমিন লগইন সফল হয়েছে!');
         } catch (err) {
-          showToast('✕ Firebase লগইন এরর: ' + err.message, true);
+          showToast('✕ লগইন এরর: ' + err.message, true);
         }
       };
     }
@@ -17067,7 +17067,7 @@
           else localStorage.removeItem('2dfstudio_firebase_url');
         } catch (e) {}
         if (!url) {
-          showToast('Firebase URL সরানো হয়েছে।');
+          showToast('লাইভ ডাটাবেস URL সরানো হয়েছে।');
           return;
         }
         const ok = await pushLiveToFirebase(false);
@@ -18444,7 +18444,7 @@
         idx = 1;
         rebuildItemsFromCfg();
         renderCustomAdminList();
-        showToast('➕ নতুন বার্তা যুক্ত হয়েছে — লাইভ করতে 🔥 Firebase-এ সেভ চাপুন।');
+        showToast('➕ নতুন বার্তা যুক্ত হয়েছে — লাইভ করতে ☁️ লাইভ সেভ চাপুন।');
       };
     }
     if ($('alorBartaResetRemoteBtn')) {
@@ -18454,7 +18454,7 @@
         idx = 0;
         rebuildItemsFromCfg();
         renderCustomAdminList();
-        showToast('↺ ডিফল্ট ৯৯টি বার্তায় ফিরানো হয়েছে — লাইভ করতে 🔥 Firebase-এ সেভ চাপুন।');
+        showToast('↺ ডিফল্ট ৯৯টি বার্তায় ফিরানো হয়েছে — লাইভ করতে ☁️ লাইভ সেভ চাপুন।');
       };
     }
     if ($('alorBartaSaveFirebaseBtn')) {
@@ -18531,7 +18531,7 @@
         const email = ($('globalAdminEmailInput')?.value || '').trim();
         const password = ($('globalAdminPassInput')?.value || '').trim();
         if (!email || !password) {
-          showToast('⚠️ অ্যাডমিন Gmail এবং Password দুটোই দিন!', true);
+          showToast('⚠️ ইমেইল এবং পাসওয়ার্ড দুটোই দিন!', true);
           return;
         }
         const btn = $('globalAdminSubmitBtn');
@@ -18540,7 +18540,7 @@
           const d = await window.__signInAdminWithFirebase(email, password);
           closeLoginModal();
           setGlobalAdmin(true);
-          showToast(`🔓 লগইন সফল (${d.email || email})! নোটিশ, ডোনেট, স্কিল ও Firebase সিঙ্ক আনলক হয়েছে।`);
+          showToast(`🔓 লগইন সফল (${d.email || email})! নোটিশ, ডোনেট, স্কিল ও লাইভ সিঙ্ক আনলক হয়েছে।`);
         } catch (err) {
           showToast('❌ ' + (err.message || 'লগইন ব্যর্থ হয়েছে!'), true);
         } finally {
