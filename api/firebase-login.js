@@ -13,7 +13,7 @@ export default async function handler(req, res) {
     const password = String(body.password || '').trim();
 
     if (!email || !password) {
-      return res.status(400).json({ ok: false, error: 'Gmail এবং Password দুটোই দিন।' });
+      return res.status(400).json({ ok: false, error: 'ইমেইল এবং পাসওয়ার্ড দুটোই দিন।' });
     }
 
     const apiKey = process.env.FIREBASE_WEB_API_KEY || DEFAULT_FIREBASE_API_KEY;
@@ -34,7 +34,7 @@ export default async function handler(req, res) {
         code.includes('INVALID_PASSWORD') ||
         code.includes('EMAIL_NOT_FOUND')
       ) {
-        return res.status(401).json({ ok: false, error: 'ভুল Gmail বা Password!' });
+        return res.status(401).json({ ok: false, error: 'ভুল ইমেইল বা পাসওয়ার্ড!' });
       }
       if (code.includes('TOO_MANY_ATTEMPTS')) {
         return res.status(429).json({ ok: false, error: 'অনেকবার ভুল চেষ্টা হয়েছে—কিছুক্ষণ পর চেষ্টা করুন।' });
