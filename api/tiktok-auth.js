@@ -2,12 +2,12 @@ import crypto from 'node:crypto';
 import { requireAdmin } from '../lib/auth.js';
 import { exchangeTikTokAuthCode, queryTikTokCreatorInfo } from '../lib/publishers/tiktok.js';
 
-const DEFAULT_REDIRECT_URI = 'https://apfstudio.vercel.app/scheduler';
+const DEFAULT_REDIRECT_URI = (process.env.TIKTOK_REDIRECT_URI || 'https://2dfstudio.selfruqyah.online/scheduler').trim();
 const TIKTOK_SCOPES = 'user.info.basic,video.publish,video.upload';
 
 function resolveRedirectUri(input) {
   const raw = String(input || '').trim();
-  if (raw && /^https:\/\/apfstudio\.vercel\.app\/scheduler\/?$/.test(raw)) {
+  if (raw && /^https:\/\/(2dfstudio\.selfruqyah\.online|apfstudio\.vercel\.app)\/scheduler\/?$/.test(raw)) {
     return raw.replace(/\/$/, '');
   }
   return DEFAULT_REDIRECT_URI;
