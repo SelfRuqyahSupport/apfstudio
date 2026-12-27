@@ -1,0 +1,42 @@
+{
+  "name": "2DFStudio v9.0 — Ultimate Universal Edition",
+  "short_name": "2DFStudio",
+  "description": "2D Motion Video Studio — 56 Presets, 43 Scene Engines, 18 Viral Subtitles & MP4 Export",
+  "id": "/",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#060b1a",
+  "theme_color": "#0b142a",
+  "lang": "bn",
+  "categories": [
+    "video",
+    "productivity",
+    "graphics"
+  ],
+  "icons": [
+    {
+      "src": "/app-icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/app-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/app-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
