@@ -2,8 +2,14 @@
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>2DFStudio v9.0 — Ultimate Universal Edition</title>
+  <meta name="theme-color" content="#0b142a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="2DFStudio" />
+  <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/png" href="/app-icon.png" />
   <link rel="shortcut icon" type="image/png" href="/app-icon.png" />
   <link rel="apple-touch-icon" href="/app-icon.png" />
@@ -317,16 +323,136 @@
       background-color: #fffdf9 !important;
       border-color: #d7c7ae !important;
     }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .mobile-view-btn.active {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #0f172a;
+      font-weight: 700;
+      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.35);
+    }
     @media (max-width: 1024px) {
       header { padding: 0.45rem 0.65rem !important; gap: 0.4rem !important; }
       header button, header a, header summary { padding: 0.3rem 0.5rem !important; font-size: 11px !important; }
       #codecBadge { display: none; }
+    }
+    @media (max-width: 767px) {
+      html, body {
+        height: 100dvh;
+        max-height: 100dvh;
+        overscroll-behavior-y: none;
+      }
+      body {
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      header {
+        padding: 0.4rem 0.55rem !important;
+        gap: 0.35rem !important;
+      }
+      #hdrBrandSub { display: none !important; }
+      #hdrActionsBar {
+        width: 100%;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 2px;
+        gap: 0.35rem !important;
+      }
+      #hdrActionsBar > * {
+        flex-shrink: 0 !important;
+        white-space: nowrap;
+      }
+      #hdrMoreMenu > div {
+        position: fixed !important;
+        top: 96px !important;
+        right: 10px !important;
+        z-index: 90 !important;
+      }
+      main#studioMainWorkspace {
+        display: flex !important;
+        flex-direction: column !important;
+        padding: 0.45rem !important;
+        gap: 0.45rem !important;
+        overflow: hidden !important;
+      }
+      #previewSection {
+        order: 1 !important;
+        height: 33dvh !important;
+        min-height: 195px !important;
+        max-height: 300px !important;
+        flex-shrink: 0 !important;
+        padding: 0.4rem !important;
+        gap: 0.35rem !important;
+      }
+      #controlsSection {
+        order: 2 !important;
+        flex: 1 1 0% !important;
+        min-height: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+      }
+      #controlsScrollArea {
+        -webkit-overflow-scrolling: touch;
+        padding: 0.6rem !important;
+      }
+      #previewControlsCard {
+        padding: 0.45rem 0.55rem !important;
+      }
+      #previewControlsCard button {
+        padding: 0.3rem 0.5rem !important;
+        font-size: 11px !important;
+      }
+      body[data-mobile-view="editor"]:not(.fullscreen-mode) #previewSection {
+        display: none !important;
+      }
+      body[data-mobile-view="editor"]:not(.fullscreen-mode) #controlsSection {
+        height: 100% !important;
+        flex: 1 1 auto !important;
+      }
+      body[data-mobile-view="preview"]:not(.fullscreen-mode) #controlsSection {
+        display: none !important;
+      }
+      body[data-mobile-view="preview"]:not(.fullscreen-mode) #previewSection {
+        height: 100% !important;
+        max-height: none !important;
+        flex: 1 1 auto !important;
+      }
+      body.fullscreen-mode #mobileViewBar {
+        display: none !important;
+      }
+      body.fullscreen-mode #previewSection {
+        display: flex !important;
+        height: 100dvh !important;
+        max-height: none !important;
+      }
+    }
+    body.light-theme #pwaInstallBtn,
+    body.cream-theme #pwaInstallBtn,
+    body.light-theme #pwaInstallMenuBtn,
+    body.cream-theme #pwaInstallMenuBtn {
+      color: #047857 !important;
+    }
+    body.light-theme .mobile-view-btn.active {
+      background: linear-gradient(135deg, #059669, #047857) !important;
+      color: #ffffff !important;
+    }
+    body.cream-theme .mobile-view-btn.active {
+      background: linear-gradient(135deg, #b45309, #92400e) !important;
+      color: #ffffff !important;
+    }
+    @media (max-width: 767px) {
+      .tab-btn {
+        font-size: 10px !important;
+        line-height: 1.15 !important;
+        padding: 0.42rem 0.2rem !important;
+      }
     }
     @media (max-width: 640px) {
       header h1 { font-size: 0.85rem !important; }
       #studioInfoModalCard { max-width: 100% !important; max-height: 92vh !important; }
     }
   </style>
+  <script>window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__earlyPwaInstallPrompt=e;});</script>
 </head>
 <body class="h-[100dvh] flex flex-col overflow-hidden">
 
@@ -339,7 +465,7 @@
           <h1 class="text-sm sm:text-base font-bold text-white leading-tight">2DFStudio v9.0</h1>
           <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 font-semibold">ULTIMATE UNIVERSAL</span>
         </div>
-        <p class="text-[11px] text-slate-400 hidden sm:block">Geo-Map • Layers/SVG • Trim-Path &amp; Morph • Modular Actors • Widgets • 5 Viral Subtitles • MP4</p>
+        <p id="hdrBrandSub" class="text-[11px] text-slate-400 hidden sm:block">Geo-Map • Layers/SVG • Trim-Path &amp; Morph • Modular Actors • Widgets • 5 Viral Subtitles • MP4</p>
       </div>
     </div>
 
@@ -351,7 +477,8 @@
     </div>
 
     <!-- Live Codec Capability Badge + Actions -->
-    <div class="flex flex-wrap items-center gap-2">
+    <div id="hdrActionsBar" class="flex flex-wrap items-center gap-2 no-scrollbar">
+      <button id="pwaInstallBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-200 text-xs font-bold flex items-center gap-1 transition" title="হোম স্ক্রিনে অ্যাপ হিসেবে ইনস্টল করুন">📲 অ্যাপ ইনস্টল</button>
       <div id="codecBadge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
         কোডেক চেক হচ্ছে...
       </div>
@@ -394,6 +521,9 @@
           <button id="uiThemeToggleBtn" class="w-full text-left px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 text-xs font-semibold transition" title="ডার্ক / সফট গ্রিন লাইট মোড পরিবর্তন">
             🌿 লাইট মোড
           </button>
+          <button id="pwaInstallMenuBtn" type="button" class="w-full text-left px-2.5 py-1.5 rounded-lg bg-emerald-900/40 hover:bg-emerald-800/60 text-emerald-200 text-xs font-semibold transition" title="হোম স্ক্রিনে অ্যাপ ইনস্টল করুন">
+            📲 অ্যাপ ইনস্টল করুন
+          </button>
         </div>
       </details>
       <button id="fullscreenBtn" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition" title="Clean Fullscreen Preview">
@@ -414,11 +544,20 @@
     <button id="closeTopNoticeBtn" class="shrink-0 px-1.5 py-0.5 rounded hover:bg-slate-800 text-slate-400 hover:text-white text-xs" title="ব্যানার লুকান">✕</button>
   </div>
 
+  <!-- MOBILE WORKSPACE VIEW SWITCHER (< 768px ONLY) -->
+  <div id="mobileViewBar" class="md:hidden shrink-0 z-30 bg-slate-950/90 border-b border-slate-800 px-2.5 py-1.5 flex items-center justify-between gap-2">
+    <div class="grid grid-cols-3 gap-1 flex-1 bg-slate-900 border border-slate-800 rounded-xl p-0.5">
+      <button type="button" class="mobile-view-btn active py-1 px-2 rounded-lg text-[11px] text-slate-300 transition" data-mobile-view="split">📱 স্প্লিট</button>
+      <button type="button" class="mobile-view-btn py-1 px-2 rounded-lg text-[11px] text-slate-300 transition" data-mobile-view="editor">🎛️ এডিটর</button>
+      <button type="button" class="mobile-view-btn py-1 px-2 rounded-lg text-[11px] text-slate-300 transition" data-mobile-view="preview">🎬 প্রিভিউ</button>
+    </div>
+  </div>
+
   <!-- MAIN WORKSPACE -->
-  <main class="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-12 gap-3 p-3 max-w-[1680px] w-full mx-auto overflow-hidden">
+  <main id="studioMainWorkspace" class="flex-1 min-h-0 flex flex-col md:grid md:grid-cols-12 gap-3 p-3 max-w-[1680px] w-full mx-auto overflow-hidden">
 
     <!-- LEFT PANEL: CONTROLS (5 TABS) -->
-    <section class="order-2 md:order-1 md:col-span-5 lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-2xl flex flex-col overflow-hidden flex-1 md:h-full min-h-0">
+    <section id="controlsSection" class="order-2 md:order-1 md:col-span-5 lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-2xl flex flex-col overflow-hidden flex-1 md:h-full min-h-0">
       <!-- Tabs Nav (Locked at Top of Left Panel) -->
       <div class="grid grid-cols-5 gap-1 p-2 bg-slate-950/90 border-b border-slate-800 shrink-0 z-30">
         <button class="tab-btn active py-2 px-1 rounded-xl text-[11px] font-semibold border border-transparent transition" data-tab="tab-presets">স্ক্রিপ্ট ও প্রিসেট</button>
@@ -429,7 +568,7 @@
       </div>
 
       <!-- Tab Panels Container -->
-      <div class="flex-1 min-h-0 overflow-y-auto p-3.5 space-y-4">
+      <div id="controlsScrollArea" class="flex-1 min-h-0 overflow-y-auto p-3.5 space-y-4">
 
         <!-- TAB 1: SCRIPT & PRESETS -->
         <div id="tab-presets" class="tab-panel space-y-4">
@@ -530,6 +669,7 @@
                 <label class="text-[11px] text-slate-400">সিন টাইপ (১৫টি)</label>
                 <select id="scType" class="w-full mt-0.5 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs">
                   <option value="zikrullah_card">🕌 zikrullah_card (Zikrullah ভিন্টেজ/ডার্ক/গ্রিড/চ্যাট-বাবল)</option>
+                  <option value="ferar_poth_card">🌌 ferar_poth_card (ফেরার পথ — সিনেম্যাটিক ইসলামিক মোশন)</option>
                   <option value="whiteboard_board">📝 whiteboard_board (ইনফিনিট হোয়াইটবোর্ড ক্যামেরা-প্যান / Universal)</option>
                   <option value="waqt_explainer">🕌 waqt_explainer (সিলুয়েট এক্সপ্লেইনার / Hadis1M)</option>
                   <option value="sketch_explainer">✏️ sketch_explainer (হ্যান্ড-ড্রন স্কেচ / Kidspare)</option>
@@ -637,6 +777,7 @@
                   <option value="velvet_bokeh">★ velvet_bokeh (রয়েল ভেলভেট ও বোকেহ)</option>
                   <option value="sandstone_arch">★ sandstone_arch (স্যান্ডস্টোন টেক্সচার)</option>
                   <option value="minimal_slate">★ minimal_slate (মিনিমাল ডার্ক স্লেট)</option>
+                  <option value="ferar_poth_horizon">🌌 ferar_poth_horizon (ফেরার পথ — গোধূলি পাহাড়, তারা ও বোকেহ)</option>
                 </select>
               </div>
             </div>
@@ -1333,7 +1474,7 @@
       </div>
 
       <!-- Timeline & Playback Controls -->
-      <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 space-y-2">
+      <div id="previewControlsCard" class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 space-y-2">
         <div class="relative w-full h-3.5 bg-slate-800 rounded-full cursor-pointer select-none touch-none" id="timelineTrack">
           <div id="timelineProgress" class="h-full bg-gradient-to-r from-amber-400 to-orange-500 w-0 rounded-full pointer-events-none"></div>
           <div id="timelineMarkers" class="absolute inset-0 pointer-events-none"></div>
@@ -1359,6 +1500,38 @@
 
   <!-- TOAST NOTIFICATION -->
   <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden max-w-sm px-4 py-2.5 rounded-xl bg-slate-900 border border-amber-500/60 text-white text-xs font-semibold shadow-2xl"></div>
+
+  <!-- PWA INSTALL GUIDE MODAL -->
+  <div id="pwaInstallModal" class="fixed inset-0 z-[95] hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm bg-slate-900 border border-emerald-500/40 rounded-2xl shadow-2xl p-4 space-y-3 text-slate-100">
+      <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+        <div class="flex items-center gap-2">
+          <img src="/app-icon.png" alt="2DFStudio" class="w-8 h-8 rounded-lg object-cover border border-amber-400/40" />
+          <div>
+            <h3 class="text-sm font-bold text-emerald-300">📲 2DFStudio অ্যাপ ইনস্টল</h3>
+            <p class="text-[10px] text-slate-400">হোম স্ক্রিনে ফুল-স্ক্রিন অ্যাপ হিসেবে ব্যবহার করুন</p>
+          </div>
+        </div>
+        <button id="closePwaModalBtn" type="button" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs">✕</button>
+      </div>
+      <div id="pwaModalBody" class="text-xs text-slate-200 space-y-2 leading-relaxed">
+        <p class="font-semibold text-amber-300">Android (Chrome / Edge / Samsung):</p>
+        <ol class="list-decimal list-inside space-y-1 text-slate-300">
+          <li>ব্রাউজারের উপরের ডান কোণায় <b>⋮ (মেনু)</b> আইকনে ট্যাপ করুন।</li>
+          <li><b>"Add to Home screen"</b> বা <b>"Install app"</b> সিলেক্ট করুন।</li>
+          <li><b>Install</b> চাপলেই হোম স্ক্রিনে অ্যাপ আইকন চলে আসবে!</li>
+        </ol>
+        <p class="font-semibold text-sky-300 pt-1">iPhone / iPad (Safari):</p>
+        <ol class="list-decimal list-inside space-y-1 text-slate-300">
+          <li>নিচের <b>Share (⬆️)</b> বাটনে ট্যাপ করুন।</li>
+          <li>নিচে স্ক্রল করে <b>"Add to Home Screen"</b> সিলেক্ট করে <b>Add</b> চাপুন।</li>
+        </ol>
+      </div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button id="pwaModalOkBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs">ঠিক আছে</button>
+      </div>
+    </div>
+  </div>
 
   <!-- NOTICE BOARD & CONTACT MODAL -->
   <div id="studioInfoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-3">
@@ -3172,6 +3345,76 @@
           }
         ]
       }
+    },
+    {
+      name: "🌌 ফেরার পথ — সিনেম্যাটিক ইসলামিক এক্সপ্লেইনার (গোধূলি ও গোল্ড কার্ড)",
+      data: {
+        title: "আদম (আ.)-কে আগে জান্নাতে রাখা হলো কেন?",
+        watermark: "",
+        theme: "cosmic_space",
+        aspect: "16:9",
+        storyMode: false,
+        subtitleStyle: "clean_color_highlight",
+        scenes: [
+          {
+            duration: 4.5,
+            type: "ferar_poth_card",
+            fpStyle: "search_hook",
+            bg: "ferar_poth_horizon",
+            title: "আদম (আ.)-কে আগে জান্নাতে রাখা হলো কেন?",
+            points: ["জান্নাত কেন?", "গাছ কেন?", "বিদায় কেন?"],
+            subtitle: "আদম আলাইহিস সালামকে আগে জান্নাতে রাখা হলো কেন?",
+            camera: "static",
+            transition: "crossfade"
+          },
+          {
+            duration: 5.0,
+            type: "ferar_poth_card",
+            fpStyle: "quran_card",
+            bg: "ferar_poth_horizon",
+            badge: "কুরআনের কথা",
+            title: "“আমি [[পৃথিবীতে]] একজন প্রতিনিধি বানাব।”",
+            reference: "সূরা বাকারা, ৩০",
+            subtitle: "তাঁকে সৃষ্টি করার আগেই আল্লাহ বলেছিলেন, আমি পৃথিবীতে একজন প্রতিনিধি বানাব।",
+            camera: "static",
+            transition: "crossfade"
+          },
+          {
+            duration: 4.5,
+            type: "ferar_poth_card",
+            fpStyle: "arch_portal",
+            bg: "ferar_poth_horizon",
+            title: "ঠিকানা যদি [[পৃথিবীই]] হয়, আগে [[জান্নাত]] কেন?",
+            badge: "ফেরার পথ",
+            subtitle: "ঠিকানা আগেই ঠিক করা ছিল — তাহলে মাঝখানে জান্নাত কেন?",
+            camera: "static",
+            transition: "crossfade"
+          },
+          {
+            duration: 5.0,
+            type: "ferar_poth_card",
+            fpStyle: "checklist_pills",
+            bg: "ferar_poth_horizon",
+            title: "[[কুরআন বলছে]] — সত্যটা জানুন",
+            points: ["দুজনকেই ধোঁকা দিয়েছে", "দুজনই খেয়েছেন", "দুজনই ক্ষমা চেয়েছেন"],
+            reference: "সূরা আ'রাফ, ২০–২৩",
+            subtitle: "কুরআন বলছে শয়তান দুজনকেই ধোঁকা দিয়েছে, দুজনই ক্ষমা চেয়েছেন।",
+            camera: "static",
+            transition: "crossfade"
+          },
+          {
+            duration: 5.0,
+            type: "ferar_poth_card",
+            fpStyle: "lesson_cards",
+            bg: "ferar_poth_horizon",
+            title: "জান্নাতের ঘটনা থেকে [[তিনটা বড় শিক্ষা]]",
+            points: ["শত্রু কে", "ঘর কোথায়", "ফেরার পথ"],
+            subtitle: "এই ঘটনা থেকে আমরা শিখলাম তিনটা বড় শিক্ষা — শত্রু কে, ঘর কোথায়, আর ফেরার পথ।",
+            camera: "static",
+            transition: "fade_black"
+          }
+        ]
+      }
     }
   ];
 
@@ -4171,6 +4414,84 @@
   function drawBackground(c, W, H, bgType, th, t, cleanMode, layout) {
     if (['mahfil_stage', 'mahfil_crowd', 'village_day', 'village_rain', 'night_room', 'tea_stall', 'village_road', 'river_boat', 'paddy_field', 'sunset_dawn', 'city_street', 'hospital', 'madrasa', 'desert_camel', 'starry_sky', 'winter_fog', 'graveyard_dua', 'kitchen_home'].includes(bgType)) {
       drawStoryBackground(c, W, H, bgType, t);
+      return;
+    }
+    if (bgType === 'ferar_poth_horizon') {
+      // Ferar Poth Signature Twilight Sky + Warm Sunset Horizon Glow + Twinkling Stars + Bokeh + 3 Misty Mountain Ridges
+      const sky = c.createLinearGradient(0, 0, 0, H);
+      sky.addColorStop(0, '#070a17');
+      sky.addColorStop(0.36, '#14172b');
+      sky.addColorStop(0.66, '#2a1f2d');
+      sky.addColorStop(0.84, '#342228');
+      sky.addColorStop(1, '#080b16');
+      c.fillStyle = sky;
+      c.fillRect(0, 0, W, H);
+
+      // Warm peach-amber sunset glow near horizon
+      const sunX = W * 0.52;
+      const sunY = H * 0.64;
+      const sunGlow = c.createRadialGradient(sunX, sunY, 8, sunX, sunY, Math.max(W, H) * 0.56);
+      sunGlow.addColorStop(0, 'rgba(246, 173, 102, 0.42)');
+      sunGlow.addColorStop(0.28, 'rgba(224, 128, 76, 0.22)');
+      sunGlow.addColorStop(0.62, 'rgba(130, 74, 88, 0.08)');
+      sunGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      c.fillStyle = sunGlow;
+      c.fillRect(0, 0, W, H);
+
+      // Fine twinkling stars
+      c.save();
+      for (let i = 0; i < 65; i++) {
+        const sx = ((i * 197.3 + 41) % 1000) / 1000 * W;
+        const sy = ((i * 113.7 + 19) % 620) / 1000 * H;
+        const sr = (i % 4 === 0) ? 1.55 : 0.9;
+        const alpha = 0.22 + 0.55 * (0.5 + 0.5 * Math.sin(t * (1.2 + (i % 5) * 0.35) + i));
+        c.fillStyle = `rgba(255, 245, 225, ${alpha.toFixed(3)})`;
+        c.beginPath();
+        c.arc(sx, sy, sr, 0, Math.PI * 2);
+        c.fill();
+      }
+
+      // Soft floating warm bokeh light orbs
+      for (let i = 0; i < 16; i++) {
+        const bx = (((i * 251 + 73) % 1000) / 1000) * W + Math.sin(t * 0.45 + i * 1.3) * 14;
+        const by = ((((i * 167 + 90) % 720) / 1000) * H - (t * (8 + (i % 4) * 3)) % (H * 0.72) + H * 0.72) % (H * 0.72);
+        const br = Math.min(W, H) * (0.008 + (i % 4) * 0.0045);
+        const bg = c.createRadialGradient(bx, by, 0, bx, by, br * 2.2);
+        bg.addColorStop(0, 'rgba(255, 225, 180, 0.24)');
+        bg.addColorStop(0.5, 'rgba(246, 173, 102, 0.08)');
+        bg.addColorStop(1, 'rgba(246, 173, 102, 0)');
+        c.fillStyle = bg;
+        c.beginPath();
+        c.arc(bx, by, br * 2.2, 0, Math.PI * 2);
+        c.fill();
+      }
+
+      // 3 layered misty mountain silhouettes along bottom horizon
+      const drawRidge = (baseY, amp, freq, phase, fill) => {
+        c.fillStyle = fill;
+        c.beginPath();
+        c.moveTo(0, H);
+        const steps = 28;
+        for (let s = 0; s <= steps; s++) {
+          const x = (s / steps) * W;
+          const n = Math.sin(s * freq + phase) * amp + Math.cos(s * freq * 1.9 + phase * 0.7) * (amp * 0.45);
+          c.lineTo(x, baseY + n);
+        }
+        c.lineTo(W, H);
+        c.closePath();
+        c.fill();
+      };
+      drawRidge(H * 0.74, H * 0.042, 0.55, 0.4, 'rgba(34, 30, 50, 0.78)');
+      drawRidge(H * 0.80, H * 0.036, 0.72, 2.1, 'rgba(21, 22, 39, 0.88)');
+      drawRidge(H * 0.86, H * 0.028, 0.90, 4.2, 'rgba(10, 13, 25, 0.96)');
+
+      // Bottom subtle dark gradient for crisp subtitles
+      const botVig = c.createLinearGradient(0, H * 0.82, 0, H);
+      botVig.addColorStop(0, 'rgba(6, 9, 18, 0)');
+      botVig.addColorStop(1, 'rgba(5, 8, 16, 0.88)');
+      c.fillStyle = botVig;
+      c.fillRect(0, H * 0.82, W, H * 0.18);
+      c.restore();
       return;
     }
     if (bgType === 'midnight_navy_glow') {
@@ -13508,6 +13829,524 @@
     }
   }
 
+  // =========================================================
+  // FERAR POTH (ফেরার পথ) — CINEMATIC ISLAMIC MOTION ENGINE
+  // =========================================================
+  function drawFerarPothScene(c, W, H, sc, th, t, localT, dur, font, scIdx) {
+    const p = Math.min(1, Math.max(0, localT / Math.max(0.35, dur || 4)));
+    const easeOut = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+    const intro = easeOut(Math.min(1, localT / 0.55));
+    const isVert = H > W;
+    const fpFont = `'Tiro Bangla', 'Noto Serif Bengali', ${font || "'Hind Siliguri', sans-serif"}`;
+    const uiFont = `'Hind Siliguri', 'Noto Sans Bengali', sans-serif`;
+
+    // Determine visual mode automatically if not explicitly set
+    let mode = sc.fpStyle || '';
+    const pts = Array.isArray(sc.points) ? sc.points.filter(Boolean)
+      : (Array.isArray(sc.items) ? sc.items.filter(Boolean) : []);
+    if (!mode) {
+      if (scIdx === 0) mode = 'search_hook';
+      else if (sc.reference || sc.arabic) mode = 'quran_card';
+      else if (pts.length >= 2) mode = (scIdx % 2 === 0) ? 'lesson_cards' : 'checklist_pills';
+      else mode = (scIdx % 2 === 1) ? 'arch_portal' : 'quran_card';
+    }
+
+    // Helper: Glossy Deep-Navy Glass Card with diagonal sheen & gold/blue rim
+    const drawGlassRect = (x, y, w, h, r, opts = {}) => {
+      c.save();
+      c.shadowColor = opts.glow ? 'rgba(245, 175, 88, 0.42)' : 'rgba(2, 6, 18, 0.62)';
+      c.shadowBlur = opts.glow ? 30 : 22;
+      c.shadowOffsetY = opts.glow ? 4 : 10;
+      const g = c.createLinearGradient(x, y, x + w * 0.9, y + h);
+      if (opts.goldFill) {
+        g.addColorStop(0, '#f3b772');
+        g.addColorStop(0.55, '#d6883f');
+        g.addColorStop(1, '#a95d22');
+      } else {
+        g.addColorStop(0, '#1b2f58');
+        g.addColorStop(0.45, '#132241');
+        g.addColorStop(1, '#0b152b');
+      }
+      c.fillStyle = g;
+      roundRect(c, x, y, w, h, r);
+      c.fill();
+      c.restore();
+
+      // Diagonal glass sheen
+      c.save();
+      roundRect(c, x, y, w, h, r);
+      c.clip();
+      const sheen = c.createLinearGradient(x, y, x + w * 0.55, y + h * 0.85);
+      sheen.addColorStop(0, 'rgba(255, 255, 255, 0.14)');
+      sheen.addColorStop(0.45, 'rgba(255, 255, 255, 0.03)');
+      sheen.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      c.fillStyle = sheen;
+      c.fillRect(x, y, w, h);
+      c.restore();
+
+      // Rim stroke
+      c.save();
+      c.strokeStyle = opts.goldBorder ? '#e8b974' : (opts.glow ? '#f5b963' : 'rgba(148, 184, 240, 0.42)');
+      c.lineWidth = opts.goldBorder || opts.glow ? 2 : 1.4;
+      roundRect(c, x, y, w, h, r);
+      c.stroke();
+      c.restore();
+    };
+
+    // Helper: Draw 4 golden diamond ornaments at card corners
+    const drawGoldDiamonds = (x, y, w, h, size) => {
+      const pts4 = [[x, y], [x + w, y], [x, y + h], [x + w, y + h]];
+      c.save();
+      c.fillStyle = '#f2be76';
+      c.strokeStyle = '#132241';
+      c.lineWidth = 1.2;
+      pts4.forEach(([px, py]) => {
+        c.beginPath();
+        c.moveTo(px, py - size);
+        c.lineTo(px + size, py);
+        c.lineTo(px, py + size);
+        c.lineTo(px - size, py);
+        c.closePath();
+        c.fill();
+        c.stroke();
+      });
+      c.restore();
+    };
+
+    // Helper: Parse [[highlight]] segments and draw centered wrapped multi-line rich text
+    const drawRichLines = (rawText, cx, startY, maxW, fontSize, lineH, fontStr, baseColor = '#f8f5ef', hiColor = '#f2b366', centerVert = false) => {
+      const clean = String(rawText || '').trim();
+      if (!clean) return startY;
+      // Tokenize keeping [[...]] markers
+      const tokens = [];
+      const regex = /\[\[([^\]]+)\]\]|([^\s]+)/g;
+      let m;
+      while ((m = regex.exec(clean)) !== null) {
+        if (m[1]) {
+          m[1].split(/\s+/).forEach((w) => { if (w) tokens.push({ text: w, hi: true }); });
+        } else if (m[2]) {
+          tokens.push({ text: m[2], hi: false });
+        }
+      }
+      c.save();
+      c.font = `700 ${fontSize}px ${fontStr}`;
+      c.textBaseline = 'middle';
+      const lines = [];
+      let cur = [];
+      let curW = 0;
+      const spaceW = c.measureText(' ').width;
+      tokens.forEach((tk) => {
+        const w = c.measureText(tk.text).width;
+        if (cur.length > 0 && curW + spaceW + w > maxW) {
+          lines.push({ items: cur, width: curW });
+          cur = [tk];
+          curW = w;
+        } else {
+          cur.push(tk);
+          curW = cur.length === 1 ? w : (curW + spaceW + w);
+        }
+      });
+      if (cur.length) lines.push({ items: cur, width: curW });
+
+      let y = centerVert ? (startY - ((lines.length - 1) * lineH) / 2) : startY;
+      lines.forEach((ln) => {
+        let x = cx - ln.width / 2;
+        ln.items.forEach((tk, idx) => {
+          c.shadowColor = 'rgba(0, 0, 0, 0.55)';
+          c.shadowBlur = 12;
+          c.shadowOffsetY = 3;
+          c.fillStyle = tk.hi ? hiColor : baseColor;
+          c.textAlign = 'left';
+          c.fillText(tk.text, x, y);
+          x += c.measureText(tk.text).width + (idx < ln.items.length - 1 ? spaceW : 0);
+        });
+        y += lineH;
+      });
+      c.restore();
+      return y;
+    };
+
+    // Helper: Draw warm golden divine spotlight beam from top
+    const drawSpotlight = (alpha = 0.22) => {
+      c.save();
+      const grad = c.createLinearGradient(W * 0.5, 0, W * 0.5, H * 0.88);
+      grad.addColorStop(0, `rgba(255, 222, 160, ${alpha})`);
+      grad.addColorStop(0.55, `rgba(245, 175, 95, ${(alpha * 0.45).toFixed(3)})`);
+      grad.addColorStop(1, 'rgba(245, 175, 95, 0)');
+      c.fillStyle = grad;
+      c.beginPath();
+      c.moveTo(W * 0.44, 0);
+      c.lineTo(W * 0.56, 0);
+      c.lineTo(W * 0.78, H * 0.88);
+      c.lineTo(W * 0.22, H * 0.88);
+      c.closePath();
+      c.fill();
+      c.restore();
+    };
+
+    // Helper: Draw bottom reference pill
+    const drawRefPill = (refText, cx, cy) => {
+      if (!refText) return;
+      c.save();
+      const fs = Math.round(Math.min(W, H) * (isVert ? 0.028 : 0.025));
+      c.font = `600 ${fs}px ${uiFont}`;
+      const tw = c.measureText(refText).width;
+      const pw = Math.min(W * 0.78, tw + fs * 2.2);
+      const ph = fs * 1.95;
+      drawGlassRect(cx - pw / 2, cy - ph / 2, pw, ph, ph / 2, { goldBorder: false });
+      c.fillStyle = '#e8eefc';
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillText(refText, cx, cy + 1);
+      c.restore();
+    };
+
+    const rawTitle = sc.title || sc.subtitle || '';
+    const refText = sc.reference || sc.source || '';
+    const badgeText = sc.badge || (refText ? 'কুরআনের কথা' : '');
+
+    // ===== MODE 1: SEARCH BAR HOOK (00:00 style) =====
+    if (mode === 'search_hook') {
+      const barW = W * (isVert ? 0.88 : 0.76);
+      const barH = Math.min(H * 0.125, isVert ? 86 : 96);
+      const barX = (W - barW) / 2;
+      const barY = H * (isVert ? 0.34 : 0.34) + (1 - intro) * 24;
+
+      c.save();
+      c.globalAlpha = intro;
+      c.translate(W / 2, barY + barH / 2);
+      c.rotate(-0.022 * intro);
+      c.translate(-W / 2, -(barY + barH / 2));
+
+      drawGlassRect(barX, barY, barW, barH, barH / 2, { glow: true });
+
+      // Golden magnifying glass icon
+      const iconX = barX + barH * 0.58;
+      const iconY = barY + barH * 0.48;
+      const iconR = barH * 0.17;
+      c.strokeStyle = '#f2b974';
+      c.lineWidth = Math.max(2.6, barH * 0.042);
+      c.beginPath();
+      c.arc(iconX, iconY, iconR, 0, Math.PI * 2);
+      c.stroke();
+      c.beginPath();
+      c.moveTo(iconX + iconR * 0.72, iconY + iconR * 0.72);
+      c.lineTo(iconX + iconR * 1.55, iconY + iconR * 1.55);
+      c.stroke();
+
+      // Animated typing text inside search bar
+      const plainQ = rawTitle.replace(/\[\[|\]\]/g, '');
+      const chars = Math.max(1, Math.floor(plainQ.length * Math.min(1, localT / Math.min(2.1, dur * 0.55))));
+      const shownQ = plainQ.slice(0, chars);
+      const qFs = Math.round(Math.min(barH * 0.36, (barW - barH * 1.35) / Math.max(10, plainQ.length * 0.52)));
+      c.font = `700 ${Math.max(18, qFs)}px ${uiFont}`;
+      c.fillStyle = '#f8f5ef';
+      c.textAlign = 'left';
+      c.textBaseline = 'middle';
+      const txtX = barX + barH * 1.05;
+      c.fillText(shownQ, txtX, barY + barH * 0.52);
+
+      // Blinking amber cursor
+      if (Math.floor(t * 2.6) % 2 === 0) {
+        const curX = txtX + c.measureText(shownQ).width + 4;
+        c.fillStyle = '#f2b974';
+        c.fillRect(curX, barY + barH * 0.25, 3, barH * 0.5);
+      }
+
+      // Floating sub-question pills underneath
+      const subPills = pts.length ? pts.slice(0, 3) : ['কেন এমন হলো?', 'আসল কারণ কী?', 'শিক্ষা কী?'];
+      const pillFs = Math.round(Math.min(W, H) * (isVert ? 0.032 : 0.028));
+      c.font = `600 ${pillFs}px ${uiFont}`;
+      const pillH = pillFs * 2.15;
+      const gap = isVert ? 10 : 16;
+      const pillWidths = subPills.map((s) => Math.min(barW * 0.45, c.measureText(s).width + pillFs * 2.4));
+      if (isVert) {
+        subPills.forEach((txt, idx) => {
+          const delay = 0.55 + idx * 0.32;
+          const sp = easeOut((localT - delay) / 0.4);
+          if (sp <= 0) return;
+          c.save();
+          c.globalAlpha = sp;
+          const pw = Math.min(barW * 0.72, c.measureText(txt).width + pillFs * 2.8);
+          const px = W / 2 - pw / 2;
+          const py = barY + barH + 22 + idx * (pillH + 12) + (1 - sp) * 16;
+          drawGlassRect(px, py, pw, pillH, pillH / 2);
+          c.fillStyle = '#eef2ff';
+          c.textAlign = 'center';
+          c.textBaseline = 'middle';
+          c.fillText(txt, W / 2, py + pillH / 2 + 1);
+          c.restore();
+        });
+      } else {
+        const totalW = pillWidths.reduce((a, b) => a + b, 0) + gap * (subPills.length - 1);
+        let curX = (W - totalW) / 2;
+        subPills.forEach((txt, idx) => {
+          const delay = 0.55 + idx * 0.32;
+          const sp = easeOut((localT - delay) / 0.4);
+          const pw = pillWidths[idx];
+          if (sp > 0) {
+            c.save();
+            c.globalAlpha = sp;
+            const py = barY + barH + 26 + (1 - sp) * 18;
+            drawGlassRect(curX, py, pw, pillH, pillH / 2);
+            c.fillStyle = '#eef2ff';
+            c.textAlign = 'center';
+            c.textBaseline = 'middle';
+            c.fillText(txt, curX + pw / 2, py + pillH / 2 + 1);
+            c.restore();
+          }
+          curX += pw + gap;
+        });
+      }
+      c.restore();
+      return;
+    }
+
+    // ===== MODE 2: QURAN / HADITH GOLDEN-FRAME GLASS CARD (00:07 / 00:52 style) =====
+    if (mode === 'quran_card') {
+      drawSpotlight(0.24);
+      const cardW = W * (isVert ? 0.88 : 0.72);
+      const cardH = H * (isVert ? 0.36 : 0.46);
+      const cardX = (W - cardW) / 2;
+      const cardY = H * (isVert ? 0.29 : 0.24) + (1 - intro) * 22;
+
+      c.save();
+      c.globalAlpha = intro;
+      drawGlassRect(cardX, cardY, cardW, cardH, 16, { goldBorder: true, glow: true });
+      // Inner thin gold inset frame
+      c.strokeStyle = 'rgba(232, 185, 116, 0.32)';
+      c.lineWidth = 1;
+      roundRect(c, cardX + 9, cardY + 9, cardW - 18, cardH - 18, 10);
+      c.stroke();
+      drawGoldDiamonds(cardX, cardY, cardW, cardH, 7);
+
+      // Top golden pill badge
+      if (badgeText) {
+        const bFs = Math.round(Math.min(W, H) * (isVert ? 0.032 : 0.026));
+        c.font = `700 ${bFs}px ${uiFont}`;
+        const bw = Math.min(cardW * 0.65, c.measureText(badgeText).width + bFs * 2.4);
+        const bh = bFs * 1.95;
+        drawGlassRect(W / 2 - bw / 2, cardY - bh / 2, bw, bh, bh / 2, { goldFill: true, goldBorder: true });
+        c.fillStyle = '#141926';
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText(badgeText, W / 2, cardY + 1);
+      }
+
+      // Arabic text (optional) + main Bengali quote
+      const quoteFs = Math.round(Math.min(W, H) * (isVert ? 0.056 : 0.052));
+      const quoteLH = quoteFs * 1.45;
+      let textCenterY = cardY + cardH * 0.51;
+      if (sc.arabic) {
+        c.font = `700 ${Math.round(quoteFs * 0.9)}px 'Amiri', 'Noto Naskh Arabic', serif`;
+        c.fillStyle = '#f5c77e';
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText(sc.arabic, W / 2, cardY + cardH * 0.30);
+        textCenterY = cardY + cardH * 0.62;
+      }
+      drawRichLines(rawTitle, W / 2, textCenterY, cardW * 0.86, quoteFs, quoteLH, fpFont, '#f8f5ef', '#f5b963', true);
+
+      // Bottom reference pill overlapping bottom border
+      if (refText) drawRefPill(refText, W / 2, cardY + cardH);
+      c.restore();
+      return;
+    }
+
+    // ===== MODE 3: GLOWING JANNAH ARCHWAY PORTAL + GOLDEN LIGHT TRAIL (00:04 / 00:17 / 07:15 style) =====
+    if (mode === 'arch_portal') {
+      const archW = Math.min(W, H) * (isVert ? 0.34 : 0.24);
+      const archH = archW * 1.48;
+      const archX = W * 0.5;
+      const archY = H * (isVert ? 0.58 : 0.60);
+
+      // Sweeping golden light trail across the misty horizon
+      c.save();
+      const trailProg = easeOut(Math.min(1, localT / 1.25));
+      c.strokeStyle = 'rgba(255, 212, 138, 0.82)';
+      c.lineWidth = 3.2;
+      c.shadowColor = '#f5a65b';
+      c.shadowBlur = 18;
+      c.beginPath();
+      const steps = 40;
+      const maxS = Math.max(2, Math.floor(steps * trailProg));
+      for (let s = 0; s <= maxS; s++) {
+        const u = s / steps;
+        const tx = W * 0.08 + u * W * 0.84;
+        const ty = H * 0.67 + Math.sin(u * Math.PI * 2.1) * (H * 0.035);
+        if (s === 0) c.moveTo(tx, ty);
+        else c.lineTo(tx, ty);
+      }
+      c.stroke();
+      c.restore();
+
+      // Warm golden portal aura behind archway
+      c.save();
+      const pulse = 1 + 0.06 * Math.sin(t * 2.2);
+      const aura = c.createRadialGradient(archX, archY - archH * 0.42, 6, archX, archY - archH * 0.42, archH * 0.95 * pulse);
+      aura.addColorStop(0, 'rgba(255, 232, 180, 0.72)');
+      aura.addColorStop(0.45, 'rgba(245, 166, 95, 0.28)');
+      aura.addColorStop(1, 'rgba(245, 166, 95, 0)');
+      c.fillStyle = aura;
+      c.beginPath();
+      c.arc(archX, archY - archH * 0.42, archH * 0.95 * pulse, 0, Math.PI * 2);
+      c.fill();
+
+      // Pointed Islamic Arch silhouette + glowing golden inner doorway
+      const drawArchPath = (cx, botY, aw, ah) => {
+        c.beginPath();
+        c.moveTo(cx - aw / 2, botY);
+        c.lineTo(cx - aw / 2, botY - ah * 0.56);
+        c.quadraticCurveTo(cx - aw / 2, botY - ah * 0.88, cx, botY - ah);
+        c.quadraticCurveTo(cx + aw / 2, botY - ah * 0.88, cx + aw / 2, botY - ah * 0.56);
+        c.lineTo(cx + aw / 2, botY);
+        c.closePath();
+      };
+      drawArchPath(archX, archY, archW, archH);
+      c.fillStyle = '#0d0c14';
+      c.fill();
+      c.strokeStyle = '#e8b974';
+      c.lineWidth = 2.5;
+      c.stroke();
+
+      // Inner glowing golden light inside arch
+      drawArchPath(archX, archY - 2, archW * 0.78, archH * 0.88);
+      const innerG = c.createLinearGradient(archX, archY - archH * 0.88, archX, archY);
+      innerG.addColorStop(0, '#fff7dc');
+      innerG.addColorStop(0.55, '#ffd485');
+      innerG.addColorStop(1, '#f29f4b');
+      c.fillStyle = innerG;
+      c.fill();
+      c.restore();
+
+      // Crisp two-tone kinetic headline above arch
+      c.save();
+      c.globalAlpha = intro;
+      const tFs = Math.round(Math.min(W, H) * (isVert ? 0.062 : 0.056));
+      drawRichLines(rawTitle, W / 2, H * (isVert ? 0.22 : 0.19) + (1 - intro) * 14, W * 0.86, tFs, tFs * 1.38, fpFont, '#f8f5ef', '#f2b366');
+      if (refText) drawRefPill(refText, W / 2, H * 0.73);
+      c.restore();
+      return;
+    }
+
+    // ===== MODE 4: 3 GLOSSY LESSON CARDS (00:25 / 12:34 style) =====
+    if (mode === 'lesson_cards') {
+      const items = pts.length ? pts.slice(0, 3) : ['শত্রু কে', 'ঘর কোথায়', 'ফেরার পথ'];
+      const bnNums = ['১', '২', '৩'];
+      const tFs = Math.round(Math.min(W, H) * (isVert ? 0.058 : 0.052));
+      c.save();
+      c.globalAlpha = intro;
+      drawRichLines(rawTitle, W / 2, H * (isVert ? 0.18 : 0.17), W * 0.86, tFs, tFs * 1.35, fpFont, '#f8f5ef', '#f2b366');
+      c.restore();
+
+      const activeIdx = Math.min(items.length - 1, Math.floor(p * items.length * 1.15));
+      if (isVert) {
+        const cw = W * 0.82;
+        const ch = H * 0.145;
+        const startY = H * 0.31;
+        items.forEach((txt, idx) => {
+          const sp = easeOut((localT - idx * 0.25) / 0.45);
+          if (sp <= 0) return;
+          const isActive = idx === activeIdx;
+          const cx = (W - cw) / 2;
+          const cy = startY + idx * (ch + 16) + (1 - sp) * 24;
+          c.save();
+          c.globalAlpha = sp;
+          drawGlassRect(cx, cy, cw, ch, 18, { goldFill: isActive, goldBorder: isActive, glow: isActive });
+          // Big Bengali numeral badge on left
+          c.font = `800 ${Math.round(ch * 0.44)}px ${fpFont}`;
+          c.fillStyle = isActive ? '#141926' : '#f2b974';
+          c.textAlign = 'center';
+          c.textBaseline = 'middle';
+          c.fillText(bnNums[idx] || String(idx + 1), cx + ch * 0.55, cy + ch * 0.52);
+          // Card text
+          c.font = `700 ${Math.round(ch * 0.28)}px ${uiFont}`;
+          c.fillStyle = isActive ? '#141926' : '#f8f5ef';
+          c.textAlign = 'left';
+          c.fillText(txt, cx + ch * 1.05, cy + ch * 0.52);
+          c.restore();
+        });
+      } else {
+        const count = items.length;
+        const gap = W * 0.035;
+        const cw = Math.min(W * 0.24, (W * 0.82 - gap * (count - 1)) / count);
+        const ch = H * 0.42;
+        const totalW = cw * count + gap * (count - 1);
+        const startX = (W - totalW) / 2;
+        const cy = H * 0.33;
+        items.forEach((txt, idx) => {
+          const sp = easeOut((localT - idx * 0.25) / 0.45);
+          if (sp <= 0) return;
+          const isActive = idx === activeIdx;
+          const cx = startX + idx * (cw + gap);
+          const yOff = (1 - sp) * 28 - (isActive ? 8 : 0);
+          c.save();
+          c.globalAlpha = sp;
+          drawGlassRect(cx, cy + yOff, cw, ch, 18, { goldFill: isActive, goldBorder: isActive, glow: isActive });
+          c.font = `800 ${Math.round(ch * 0.34)}px ${fpFont}`;
+          c.fillStyle = isActive ? '#ffffff' : '#f2b974';
+          c.textAlign = 'center';
+          c.textBaseline = 'middle';
+          c.fillText(bnNums[idx] || String(idx + 1), cx + cw / 2, cy + yOff + ch * 0.40);
+          c.font = `700 ${Math.round(cw * 0.135)}px ${uiFont}`;
+          c.fillStyle = isActive ? '#141926' : '#f8f5ef';
+          c.fillText(txt, cx + cw / 2, cy + yOff + ch * 0.74, cw * 0.86);
+          c.restore();
+        });
+      }
+      if (refText) drawRefPill(refText, W / 2, H * 0.82);
+      return;
+    }
+
+    // ===== MODE 5: GLOSSY CHECKLIST PILLS (06:13 / 07:02 / 07:56 style) =====
+    const listItems = pts.length ? pts.slice(0, 4) : ['ভুলটা স্বীকার করুন', 'তওবা কবুল করলেন', 'সঠিক পথ দেখালেন'];
+    const headFs = Math.round(Math.min(W, H) * (isVert ? 0.056 : 0.050));
+    c.save();
+    c.globalAlpha = intro;
+    drawRichLines(rawTitle, W / 2, H * (isVert ? 0.17 : 0.16), W * 0.86, headFs, headFs * 1.32, fpFont, '#f8f5ef', '#f2b366');
+    c.restore();
+
+    const pillW = W * (isVert ? 0.86 : 0.66);
+    const pillH = Math.min(H * 0.115, isVert ? 74 : 78);
+    const gapY = isVert ? 14 : 16;
+    const startY = H * (isVert ? 0.29 : 0.28);
+    listItems.forEach((txt, idx) => {
+      const sp = easeOut((localT - idx * 0.32) / 0.42);
+      if (sp <= 0) return;
+      const isLast = idx === listItems.length - 1;
+      const isCross = txt.startsWith('✕') || txt.startsWith('×') || txt.startsWith('!');
+      const cleanTxt = txt.replace(/^[✓✔✕×!]\s*/, '');
+      const px = (W - pillW) / 2;
+      const py = startY + idx * (pillH + gapY) + (1 - sp) * 20;
+
+      c.save();
+      c.globalAlpha = sp;
+      drawGlassRect(px, py, pillW, pillH, 16, { goldBorder: isLast && !isCross, glow: isLast && !isCross });
+
+      // Circular status badge on left
+      const br = pillH * 0.27;
+      const bx = px + pillH * 0.56;
+      const by = py + pillH * 0.5;
+      c.fillStyle = isCross ? '#e05a47' : '#f2b366';
+      c.beginPath();
+      c.arc(bx, by, br, 0, Math.PI * 2);
+      c.fill();
+      c.fillStyle = '#0f172a';
+      c.font = `800 ${Math.round(br * 1.25)}px ${uiFont}`;
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillText(isCross ? '✕' : '✓', bx, by + 1);
+
+      // Pill label text
+      c.fillStyle = isLast && !isCross ? '#ffe5b4' : '#f8f5ef';
+      c.font = `700 ${Math.round(pillH * 0.36)}px ${uiFont}`;
+      c.textAlign = 'center';
+      c.fillText(cleanTxt, px + pillW * 0.53, by + 1, pillW * 0.74);
+      c.restore();
+    });
+    if (refText) drawRefPill(refText, W / 2, Math.min(H * 0.83, startY + listItems.length * (pillH + gapY) + 18));
+  }
+
   function drawZikrullahScene(c, W, H, sc, th, t, localT, dur, font, scIdx) {
     const zStyle = sc.zStyle || 'vintage_kinetic';
     const isVert = H > W;
@@ -14158,6 +14997,8 @@
       drawDarkQuoteScene(c, W, H, sc, th, t, localT, dur, font);
     } else if (sc.type === 'zikrullah_card') {
       drawZikrullahScene(c, W, H, sc, th, t, localT, dur, font, scIdx);
+    } else if (sc.type === 'ferar_poth_card') {
+      drawFerarPothScene(c, W, H, sc, th, t, localT, dur, font, scIdx);
     } else if (sc.type === 'vs_split') {
       drawVsSplitScene(c, W, H, sc, th, t, localT, dur, font);
     } else if (sc.type === 'bangla_cartoon') {
@@ -15607,7 +16448,7 @@
             state.project.subtitleStyle = srcProj.subtitleStyle;
             state.settings.subStyle = srcProj.subtitleStyle;
           }
-          const universalTypes = new Set(['news_doc', 'whiteboard_board', 'waqt_explainer', 'sketch_explainer', 'chat_story', 'doodle_story', 'ayah_scroll', 'quran_recite', 'paper_cutout', 'podcast_frame', 'polaroid_notebook', 'apple_notes', 'tweet_card', 'timeline_scroll', 'dark_quote', 'vs_split', 'kinetic_text', 'bangla_cartoon', 'zikrullah_card']);
+          const universalTypes = new Set(['news_doc', 'whiteboard_board', 'waqt_explainer', 'sketch_explainer', 'chat_story', 'doodle_story', 'ayah_scroll', 'quran_recite', 'paper_cutout', 'podcast_frame', 'polaroid_notebook', 'apple_notes', 'tweet_card', 'timeline_scroll', 'dark_quote', 'vs_split', 'kinetic_text', 'bangla_cartoon', 'zikrullah_card', 'ferar_poth_card']);
           state.project.scenes.forEach((sc) => {
             if (refSc.bg) sc.bg = refSc.bg;
             if (refSc.enter && ['dip_to_white', 'red_blur_flash'].includes(refSc.enter)) sc.enter = refSc.enter;
@@ -15620,6 +16461,7 @@
               if (refSc.type && universalTypes.has(refSc.type)) sc.type = refSc.type;
               if (refSc.reciteStyle) sc.reciteStyle = refSc.reciteStyle; else delete sc.reciteStyle;
               if (refSc.zStyle) sc.zStyle = refSc.zStyle; else delete sc.zStyle;
+              if (refSc.type === 'ferar_poth_card') delete sc.fpStyle;
               if (refSc.accentColor) sc.accentColor = refSc.accentColor;
               if (refSc.bottomTone) sc.bottomTone = refSc.bottomTone; else delete sc.bottomTone;
               if (refSc.silhouette) sc.silhouette = refSc.silhouette; else delete sc.silhouette;
@@ -18557,6 +19399,119 @@
       if ($('fbApiKeyInput') && !$('fbApiKeyInput').value && window.__FIREBASE_API_KEY) {
         $('fbApiKeyInput').value = window.__FIREBASE_API_KEY;
       }
+    })();
+
+    // ===== MOBILE VIEW MODE SWITCHER + PWA HOME SCREEN INSTALL =====
+    (function initMobileAndPwa() {
+      const mobileBtns = Array.from(document.querySelectorAll('.mobile-view-btn'));
+      const setMobileView = (mode) => {
+        const valid = (mode === 'editor' || mode === 'preview') ? mode : 'split';
+        document.body.setAttribute('data-mobile-view', valid);
+        mobileBtns.forEach((b) => b.classList.toggle('active', b.dataset.mobileView === valid));
+        try { localStorage.setItem('2df_mobile_view_mode', valid); } catch (e) {}
+        if (valid !== 'editor' && typeof drawPreviewNow === 'function') {
+          requestAnimationFrame(() => { try { drawPreviewNow(); } catch (e) {} });
+        }
+      };
+      mobileBtns.forEach((btn) => {
+        btn.addEventListener('click', () => setMobileView(btn.dataset.mobileView));
+      });
+      try {
+        const savedView = localStorage.getItem('2df_mobile_view_mode');
+        setMobileView(savedView || 'split');
+      } catch (e) {
+        setMobileView('split');
+      }
+
+      // Close header More menu when tapping outside on mobile
+      document.addEventListener('click', (e) => {
+        const more = $('hdrMoreMenu');
+        if (more && more.open && !more.contains(e.target)) more.open = false;
+      });
+
+      // PWA Service Worker registration (works even if load already fired)
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        const registerSw = () => {
+          navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
+        };
+        if (document.readyState === 'complete') registerSw();
+        else window.addEventListener('load', registerSw, { once: true });
+      }
+
+      let deferredInstallPrompt = window.__earlyPwaInstallPrompt || null;
+      const installBtn = $('pwaInstallBtn');
+      const installMenuBtn = $('pwaInstallMenuBtn');
+      const installModal = $('pwaInstallModal');
+      const isStandalone = () =>
+        window.matchMedia('(display-mode: standalone)').matches ||
+        window.navigator.standalone === true ||
+        document.referrer.includes('android-app://');
+
+      const hideInstallControls = () => {
+        if (installBtn) installBtn.classList.add('hidden');
+        if (installMenuBtn) installMenuBtn.classList.add('hidden');
+      };
+      if (isStandalone()) hideInstallControls();
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        if (!isStandalone()) {
+          if (installBtn) installBtn.classList.remove('hidden');
+          if (installMenuBtn) installMenuBtn.classList.remove('hidden');
+        }
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        hideInstallControls();
+        if (typeof showToast === 'function') showToast('✅ 2DFStudio অ্যাপ হোম স্ক্রিনে ইনস্টল হয়ে গেছে!');
+      });
+
+      const openPwaGuideModal = () => {
+        if (!installModal) return;
+        installModal.classList.remove('hidden');
+        installModal.classList.add('flex');
+      };
+      const closePwaGuideModal = () => {
+        if (!installModal) return;
+        installModal.classList.add('hidden');
+        installModal.classList.remove('flex');
+      };
+      if ($('closePwaModalBtn')) $('closePwaModalBtn').onclick = closePwaGuideModal;
+      if ($('pwaModalOkBtn')) $('pwaModalOkBtn').onclick = closePwaGuideModal;
+      if (installModal) {
+        installModal.addEventListener('click', (e) => {
+          if (e.target === installModal) closePwaGuideModal();
+        });
+      }
+
+      const triggerPwaInstall = async () => {
+        const more = $('hdrMoreMenu');
+        if (more && more.open) more.open = false;
+        if (isStandalone()) {
+          if (typeof showToast === 'function') showToast('✅ আপনি ইতিমধ্যেই 2DFStudio অ্যাপ মোডে আছেন!');
+          return;
+        }
+        if (deferredInstallPrompt) {
+          try {
+            deferredInstallPrompt.prompt();
+            const choice = await deferredInstallPrompt.userChoice;
+            if (choice && choice.outcome === 'accepted') {
+              deferredInstallPrompt = null;
+              hideInstallControls();
+              if (typeof showToast === 'function') showToast('📲 2DFStudio ইনস্টল হচ্ছে...');
+            }
+          } catch (err) {
+            openPwaGuideModal();
+          }
+        } else {
+          openPwaGuideModal();
+        }
+      };
+
+      if (installBtn) installBtn.onclick = triggerPwaInstall;
+      if (installMenuBtn) installMenuBtn.onclick = triggerPwaInstall;
     })();
   };
   if (document.readyState === 'loading') {
