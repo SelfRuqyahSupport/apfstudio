@@ -10,9 +10,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="2DFStudio" />
   <link rel="manifest" href="/manifest.json" />
-  <link rel="icon" type="image/png" href="/app-icon.png" />
-  <link rel="shortcut icon" type="image/png" href="/app-icon.png" />
-  <link rel="apple-touch-icon" href="/app-icon.png" />
+  <link rel="icon" type="image/png" href="/app-icon-192.png" />
+  <link rel="shortcut icon" type="image/png" href="/app-icon-192.png" />
+  <link rel="apple-touch-icon" href="/app-icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;700&family=Tiro+Bangla:ital@0;1&family=Baloo+Da+2:wght@500;700;800&family=Mukta:wght@500;700;800&family=Noto+Serif+Bengali:wght@500;700;800&family=Galada&family=Atma:wght@500;700&display=swap" rel="stylesheet" />
@@ -254,7 +254,8 @@
     body.cream-theme .border-slate-700 {
       border-color: #dfd1ba !important;
     }
-    body.cream-theme .text-white { color: #2b1d10 !important; }
+    body.cream-theme .text-white,
+    body.cream-theme .text-slate-100 { color: #2b1d10 !important; }
     body.cream-theme .text-slate-200,
     body.cream-theme .text-slate-300 { color: #473625 !important; }
     body.cream-theme .text-slate-400 { color: #78634d !important; }
@@ -315,6 +316,12 @@
       border-color: #cde3d4 !important;
     }
     #hdrMoreMenu > summary::-webkit-details-marker { display: none; }
+    body.light-theme #pwaInstallModal,
+    body.cream-theme #pwaInstallModal {
+      background-color: rgba(15, 23, 42, 0.55) !important;
+      border-color: transparent !important;
+      box-shadow: none !important;
+    }
     body.light-theme #hdrMoreMenu > div {
       background-color: #ffffff !important;
       border-color: #bcd6c5 !important;
@@ -459,7 +466,7 @@
   <!-- TOP HEADER -->
   <header class="shrink-0 z-40 bg-slate-950/95 backdrop-blur-md border-b border-slate-800 px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2">
     <div class="flex items-center gap-2.5">
-      <img src="/app-icon.png" alt="2DFStudio Scheduler" class="w-9 h-9 rounded-xl object-cover shadow-lg shadow-amber-500/20 border border-amber-400/30" />
+      <img src="/app-icon-192.png" alt="2DFStudio" class="w-9 h-9 rounded-xl object-cover shadow-lg shadow-amber-500/20 border border-amber-400/30" />
       <div>
         <div class="flex items-center gap-2">
           <h1 class="text-sm sm:text-base font-bold text-white leading-tight">2DFStudio v9.0</h1>
@@ -666,10 +673,11 @@
 
             <div class="grid grid-cols-2 gap-2">
               <div>
-                <label class="text-[11px] text-slate-400">সিন টাইপ (১৫টি)</label>
+                <label class="text-[11px] text-slate-400">সিন টাইপ (৪৫টি)</label>
                 <select id="scType" class="w-full mt-0.5 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs">
                   <option value="zikrullah_card">🕌 zikrullah_card (Zikrullah ভিন্টেজ/ডার্ক/গ্রিড/চ্যাট-বাবল)</option>
                   <option value="ferar_poth_card">🌌 ferar_poth_card (ফেরার পথ — সিনেম্যাটিক ইসলামিক মোশন)</option>
+                  <option value="ecom_promo_overlay">🛍️ ecom_promo_overlay (ই-কমার্স প্রোমো — WhatsApp বার ও বোল্ড ওভারলে)</option>
                   <option value="whiteboard_board">📝 whiteboard_board (ইনফিনিট হোয়াইটবোর্ড ক্যামেরা-প্যান / Universal)</option>
                   <option value="waqt_explainer">🕌 waqt_explainer (সিলুয়েট এক্সপ্লেইনার / Hadis1M)</option>
                   <option value="sketch_explainer">✏️ sketch_explainer (হ্যান্ড-ড্রন স্কেচ / Kidspare)</option>
@@ -715,7 +723,7 @@
                 </select>
               </div>
               <div>
-                <label class="text-[11px] text-slate-400">ব্যাকগ্রাউন্ড (৭টি)</label>
+                <label class="text-[11px] text-slate-400">ব্যাকগ্রাউন্ড (৬৪টি)</label>
                 <select id="scBg" class="w-full mt-0.5 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs">
                   <option value="mahfil_stage">mahfil_stage (মাহফিল স্টেজ ও ফুল)</option>
                   <option value="mahfil_crowd">mahfil_crowd (মাহফিল প্যান্ডেল ও শ্রোতা)</option>
@@ -778,6 +786,9 @@
                   <option value="sandstone_arch">★ sandstone_arch (স্যান্ডস্টোন টেক্সচার)</option>
                   <option value="minimal_slate">★ minimal_slate (মিনিমাল ডার্ক স্লেট)</option>
                   <option value="ferar_poth_horizon">🌌 ferar_poth_horizon (ফেরার পথ — গোধূলি পাহাড়, তারা ও বোকেহ)</option>
+                  <option value="ecom_outdoor_bokeh">🌿 ecom_outdoor_bokeh (আউটডোর প্রোডাক্ট বোকেহ ও সানলাইট)</option>
+                  <option value="ecom_luxury_noir">🖤 ecom_luxury_noir (লাক্সারি ব্ল্যাক-গোল্ড স্টুডিও স্পটলাইট)</option>
+                  <option value="ecom_flash_crimson">🔥 ecom_flash_crimson (ফ্ল্যাশ সেল রেড-অ্যাম্বার স্টুডিও গ্লো)</option>
                 </select>
               </div>
             </div>
@@ -1134,6 +1145,7 @@
 
             <div class="grid grid-cols-2 gap-2 pt-1">
               <label class="flex items-center gap-2 text-xs cursor-pointer text-emerald-300 font-semibold"><input id="storyModeToggle" type="checkbox" checked /> কার্টুন স্টোরি মোড</label>
+              <label class="flex items-center gap-2 text-xs cursor-pointer"><input id="showTitleToggle" type="checkbox" checked /> শিরোনাম দেখান (Title)</label>
               <label class="flex items-center gap-2 text-xs cursor-pointer"><input id="cleanModeToggle" type="checkbox" /> ক্লিন মোড</label>
               <label class="flex items-center gap-2 text-xs cursor-pointer"><input id="safeZoneToggle" type="checkbox" /> সেফ জোন গাইড</label>
               <label class="flex items-center gap-2 text-xs cursor-pointer"><input id="progressBarToggle" type="checkbox" checked /> টপ প্রোগ্রেস বার</label>
@@ -1377,14 +1389,14 @@
               <h2 class="text-xs font-bold text-emerald-400">🤖 AI স্কিল প্রম্পট ও নোটস (কপি/শেয়ার)</h2>
               <div class="flex items-center gap-1.5">
                 <button id="copyAiSkillBtn" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px]">📋 কপি করুন</button>
-                <button id="unlockAiSkillBtn" class="hidden px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-semibold text-[11px]" title="শুধু অ্যাডমিন PIN দিয়ে এডিট করুন">🔒 Admin</button>
+                <button id="unlockAiSkillBtn" class="hidden px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-semibold text-[11px]" title="শুধু অ্যাডমিন লগইন করে এডিট করুন">🔒 Admin</button>
                 <button id="saveAiSkillBtn" class="hidden px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-semibold text-[11px]">💾 সেভ</button>
                 <button id="resetAiSkillBtn" class="hidden px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px]" title="ডিফল্ট স্কিলে ফিরুন">↺ ডিফল্ট</button>
               </div>
             </div>
             <textarea id="aiSkillTextarea" rows="8" readonly class="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-[11px] font-mono text-slate-200 focus:outline-none focus:border-emerald-500" placeholder="এখানে আপনার AI স্কিল প্রম্পট বা নোটস সেভ করে রাখুন..."></textarea>
             <div id="aiSkillPinBox" class="hidden flex items-center gap-1.5 bg-slate-900 border border-amber-500/40 rounded-lg p-1.5">
-              <input id="aiSkillPinInput" type="password" class="flex-1 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs" placeholder="অ্যাডমিন PIN দিন..." />
+              <input id="aiSkillPinInput" type="password" class="flex-1 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs" placeholder="অ্যাডমিন পাসকোড দিন..." />
               <button id="aiSkillPinSubmitBtn" class="px-2.5 py-1 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[11px]">আনলক</button>
               <button id="aiSkillPinCancelBtn" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px]">✕</button>
             </div>
@@ -1424,7 +1436,7 @@
 
           <!-- Inline Admin PIN Prompt for Alor Barta Firebase Control -->
           <div id="alorBartaPinBox" class="hidden flex items-center gap-1.5 bg-slate-900 border border-amber-500/40 rounded-lg p-2">
-            <input id="alorBartaPinInput" type="password" class="flex-1 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs" placeholder="অ্যাডমিন PIN দিন..." />
+            <input id="alorBartaPinInput" type="password" class="flex-1 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs" placeholder="অ্যাডমিন পাসকোড দিন..." />
             <button id="alorBartaPinSubmitBtn" class="px-2.5 py-1 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs">আনলক</button>
             <button id="alorBartaPinCancelBtn" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs">✕</button>
           </div>
@@ -1506,7 +1518,7 @@
     <div class="w-full max-w-sm bg-slate-900 border border-emerald-500/40 rounded-2xl shadow-2xl p-4 space-y-3 text-slate-100">
       <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
         <div class="flex items-center gap-2">
-          <img src="/app-icon.png" alt="2DFStudio" class="w-8 h-8 rounded-lg object-cover border border-amber-400/40" />
+          <img src="/app-icon-192.png" alt="2DFStudio" class="w-8 h-8 rounded-lg object-cover border border-amber-400/40" />
           <div>
             <h3 class="text-sm font-bold text-emerald-300">📲 2DFStudio অ্যাপ ইনস্টল</h3>
             <p class="text-[10px] text-slate-400">হোম স্ক্রিনে ফুল-স্ক্রিন অ্যাপ হিসেবে ব্যবহার করুন</p>
@@ -1697,14 +1709,14 @@
           <div id="firebaseAdminBox" class="hidden bg-slate-950/80 border border-emerald-500/30 rounded-xl p-2.5 space-y-1.5">
             <div class="text-[11px] font-bold text-emerald-300">☁️ ক্লাউড লাইভ সিঙ্ক (সবার জন্য অটো-আপডেট)</div>
             <div class="flex items-center gap-1.5">
-              <input id="firebaseDbUrlInput" type="url" class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-white font-mono" placeholder="https://your-project-default-rtdb.firebaseio.com" />
+              <input id="firebaseDbUrlInput" type="url" class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-white font-mono" placeholder="https://your-cloud-sync-endpoint..." />
               <button id="saveFirebaseUrlBtn" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px]">🔥 কানেক্ট</button>
             </div>
             <div id="firebaseStatusHint" class="text-[10px] text-slate-400">লাইভ ডাটাবেস URL দিলে সেভ করার সাথে সাথেই সব ভিজিটর লাইভ আপডেট পাবে।</div>
             <details class="pt-1 border-t border-slate-800/80">
               <summary class="text-[10px] text-emerald-300 cursor-pointer font-semibold">🔐 অ্যাডমিন Auth লগইন (ঐচ্ছিক)</summary>
               <div class="mt-1.5 space-y-1.5">
-                <input id="fbApiKeyInput" type="password" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-[10px] text-white font-mono" placeholder="Firebase Web API Key (AIza...)..." />
+                <input id="fbApiKeyInput" type="password" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-[10px] text-white font-mono" placeholder="API Key..." />
                 <div class="grid grid-cols-2 gap-1.5">
                   <input id="fbAdminEmailInput" type="email" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-[10px] text-white" placeholder="Admin Email..." />
                   <input id="fbAdminPassInput" type="password" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-[10px] text-white" placeholder="Password..." />
@@ -1717,7 +1729,7 @@
             ⬇ সবার জন্য আপডেটেড index.html ডাউনলোড করুন (Vercel)
           </button>
           <div id="modalAdminPinBox" class="hidden flex items-center gap-1.5 bg-slate-950 border border-amber-500/40 rounded-lg p-1.5">
-            <input id="modalAdminPinInput" type="password" class="flex-1 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-white" placeholder="অ্যাডমিন PIN দিন..." />
+            <input id="modalAdminPinInput" type="password" class="flex-1 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-white" placeholder="অ্যাডমিন পাসকোড দিন..." />
             <button id="modalAdminPinSubmitBtn" class="px-2.5 py-1 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[11px]">আনলক</button>
             <button id="modalAdminPinCancelBtn" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px]">✕</button>
           </div>
@@ -3415,6 +3427,314 @@
           }
         ]
       }
+    },
+    {
+      name: "🛍️ ই-কমার্স প্রোডাক্ট প্রোমো ও কল-টু-অ্যাকশন (WhatsApp বার + বোল্ড ওভারলে)",
+      data: {
+        title: "কমপ্লিট প্রিমিয়াম প্রোডাক্ট প্যাকেজ",
+        watermark: "SABA HATBAZAR",
+        theme: "emerald_islamic",
+        aspect: "9:16",
+        storyMode: false,
+        subtitleStyle: "pop_bounce",
+        scenes: [
+          {
+            duration: 3.5,
+            type: "ecom_promo_overlay",
+            promoStyle: "cyan_stack",
+            bg: "ecom_outdoor_bokeh",
+            badge: "SABA HATBAZAR",
+            phone: "01338-228848",
+            title: "আমরা শুধু [[নাম্বার প্লেট]] দিচ্ছি না",
+            subtitle: "আমরা শুধু নাম্বার প্লেট দিচ্ছি না!",
+            camera: "static",
+            transition: "crossfade"
+          },
+          {
+            duration: 3.5,
+            type: "ecom_promo_overlay",
+            promoStyle: "gold_box",
+            bg: "ecom_outdoor_bokeh",
+            badge: "SABA HATBAZAR",
+            phone: "01338-228848",
+            title: "একটা [[কমপ্লিট প্যাকেজ]]",
+            subtitle: "আমরা দিচ্ছি একটা কমপ্লিট প্যাকেজ!",
+            camera: "static",
+            transition: "crossfade"
+          },
+          {
+            duration: 4.0,
+            type: "ecom_promo_overlay",
+            promoStyle: "ribbon_banner",
+            bannerColor: "red",
+            bg: "ecom_outdoor_bokeh",
+            badge: "SABA HATBAZAR",
+            phone: "01338-228848",
+            title: "[[বাইকের নাম্বার প্লেট]] তৈরির জন্য",
+            subtitle: "বাইকের নাম্বার প্লেট তৈরির জন্য সেরা মানের উপাদান!",
+            camera: "static",
+            transition: "crossfade"
+          },
+          {
+            duration: 4.0,
+            type: "ecom_promo_overlay",
+            promoStyle: "spec_callout",
+            accentColor: "#06b6d4",
+            bg: "ecom_outdoor_bokeh",
+            badge: "SABA HATBAZAR",
+            phone: "01338-228848",
+            title: "[[3 MM]] Aluminium Alco Sheet",
+            subtitle: "সবচেয়ে ভালো মানের ৩ মিলিমিটার অ্যালুমিনিয়াম শিট!",
+            camera: "static",
+            transition: "crossfade"
+          },
+          {
+            duration: 4.0,
+            type: "ecom_promo_overlay",
+            promoStyle: "ribbon_banner",
+            bannerColor: "blue",
+            bg: "ecom_outdoor_bokeh",
+            badge: "SABA HATBAZAR",
+            phone: "01338-228848",
+            title: "[[অর্ডার করুন এখনই]] ফ্রি হোম ডেলিভারি!",
+            subtitle: "দ্রুত অর্ডার করতে স্ক্রিনে দেওয়া নাম্বারে কল করুন!",
+            camera: "static",
+            transition: "fade_black"
+          }
+        ]
+      }
+    },
+    {
+      name: "🔥 ফ্ল্যাশ সেল ও কাউন্টডাউন অফার (রেড-গোল্ড প্রাইস ড্রপ + ৫০% ছাড়)",
+      data: {
+        title: "মেগা ফ্ল্যাশ সেল — সীমিত সময়ের অফার!",
+        watermark: "MEGA SHOP BD",
+        theme: "editorial_crimson",
+        aspect: "9:16",
+        storyMode: false,
+        subtitleStyle: "karaoke_yellow",
+        scenes: [
+          {
+            duration: 4.5,
+            type: "ecom_promo_overlay",
+            promoStyle: "flash_sale_drop",
+            bg: "ecom_flash_crimson",
+            badge: "MEGA SHOP BD",
+            phone: "01700-000000",
+            title: "[[ধামাকা ফ্ল্যাশ সেল]]",
+            points: ["৳১,৪৯০", "৳৭৯০", "৫০% ছাড়", "🚚 ফ্রি হোম ডেলিভারি • ক্যাশ অন ডেলিভারি"],
+            subtitle: "মাত্র আজ রাত ১২টা পর্যন্ত পাচ্ছেন ৫০% বিশাল ডিসকাউন্ট!",
+            camera: "static",
+            transition: "crossfade"
+          },
+          {
+            duration: 4.0,
+            type: "ecom_promo_overlay",
+            promoStyle: "ribbon_banner",
+            bannerColor: "red",
+            bg: "ecom_flash_crimson",
+            badge: "MEGA SHOP BD",
+            phone: "01700-000000",
+            title: "[[অগ্রিম এক টাকাও নয়]] প্রোডাক্ট দেখে টাকা দিন!",
+            subtitle: "অগ্রিম এক টাকাও লাগবে না, হাতে পেয়ে যাচাই করে টাকা দিন!",
+            camera: "static",
+            transition: "fade_black"
+          }
+        ]
+      }
+    },
+    {
+      name: "💎 লাক্সারি ফ্যাশন ও পারফিউম শোকেস (গোল্ড এডিটোরিয়াল + শিমার ফ্রেম)",
+      data: {
+        title: "প্রিমিয়াম লাক্সারি কালেকশন",
+        watermark: "ROYAL ATELIER",
+        theme: "royal_gold",
+        aspect: "9:16",
+        storyMode: false,
+        subtitleStyle: "gold_pill",
+        scenes: [
+          {
+            duration: 4.5,
+            type: "ecom_promo_overlay",
+            promoStyle: "luxury_editorial",
+            bg: "ecom_luxury_noir",
+            badge: "ROYAL ATELIER",
+            phone: "01700-000000",
+            title: "নতুন সিগনেচার [[রয়্যাল এডিশন]] LIMITED EDITION • প্রিমিয়াম কালেকশন",
+            subtitle: "আপনার ব্যক্তিত্বকে ফুটিয়ে তুলবে আমাদের নতুন রয়্যাল কালেকশন।",
+            camera: "static",
+            transition: "crossfade"
+          },
+          {
+            duration: 4.5,
+            type: "ecom_promo_overlay",
+            promoStyle: "gold_box",
+            bg: "ecom_luxury_noir",
+            badge: "ROYAL ATELIER",
+            phone: "01700-000000",
+            title: "এক্সক্লুসিভ [[গিফট বক্স প্যাক]]",
+            subtitle: "প্রিয়জনকে উপহার দেওয়ার সেরা লাক্সারি গিফট বক্স প্যাক!",
+            camera: "static",
+            transition: "fade_black"
+          }
+        ]
+      }
+    },
+    {
+      name: "📱 গ্যাজেট ও টেক আনবক্সিং HUD (নিয়ন সাইয়ান স্পেক গ্রিড + স্ক্যানার)",
+      data: {
+        title: "স্মার্ট গ্যাজেট প্রো ফিচারস",
+        watermark: "TECH ZONE BD",
+        theme: "cosmic_space",
+        aspect: "9:16",
+        storyMode: false,
+        subtitleStyle: "neon",
+        scenes: [
+          {
+            duration: 4.5,
+            type: "ecom_promo_overlay",
+            promoStyle: "tech_hud_specs",
+            bg: "midnight_navy_glow",
+            badge: "TECH ZONE BD",
+            phone: "01700-000000",
+            title: "[[SMART PRO MAX]]",
+            points: ["ব্যাটারি ৪৮ ঘণ্টা", "ওয়াটারপ্রুফ IP68", "১ বছর ওয়ারেন্টি", "সুপার ফাস্ট চার্জ"],
+            subtitle: "এক চার্জে ৪৮ ঘণ্টা ব্যাকআপ আর ১ বছরের অফিসিয়াল ওয়ারেন্টি!",
+            camera: "static",
+            transition: "crossfade"
+          },
+          {
+            duration: 4.0,
+            type: "ecom_promo_overlay",
+            promoStyle: "spec_callout",
+            accentColor: "#06b6d4",
+            bg: "midnight_navy_glow",
+            badge: "TECH ZONE BD",
+            phone: "01700-000000",
+            title: "[[IP68 PRO]] Waterproof Smart Edition",
+            subtitle: "বৃষ্টি বা ঘামে কোনো ভয় নেই — সম্পূর্ণ ওয়াটারপ্রুফ বিল্ড!",
+            camera: "static",
+            transition: "fade_black"
+          }
+        ]
+      }
+    },
+    {
+      name: "⭐ কাস্টমার রিভিউ ও ৫-স্টার সোশ্যাল প্রুফ (ট্রাস্ট কার্ড + লাইভ অর্ডার)",
+      data: {
+        title: "হাজারো সন্তুষ্ট ক্রেতার প্রথম পছন্দ",
+        watermark: "TRUST MART",
+        theme: "emerald_islamic",
+        aspect: "9:16",
+        storyMode: false,
+        subtitleStyle: "pop_bounce",
+        scenes: [
+          {
+            duration: 4.5,
+            type: "ecom_promo_overlay",
+            promoStyle: "review_social_proof",
+            bg: "ecom_outdoor_bokeh",
+            badge: "TRUST MART",
+            phone: "01700-000000",
+            title: "[[কোয়ালিটি অসাধারণ, ছবির চেয়েও সুন্দর!]]",
+            points: ["তানভীর আহমেদ • ঢাকা", "🔥 গত ২৪ ঘণ্টায় ৩৪০+ ক্রেতা অর্ডার করেছেন"],
+            subtitle: "আমাদের প্রতিটি ক্রেতাই দিয়েছেন ৫-স্টার রিভিউ!",
+            camera: "static",
+            transition: "crossfade"
+          },
+          {
+            duration: 4.0,
+            type: "ecom_promo_overlay",
+            promoStyle: "flash_sale_drop",
+            bg: "ecom_flash_crimson",
+            badge: "TRUST MART",
+            phone: "01700-000000",
+            title: "[[স্টক শেষ হওয়ার আগেই অর্ডার করুন]]",
+            points: ["৳১,২৯০", "৳৮৯০", "৩০% ছাড়", "✅ ৭ দিনের ইজি রিপ্লেসমেন্ট গ্যারান্টি"],
+            subtitle: "স্টক সীমিত — আজই অর্ডার করে নিশ্চিত করুন ডিসকাউন্ট!",
+            camera: "static",
+            transition: "fade_black"
+          }
+        ]
+      }
+    },
+    {
+      name: "⚖️ আসল বনাম নকল প্রোডাক্ট কম্পেয়ার (বিফোর-আফটার VS বুস্টার)",
+      data: {
+        title: "কেনার আগে আসল-নকল চিনে নিন",
+        watermark: "PURE ORIGIN",
+        theme: "midnight_dark",
+        aspect: "9:16",
+        storyMode: false,
+        subtitleStyle: "karaoke_gold",
+        scenes: [
+          {
+            duration: 4.5,
+            type: "ecom_promo_overlay",
+            promoStyle: "real_vs_fake",
+            bg: "ecom_outdoor_bokeh",
+            badge: "PURE ORIGIN",
+            phone: "01700-000000",
+            title: "[[পার্থক্যটা নিজেই দেখুন!]]",
+            points: ["কমদামি নকল ও ভঙ্গুর", "১০০% অরিজিনাল ও মজবুত"],
+            subtitle: "বাজারের কমদামি নকল আর আমাদের অরিজিনাল প্রোডাক্টের পার্থক্য দেখুন!",
+            camera: "static",
+            transition: "crossfade"
+          },
+          {
+            duration: 4.0,
+            type: "ecom_promo_overlay",
+            promoStyle: "ribbon_banner",
+            bannerColor: "blue",
+            bg: "ecom_outdoor_bokeh",
+            badge: "PURE ORIGIN",
+            phone: "01700-000000",
+            title: "[[১০০% অরিজিনাল গ্যারান্টি]] দেখে রিসিভ করুন",
+            subtitle: "ডেলিভারি ম্যানের সামনে যাচাই করে তারপর টাকা দিন!",
+            camera: "static",
+            transition: "fade_black"
+          }
+        ]
+      }
+    },
+    {
+      name: "🎁 কম্বো প্যাক ও ফ্রি গিফট আনলক (৩-ইন-১ ভ্যালু স্ট্যাক + অর্ডার বুস্ট)",
+      data: {
+        title: "৩-ইন-১ সুপার কম্বো অফার",
+        watermark: "COMBO BAZAR",
+        theme: "cosmic_space",
+        aspect: "9:16",
+        storyMode: false,
+        subtitleStyle: "pop_bounce",
+        scenes: [
+          {
+            duration: 4.5,
+            type: "ecom_promo_overlay",
+            promoStyle: "combo_bundle",
+            bg: "ecom_luxury_noir",
+            badge: "COMBO BAZAR",
+            phone: "01700-000000",
+            title: "[[এক দামে পাচ্ছেন ৩টি আইটেম!]]",
+            points: ["মেইন প্রিমিয়াম প্রোডাক্ট", "ফ্রি প্রিমিয়াম গিফট বক্স", "সারা দেশে ফ্রি হোম ডেলিভারি"],
+            subtitle: "এক অর্ডারেই পাচ্ছেন মেইন প্রোডাক্ট, ফ্রি গিফট আর ফ্রি হোম ডেলিভারি!",
+            camera: "static",
+            transition: "crossfade"
+          },
+          {
+            duration: 4.0,
+            type: "ecom_promo_overlay",
+            promoStyle: "flash_sale_drop",
+            bg: "ecom_flash_crimson",
+            badge: "COMBO BAZAR",
+            phone: "01700-000000",
+            title: "[[কম্বো সুপার প্রাইস]]",
+            points: ["৳২,২০০", "৳১,১৯০", "৪৫% ছাড়", "🎁 সাথে ২টি স্পেশাল গিফট একদম ফ্রি!"],
+            subtitle: "এখনই স্ক্রিনে দেওয়া নাম্বারে কল করে কম্বো প্যাকটি বুক করুন!",
+            camera: "static",
+            transition: "fade_black"
+          }
+        ]
+      }
     }
   ];
 
@@ -3426,6 +3746,7 @@
     settings: {
       font: 'Hind Siliguri',
       storyMode: true,
+      showTitle: true,
       cleanMode: false,
       safeZone: false,
       progressBar: true,
@@ -4414,6 +4735,85 @@
   function drawBackground(c, W, H, bgType, th, t, cleanMode, layout) {
     if (['mahfil_stage', 'mahfil_crowd', 'village_day', 'village_rain', 'night_room', 'tea_stall', 'village_road', 'river_boat', 'paddy_field', 'sunset_dawn', 'city_street', 'hospital', 'madrasa', 'desert_camel', 'starry_sky', 'winter_fog', 'graveyard_dua', 'kitchen_home'].includes(bgType)) {
       drawStoryBackground(c, W, H, bgType, t);
+      return;
+    }
+    if (bgType === 'ecom_luxury_noir') {
+      const g = c.createRadialGradient(W * 0.5, H * 0.42, 16, W * 0.5, H * 0.5, Math.max(W, H) * 0.8);
+      g.addColorStop(0, '#1e1b18');
+      g.addColorStop(0.5, '#0e0d0c');
+      g.addColorStop(1, '#040405');
+      c.fillStyle = g;
+      c.fillRect(0, 0, W, H);
+      c.save();
+      const spot = c.createRadialGradient(W * 0.5, H * 0.25, 10, W * 0.5, H * 0.35, Math.min(W, H) * 0.58);
+      spot.addColorStop(0, 'rgba(234, 197, 120, 0.22)');
+      spot.addColorStop(0.55, 'rgba(180, 130, 60, 0.07)');
+      spot.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      c.fillStyle = spot;
+      c.fillRect(0, 0, W, H);
+      for (let i = 0; i < 24; i++) {
+        const px = (((i * 211 + 29) % 1000) / 1000) * W + Math.sin(t * 0.5 + i) * 8;
+        const py = ((((i * 139 + 61) % 1000) / 1000) * H - (t * 10) % H + H) % H;
+        c.fillStyle = `rgba(242, 206, 132, ${(0.14 + 0.16 * Math.sin(t * 1.6 + i)).toFixed(3)})`;
+        c.beginPath();
+        c.arc(px, py, (i % 3) + 1.1, 0, Math.PI * 2);
+        c.fill();
+      }
+      c.restore();
+      return;
+    }
+    if (bgType === 'ecom_flash_crimson') {
+      const g = c.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#3b0712');
+      g.addColorStop(0.45, '#1c0510');
+      g.addColorStop(1, '#09030b');
+      c.fillStyle = g;
+      c.fillRect(0, 0, W, H);
+      c.save();
+      const glow = c.createRadialGradient(W * 0.5, H * 0.45, 12, W * 0.5, H * 0.45, Math.max(W, H) * 0.62);
+      glow.addColorStop(0, 'rgba(239, 68, 68, 0.34)');
+      glow.addColorStop(0.48, 'rgba(245, 158, 11, 0.14)');
+      glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      c.fillStyle = glow;
+      c.fillRect(0, 0, W, H);
+      c.restore();
+      return;
+    }
+    if (bgType === 'ecom_outdoor_bokeh') {
+      // Fresh Outdoor Natural Green-Gold Daylight Bokeh Backdrop (Ideal under E-Commerce Product Clips)
+      const g = c.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#c8d9b8');
+      g.addColorStop(0.32, '#8ea962');
+      g.addColorStop(0.68, '#536b2f');
+      g.addColorStop(1, '#263315');
+      c.fillStyle = g;
+      c.fillRect(0, 0, W, H);
+      c.save();
+      // Soft sunlight flare top-center
+      const sun = c.createRadialGradient(W * 0.5, H * 0.14, 12, W * 0.5, H * 0.14, Math.max(W, H) * 0.58);
+      sun.addColorStop(0, 'rgba(255, 252, 224, 0.58)');
+      sun.addColorStop(0.45, 'rgba(190, 232, 130, 0.22)');
+      sun.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      c.fillStyle = sun;
+      c.fillRect(0, 0, W, H);
+      // Warm golden-green daylight bokeh circles
+      for (let i = 0; i < 18; i++) {
+        const bx = (((i * 223 + 37) % 1000) / 1000) * W + Math.sin(t * 0.6 + i) * 10;
+        const by = (((i * 151 + 83) % 1000) / 1000) * H + Math.cos(t * 0.5 + i) * 8;
+        const br = Math.min(W, H) * (0.025 + (i % 4) * 0.018);
+        c.fillStyle = i % 2 === 0 ? 'rgba(253, 224, 71, 0.12)' : 'rgba(134, 239, 172, 0.11)';
+        c.beginPath();
+        c.arc(bx, by, br, 0, Math.PI * 2);
+        c.fill();
+      }
+      // Subtle dark vignette for crisp white/cyan/gold promo text readability
+      const vig = c.createLinearGradient(0, 0, 0, H);
+      vig.addColorStop(0, 'rgba(15, 23, 42, 0.24)');
+      vig.addColorStop(0.45, 'rgba(15, 23, 42, 0.08)');
+      vig.addColorStop(1, 'rgba(15, 23, 42, 0.48)');
+      c.fillStyle = vig;
+      c.fillRect(0, 0, W, H);
+      c.restore();
       return;
     }
     if (bgType === 'ferar_poth_horizon') {
@@ -5594,11 +5994,42 @@
       c.fillStyle = th.muted; c.font = `600 ${Math.round(clamp(13 * u, 11, 18))}px 'Inter', sans-serif`;
       c.textAlign = 'center'; c.textBaseline = 'middle';
       if ((state.project.watermark || '').trim()) c.fillText(state.project.watermark.trim(), cx, cy + 36 * u);
-    } else if (type === 'custom_code' && sc.customDraw) {
-      try {
-        const fn = new Function('ctx', 'box', 't', 'theme', sc.customDraw);
-        fn(c, box, localT, th);
-      } catch (e) { /* safe guard */ }
+    } else if (type === 'custom_code') {
+      if (sc.customSvg && typeof sc.customSvg === 'string') {
+        const svgStr = sc.customSvg.trim();
+        if (svgStr.startsWith('<svg')) {
+          if (!sc.__svgCache || sc.__svgCache.src !== svgStr) {
+            const svgImg = new Image();
+            svgImg.onload = () => { if (typeof drawPreviewNow === 'function') drawPreviewNow(); };
+            svgImg.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
+            sc.__svgCache = { src: svgStr, img: svgImg };
+          }
+          const img = sc.__svgCache.img;
+          if (img && img.complete && img.naturalWidth > 0) {
+            const scale = Math.min(box.w / img.naturalWidth, box.h / img.naturalHeight);
+            const dw = img.naturalWidth * scale;
+            const dh = img.naturalHeight * scale;
+            c.drawImage(img, cx - dw / 2, cy - dh / 2, dw, dh);
+          }
+        }
+      } else if (sc.customDraw) {
+        c.save();
+        c.fillStyle = 'rgba(15, 23, 42, 0.88)';
+        c.strokeStyle = '#f59e0b';
+        c.lineWidth = Math.max(2, 2.5 * u);
+        roundRect(c, box.x + 12, box.y + 12, box.w - 24, box.h - 24, 16 * u);
+        c.fill();
+        c.stroke();
+        c.fillStyle = '#fbbf24';
+        c.font = `700 ${Math.round(clamp(18 * u, 13, 24))}px 'Inter', sans-serif`;
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText('⚠ Custom JS Disabled (Security)', cx, cy - 12 * u, box.w - 40);
+        c.fillStyle = '#cbd5e1';
+        c.font = `500 ${Math.round(clamp(13 * u, 10, 17))}px 'Inter', sans-serif`;
+        c.fillText('Use sc.customSvg or built-in scene engines instead.', cx, cy + 16 * u, box.w - 40);
+        c.restore();
+      }
     } else if (type === 'ayat') {
       const cw = box.w * 0.92, ch = box.h * 0.88, rx = cx - cw / 2, ry = cy - ch / 2;
       // Islamic Ayat / Hadith Card with crisp RTL Arabic + Bangla translation + reference badge
@@ -8351,10 +8782,94 @@
     const hlColor = sc?.highlightColor || state.project?.highlightColor || '#fde047';
 
     if (!hasHighlight) {
-      c.fillStyle = baseColor;
       c.textAlign = 'center';
-      if (!isLightBg) { c.shadowColor = 'rgba(0,0,0,0.75)'; c.shadowBlur = 10; }
-      rawLines.slice(0, 2).forEach((ln, idx) => c.fillText(ln, tb.x + tb.w / 2, startY + idx * lh));
+      rawLines.slice(0, 2).forEach((ln, idx) => {
+        const cx = tb.x + tb.w / 2;
+        const wy = startY + idx * lh;
+        const lW = c.measureText(ln).width;
+        c.save();
+        if (tStyle === 'green_box') {
+          c.fillStyle = baseColor;
+          if (!isLightBg) { c.shadowColor = 'rgba(0,0,0,0.75)'; c.shadowBlur = 10; }
+          c.fillText(ln, cx, wy);
+        } else if (tStyle === 'color_only') {
+          c.fillStyle = hlColor;
+          c.shadowColor = isLightBg ? 'rgba(0,0,0,0.2)' : 'rgba(0,0,0,0.92)';
+          c.shadowBlur = isLightBg ? 4 : 12;
+          c.fillText(ln, cx, wy);
+        } else if (tStyle === 'underline_glow') {
+          c.fillStyle = hlColor;
+          c.shadowColor = hlColor; c.shadowBlur = 10;
+          c.fillText(ln, cx, wy);
+          c.strokeStyle = hlColor; c.lineWidth = 3;
+          c.beginPath(); c.moveTo(cx - lW / 2, wy + fs * 0.62); c.lineTo(cx + lW / 2, wy + fs * 0.62); c.stroke();
+        } else if (tStyle === 'karaoke_yellow_box') {
+          c.fillStyle = hlColor; c.shadowColor = 'rgba(0,0,0,0.45)'; c.shadowBlur = 10;
+          roundRect(c, cx - lW / 2 - 14, wy - fs * 0.78, lW + 28, fs * 1.48, 12); c.fill();
+          c.shadowBlur = 0; c.fillStyle = '#0f172a'; c.fillText(ln, cx, wy + 1);
+        } else if (tStyle === 'gradient_luxury') {
+          const gg = c.createLinearGradient(cx - lW / 2, wy - fs * 0.6, cx + lW / 2, wy + fs * 0.6);
+          gg.addColorStop(0, '#fef08a'); gg.addColorStop(0.5, hlColor); gg.addColorStop(1, '#f97316');
+          c.fillStyle = gg; c.shadowColor = 'rgba(0,0,0,0.88)'; c.shadowBlur = 12;
+          c.fillText(ln, cx, wy);
+        } else if (tStyle === 'red_breaking') {
+          const rg = c.createLinearGradient(cx - lW / 2, wy - fs * 0.7, cx + lW / 2, wy + fs * 0.7);
+          rg.addColorStop(0, '#ef4444'); rg.addColorStop(1, '#b91c1c');
+          c.fillStyle = rg; c.shadowColor = 'rgba(220,38,38,0.45)'; c.shadowBlur = 12;
+          roundRect(c, cx - lW / 2 - 16, wy - fs * 0.78, lW + 32, fs * 1.48, 12); c.fill();
+          c.shadowBlur = 0; c.fillStyle = '#ffffff'; c.fillText(ln, cx, wy + 1);
+        } else if (tStyle === 'neon_pill') {
+          c.fillStyle = 'rgba(15, 23, 42, 0.85)'; c.strokeStyle = hlColor; c.lineWidth = 2.6;
+          c.shadowColor = hlColor; c.shadowBlur = 14;
+          roundRect(c, cx - lW / 2 - 16, wy - fs * 0.78, lW + 32, fs * 1.48, 14); c.fill(); c.stroke();
+          c.shadowBlur = 0; c.fillStyle = hlColor; c.fillText(ln, cx, wy + 1);
+        } else if (tStyle === 'glass_frosted') {
+          c.fillStyle = isLightBg ? 'rgba(15, 23, 42, 0.78)' : 'rgba(255, 255, 255, 0.16)';
+          c.strokeStyle = isLightBg ? 'rgba(15, 23, 42, 0.25)' : 'rgba(255, 255, 255, 0.45)';
+          c.lineWidth = 2; c.shadowColor = 'rgba(0,0,0,0.4)'; c.shadowBlur = 14;
+          roundRect(c, cx - lW / 2 - 16, wy - fs * 0.78, lW + 32, fs * 1.48, 14); c.fill(); c.stroke();
+          c.shadowBlur = 0; c.fillStyle = hlColor; c.fillText(ln, cx, wy + 1);
+        } else if (tStyle === 'cinema_gold_bar') {
+          const cg = c.createLinearGradient(cx - lW / 2, wy - fs * 0.7, cx + lW / 2, wy + fs * 0.7);
+          cg.addColorStop(0, '#fef08a'); cg.addColorStop(0.5, '#f59e0b'); cg.addColorStop(1, '#d97706');
+          c.fillStyle = cg; c.shadowColor = 'rgba(245,158,11,0.5)'; c.shadowBlur = 14;
+          roundRect(c, cx - lW / 2 - 16, wy - fs * 0.78, lW + 32, fs * 1.48, 12); c.fill();
+          c.shadowBlur = 0; c.fillStyle = '#0f172a'; c.fillText(ln, cx, wy + 1);
+        } else if (tStyle === 'royal_purple_glow') {
+          const pg = c.createLinearGradient(cx - lW / 2, wy - fs * 0.7, cx + lW / 2, wy + fs * 0.7);
+          pg.addColorStop(0, '#7c3aed'); pg.addColorStop(1, '#4c1d95');
+          c.fillStyle = pg; c.strokeStyle = '#c4b5fd'; c.lineWidth = 2.2;
+          c.shadowColor = 'rgba(139,92,246,0.65)'; c.shadowBlur = 16;
+          roundRect(c, cx - lW / 2 - 16, wy - fs * 0.78, lW + 32, fs * 1.48, 12); c.fill(); c.stroke();
+          c.shadowBlur = 0; c.fillStyle = '#ffffff'; c.fillText(ln, cx, wy + 1);
+        } else if (tStyle === 'cyan_electric') {
+          const cyg = c.createLinearGradient(cx - lW / 2, wy - fs * 0.7, cx + lW / 2, wy + fs * 0.7);
+          cyg.addColorStop(0, '#06b6d4'); cyg.addColorStop(1, '#0284c7');
+          c.fillStyle = cyg; c.strokeStyle = '#a5f3fc'; c.lineWidth = 2.2;
+          c.shadowColor = 'rgba(34,211,238,0.6)'; c.shadowBlur = 16;
+          roundRect(c, cx - lW / 2 - 16, wy - fs * 0.78, lW + 32, fs * 1.48, 12); c.fill(); c.stroke();
+          c.shadowBlur = 0; c.fillStyle = '#ffffff'; c.fillText(ln, cx, wy + 1);
+        } else if (tStyle === 'fire_gradient') {
+          const fg = c.createLinearGradient(cx - lW / 2, wy - fs * 0.65, cx + lW / 2, wy + fs * 0.65);
+          fg.addColorStop(0, '#fef08a'); fg.addColorStop(0.45, '#fb923c'); fg.addColorStop(1, '#ef4444');
+          c.fillStyle = fg; c.shadowColor = 'rgba(0,0,0,0.92)'; c.shadowBlur = 12;
+          c.fillText(ln, cx, wy);
+        } else if (tStyle === 'double_outline') {
+          c.lineJoin = 'round';
+          c.strokeStyle = '#020617'; c.lineWidth = Math.max(5, fs * 0.18); c.strokeText(ln, cx, wy);
+          c.strokeStyle = hlColor; c.lineWidth = Math.max(2, fs * 0.06); c.strokeText(ln, cx, wy);
+          c.fillStyle = baseColor; c.fillText(ln, cx, wy);
+        } else if (tStyle === 'brush_highlight') {
+          c.fillStyle = hlColor; c.globalAlpha *= 0.88;
+          roundRect(c, cx - lW / 2 - 12, wy - fs * 0.35, lW + 24, fs * 0.95, 8); c.fill();
+          c.globalAlpha = tp; c.fillStyle = '#0f172a'; c.fillText(ln, cx, wy + 1);
+        } else {
+          c.fillStyle = baseColor;
+          if (!isLightBg) { c.shadowColor = 'rgba(0,0,0,0.75)'; c.shadowBlur = 10; }
+          c.fillText(ln, cx, wy);
+        }
+        c.restore();
+      });
     } else {
       const hlWords = new Set();
       text.replace(/\[\[([^\]]+)\]\]/g, (_, w) => { w.trim().split(/\s+/).forEach(p => hlWords.add(p)); return w; });
@@ -13830,6 +14345,695 @@
   }
 
   // =========================================================
+  // E-COMMERCE PRODUCT PROMO OVERLAY (WhatsApp CTA + 3D Bangla Promo Styles)
+  // =========================================================
+  function drawEcomPromoOverlay(c, W, H, sc, th, t, localT, dur, font, scIdx) {
+    const easeOut = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+    const bounceOut = (x) => {
+      const u = Math.min(1, Math.max(0, x));
+      return 1 - Math.pow(2, -9 * u) * Math.cos(u * Math.PI * 2.2);
+    };
+    const isVert = H > W;
+    const boldFont = `'Anek Bangla', 'Hind Siliguri', 'Noto Sans Bengali', sans-serif`;
+    const scriptFont = `'Galada', 'Atma', 'Tiro Bangla', cursive`;
+
+    // If user uploaded per-scene product photo/video not already drawn as fullscreen_bg, draw it fullscreen underneath!
+    const media = state.sceneMedia && state.sceneMedia[scIdx];
+    if (media && media.el && media.displayMode !== 'fullscreen_bg') {
+      if (media.type === 'video' && state.isPlaying && media.el.paused && !state.isExporting) media.el.play().catch(() => {});
+      const el = media.el;
+      const mw = el.videoWidth || el.naturalWidth || 16;
+      const mh = el.videoHeight || el.naturalHeight || 9;
+      const s = Math.max(W / mw, H / mh);
+      c.save();
+      c.drawImage(el, (W - mw * s) / 2, (H - mh * s) / 2, mw * s, mh * s);
+      c.restore();
+    }
+
+    // 1. TOP-LEFT BRAND BADGE (Shopping bag icon + Brand Name)
+    const brandName = (sc.badge || state.project?.watermark || 'SABA HATBAZAR').trim();
+    const topPad = H * (isVert ? 0.022 : 0.032);
+    const sidePad = W * 0.035;
+    if (brandName) {
+      c.save();
+      const bagS = Math.round(Math.min(W, H) * (isVert ? 0.072 : 0.068));
+      const bx = sidePad;
+      const by = topPad;
+      // Mini colorful shopping bag icon
+      const bagGrad = c.createLinearGradient(bx, by, bx + bagS, by + bagS);
+      bagGrad.addColorStop(0, '#facc15');
+      bagGrad.addColorStop(0.5, '#22c55e');
+      bagGrad.addColorStop(1, '#0284c7');
+      c.fillStyle = bagGrad;
+      roundRect(c, bx, by + bagS * 0.22, bagS, bagS * 0.78, bagS * 0.16);
+      c.fill();
+      c.strokeStyle = '#ffffff';
+      c.lineWidth = Math.max(2, bagS * 0.07);
+      c.beginPath();
+      c.arc(bx + bagS * 0.5, by + bagS * 0.24, bagS * 0.22, Math.PI, 0);
+      c.stroke();
+      // Brand text below/beside bag
+      const bFs = Math.max(11, Math.round(Math.min(W, H) * (isVert ? 0.024 : 0.022)));
+      c.font = `800 ${bFs}px 'Inter', ${boldFont}`;
+      c.textAlign = 'left';
+      c.textBaseline = 'top';
+      c.lineWidth = 3.5;
+      c.strokeStyle = 'rgba(0,0,0,0.65)';
+      c.strokeText(brandName, bx, by + bagS + 4, W * 0.36);
+      c.fillStyle = '#16a34a';
+      c.fillText(brandName, bx, by + bagS + 4, W * 0.36);
+      c.restore();
+    }
+
+    // 2. TOP-RIGHT ANIMATED GREEN WHATSAPP "CALL FOR ORDER" PILL BAR
+    const phoneNum = (sc.phone || '01338-228848').trim();
+    if (phoneNum) {
+      c.save();
+      const slideIn = easeOut(Math.min(1, localT / 0.45));
+      const barH = Math.round(Math.min(W, H) * (isVert ? 0.088 : 0.082));
+      const barW = Math.min(W * (isVert ? 0.48 : 0.34), barH * 4.4);
+      const bx = W - sidePad - barW + (1 - slideIn) * (barW * 0.4);
+      const by = topPad + 2;
+      c.globalAlpha = slideIn;
+
+      // Shadow + Main Emerald Green Pill
+      c.shadowColor = 'rgba(0, 0, 0, 0.38)';
+      c.shadowBlur = 14;
+      c.shadowOffsetY = 4;
+      const gPill = c.createLinearGradient(bx, by, bx + barW, by + barH);
+      gPill.addColorStop(0, '#22c55e');
+      gPill.addColorStop(1, '#16a34a');
+      c.fillStyle = gPill;
+      roundRect(c, bx, by, barW, barH, barH * 0.24);
+      c.fill();
+      c.shadowBlur = 0;
+
+      // Left WhatsApp circle icon
+      const icR = barH * 0.31;
+      const icX = bx + barH * 0.48;
+      const icY = by + barH * 0.5;
+      c.strokeStyle = '#ffffff';
+      c.lineWidth = Math.max(2.2, barH * 0.055);
+      c.beginPath();
+      c.arc(icX, icY, icR, 0.45, Math.PI * 2 + 0.1);
+      c.stroke();
+      // Little phone receiver curve inside WhatsApp bubble
+      c.fillStyle = '#ffffff';
+      c.font = `700 ${Math.round(icR * 1.1)}px sans-serif`;
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillText('✆', icX, icY + 1);
+
+      // Top label "CALL FOR ORDER"
+      const lblFs = Math.max(9, Math.round(barH * 0.22));
+      c.font = `800 ${lblFs}px 'Inter', sans-serif`;
+      c.fillStyle = '#ffffff';
+      c.textAlign = 'left';
+      c.textBaseline = 'middle';
+      const rightX = bx + barH * 0.94;
+      const rightW = barW - barH * 1.08;
+      c.fillText('CALL FOR ORDER', rightX + 4, by + barH * 0.25, rightW);
+
+      // Bottom white inner pill with bold phone number
+      const numH = barH * 0.48;
+      const numY = by + barH * 0.44;
+      c.fillStyle = '#ffffff';
+      roundRect(c, rightX, numY, rightW, numH, numH * 0.35);
+      c.fill();
+
+      const numFs = Math.max(11, Math.round(numH * 0.62));
+      c.font = `800 ${numFs}px 'Inter', sans-serif`;
+      c.fillStyle = '#0f172a';
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      const pulseScale = 1 + 0.025 * Math.sin(t * 5.2);
+      c.save();
+      c.translate(rightX + rightW / 2, numY + numH / 2 + 0.5);
+      c.scale(pulseScale, pulseScale);
+      c.fillText(phoneNum, 0, 0, rightW * 0.92);
+      c.restore();
+      c.restore();
+    }
+
+    // 3. SUBTLE FLOATING ANTI-THEFT WATERMARK (Mid-Frame)
+    if (brandName) {
+      c.save();
+      const wmFs = Math.round(Math.min(W, H) * (isVert ? 0.036 : 0.030));
+      c.font = `700 ${wmFs}px 'Inter', ${boldFont}`;
+      c.fillStyle = 'rgba(255, 255, 255, 0.32)';
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      const wx = W * 0.5 + Math.sin(t * 0.55) * (W * 0.14);
+      const wy = H * 0.46 + Math.cos(t * 0.42) * (H * 0.08);
+      c.fillText(brandName, wx, wy);
+      c.restore();
+    }
+
+    // 4. SIGNATURE PROMO OVERLAY TEXT STYLES (respects Title ON/OFF, Title Size & custom Title Style)
+    const showTitleOn = state.settings.showTitle !== false;
+    const titleScale = (state.settings.titleSize || 100) / 100;
+    const customTStyle = sc.titleStyle || state.project?.titleStyle || 'green_box';
+    const styles = ['cyan_stack', 'gold_box', 'ribbon_banner', 'spec_callout'];
+    const pStyle = sc.promoStyle || styles[scIdx % styles.length];
+    const raw = String(sc.title || '').trim();
+    const matchHi = raw.match(/^(.*?)\[\[([^\]]+)\]\](.*)$/);
+    const preTxt = matchHi ? matchHi[1].trim() : '';
+    const hiTxt = matchHi ? matchHi[2].trim() : raw;
+    const postTxt = matchHi ? matchHi[3].trim() : '';
+    const pop = bounceOut(Math.min(1, localT / 0.48));
+
+    const drawStrokedText = (txt, x, y, fs, fill, strokeColor = '#020617', strokeW = 7, fStr = boldFont, maxW = W * 0.9) => {
+      if (!txt || !showTitleOn) return;
+      const sFs = Math.max(14, Math.round(fs * titleScale));
+      const userCol = (sc.titleColor && sc.titleColor.toLowerCase() !== '#ffffff') ? sc.titleColor : null;
+      const finalFill = (userCol && typeof fill === 'string' && fill.toLowerCase() === '#ffffff') ? userCol : fill;
+      c.save();
+      c.font = `800 ${sFs}px ${fStr}`;
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.lineJoin = 'round';
+      c.shadowColor = 'rgba(0, 0, 0, 0.68)';
+      c.shadowBlur = 14;
+      c.shadowOffsetY = 5;
+      c.lineWidth = strokeW;
+      c.strokeStyle = strokeColor;
+      c.strokeText(txt, x, y, maxW);
+      c.fillStyle = finalFill;
+      c.fillText(txt, x, y, maxW);
+      c.restore();
+    };
+
+    if (!showTitleOn || !raw) {
+      // Title turned OFF or cleared — keep clean product visual + brand badge + WhatsApp CTA
+    } else if (customTStyle && customTStyle !== 'green_box') {
+      const eTb = { x: W * 0.06, y: H * (isVert ? 0.14 : 0.16), w: W * 0.88, h: H * 0.18 };
+      const eFs = Math.round(clamp(W * (isVert ? 0.062 : 0.042) * titleScale, 18, 76));
+      drawKineticTitle(c, eTb, raw, th, font, eFs, localT, false, sc);
+    } else if (pStyle === 'cyan_stack') {
+      // Style A (00:01): White top line + Huge 3D Cyan Stroked Middle + White bottom line
+      const baseY = H * (isVert ? 0.21 : 0.24);
+      const subFs = Math.round(Math.min(W, H) * (isVert ? 0.068 : 0.056));
+      const bigFs = Math.round(Math.min(W, H) * (isVert ? 0.115 : 0.095));
+      c.save();
+      c.translate(W / 2, baseY);
+      c.scale(0.82 + 0.18 * pop, 0.82 + 0.18 * pop);
+      c.translate(-W / 2, -baseY);
+      if (preTxt) drawStrokedText(preTxt, W / 2, baseY - bigFs * 0.78, subFs, '#ffffff', '#0f172a', 7);
+      const cyanG = c.createLinearGradient(0, baseY - bigFs * 0.5, 0, baseY + bigFs * 0.5);
+      cyanG.addColorStop(0, '#67e8f9');
+      cyanG.addColorStop(0.5, '#06b6d4');
+      cyanG.addColorStop(1, '#0284c7');
+      drawStrokedText(hiTxt, W / 2, baseY, bigFs, cyanG, '#082f49', 10);
+      if (postTxt) drawStrokedText(postTxt, W / 2, baseY + bigFs * 0.78, subFs, '#ffffff', '#0f172a', 7);
+      c.restore();
+    } else if (pStyle === 'gold_box') {
+      // Style B (00:03): White top line + Translucent Glass Box with Metallic Gold-Orange 3D Bangla Text
+      const boxY = H * (isVert ? 0.23 : 0.26);
+      const preFs = Math.round(Math.min(W, H) * (isVert ? 0.072 : 0.060));
+      const bigFs = Math.round(Math.min(W, H) * (isVert ? 0.092 : 0.080));
+      c.save();
+      c.translate(W / 2, boxY);
+      c.scale(0.85 + 0.15 * pop, 0.85 + 0.15 * pop);
+      c.translate(-W / 2, -boxY);
+      if (preTxt) drawStrokedText(preTxt, W / 2, boxY - bigFs * 0.92, preFs, '#ffffff', '#0f172a', 7);
+      const boxW = W * (isVert ? 0.88 : 0.68);
+      const boxH = bigFs * 1.48;
+      c.fillStyle = 'rgba(15, 23, 42, 0.56)';
+      roundRect(c, (W - boxW) / 2, boxY - boxH / 2, boxW, boxH, 16);
+      c.fill();
+      c.strokeStyle = 'rgba(251, 191, 36, 0.65)';
+      c.lineWidth = 2;
+      roundRect(c, (W - boxW) / 2, boxY - boxH / 2, boxW, boxH, 16);
+      c.stroke();
+      const goldG = c.createLinearGradient(0, boxY - bigFs * 0.5, 0, boxY + bigFs * 0.5);
+      goldG.addColorStop(0, '#fef08a');
+      goldG.addColorStop(0.5, '#f59e0b');
+      goldG.addColorStop(1, '#ea580c');
+      drawStrokedText(hiTxt, W / 2, boxY + 2, bigFs, goldG, '#431407', 8, boldFont, boxW * 0.92);
+      if (postTxt) drawStrokedText(postTxt, W / 2, boxY + boxH * 0.82, preFs * 0.85, '#ffffff', '#0f172a', 6);
+      c.restore();
+    } else if (pStyle === 'ribbon_banner') {
+      // Style C (00:08 / 00:10): Glossy Red or Blue Rounded Promo Banner + Bold White Stroked Subline
+      const isBlue = sc.bannerColor === 'blue' || (sc.bannerColor !== 'red' && scIdx % 2 === 1);
+      const cy = H * (isVert ? 0.62 : 0.66);
+      const banFs = Math.round(Math.min(W, H) * (isVert ? 0.068 : 0.056));
+      const subFs = Math.round(Math.min(W, H) * (isVert ? 0.062 : 0.050));
+      c.save();
+      const slideUp = easeOut(Math.min(1, localT / 0.42));
+      const yPos = cy + (1 - slideUp) * 32;
+      c.globalAlpha = slideUp;
+      const bw = W * (isVert ? 0.88 : 0.68);
+      const bh = banFs * 1.65;
+      c.shadowColor = 'rgba(0, 0, 0, 0.45)';
+      c.shadowBlur = 18;
+      c.shadowOffsetY = 6;
+      const rGrad = c.createLinearGradient((W - bw) / 2, yPos - bh / 2, (W + bw) / 2, yPos + bh / 2);
+      if (isBlue) {
+        rGrad.addColorStop(0, '#2563eb');
+        rGrad.addColorStop(1, '#1d4ed8');
+      } else {
+        rGrad.addColorStop(0, '#ef4444');
+        rGrad.addColorStop(1, '#b91c1c');
+      }
+      c.fillStyle = rGrad;
+      roundRect(c, (W - bw) / 2, yPos - bh / 2, bw, bh, 14);
+      c.fill();
+      c.shadowBlur = 0;
+      drawStrokedText(hiTxt, W / 2, yPos + 2, banFs, '#ffffff', 'rgba(0,0,0,0.45)', 4, boldFont, bw * 0.92);
+      const lowerTxt = postTxt || preTxt;
+      if (lowerTxt) drawStrokedText(lowerTxt, W / 2, yPos + bh * 0.92, subFs, '#ffffff', '#020617', 7, boldFont, W * 0.88);
+      c.restore();
+    } else if (pStyle === 'flash_sale_drop') {
+      // HYBRID MODE 5: Flash Sale Countdown + Crossed Old Price -> Glowing Offer Price + Discount Starburst
+      const pts = Array.isArray(sc.points) ? sc.points : [];
+      const oldPrice = sc.oldPrice || pts[0] || '৳১,৪৯০';
+      const newPrice = sc.newPrice || pts[1] || '৳৭৯০';
+      const offBadge = sc.discount || pts[2] || '৫০% ছাড়';
+      const trustTxt = sc.trustLine || pts[3] || '🚚 ফ্রি হোম ডেলিভারি • ক্যাশ অন ডেলিভারি';
+
+      // Top pulsing Flash Sale Countdown Strip
+      const stripY = H * (isVert ? 0.145 : 0.17);
+      const stripW = W * (isVert ? 0.86 : 0.62);
+      const stripH = Math.round(Math.min(W, H) * (isVert ? 0.068 : 0.064));
+      c.save();
+      const pulse = 1 + 0.025 * Math.sin(t * 7);
+      c.translate(W / 2, stripY);
+      c.scale(pulse, pulse);
+      c.translate(-W / 2, -stripY);
+      const sg = c.createLinearGradient((W - stripW) / 2, stripY, (W + stripW) / 2, stripY);
+      sg.addColorStop(0, '#dc2626');
+      sg.addColorStop(0.5, '#ea580c');
+      sg.addColorStop(1, '#dc2626');
+      c.fillStyle = sg;
+      roundRect(c, (W - stripW) / 2, stripY - stripH / 2, stripW, stripH, stripH / 2);
+      c.fill();
+      c.strokeStyle = '#fde047';
+      c.lineWidth = 2;
+      roundRect(c, (W - stripW) / 2, stripY - stripH / 2, stripW, stripH, stripH / 2);
+      c.stroke();
+      const remSec = Math.max(0, 8099 - Math.floor(t));
+      const hh = String(Math.floor(remSec / 3600)).padStart(2, '0');
+      const mm = String(Math.floor((remSec % 3600) / 60)).padStart(2, '0');
+      const ss = String(remSec % 60).padStart(2, '0');
+      c.fillStyle = '#ffffff';
+      c.font = `800 ${Math.round(stripH * 0.46)}px ${boldFont}`;
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillText(`⚡ ফ্ল্যাশ সেল শেষ হতে বাকি: ${hh}:${mm}:${ss}`, W / 2, stripY + 1, stripW * 0.92);
+      c.restore();
+
+      // Main Offer Headline
+      const hFs = Math.round(Math.min(W, H) * (isVert ? 0.074 : 0.062));
+      drawStrokedText(hiTxt, W / 2, H * (isVert ? 0.25 : 0.29), hFs, '#fde047', '#450a0a', 8);
+
+      // Center-Lower Price Drop Card + Rotating Starburst Discount Badge
+      const cardW = W * (isVert ? 0.84 : 0.58);
+      const cardH = H * (isVert ? 0.22 : 0.28);
+      const cardX = (W - cardW) / 2;
+      const cardY = H * (isVert ? 0.56 : 0.46) + (1 - pop) * 26;
+      c.save();
+      c.fillStyle = 'rgba(15, 10, 22, 0.82)';
+      roundRect(c, cardX, cardY, cardW, cardH, 22);
+      c.fill();
+      c.strokeStyle = '#f59e0b';
+      c.lineWidth = 2.5;
+      roundRect(c, cardX, cardY, cardW, cardH, 22);
+      c.stroke();
+
+      // Old Price with animated diagonal red slash
+      const oldFs = Math.round(cardH * 0.23);
+      c.font = `700 ${oldFs}px ${boldFont}`;
+      c.fillStyle = '#cbd5e1';
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      const oldY = cardY + cardH * 0.28;
+      c.fillText(`আগের মূল্য: ${oldPrice}`, W / 2, oldY);
+      const ow = c.measureText(oldPrice).width;
+      c.strokeStyle = '#ef4444';
+      c.lineWidth = 4;
+      c.beginPath();
+      c.moveTo(W / 2 + ow * 0.05, oldY + oldFs * 0.35);
+      c.lineTo(W / 2 + ow * 1.15, oldY - oldFs * 0.35);
+      c.stroke();
+
+      // Glowing Offer Price
+      const newFs = Math.round(cardH * 0.42);
+      const pg = c.createLinearGradient(0, cardY + cardH * 0.45, 0, cardY + cardH * 0.9);
+      pg.addColorStop(0, '#fef08a');
+      pg.addColorStop(0.5, '#facc15');
+      pg.addColorStop(1, '#f97316');
+      drawStrokedText(`অফার মূল্য: ${newPrice}`, W / 2, cardY + cardH * 0.68, newFs, pg, '#431407', 7, boldFont, cardW * 0.9);
+
+      // Discount Starburst Circle on top-right of price card
+      const sbR = Math.min(W, H) * (isVert ? 0.092 : 0.082);
+      const sbX = cardX + cardW - sbR * 0.42;
+      const sbY = cardY - sbR * 0.15;
+      c.save();
+      c.translate(sbX, sbY);
+      c.rotate(Math.sin(t * 3.2) * 0.12);
+      c.fillStyle = '#ef4444';
+      c.beginPath();
+      c.arc(0, 0, sbR, 0, Math.PI * 2);
+      c.fill();
+      c.strokeStyle = '#fef08a';
+      c.lineWidth = 3;
+      c.stroke();
+      c.fillStyle = '#ffffff';
+      c.font = `800 ${Math.round(sbR * 0.48)}px ${boldFont}`;
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillText(offBadge, 0, 1, sbR * 1.7);
+      c.restore();
+      c.restore();
+
+      // Bottom Trust Strip
+      const trFs = Math.round(Math.min(W, H) * (isVert ? 0.032 : 0.026));
+      drawStrokedText(trustTxt, W / 2, H * (isVert ? 0.83 : 0.80), trFs, '#86efac', '#052e16', 5);
+    } else if (pStyle === 'luxury_editorial') {
+      // HYBRID MODE 6: Luxury Fashion / Perfume Double Champagne-Gold Frame + Shimmering Serif Editorial
+      const pad = Math.min(W, H) * 0.045;
+      c.save();
+      c.strokeStyle = 'rgba(229, 192, 123, 0.72)';
+      c.lineWidth = 1.6;
+      c.strokeRect(pad, H * 0.125, W - pad * 2, H * 0.75);
+      c.strokeStyle = 'rgba(229, 192, 123, 0.28)';
+      c.lineWidth = 1;
+      c.strokeRect(pad + 7, H * 0.125 + 7, W - pad * 2 - 14, H * 0.75 - 14);
+      c.restore();
+
+      const luxFont = `'Tiro Bangla', 'Noto Serif Bengali', serif`;
+      const hFs = Math.round(Math.min(W, H) * (isVert ? 0.078 : 0.066));
+      const shimmerX = ((t * 180) % (W * 1.4)) - W * 0.2;
+      const goldSh = c.createLinearGradient(shimmerX, 0, shimmerX + W * 0.35, 0);
+      goldSh.addColorStop(0, '#d4af37');
+      goldSh.addColorStop(0.5, '#fff6d6');
+      goldSh.addColorStop(1, '#c59b38');
+      if (preTxt) drawStrokedText(preTxt, W / 2, H * (isVert ? 0.23 : 0.25), Math.round(hFs * 0.62), '#e2e8f0', 'rgba(0,0,0,0.7)', 4, luxFont);
+      drawStrokedText(hiTxt, W / 2, H * (isVert ? 0.31 : 0.35), hFs, goldSh, '#1c1917', 6, luxFont);
+
+      // Frosted Editorial Pill at Bottom
+      const pillTxt = postTxt || (Array.isArray(sc.points) && sc.points[0]) || 'LIMITED EDITION • প্রিমিয়াম কালেকশন';
+      const pFs = Math.round(Math.min(W, H) * (isVert ? 0.032 : 0.026));
+      const pw = W * (isVert ? 0.80 : 0.56);
+      const ph = pFs * 2.2;
+      const py = H * (isVert ? 0.78 : 0.76);
+      c.save();
+      c.fillStyle = 'rgba(12, 10, 9, 0.72)';
+      roundRect(c, (W - pw) / 2, py - ph / 2, pw, ph, ph / 2);
+      c.fill();
+      c.strokeStyle = '#e5c07b';
+      c.lineWidth = 1.4;
+      roundRect(c, (W - pw) / 2, py - ph / 2, pw, ph, ph / 2);
+      c.stroke();
+      c.fillStyle = '#fef3c7';
+      c.font = `600 ${pFs}px ${luxFont}`;
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillText(pillTxt, W / 2, py + 1, pw * 0.9);
+      c.restore();
+    } else if (pStyle === 'tech_hud_specs') {
+      // HYBRID MODE 7: Gadget / Tech Unboxing Cyber-Cyan HUD Spec Card + Animated Laser Scan
+      const pts = (Array.isArray(sc.points) && sc.points.length) ? sc.points.slice(0, 4) : ['ব্যাটারি ৪৮ ঘণ্টা', 'ওয়াটারপ্রুফ IP68', '১ বছর ওয়ারেন্টি', 'ফাস্ট চার্জিং'];
+      const hFs = Math.round(Math.min(W, H) * (isVert ? 0.072 : 0.060));
+      drawStrokedText(hiTxt, W / 2, H * (isVert ? 0.19 : 0.21), hFs, '#22d3ee', '#082f49', 7);
+
+      const boxW = W * (isVert ? 0.88 : 0.68);
+      const boxH = H * (isVert ? 0.32 : 0.38);
+      const bx = (W - boxW) / 2;
+      const by = H * (isVert ? 0.52 : 0.44);
+      c.save();
+      c.fillStyle = 'rgba(2, 12, 27, 0.78)';
+      roundRect(c, bx, by, boxW, boxH, 16);
+      c.fill();
+      c.strokeStyle = 'rgba(34, 211, 238, 0.65)';
+      c.lineWidth = 2;
+      roundRect(c, bx, by, boxW, boxH, 16);
+      c.stroke();
+
+      // Animated Cyber Scan Line
+      const scanY = by + ((t * 95) % boxH);
+      const scanG = c.createLinearGradient(bx, scanY, bx + boxW, scanY);
+      scanG.addColorStop(0, 'rgba(34,211,238,0)');
+      scanG.addColorStop(0.5, 'rgba(34,211,238,0.45)');
+      scanG.addColorStop(1, 'rgba(34,211,238,0)');
+      c.fillStyle = scanG;
+      c.fillRect(bx + 2, scanY, boxW - 4, 2.5);
+
+      // 2x2 Spec Pills Grid
+      const cols = 2;
+      const rows = Math.ceil(pts.length / 2);
+      const pad = 12;
+      const cw = (boxW - pad * (cols + 1)) / cols;
+      const ch = (boxH - pad * (rows + 1)) / rows;
+      pts.forEach((sp, idx) => {
+        const spAnim = easeOut((localT - idx * 0.22) / 0.35);
+        if (spAnim <= 0) return;
+        const col = idx % 2;
+        const row = Math.floor(idx / 2);
+        const cx = bx + pad + col * (cw + pad);
+        const cy = by + pad + row * (ch + pad) + (1 - spAnim) * 14;
+        c.save();
+        c.globalAlpha = spAnim;
+        c.fillStyle = 'rgba(14, 116, 144, 0.32)';
+        roundRect(c, cx, cy, cw, ch, 12);
+        c.fill();
+        c.strokeStyle = 'rgba(103, 232, 249, 0.55)';
+        c.lineWidth = 1.2;
+        roundRect(c, cx, cy, cw, ch, 12);
+        c.stroke();
+        c.fillStyle = '#ecfeff';
+        c.font = `700 ${Math.round(Math.min(ch * 0.34, cw * 0.13))}px ${boldFont}`;
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText(`⚡ ${sp}`, cx + cw / 2, cy + ch / 2 + 1, cw * 0.9);
+        c.restore();
+      });
+      c.restore();
+    } else if (pStyle === 'review_social_proof') {
+      // HYBRID MODE 8: 5-Star Verified Customer Review Card + Live Order Counter Ticker
+      const pts = Array.isArray(sc.points) ? sc.points : [];
+      const buyerName = sc.buyer || pts[0] || 'তানভীর আহমেদ • ঢাকা';
+      const proofTicker = sc.proofTicker || pts[1] || '🔥 গত ২৪ ঘণ্টায় ৩৪০+ ক্রেতা অর্ডার করেছেন';
+
+      const cardW = W * (isVert ? 0.88 : 0.64);
+      const cardH = H * (isVert ? 0.27 : 0.34);
+      const cx = (W - cardW) / 2;
+      const cy = H * (isVert ? 0.54 : 0.45) + (1 - pop) * 24;
+      c.save();
+      c.shadowColor = 'rgba(0,0,0,0.45)';
+      c.shadowBlur = 22;
+      c.fillStyle = 'rgba(255, 255, 255, 0.94)';
+      roundRect(c, cx, cy, cardW, cardH, 20);
+      c.fill();
+      c.shadowBlur = 0;
+
+      // Animated 5 Golden Stars
+      const starCount = Math.min(5, Math.max(1, Math.floor((localT / 0.18) + 1)));
+      const stFs = Math.round(cardH * 0.18);
+      c.font = `800 ${stFs}px sans-serif`;
+      c.fillStyle = '#f59e0b';
+      c.textAlign = 'left';
+      c.textBaseline = 'middle';
+      c.fillText('★'.repeat(starCount) + '☆'.repeat(5 - starCount), cx + 20, cy + cardH * 0.22);
+
+      // Verified Buyer Green Pill
+      const vFs = Math.round(cardH * 0.105);
+      c.font = `700 ${vFs}px ${boldFont}`;
+      c.fillStyle = '#15803d';
+      c.textAlign = 'right';
+      c.fillText('✅ ভেরিফায়েড ক্রেতা', cx + cardW - 20, cy + cardH * 0.22);
+
+      // Review Quote
+      const qFs = Math.round(cardH * 0.155);
+      c.font = `700 ${qFs}px ${boldFont}`;
+      c.fillStyle = '#0f172a';
+      c.textAlign = 'center';
+      c.fillText(`“${hiTxt}”`, W / 2, cy + cardH * 0.55, cardW * 0.9);
+
+      // Buyer Name
+      c.font = `600 ${Math.round(cardH * 0.115)}px ${boldFont}`;
+      c.fillStyle = '#475569';
+      c.fillText(`— ${buyerName}`, W / 2, cy + cardH * 0.82);
+      c.restore();
+
+      // Live Social-Proof Order Ticker below card
+      const tkW = W * (isVert ? 0.84 : 0.56);
+      const tkH = Math.round(Math.min(W, H) * (isVert ? 0.062 : 0.056));
+      const tkY = cy + cardH + 22;
+      c.save();
+      c.fillStyle = 'rgba(15, 23, 42, 0.86)';
+      roundRect(c, (W - tkW) / 2, tkY, tkW, tkH, tkH / 2);
+      c.fill();
+      c.strokeStyle = '#f59e0b';
+      c.lineWidth = 1.6;
+      roundRect(c, (W - tkW) / 2, tkY, tkW, tkH, tkH / 2);
+      c.stroke();
+      c.fillStyle = '#fef08a';
+      c.font = `700 ${Math.round(tkH * 0.46)}px ${boldFont}`;
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillText(proofTicker, W / 2, tkY + tkH / 2 + 1, tkW * 0.92);
+      c.restore();
+    } else if (pStyle === 'real_vs_fake') {
+      // HYBRID MODE 9: Real vs Fake / Before vs After High-CTR Split Booster Overlay
+      const pts = Array.isArray(sc.points) ? sc.points : [];
+      const badTxt = pts[0] || 'সাধারণ / নকল মান';
+      const goodTxt = pts[1] || 'আমাদের ১০০% অরিজিনাল';
+      const hFs = Math.round(Math.min(W, H) * (isVert ? 0.068 : 0.058));
+      drawStrokedText(hiTxt, W / 2, H * (isVert ? 0.19 : 0.20), hFs, '#fef08a', '#020617', 7);
+
+      const cw = W * (isVert ? 0.42 : 0.34);
+      const ch = H * (isVert ? 0.24 : 0.30);
+      const cy = H * (isVert ? 0.56 : 0.48);
+      const leftX = W * 0.5 - cw - 10;
+      const rightX = W * 0.5 + 10;
+
+      // Left RED (Fake/Ordinary) Card
+      c.save();
+      c.fillStyle = 'rgba(127, 29, 29, 0.88)';
+      roundRect(c, leftX, cy, cw, ch, 18);
+      c.fill();
+      c.strokeStyle = '#f87171';
+      c.lineWidth = 2.2;
+      roundRect(c, leftX, cy, cw, ch, 18);
+      c.stroke();
+      c.fillStyle = '#fecaca';
+      c.font = `800 ${Math.round(ch * 0.24)}px ${boldFont}`;
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillText('✕ সাধারণ', leftX + cw / 2, cy + ch * 0.30);
+      c.fillStyle = '#ffffff';
+      c.font = `700 ${Math.round(ch * 0.16)}px ${boldFont}`;
+      c.fillText(badTxt, leftX + cw / 2, cy + ch * 0.66, cw * 0.88);
+
+      // Right EMERALD-GOLD (Original) Card
+      c.fillStyle = 'rgba(6, 78, 59, 0.90)';
+      roundRect(c, rightX, cy, cw, ch, 18);
+      c.fill();
+      c.strokeStyle = '#34d399';
+      c.lineWidth = 2.6;
+      roundRect(c, rightX, cy, cw, ch, 18);
+      c.stroke();
+      c.fillStyle = '#6ee7b7';
+      c.font = `800 ${Math.round(ch * 0.24)}px ${boldFont}`;
+      c.fillText('✓ অরিজিনাল', rightX + cw / 2, cy + ch * 0.30);
+      c.fillStyle = '#ffffff';
+      c.font = `700 ${Math.round(ch * 0.16)}px ${boldFont}`;
+      c.fillText(goodTxt, rightX + cw / 2, cy + ch * 0.66, cw * 0.88);
+
+      // Center Glowing VS Circle
+      const vr = Math.min(W, H) * 0.058;
+      c.fillStyle = '#f59e0b';
+      c.beginPath();
+      c.arc(W / 2, cy + ch / 2, vr, 0, Math.PI * 2);
+      c.fill();
+      c.strokeStyle = '#ffffff';
+      c.lineWidth = 3;
+      c.stroke();
+      c.fillStyle = '#0f172a';
+      c.font = `900 ${Math.round(vr * 0.9)}px 'Inter', sans-serif`;
+      c.fillText('VS', W / 2, cy + ch / 2 + 1);
+      c.restore();
+    } else if (pStyle === 'combo_bundle') {
+      // HYBRID MODE 10: 3-in-1 Combo Pack + Free Gift Value Stack + CTA Ribbon
+      const pts = (Array.isArray(sc.points) && sc.points.length) ? sc.points.slice(0, 3) : ['মেইন প্রিমিয়াম প্রোডাক্ট', 'ফ্রি বোনাস গিফট প্যাক', 'সারা দেশে ফ্রি ডেলিভারি'];
+      const hFs = Math.round(Math.min(W, H) * (isVert ? 0.072 : 0.058));
+      drawStrokedText(hiTxt, W / 2, H * (isVert ? 0.19 : 0.20), hFs, '#facc15', '#3b0764', 8);
+
+      const pw = W * (isVert ? 0.86 : 0.62);
+      const ph = Math.min(H * 0.088, isVert ? 68 : 66);
+      const startY = H * (isVert ? 0.48 : 0.40);
+      pts.forEach((item, idx) => {
+        const sp = easeOut((localT - idx * 0.24) / 0.38);
+        if (sp <= 0) return;
+        const px = (W - pw) / 2;
+        const py = startY + idx * (ph + 12) + (1 - sp) * 20;
+        c.save();
+        c.globalAlpha = sp;
+        const bgG = c.createLinearGradient(px, py, px + pw, py);
+        bgG.addColorStop(0, 'rgba(59, 7, 100, 0.88)');
+        bgG.addColorStop(1, 'rgba(126, 34, 206, 0.84)');
+        c.fillStyle = bgG;
+        roundRect(c, px, py, pw, ph, 14);
+        c.fill();
+        c.strokeStyle = '#facc15';
+        c.lineWidth = 1.8;
+        roundRect(c, px, py, pw, ph, 14);
+        c.stroke();
+
+        // Left check pill
+        c.fillStyle = '#22c55e';
+        c.beginPath();
+        c.arc(px + ph * 0.5, py + ph / 2, ph * 0.27, 0, Math.PI * 2);
+        c.fill();
+        c.fillStyle = '#ffffff';
+        c.font = `800 ${Math.round(ph * 0.32)}px sans-serif`;
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText('✓', px + ph * 0.5, py + ph / 2 + 1);
+
+        // Text
+        c.fillStyle = '#ffffff';
+        c.font = `700 ${Math.round(ph * 0.38)}px ${boldFont}`;
+        c.textAlign = 'left';
+        c.fillText(item, px + ph * 0.95, py + ph / 2 + 1, pw * 0.62);
+
+        // Right FREE / GIFT pill
+        const tag = idx === 0 ? 'মেন প্যাক' : 'ফ্রি!';
+        const tw = ph * 1.45;
+        c.fillStyle = idx === 0 ? '#f59e0b' : '#22c55e';
+        roundRect(c, px + pw - tw - 10, py + ph * 0.22, tw, ph * 0.56, 999);
+        c.fill();
+        c.fillStyle = '#0f172a';
+        c.font = `800 ${Math.round(ph * 0.26)}px ${boldFont}`;
+        c.textAlign = 'center';
+        c.fillText(tag, px + pw - tw / 2 - 10, py + ph / 2 + 1);
+        c.restore();
+      });
+    } else {
+      // Style D (00:12 / 00:25 / 00:29): Big Cyan/Gold Spec Headline + White Cursive Script Subtitle
+      const cy = H * (isVert ? 0.76 : 0.72);
+      const bigFs = Math.round(Math.min(W, H) * (isVert ? 0.125 : 0.105));
+      const scFs = Math.round(Math.min(W, H) * (isVert ? 0.068 : 0.056));
+      const accent = sc.accentColor || (scIdx % 2 === 0 ? '#06b6d4' : '#f59e0b');
+      c.save();
+      c.translate(W / 2, cy);
+      c.scale(0.84 + 0.16 * pop, 0.84 + 0.16 * pop);
+      c.translate(-W / 2, -cy);
+      drawStrokedText(hiTxt, W / 2, cy - scFs * 0.55, bigFs, accent, '#020617', 9, `'Inter', ${boldFont}`);
+      const subSpec = postTxt || preTxt;
+      if (subSpec) {
+        c.save();
+        c.font = `italic 700 ${scFs}px ${scriptFont}`;
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.lineWidth = 5;
+        c.strokeStyle = 'rgba(0,0,0,0.75)';
+        c.strokeText(subSpec, W / 2, cy + bigFs * 0.42, W * 0.9);
+        c.fillStyle = '#ffffff';
+        c.fillText(subSpec, W / 2, cy + bigFs * 0.42, W * 0.9);
+        c.restore();
+      }
+      c.restore();
+    }
+
+    // 5. SIGNATURE LIME-GREEN NEON LENS-FLARE FLASH ON SCENE CUT (00:07 / 00:11)
+    if (localT < 0.34) {
+      const fp = 1 - (localT / 0.34);
+      c.save();
+      const fx = W * (0.25 + 0.5 * (scIdx % 2));
+      const fy = H * 0.48;
+      const fg = c.createRadialGradient(fx, fy, 8, fx, fy, Math.max(W, H) * 0.65);
+      fg.addColorStop(0, `rgba(134, 239, 172, ${(0.82 * fp).toFixed(3)})`);
+      fg.addColorStop(0.4, `rgba(74, 222, 128, ${(0.45 * fp).toFixed(3)})`);
+      fg.addColorStop(1, 'rgba(34, 197, 94, 0)');
+      c.fillStyle = fg;
+      c.fillRect(0, 0, W, H);
+      c.restore();
+    }
+  }
+
+  // =========================================================
   // FERAR POTH (ফেরার পথ) — CINEMATIC ISLAMIC MOTION ENGINE
   // =========================================================
   function drawFerarPothScene(c, W, H, sc, th, t, localT, dur, font, scIdx) {
@@ -13915,6 +15119,7 @@
 
     // Helper: Parse [[highlight]] segments and draw centered wrapped multi-line rich text
     const drawRichLines = (rawText, cx, startY, maxW, fontSize, lineH, fontStr, baseColor = '#f8f5ef', hiColor = '#f2b366', centerVert = false) => {
+      if (state.settings.showTitle === false && rawText === (sc.title || '')) return startY;
       const clean = String(rawText || '').trim();
       if (!clean) return startY;
       // Tokenize keeping [[...]] markers
@@ -14999,6 +16204,8 @@
       drawZikrullahScene(c, W, H, sc, th, t, localT, dur, font, scIdx);
     } else if (sc.type === 'ferar_poth_card') {
       drawFerarPothScene(c, W, H, sc, th, t, localT, dur, font, scIdx);
+    } else if (sc.type === 'ecom_promo_overlay') {
+      drawEcomPromoOverlay(c, W, H, sc, th, t, localT, dur, font, scIdx);
     } else if (sc.type === 'vs_split') {
       drawVsSplitScene(c, W, H, sc, th, t, localT, dur, font);
     } else if (sc.type === 'bangla_cartoon') {
@@ -15011,7 +16218,7 @@
       renderBanglaCartoonScene(c, W, H, { ...sc, subtitle: cartoonSub }, localT);
     } else {
       // 2. Title (auto-wrapped strictly inside titleBox)
-      if (sc.title) {
+      if (sc.title && state.settings.showTitle !== false) {
         const tb = lay.titleBox;
         const titleScale = (state.settings.titleSize || 100) / 100;
         const fs = Math.round(clamp(W * (aspect === '9:16' ? 0.056 : 0.036) * titleScale, 16, 72));
@@ -15043,7 +16250,7 @@
     const cKf = evaluateKeyframes(sc.keyframes, sc.character?.pose || 'explaining', sc.character?.expression || 'happy', localT, dur, prevSc?.character?.pose || null);
     const prevPose = cKf.fromPose;
     const poseBlend = cKf.blend;
-    if (lay.charBox && !['whiteboard_board', 'waqt_explainer', 'sketch_explainer', 'news_doc', 'chat_story', 'doodle_story', 'ayah_scroll', 'quran_recite', 'paper_cutout', 'podcast_frame', 'polaroid_notebook', 'apple_notes', 'tweet_card', 'timeline_scroll', 'dark_quote', 'vs_split', 'bangla_cartoon'].includes(sc.type)) {
+    if (lay.charBox && !['whiteboard_board', 'waqt_explainer', 'sketch_explainer', 'news_doc', 'chat_story', 'doodle_story', 'ayah_scroll', 'quran_recite', 'paper_cutout', 'podcast_frame', 'polaroid_notebook', 'apple_notes', 'tweet_card', 'timeline_scroll', 'dark_quote', 'vs_split', 'bangla_cartoon', 'ferar_poth_card', 'ecom_promo_overlay', 'zikrullah_card'].includes(sc.type)) {
       if (sc.type === 'dialogue') {
         const halfW = lay.charBox.w * 0.48;
         const leftBox = { x: lay.charBox.x, y: lay.charBox.y, w: halfW, h: lay.charBox.h };
@@ -16079,7 +17286,7 @@
     if (!payload || !payload.project) return;
     state.project = payload.project;
     if (payload.settings) Object.assign(state.settings, payload.settings);
-    state.sceneMedia = {};
+    revokeAllSceneMedia();
     if (payload.mediaBlobs) {
       for (const [idx, m] of Object.entries(payload.mediaBlobs)) {
         attachMediaBlob(Number(idx), m.blob, m.type, m.displayMode);
@@ -16109,17 +17316,34 @@
       const data = await loadSlot(key).catch(() => null);
       const div = document.createElement('div');
       div.className = 'flex items-center justify-between bg-slate-900 border border-slate-800 rounded-xl p-2.5 text-xs';
-      div.innerHTML = `
-        <div>
-          <div class="font-bold text-slate-100">স্লট ${i}: ${data ? data.title : 'খালি'}</div>
-          <div class="text-[10px] text-slate-400">${data ? data.savedAt : 'কিছু সেভ করা নেই'}</div>
-        </div>
-        <div class="flex gap-1.5">
-          <button class="slot-save px-2 py-1 rounded bg-amber-500 text-slate-950 font-bold text-[11px]" data-key="${key}">সেভ</button>
-          <button class="slot-load px-2 py-1 rounded bg-slate-800 text-emerald-300 font-semibold text-[11px]" data-key="${key}" ${data ? '' : 'disabled'}>লোড</button>
-          <button class="slot-del px-2 py-1 rounded bg-rose-950 text-rose-300 text-[11px]" data-key="${key}" ${data ? '' : 'disabled'}>✕</button>
-        </div>
-      `;
+      const infoWrap = document.createElement('div');
+      const titleEl = document.createElement('div');
+      titleEl.className = 'font-bold text-slate-100';
+      titleEl.textContent = `স্লট ${i}: ${data && data.title ? data.title : 'খালি'}`;
+      const savedEl = document.createElement('div');
+      savedEl.className = 'text-[10px] text-slate-400';
+      savedEl.textContent = data && data.savedAt ? String(data.savedAt) : 'কিছু সেভ করা নেই';
+      infoWrap.append(titleEl, savedEl);
+
+      const btnWrap = document.createElement('div');
+      btnWrap.className = 'flex gap-1.5';
+      const saveBtn = document.createElement('button');
+      saveBtn.className = 'slot-save px-2 py-1 rounded bg-amber-500 text-slate-950 font-bold text-[11px]';
+      saveBtn.dataset.key = key;
+      saveBtn.textContent = 'সেভ';
+      const loadBtn = document.createElement('button');
+      loadBtn.className = 'slot-load px-2 py-1 rounded bg-slate-800 text-emerald-300 font-semibold text-[11px]';
+      loadBtn.dataset.key = key;
+      loadBtn.disabled = !data;
+      loadBtn.textContent = 'লোড';
+      const delBtn = document.createElement('button');
+      delBtn.className = 'slot-del px-2 py-1 rounded bg-rose-950 text-rose-300 text-[11px]';
+      delBtn.dataset.key = key;
+      delBtn.disabled = !data;
+      delBtn.textContent = '✕';
+      btnWrap.append(saveBtn, loadBtn, delBtn);
+
+      div.append(infoWrap, btnWrap);
       cont.appendChild(div);
     }
     cont.querySelectorAll('.slot-save').forEach((b) => b.onclick = async () => {
@@ -16150,19 +17374,40 @@
   // =========================================================
   // 15. UI SYNC & EVENT LISTENERS
   // =========================================================
+  function revokeSceneMedia(scIdx) {
+    const prev = state.sceneMedia[scIdx];
+    if (prev) {
+      if (prev.type === 'video' && prev.el) {
+        try { prev.el.pause(); prev.el.removeAttribute('src'); prev.el.load(); } catch (e) {}
+      }
+      if (prev.objectUrl) {
+        try { URL.revokeObjectURL(prev.objectUrl); } catch (e) {}
+      }
+      delete state.sceneMedia[scIdx];
+    }
+  }
+
+  function revokeAllSceneMedia() {
+    for (const key of Object.keys(state.sceneMedia)) {
+      revokeSceneMedia(key);
+    }
+    state.sceneMedia = {};
+  }
+
   function attachMediaBlob(scIdx, blob, type, displayMode) {
+    revokeSceneMedia(scIdx);
     const url = URL.createObjectURL(blob);
     if (type === 'video') {
       const vid = document.createElement('video');
       vid.preload = 'auto';
       vid.src = url; vid.muted = true; vid.loop = true; vid.playsInline = true;
       vid.onloadeddata = () => { vid.play().catch(() => {}); drawPreviewNow(); };
-      state.sceneMedia[scIdx] = { type: 'video', el: vid, blob, displayMode };
+      state.sceneMedia[scIdx] = { type: 'video', el: vid, blob, displayMode, objectUrl: url };
     } else {
       const img = new Image();
       img.src = url;
       img.onload = () => drawPreviewNow();
-      state.sceneMedia[scIdx] = { type: 'image', el: img, blob, displayMode };
+      state.sceneMedia[scIdx] = { type: 'image', el: img, blob, displayMode, objectUrl: url };
     }
   }
 
@@ -16206,7 +17451,13 @@
       const btn = document.createElement('button');
       const active = i === state.selectedSceneIdx;
       btn.className = `w-full text-left px-2.5 py-2 rounded-xl text-xs border transition flex justify-between items-center ${active ? 'bg-amber-500/20 border-amber-500 text-amber-200 font-bold' : 'bg-slate-900 border-slate-800 text-slate-300 hover:bg-slate-800'}`;
-      btn.innerHTML = `<span class="truncate">#${i + 1} [${sc.type}] ${sc.title || (sc.subtitle ? sc.subtitle.slice(0, 26) : 'শিরোনামহীন')}</span><span class="text-[10px] font-mono ml-2">${sc.duration}s</span>`;
+      const labelSpan = document.createElement('span');
+      labelSpan.className = 'truncate';
+      labelSpan.textContent = `#${i + 1} [${sc.type || 'hook'}] ${sc.title || (sc.subtitle ? sc.subtitle.slice(0, 26) : 'শিরোনামহীন')}`;
+      const durSpan = document.createElement('span');
+      durSpan.className = 'text-[10px] font-mono ml-2';
+      durSpan.textContent = `${sc.duration}s`;
+      btn.append(labelSpan, durSpan);
       btn.onclick = () => {
         state.selectedSceneIdx = i;
         state.currentTime = getIntroOffset() + sc.voice[0] + 0.4;
@@ -16279,6 +17530,7 @@
     $('themeSelect').value = state.project.theme || 'royal_gold';
     $('fontSelect').value = state.settings.font;
     $('storyModeToggle').checked = state.settings.storyMode;
+    if ($('showTitleToggle')) $('showTitleToggle').checked = state.settings.showTitle !== false;
     $('cleanModeToggle').checked = state.settings.cleanMode;
     $('safeZoneToggle').checked = state.settings.safeZone;
     $('progressBarToggle').checked = state.settings.progressBar;
@@ -16448,7 +17700,7 @@
             state.project.subtitleStyle = srcProj.subtitleStyle;
             state.settings.subStyle = srcProj.subtitleStyle;
           }
-          const universalTypes = new Set(['news_doc', 'whiteboard_board', 'waqt_explainer', 'sketch_explainer', 'chat_story', 'doodle_story', 'ayah_scroll', 'quran_recite', 'paper_cutout', 'podcast_frame', 'polaroid_notebook', 'apple_notes', 'tweet_card', 'timeline_scroll', 'dark_quote', 'vs_split', 'kinetic_text', 'bangla_cartoon', 'zikrullah_card', 'ferar_poth_card']);
+          const universalTypes = new Set(['news_doc', 'whiteboard_board', 'waqt_explainer', 'sketch_explainer', 'chat_story', 'doodle_story', 'ayah_scroll', 'quran_recite', 'paper_cutout', 'podcast_frame', 'polaroid_notebook', 'apple_notes', 'tweet_card', 'timeline_scroll', 'dark_quote', 'vs_split', 'kinetic_text', 'bangla_cartoon', 'zikrullah_card', 'ferar_poth_card', 'ecom_promo_overlay']);
           state.project.scenes.forEach((sc) => {
             if (refSc.bg) sc.bg = refSc.bg;
             if (refSc.enter && ['dip_to_white', 'red_blur_flash'].includes(refSc.enter)) sc.enter = refSc.enter;
@@ -16462,6 +17714,13 @@
               if (refSc.reciteStyle) sc.reciteStyle = refSc.reciteStyle; else delete sc.reciteStyle;
               if (refSc.zStyle) sc.zStyle = refSc.zStyle; else delete sc.zStyle;
               if (refSc.type === 'ferar_poth_card') delete sc.fpStyle;
+              if (refSc.type === 'ecom_promo_overlay') {
+                const hybridStyles = ['flash_sale_drop', 'luxury_editorial', 'tech_hud_specs', 'review_social_proof', 'real_vs_fake', 'combo_bundle'];
+                if (refSc.promoStyle && hybridStyles.includes(refSc.promoStyle)) sc.promoStyle = refSc.promoStyle;
+                else delete sc.promoStyle;
+                if (refSc.phone && !sc.phone) sc.phone = refSc.phone;
+                if (refSc.badge && !sc.badge) sc.badge = refSc.badge;
+              }
               if (refSc.accentColor) sc.accentColor = refSc.accentColor;
               if (refSc.bottomTone) sc.bottomTone = refSc.bottomTone; else delete sc.bottomTone;
               if (refSc.silhouette) sc.silhouette = refSc.silhouette; else delete sc.silhouette;
@@ -16738,8 +17997,15 @@
       else if (sc.type === 'outro') sc.cta = ex;
       else if (sc.type === 'list' || sc.type === 'timeline' || sc.type === 'steps') sc.items = ex ? ex.split(',').map((s) => s.trim()).filter(Boolean) : [];
       else if (sc.type === 'quiz') sc.options = ex ? ex.split(',').map((s) => s.trim()).filter(Boolean) : [];
-      pushHistory();
-      normalizeScenes(); renderSceneList(); pushHistory(); syncJsonEditor(); drawPreviewNow(); autoSaveWorkspace();
+      normalizeScenes(); renderSceneList(); schedulePushHistory(); syncJsonEditor(); drawPreviewNow(); autoSaveWorkspace();
+    };
+    let __historyDebounceTimer = null;
+    const schedulePushHistory = () => {
+      if (__historyDebounceTimer) clearTimeout(__historyDebounceTimer);
+      __historyDebounceTimer = setTimeout(() => {
+        __historyDebounceTimer = null;
+        pushHistory();
+      }, 350);
     };
     ['scType', 'scBg', 'scTitle', 'scSource', 'scDate', 'scHighlight', 'scDocTheme', 'scTitleStyle', 'scTitleColor', 'scHighlightColor', 'scSubtitle', 'scPose', 'scExpr', 'scMidPose', 'scEndExpr', 'scTransition', 'scWeather', 'scAmbient', 'scProp', 'scSubEn', 'scArabic', 'scDuration', 'scCamera', 'scEnter', 'scSfx', 'scExtra'].forEach((id) => {
       $(id).oninput = updateActiveScene;
@@ -16762,6 +18028,7 @@
     $('deleteSceneBtn').onclick = () => {
       if (state.project.scenes.length <= 1) return showToast('কমপক্ষে ১টি সিন থাকতে হবে!', true);
       const delIdx = state.selectedSceneIdx;
+      revokeSceneMedia(delIdx);
       state.project.scenes.splice(delIdx, 1);
       const nextMedia = {};
       for (const [k, v] of Object.entries(state.sceneMedia)) {
@@ -16771,6 +18038,7 @@
       }
       state.sceneMedia = nextMedia;
       state.selectedSceneIdx = Math.max(0, delIdx - 1);
+      pushHistory();
       normalizeScenes(); syncAllUi(); drawPreviewNow(); autoSaveWorkspace();
     };
     $('moveSceneUpBtn').onclick = () => {
@@ -16813,7 +18081,7 @@
       if (m) { m.displayMode = $('scMediaMode').value; drawPreviewNow(); autoSaveWorkspace(); }
     };
     $('clearSceneMediaBtn').onclick = () => {
-      delete state.sceneMedia[state.selectedSceneIdx];
+      revokeSceneMedia(state.selectedSceneIdx);
       $('scMediaFile').value = '';
       if ($('scVideoFile')) $('scVideoFile').value = '';
       drawPreviewNow(); autoSaveWorkspace();
@@ -16890,7 +18158,8 @@
       state.project.theme = $('themeSelect').value;
       state.settings.font = $('fontSelect').value;
       state.settings.storyMode = $('storyModeToggle').checked;
-      state.settings.cleanMode = $('cleanModeToggle').checked;
+      if ($('showTitleToggle')) state.settings.showTitle = $('showTitleToggle').checked;
+    state.settings.cleanMode = $('cleanModeToggle').checked;
       state.settings.safeZone = $('safeZoneToggle').checked;
       state.settings.progressBar = $('progressBarToggle').checked;
       state.settings.visualizer = $('visualizerToggle').checked;
@@ -16916,7 +18185,7 @@
       if (document.fonts) document.fonts.load(`800 24px "${state.settings.font}"`, 'আবক').then(drawPreviewNow);
       syncJsonEditor(); drawPreviewNow(); autoSaveWorkspace();
     };
-    ['charPresetSelect', 'robeColorInput', 'hatColorInput', 'skinColorInput', 'glassesToggle', 'themeSelect', 'fontSelect', 'storyModeToggle', 'cleanModeToggle', 'safeZoneToggle', 'progressBarToggle', 'visualizerToggle', 'watermarkInput', 'subStyleSelect', 'subSizeSlider', 'titleStyleSelect', 'titleSizeSlider'].forEach((id) => {
+    ['charPresetSelect', 'robeColorInput', 'hatColorInput', 'skinColorInput', 'glassesToggle', 'themeSelect', 'fontSelect', 'storyModeToggle', 'showTitleToggle', 'cleanModeToggle', 'safeZoneToggle', 'progressBarToggle', 'visualizerToggle', 'watermarkInput', 'subStyleSelect', 'subSizeSlider', 'titleStyleSelect', 'titleSizeSlider'].forEach((id) => {
       $(id).oninput = bindStyle;
       if (id === 'subStyleSelect' || id === 'titleStyleSelect') $(id).onchange = bindStyle;
     });
@@ -17168,7 +18437,7 @@
     };
 
     // AI Skill Prompt & Notes (Copy / Save / Reset)
-    /*__2DF_SKILL_START__*/const DEFAULT_AI_SKILL = "---\nname: alorpothik-2dfstudio-producer\ndescription: Produce 9:16 and 16:9 short-form and explainer video content (voice scripts, 100% synced 2DFStudio v9.0 JSON including Universal Infinite Whiteboard Camera-Pan with 4-step voice-synced stairs, Hadis1M Mosque Silhouette, Kidspare Hand-Drawn Sketch, Documentary Newspaper Highlighter with 8 docTheme palettes & in-card video clips, Chat Story, Stick-Figure Doodle, Arabic-Bangla Calligraphy Scroll, and VS Split/Ranking models, SRT subtitles, thumbnails, and captions) for the Alorpothik (আলোর পথিক) brand on Facebook Reels, YouTube Shorts, and TikTok.\n---\n# Alorpothik 2DFStudio v9.0 Producer\n\nCreate complete 9:16 short-form and 16:9 explainer video packages (`project.json`, `subtitles.srt`, `intro.png`, captions) for 2DFStudio v9.0 (`apfstudio.vercel.app`).\n\n## Defaults & Rules\n- `aspect`: `\"9:16\"` (or `\"16:9\"`), `watermark`: `\"\"` (always empty), `storyMode`: `false`.\n- **11 Pro Themes**: `royal_gold`, `emerald_islamic`, `cosmic_space`, `bronze_mech`, `twilight_sunset`, `teal_medical`, `midnight_dark`, `minimal_light`, `clean_light`, `editorial_crimson`, `warm_olive_doc`.\n- **3-Second Viral Hook**: Split opening into punchy `2.5-3.5s` curiosity-gap beats (`hook` -> `title_banner`) with `sfx` (`whoosh`, `pop`, `chime`).\n- When MP3 is provided, detect pauses via `ffmpeg silencedetect` (`-34dB`, `d=0.22`), lock scene start times to `silence_end`, and package 1-click `.zip` (`project.json` + `subtitles.srt` + `1.png..N.png` or muted H.264 `1.mp4..N.mp4` + `intro.png`).\n\n## 8 Dedicated Universal Viral Models (`character: { \"preset\": \"faceless\" }`)\n1. **Universal Infinite Whiteboard (`whiteboard_board` + `whiteboard_paper`, `theme: \"minimal_light\"`, `subtitleStyle: \"tape_note\"`, `camera: \"static\"`)**: `boardRole`: `hook` | `stairs` (dynamic 3 or 4 steps via `stepLabels` + exact voice-synced `stepAt: [0.04, 0.26, 0.31, 0.36]` + immediate top `highlight`) | `title_banner` | `card` (`ribbon`, `figure`, `speech`, `items`, `flowIcons`, `flow`, `highlight`) | `overview` (auto-wrapped concise CTA `title`).\n2. **Documentary Newspaper Highlighter (`news_doc`)**: `source`, `date`, `title`, `highlight`, `items`, framed in-card photo/video clip (`1.mp4..N.mp4`), and **13 `docTheme` palettes**: `vintage`, `dark_breaking`, `cyber_intel`, `royal_emerald`, `noir_gold`, `royal_purple`, `sunset_amber`, `apple_frost`, `editorial_red`, `crimson_duotone`, `halftone_yellow`, `olive_archive`, `red_splash_collage`.\n3. **Hadis1M Mosque Silhouette (`waqt_explainer` + `mosque_sky`)**: `skyMood`, `badge`, `icon`, `title`, `meaningLabel`, `meaning`, `gridCards`, `highlight`, `items`, `timelineSteps`, `activeStep`.\n4. **Kidspare Hand-Drawn Sketch (`sketch_explainer` + `paper_sketch`, `subtitleStyle: \"cream_card\"`)**: `sketchScene`, `badge`, `title`, `titleAccent`, `items`.\n5. **Chat & Notification Story (`chat_story` + `chat_dark`)**: `contactName`, `statusText`, `notification`, `messages`.\n6. **Stick-Figure Doodle (`doodle_story` + `chalk_board`)**: `mood`, `title`, `speech`, `items`.\n7. **Arabic-Bangla Calligraphy Scroll (`ayah_scroll` + `lantern_night`)**: `badge`, `arabic`, `translation`, `reference`.\n8. **VS Split & Ranking (`vs_split` + `neon_split`)**: `title`, `leftTitle`, `leftItems`, `rightTitle`, `rightItems` OR `ranks`.\n";/*__2DF_SKILL_END__*/
+    /*__2DF_SKILL_START__*/const DEFAULT_AI_SKILL = "---\nname: 2dfstudio-producer\ndescription: Produce 9:16 and 16:9 short-form, explainer, and e-commerce video content (ElevenLabs voice scripts, 100% synced 2DFStudio v9.0 JSON with 64 presets including 60 universal Style Mode presets, 45 scene engines, 18 subtitle styles, 14 title styles, 64 backgrounds, global Title ON/OFF, 0.3s intro thumbnails, top-right auto brand watermark, SRT subtitles, AI-direct cinematic thumbnails, and 1-click Studio + 4-Platform Auto-Scheduler ZIP packs with metadata.json + captions.txt for apfstudio.vercel.app/scheduler) for Alor Dastan (আলোর দাস্তান), Alorpothik (আলোর পথিক), and e-commerce promos on Facebook Reels, YouTube Shorts, TikTok, and Instagram.\n---\n# 2DFStudio v9.0 Producer, Thumbnail & 4-Platform Auto-Scheduler Packager\n\nCreate complete 9:16 short-form, 16:9 explainer, and e-commerce promo video production packages plus 2 separate 1-click `.zip` packs (`Studio_Pack.zip` + `AutoScheduler_Pack.zip`) for **Facebook Reels, YouTube Shorts, TikTok, and Instagram Reels** using **2DFStudio v9.0** (`https://apfstudio.vercel.app/` / `https://2dfstudio.selfruqyah.online`) and the **4-Platform Auto-Scheduler** (`https://apfstudio.vercel.app/scheduler`).\n\nStrict URL Rule: Always use `https://apfstudio.vercel.app/` and `https://apfstudio.vercel.app/scheduler`. Never reference `astudio-inky.vercel.app`.\n\n## 1. ElevenLabs Bengali Voiceover Script Rules\n- Write copy-ready plain Bengali text (zero markdown, zero emojis, zero stage directions inside the script block).\n- Spell out Bengali numbers in words (e.g., \"ত্রিপল নাইন\" for 999, \"পঞ্চাশ শতাংশ\" for 50%) and use natural punctuation/pause cues for crisp TTS pacing.\n\n## 2. Content-to-Preset Auto-Routing Matrix (64 Presets)\n60 of 64 presets are 100% universal in Style Mode (`🎨 স্টাইল বসান`). Only 4 specialized presets (#1 Geo-Map, #14 Actors Stage, #15 Arabic-Bangla Widget, #38 Radar Map) use `📄 ডেমো লোড`.\n- **Cinematic Islamic Explainers (#57 Ferar Poth)**: `ferar_poth_card` (`search_hook`, `quran_card`, `lesson_cards`, `checklist_pills`, `arch_portal`), bg `ferar_poth_horizon`, theme `twilight_sunset`, sub `clean_color_highlight`.\n- **E-Commerce & Super Ultra Hybrid Ads (#58–#64)**: `ecom_promo_overlay` (10 modes over uploaded product photos/videos across 9:16, 1:1, 16:9 + animated WhatsApp CTA bar + brand badge + watermark):\n  - `#58` Classic Product Promo (`cyan_stack`, `gold_box`, `ribbon_banner`, `spec_callout`; bg `ecom_outdoor_bokeh`; sub `pop_bounce`)\n  - `#59` Flash Sale & Countdown (`flash_sale_drop`; bg `ecom_flash_crimson`; sub `karaoke_yellow`)\n  - `#60` Luxury Fashion & Perfume (`luxury_editorial`; bg `ecom_luxury_noir`; sub `gold_pill`)\n  - `#61` Gadget & Tech HUD (`tech_hud_specs`; bg `midnight_navy_glow`; sub `neon`)\n  - `#62` 5-Star Customer Review (`review_social_proof`; bg `ecom_outdoor_bokeh`; sub `pop_bounce`)\n  - `#63` Real vs Fake / Before-After (`real_vs_fake`; bg `ecom_outdoor_bokeh`; sub `karaoke_gold`)\n  - `#64` Combo Pack & Free Gift (`combo_bundle`; bg `ecom_luxury_noir`; sub `pop_bounce`)\n- **Medical, First Aid & Safety**: `kinetic_text` (`mediaMode: \"fullscreen_bg\"`, 1-to-1 `1.jpg..N.jpg`) or `news_doc` (`cyber_intel`/`apple_frost`), theme `teal_medical`.\n- **Islamic Reminders & Dua**: `zikrullah_card` (#2–#5) or `ayah_scroll` / `waqt_explainer`, theme `emerald_islamic` / `royal_gold`.\n- **Quran Recitation**: `quran_recite` (#44–#47) with `misty_meadow`, `twilight_horizon`, `rain_glass`, `mystic_noor`, `islamic_geo`.\n- **History & Muslim Scientists**: `timeline_scroll`, `news_doc` (`royal_emerald`/`noir_gold`/`olive_archive`), `geo_map`.\n- **Cyber Scams, News & RealityCheck BD**: `news_doc` (`dark_breaking`/`editorial_red`/`crimson_duotone`/`halftone_yellow`/`red_splash_collage`), `paper_cutout`, `chat_story`, `tweet_card`.\n- **Bangla 2D Comedy Skits**: `bangla_cartoon` (#56) or `actors_stage` (#14).\n- **How-To, Lists & Money Psychology**: `whiteboard_board` (#11/#25), `apple_notes` (#52), `podcast_frame` (#50), `polaroid_notebook` (#51), `widget` (`tile_grid`), `dark_quote` (#55).\n- **Myth vs Fact & Rankings**: `vs_split` (`leftItems`, `rightItems`, `ranks`).\n\n## 3. Exact Studio Keys (v9.0 — 64 Presets, 45 Engines, 64 BGs)\n- **45 Scene Types**: `ferar_poth_card`, `ecom_promo_overlay`, `zikrullah_card`, `whiteboard_board`, `waqt_explainer`, `sketch_explainer`, `news_doc`, `chat_story`, `doodle_story`, `ayah_scroll`, `quran_recite`, `paper_cutout`, `podcast_frame`, `polaroid_notebook`, `apple_notes`, `tweet_card`, `timeline_scroll`, `dark_quote`, `vs_split`, `bangla_cartoon`, `kinetic_text`, `actors_stage`, `geo_map`, `widget`, `story`, `ayat`, `qa`, `steps`, `fact`, `hook`, `icon_sequence`, `dome`, `formula`, `big_number`, `list`, `compare`, `timeline`, `quiz`, `quote`, `chart`, `map`, `dialogue`, `custom_media`, `custom_code`, `outro`.\n- **11 Themes**: `royal_gold`, `emerald_islamic`, `cosmic_space`, `bronze_mech`, `twilight_sunset`, `teal_medical`, `midnight_dark`, `minimal_light`, `clean_light`, `editorial_crimson`, `warm_olive_doc`.\n- **18 Subtitle Styles**: `karaoke_yellow`, `clean_color_highlight`, `glass_blur`, `word_glow`, `tape_note`, `cream_card`, `gold_pill`, `dual_line`, `karaoke_gold`, `dark_pill`, `neon`, `clean_white`, `pop_bounce`, `outline_pop`, `karaoke_sweep`, `typewriter`, `neon_tube`, `slide_words`.\n- **14 Title Styles** (works with or without `[[...]]` & overrides E-Commerce overlay when changed from `green_box`): `green_box`, `karaoke_yellow_box`, `color_only`, `underline_glow`, `neon_pill`, `gradient_luxury`, `red_breaking`, `glass_frosted`, `cinema_gold_bar`, `royal_purple_glow`, `fire_gradient`, `cyan_electric`, `double_outline`, `brush_highlight`.\n- **64 Backgrounds**: 60 v9.0 BGs (`mahfil_stage`..`lined_notebook`) + `ferar_poth_horizon`, `ecom_outdoor_bokeh`, `ecom_luxury_noir`, `ecom_flash_crimson`.\n- **Global Controls**: `showTitleToggle` (Global Title ON/OFF), Title Size/Color, Top-Right Auto Brand Watermark, Mobile View Switcher, Full PWA (`manifest.json` + `sw.js`).\n\n## 4. Mandatory 2-ZIP Packaging Rules (`ZIP_STORED`)\n### Pack A: `Episode_Studio_Pack.zip` (1-Click Import -> `apfstudio.vercel.app`)\nFiles: `project.json` + `audio.mp3` + `subtitles.srt` + `intro.jpg` + `1.jpg..N.jpg` (or `1.mp4..N.mp4`).\n- Defaults: `version: \"9.0\"`, `aspect: \"9:16\"` (or `\"16:9\"`), `fps: 60`, `font: \"Hind Siliguri\"`, `watermark: \"\"`, `storyMode: false`, `character: { \"preset\": \"none\" }`, `introThumbnail: { \"file\": \"intro.jpg\", \"duration\": 0.3 }`.\n- **NO Smart Quotes (`“ ”`)** inside `project.json`.\n- **Strict 1-to-1 Media Mapping**: `1.jpg` -> Scene 1, ..., `N.jpg` -> Scene N (`1080x1920` RGB JPEG or 640px muted H.264 clip).\n- **Exact Audio Sync**: 44.1kHz stereo merged audio + `ffmpeg -i audio.mp3 -af silencedetect=noise=-34dB:d=0.22 -f null -` -> lock `voice: [start, end]` & `duration` to exact pause boundaries + 100% synced `subtitles.srt`.\n\n### Pack B: `Episode_AutoScheduler_Pack.zip` (1-Click Import -> `apfstudio.vercel.app/scheduler`)\nFiles: `metadata.json` + `captions.txt` + `intro.jpg` (`< 1.5 MB` RGB JPEG).\n- **Platform Defaults**:\n  - Facebook Reels: `Alor Dastan 2.0` (`Alorpothik` only when requested)\n  - YouTube Shorts: `Alor Dastan` (`privacy: \"public\"`, `categoryId: \"27\"`, title `<= 100` chars ending `#shorts`, 10–15 tags)\n  - TikTok: `Alor Dastan` (`@alordastan`, `privacy: \"SELF_ONLY\"` during Sandbox)\n  - Instagram Reels: `@alordastan`\n- **`metadata.json` Schema**:\n```json\n{\n  \"title\": \"YouTube Short Title <= 100 chars #shorts\",\n  \"facebook\": { \"page\": \"Alor Dastan 2.0\", \"caption\": \"...\" },\n  \"youtube\": { \"title\": \"... #shorts\", \"description\": \"...\", \"tags\": [\"...\"], \"categoryId\": \"27\", \"privacy\": \"public\" },\n  \"tiktok\": { \"caption\": \"...\", \"privacy\": \"SELF_ONLY\" },\n  \"instagram\": { \"caption\": \"...\" },\n  \"thumbnail\": \"intro.jpg\"\n}\n```\n\n## 5. Strict AI-Direct Cinematic Thumbnail Policy (`intro.jpg`)\n- **Zero Female Figures**: Never include any woman's photo, female face, female character preset, or female silhouette in thumbnails or scene visuals.\n- **AI-Direct Movie-Poster Quality**: Always generate `intro.jpg` directly via AI image generation with bold 3D Bengali/English typography (never flat Pillow text overlays) inside strict 9:16 safe margins (keep top 15% and bottom 25% clear of text/faces).\n";/*__2DF_SKILL_END__*/
 
     if ($('aiSkillTextarea')) {
       const DEFAULT_FIREBASE_API_KEY = 'AIzaSyC3t0o6tP_HXNd2XxkmBvl6ROBVWVsUMlQ';
@@ -17200,11 +18469,29 @@
           throw new Error('এই অ্যাকাউন্টের অ্যাডমিন অনুমতি নেই (অননুমোদিত UID)!');
         }
         sessionStorage.setItem('2df_fb_id_token', d.idToken);
+        if (d.refreshToken) sessionStorage.setItem('2df_fb_refresh_token', d.refreshToken);
         sessionStorage.setItem('2df_fb_admin_email', d.email || email);
         sessionStorage.setItem('2df_fb_admin_uid', d.localId);
         return d;
       };
+      const refreshFirebaseIdToken = async () => {
+        const refTok = (sessionStorage.getItem('2df_fb_refresh_token') || '').trim();
+        if (!refTok) return false;
+        const apiKey = (($('fbApiKeyInput')?.value || '').trim()) || DEFAULT_FIREBASE_API_KEY;
+        const r = await fetch(`https://securetoken.googleapis.com/v1/token?key=${encodeURIComponent(apiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(refTok)
+        });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok || !d.id_token || !d.user_id || !ALLOWED_ADMIN_UIDS.has(d.user_id)) return false;
+        sessionStorage.setItem('2df_fb_id_token', d.id_token);
+        if (d.refresh_token) sessionStorage.setItem('2df_fb_refresh_token', d.refresh_token);
+        sessionStorage.setItem('2df_fb_admin_uid', d.user_id);
+        return true;
+      };
       window.__signInAdminWithFirebase = signInAdminWithFirebase;
+      window.__refreshFirebaseIdToken = refreshFirebaseIdToken;
       let isSkillUnlocked = false;
       const setSkillLockState = (unlocked) => {
         isSkillUnlocked = unlocked;
@@ -17344,15 +18631,32 @@
           alorBarta: (typeof window.__getAlorBartaConfig === 'function' ? window.__getAlorBartaConfig() : null),
           updatedAt: Date.now()
         };
-        const res = await fetch(ep, {
+        let res = await fetch(ep, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
         });
+        if (res.status === 401 && typeof window.__refreshFirebaseIdToken === 'function') {
+          const refreshed = await window.__refreshFirebaseIdToken().catch(() => false);
+          if (refreshed) {
+            const freshEp = getFirebaseEndpoint(true);
+            if (freshEp) {
+              res = await fetch(freshEp, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+              });
+            }
+          }
+        }
         if (res.status === 401) {
-          try { sessionStorage.removeItem('2df_fb_id_token'); sessionStorage.removeItem('2df_fb_admin_uid'); } catch (e) {}
+          try {
+            sessionStorage.removeItem('2df_fb_id_token');
+            sessionStorage.removeItem('2df_fb_refresh_token');
+            sessionStorage.removeItem('2df_fb_admin_uid');
+          } catch (e) {}
           if (typeof window.__setGlobalAdmin === 'function') window.__setGlobalAdmin(false);
-          throw new Error('লগইন সেশনের মেয়াদ শেষ (১ ঘণ্টা)—আবার অ্যাডমিন লগইন করুন!');
+          throw new Error('লগইন সেশনের মেয়াদ শেষ—আবার অ্যাডমিন লগইন করুন!');
         }
         if (!res.ok) throw new Error('HTTP ' + res.status);
         if (!silent) showToast('☁️ লাইভ আপডেট সম্পন্ন হয়েছে!');
@@ -17606,7 +18910,7 @@
       if ($('modalAdminHint')) {
         $('modalAdminHint').textContent = unlocked
           ? '🔓 অ্যাডমিন মোড চালু — নোটিশ ও FB ID পরিবর্তন করে সেভ করুন।'
-          : '🔒 শুধু অ্যাডমিন PIN দিয়ে নোটিশ ও কন্টাক্ট পরিবর্তন করতে পারবেন।';
+          : '🔒 শুধু অ্যাডমিন লগইন করে নোটিশ ও কন্টাক্ট পরিবর্তন করতে পারবেন।';
       }
       if (window.__2dfLang === 'en' && typeof window.applyUiLanguage === 'function') window.applyUiLanguage('en');
     };
@@ -17708,10 +19012,7 @@
       $('studioInfoModal').onclick = (e) => { if (e.target === $('studioInfoModal')) closeStudioInfoModal(); };
     }
 
-    if ($('modalAdminUnlockBtn')) {
-      $('modalAdminUnlockBtn').onclick = () => {
-        if (isInfoAdminUnlocked) {
-          if ($('exportPublicHtmlBtn')) {
+    if ($('exportPublicHtmlBtn')) {
       $('exportPublicHtmlBtn').onclick = async () => {
         if (!isInfoAdminUnlocked) return;
         const notice = loadNoticeData();
@@ -17748,7 +19049,11 @@
         }
       };
     }
-    setModalAdminState(false);
+
+    if ($('modalAdminUnlockBtn')) {
+      $('modalAdminUnlockBtn').onclick = () => {
+        if (isInfoAdminUnlocked) {
+          setModalAdminState(false);
           if ($('modalAdminPinBox')) $('modalAdminPinBox').classList.add('hidden');
           showToast('🔒 অ্যাডমিন এডিট লক করা হয়েছে।');
           return;
@@ -17763,11 +19068,16 @@
     if ($('modalAdminPinInput')) $('modalAdminPinInput').onkeydown = (e) => { if (e.key === 'Enter') tryUnlockInfoAdmin(); };
     if ($('modalAdminPinCancelBtn')) $('modalAdminPinCancelBtn').onclick = () => { $('modalAdminPinBox')?.classList.add('hidden'); };
 
+    const isSafeImageUrl = (u) => /^(https?:\/\/|data:image\/(png|jpe?g|webp|gif|bmp|avif);base64,)/i.test(String(u || '').trim());
     if ($('saveNoticeBtn')) {
       $('saveNoticeBtn').onclick = () => {
         if (!isInfoAdminUnlocked) return;
         const extraUrl = ($('noticeImgUrlInput')?.value || '').trim();
-        const imgs = Array.isArray(window.__draftNoticeImages) ? window.__draftNoticeImages.slice() : [];
+        if (extraUrl && !isSafeImageUrl(extraUrl)) {
+          showToast('✕ শুধুমাত্র https://, http:// অথবা data:image/ URL গ্রহণযোগ্য!', true);
+          return;
+        }
+        const imgs = Array.isArray(window.__draftNoticeImages) ? window.__draftNoticeImages.filter(isSafeImageUrl) : [];
         if (extraUrl && !imgs.includes(extraUrl)) imgs.push(extraUrl);
         const payload = {
           enabled: Boolean($('noticeEnabledChk')?.checked),
@@ -17837,6 +19147,10 @@
       $('addNoticeImgUrlBtn').onclick = () => {
         const u = ($('noticeImgUrlInput')?.value || '').trim();
         if (!u) return;
+        if (!isSafeImageUrl(u)) {
+          showToast('✕ শুধুমাত্র https://, http:// অথবা data:image/ URL গ্রহণযোগ্য!', true);
+          return;
+        }
         if (!Array.isArray(window.__draftNoticeImages)) window.__draftNoticeImages = [];
         window.__draftNoticeImages.push(u);
         $('noticeImgUrlInput').value = '';
@@ -17880,19 +19194,13 @@
     if ($('fbAuthSignInBtn')) {
       $('fbAuthSignInBtn').onclick = async () => {
         if (!isInfoAdminUnlocked) return;
-        const apiKey = ($('fbApiKeyInput')?.value || '').trim();
         const email = ($('fbAdminEmailInput')?.value || '').trim();
         const password = ($('fbAdminPassInput')?.value || '').trim();
-        if (!apiKey || !email || !password) return showToast('API Key, Email ও Password দিন!', true);
+        if (!email || !password) return showToast('Email ও Password দিন!', true);
         try {
-          const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${encodeURIComponent(apiKey)}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email, password, returnSecureToken: true })
-          });
-          const d = await r.json();
-          if (!r.ok || !d.idToken) throw new Error(d.error?.message || 'লগইন ব্যর্থ');
-          sessionStorage.setItem('2df_fb_id_token', d.idToken);
+          if (typeof window.__signInAdminWithFirebase !== 'function') throw new Error('লগইন হ্যান্ডলার পাওয়া যায়নি');
+          await window.__signInAdminWithFirebase(email, password);
+          if (typeof window.__setGlobalAdmin === 'function') window.__setGlobalAdmin(true);
           showToast('🔑 অ্যাডমিন লগইন সফল হয়েছে!');
         } catch (err) {
           showToast('✕ লগইন এরর: ' + err.message, true);
@@ -17988,7 +19296,7 @@
             if (parsed && Array.isArray(parsed.scenes) && parsed.scenes.length) {
               stopPlayback();
               state.project = parsed;
-              state.sceneMedia = {};
+              revokeAllSceneMedia();
               if (typeof parsed.storyMode === 'boolean') state.settings.storyMode = parsed.storyMode;
               const rawIntroSec = Number(parsed.introThumbSec ?? (parsed.introThumbnail && parsed.introThumbnail.duration) ?? (parsed.intro && parsed.intro.duration));
               if (Number.isFinite(rawIntroSec) && rawIntroSec >= 0.1 && rawIntroSec <= 10) {
@@ -18053,6 +19361,7 @@
             }
             if (scenes[targetIdx]) {
               usedSceneIdx.add(targetIdx);
+              revokeSceneMedia(targetIdx);
               const mode = scenes[targetIdx].mediaMode || 'fullscreen_bg';
               const url = URL.createObjectURL(mBlob);
               if (isVid) {
@@ -18065,11 +19374,11 @@
                   sVid.onerror = () => { clearTimeout(timer); res(); };
                   sVid.src = url;
                 });
-                state.sceneMedia[targetIdx] = { type: 'video', el: sVid, blob: mBlob, displayMode: mode };
+                state.sceneMedia[targetIdx] = { type: 'video', el: sVid, blob: mBlob, displayMode: mode, objectUrl: url };
               } else {
                 const sImg = new Image();
                 await new Promise((res) => { sImg.onload = res; sImg.onerror = res; sImg.src = url; });
-                state.sceneMedia[targetIdx] = { type: 'image', el: sImg, blob: mBlob, displayMode: mode };
+                state.sceneMedia[targetIdx] = { type: 'image', el: sImg, blob: mBlob, displayMode: mode, objectUrl: url };
               }
               imgCount++;
             }
@@ -18167,7 +19476,7 @@
     'থাম্বনেইল নেই': 'No Thumbnail',
     '🎬 ভিডিওর শুরুতে থাম্বনেইল (Intro)': '🎬 Intro Thumbnail at Video Start',
     'সময় (সেকেন্ড)': 'Duration (sec)',
-    'সিন টাইপ (১৫টি)': 'Scene Type',
+    'সিন টাইপ (৪৫টি)': 'Scene Type (45)',
     'শিরোনাম (Title — হাইলাইটের জন্য [[শব্দ]] লিখুন)': 'Title (use [[word]] to highlight)',
     'শিরোনামের ফন্ট রঙ': 'Title Font Color',
     '[[মার্ক]] হাইলাইট রঙ': '[[Mark]] Highlight Color',
@@ -18194,9 +19503,9 @@
     'মাঝপথে পোজ (at: 0.45 ≈ 2.3s)': 'Mid Pose (at: 0.45 ≈ 2.3s)',
     'শেষে মুখভঙ্গি (at: 0.75 ≈ 3.8s)': 'End Expression (at: 0.75 ≈ 3.8s)',
     'থিম, ফন্ট ও লেআউট': 'Theme, Font & Layout',
-    'কালার থিম (৬টি)': 'Color Theme (6)',
+    'কালার থিম (১১টি)': 'Color Theme (11)',
     'বাংলা ফন্ট (৯টি)': 'Bengali Font (9)',
-    'ব্যাকগ্রাউন্ড (৭টি)': 'Background Style',
+    'ব্যাকগ্রাউন্ড (৬৪টি)': 'Background Style (64)',
     'কার্টুন স্টোরি মোড': 'Cartoon Story Mode',
     'ক্লিন মোড': 'Clean Mode',
     'টপ প্রোগ্রেস বার': 'Top Progress Bar',
@@ -18260,9 +19569,9 @@
     'বাতিল': 'Cancel',
     'কোডেক চেক হচ্ছে...': 'Checking codecs...',
     'কোনো ভয়েস আপলোড করা হয়নি (সিন্থেটিক ভিসিম প্রিভিউ চালু)': 'No voice uploaded (synthetic viseme preview active)',
-    '🔒 Read-Only মোড — সবাই 📋 কপি করতে পারবে। এডিট করতে উপরের 🔒 Admin দিয়ে লগইন করুন।': '🔒 Read-Only mode — anyone can 📋 Copy. Enter Admin PIN to edit.',
+    '🔒 Read-Only মোড — সবাই 📋 কপি করতে পারবে। এডিট করতে উপরের 🔒 Admin দিয়ে লগইন করুন।': '🔒 Read-Only mode — anyone can 📋 Copy. Sign in via 🔒 Admin above to edit.',
     '🔓 অ্যাডমিন এডিট মোড চালু — পরিবর্তন করে 💾 সেভ চাপুন।': '🔓 Admin edit mode active — edit and click 💾 Save.',
-    '🔒 শুধু অ্যাডমিন PIN দিয়ে নোটিশ ও কন্টাক্ট পরিবর্তন করতে পারবেন।': '🔒 Only Admin can edit Notice & Contact using PIN.',
+    '🔒 শুধু অ্যাডমিন লগইন করে নোটিশ ও কন্টাক্ট পরিবর্তন করতে পারবেন।': '🔒 Only Admin can edit Notice & Contact after signing in.',
     '🔓 অ্যাডমিন মোড চালু — নোটিশ ও FB ID পরিবর্তন করে সেভ করুন।': '🔓 Admin mode active — edit Notice & FB ID and save.'
   };
 
@@ -19354,7 +20663,7 @@
       if ($('globalAdminBtn')) {
         $('globalAdminBtn').onclick = () => {
           if (globalUnlocked) {
-            try { sessionStorage.removeItem('2df_fb_id_token'); sessionStorage.removeItem('2df_fb_admin_uid'); } catch (e) {}
+            try { sessionStorage.removeItem('2df_fb_id_token'); sessionStorage.removeItem('2df_fb_refresh_token'); sessionStorage.removeItem('2df_fb_admin_uid'); } catch (e) {}
             setGlobalAdmin(false);
             showToast('🔒 অ্যাডমিন লগআউট ও লক করা হয়েছে।');
           } else {
@@ -19452,6 +20761,10 @@
         if (installMenuBtn) installMenuBtn.classList.add('hidden');
       };
       if (isStandalone()) hideInstallControls();
+      else if (deferredInstallPrompt) {
+        if (installBtn) installBtn.classList.remove('hidden');
+        if (installMenuBtn) installMenuBtn.classList.remove('hidden');
+      }
 
       window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
