@@ -1113,7 +1113,7 @@
 
           <label class="tt-consent-row">
             <input type="checkbox" id="ttMusicConsent" />
-            <span id="ttConsentLabel">By posting, you agree to TikTok's Music Usage Confirmation.</span>
+            <span id="ttConsentLabel">By posting, you agree to TikTok's <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener noreferrer" style="color:var(--gold);text-decoration:underline;">Music Usage Confirmation</a>.</span>
           </label>
         </div>
 
@@ -3285,9 +3285,9 @@ function syncTikTokCommercialUi() {
     $('ttBrandContent').checked = false;
   }
   const branded = on && $('ttBrandContent').checked;
-  $('ttConsentLabel').textContent = branded
-    ? "By posting, you agree to TikTok's Branded Content Policy and Music Usage Confirmation."
-    : "By posting, you agree to TikTok's Music Usage Confirmation.";
+  $('ttConsentLabel').innerHTML = branded
+    ? `By posting, you agree to TikTok's <a href="https://www.tiktok.com/legal/page/global/bc-policy/en" target="_blank" rel="noopener noreferrer" style="color:var(--gold);text-decoration:underline;">Branded Content Policy</a> and <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener noreferrer" style="color:var(--gold);text-decoration:underline;">Music Usage Confirmation</a>.`
+    : `By posting, you agree to TikTok's <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener noreferrer" style="color:var(--gold);text-decoration:underline;">Music Usage Confirmation</a>.`;
   const selfOpt = [...$('ttPrivacy').options].find(o => o.value === 'SELF_ONLY');
   if (selfOpt) {
     selfOpt.disabled = branded;
