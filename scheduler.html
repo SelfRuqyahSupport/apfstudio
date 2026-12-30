@@ -1508,7 +1508,7 @@ $('btnSavePin').addEventListener('click', async () => {
     loadYouTubePlaylists(false);
     if (state.pendingTikTokCode) {
       completeTikTokOAuth(state.pendingTikTokCode);
-    } else if (state.connectedPlatforms.tiktok) {
+    } else {
       loadTikTokCreatorInfo(false);
     }
   } catch (err) {
@@ -3217,7 +3217,7 @@ async function checkHealth() {
     if (state.connectedPlatforms.youtube) loadYouTubePlaylists(false);
     if (state.pendingTikTokCode) {
       completeTikTokOAuth(state.pendingTikTokCode);
-    } else if (state.connectedPlatforms.tiktok) {
+    } else {
       loadTikTokCreatorInfo(false);
     }
   }
@@ -3305,21 +3305,37 @@ $('ttCommercialToggle').addEventListener('change', syncTikTokCommercialUi);
 $('ttBrandOrganic').addEventListener('change', syncTikTokCommercialUi);
 $('ttBrandContent').addEventListener('change', syncTikTokCommercialUi);
 
+function setTikTokConnectedUi(connected) {
+  state.connectedPlatforms.tiktok = !!connected;
+  if ($('connTt')) {
+    $('connTt').textContent = connected ? '🟢 কানেক্টেড' : '⚪ API পেন্ডিং';
+    $('connTt').style.color = connected ? '#86efac' : 'var(--muted)';
+    $('connTt').classList.toggle('conn-ok', !!connected);
+  }
+  if ($('tabBtnTt')) $('tabBtnTt').classList.toggle('disabled-api', !connected);
+  if (connected && $('btnConnectTikTok')) {
+    $('btnConnectTikTok').textContent = '✅ Reconnect TikTok';
+  }
+}
+
 async function loadTikTokCreatorInfo(showFeedback = true) {
   if (!state.backendLive) return;
   if (!getActivePin()) {
     if (showFeedback) { $('btnPinModal').click(); showToast('🔒 Creator Info লোড করতে আগে অ্যাডমিন লগইন করুন।'); }
     return;
   }
-  $('ttCreatorMeta').textContent = 'TikTok Creator Info লোড হচ্ছে...';
+  if (showFeedback) $('ttCreatorMeta').textContent = 'TikTok Creator Info লোড হচ্ছে...';
   try {
     const res = await fetch('/api/tiktok-creator-info', { headers: getAdminHeaders() });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.ok || !data.creator) {
-      $('ttCreatorMeta').textContent = data.error || 'Creator Info লোড হয়নি (video.publish স্কোপ প্রয়োজন)';
-      if (showFeedback) showToast('❌ ' + (data.error || 'TikTok Creator Info লোড হয়নি'));
+      if (showFeedback) {
+        $('ttCreatorMeta').textContent = data.error || 'Creator Info লোড হয়নি (video.publish স্কোপ প্রয়োজন)';
+        showToast('❌ ' + (data.error || 'TikTok Creator Info লোড হয়নি'));
+      }
       return;
     }
+    setTikTokConnectedUi(true);
     const c = data.creator;
     state.tiktokCreator = c;
     $('ttCreatorName').textContent = `${c.creator_nickname || 'TikTok Creator'}${c.creator_username ? ' (@' + c.creator_username + ')' : ''}`;
@@ -3357,6 +3373,7 @@ function applyTikTokProfileAndCreator({ user, creator, scope } = {}) {
   const metaEl = $('ttCreatorMeta');
   const avatarEl = $('ttCreatorAvatar');
 
+  if (creator || user) setTikTokConnectedUi(true);
   if (creator) {
     state.tiktokCreator = creator;
     nameEl.textContent = `${creator.creator_nickname || user?.display_name || 'TikTok Creator'}${creator.creator_username ? ' (@' + creator.creator_username + ')' : (user?.username ? ' (@' + user.username + ')' : '')}`;
