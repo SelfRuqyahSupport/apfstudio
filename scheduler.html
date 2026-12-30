@@ -323,7 +323,7 @@
     padding: 13px; display: flex; align-items: flex-start; justify-content: space-between;
     gap: 12px; flex-wrap: wrap;
   }
-  .queue-meta { flex: 1; min-width: 240px; }
+  .queue-meta { flex: 1; min-width: 0; overflow-wrap: anywhere; }
   .queue-meta h3 { margin: 0 0 4px 0; font-size: 14px; font-weight: 700; }
   .queue-meta p { margin: 0; font-size: 12px; color: var(--muted); }
   .queue-actions { display: flex; gap: 7px; flex-wrap: wrap; }
@@ -373,7 +373,7 @@
 
   /* Toast */
   .toast {
-    position: fixed; right: 20px; bottom: 20px; z-index: 120;
+    position: fixed; right: 16px; bottom: 68px; z-index: 120;
     background: #171e2e; border: 1px solid rgba(245,185,66,0.55);
     color: var(--text); padding: 11px 16px; border-radius: 12px;
     font-size: 13px; box-shadow: 0 12px 30px rgba(0,0,0,0.5);
@@ -662,7 +662,75 @@
     background: var(--gold); color: #0f172a; border-color: var(--gold);
   }
 
-  .queue-item-left { display: flex; gap: 11px; align-items: flex-start; flex: 1; min-width: 0; }
+  .queue-item-left { display: flex; gap: 11px; align-items: flex-start; flex: 1 1 280px; min-width: 0; }
+  html, body { max-width: 100%; overflow-x: clip; }
+  header { width: 100%; box-sizing: border-box; }
+  @media (max-width: 720px) {
+    header { padding: 10px 12px; gap: 8px; }
+    main { padding: 12px; gap: 12px; }
+    .card { padding: 13px; }
+    .queue-item { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px; }
+    .queue-item-left { width: 100%; flex: none; }
+    .queue-meta h3 { font-size: 13.5px; line-height: 1.4; }
+    .queue-actions {
+      width: 100%; padding-top: 9px; border-top: 1px solid var(--line);
+      justify-content: flex-start; gap: 6px;
+    }
+    .queue-actions .btn-sm { padding: 6px 10px; font-size: 11.5px; }
+  }
+  .date-group { scroll-margin-top: 86px; }
+  .date-group-head { padding: 10px 12px; }
+  .queue-jump-bar {
+    display: flex; align-items: center; gap: 6px; overflow-x: auto;
+    padding: 4px 2px 8px; margin-bottom: 6px; scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .queue-jump-bar::-webkit-scrollbar { display: none; }
+  .qjump-pill {
+    flex-shrink: 0; font-size: 11.5px; font-weight: 700;
+    padding: 5px 11px; border-radius: 999px; cursor: pointer;
+    background: var(--panel2); color: var(--text);
+    border: 1px solid var(--line-strong); transition: all .15s ease;
+    white-space: nowrap;
+  }
+  .qjump-pill:hover { border-color: var(--gold); color: var(--gold); }
+  .qjump-pill.jp-today {
+    background: rgba(245, 185, 66, 0.16); border-color: rgba(245, 185, 66, 0.55); color: var(--gold);
+  }
+  body.light-theme .qjump-pill.jp-today {
+    background: rgba(217, 119, 6, 0.12); border-color: rgba(217, 119, 6, 0.45); color: #b45309;
+  }
+  .archive-section { margin-top: 8px; }
+  .archive-toggle-btn {
+    width: 100%; display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; padding: 9px 13px; border-radius: 10px; cursor: pointer;
+    background: var(--panel3); color: var(--muted);
+    border: 1px dashed var(--line-strong); font-size: 12px; font-weight: 700;
+    transition: all .15s ease;
+  }
+  .archive-toggle-btn:hover { color: var(--text); border-color: var(--gold); }
+  .archive-body { display: none; margin-top: 8px; }
+  .archive-section.open .archive-body { display: block; }
+  .archive-section.open .archive-chev { transform: rotate(90deg); }
+  .archive-chev { display: inline-block; transition: transform .15s ease; margin-right: 4px; }
+  .floating-nav-pill {
+    position: fixed; right: 14px; bottom: 16px; z-index: 65;
+    display: flex; gap: 6px; padding: 5px; border-radius: 999px;
+    background: rgba(15, 23, 42, 0.88); backdrop-filter: blur(8px);
+    border: 1px solid rgba(245, 185, 66, 0.45);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+  }
+  body.light-theme .floating-nav-pill {
+    background: rgba(255, 255, 255, 0.94); border-color: rgba(180, 83, 9, 0.35);
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
+  }
+  .fnav-btn {
+    border: none; background: transparent; color: var(--text);
+    font-size: 11.5px; font-weight: 700; padding: 6px 10px; border-radius: 999px;
+    cursor: pointer; white-space: nowrap; transition: background .15s ease;
+  }
+  .fnav-btn:hover { background: rgba(245, 185, 66, 0.18); color: var(--gold); }
+  body.light-theme .fnav-btn:hover { background: rgba(217, 119, 6, 0.12); color: #b45309; }
   .queue-mini-thumb {
     width: 44px; height: 78px; object-fit: cover; border-radius: 8px; flex-shrink: 0;
     border: 1px solid var(--border); background: #000; cursor: zoom-in;
@@ -2286,6 +2354,7 @@ window.toggleHistoryDate = function(key) {
   saveOpenDates(openSet);
 };
 window.toggleAllHistoryDates = function(expand) {
+  document.querySelectorAll('.archive-section').forEach(s => s.classList.toggle('open', expand));
   const groups = [...document.querySelectorAll('.date-group[data-date]')];
   const openSet = new Set();
   groups.forEach(el => {
@@ -2483,27 +2552,39 @@ function renderQueue(items) {
     });
   });
 
-  const todayKey = localDateKey(new Date().toISOString());
-  const dateRank = (k) => (k === 'unknown' ? 3 : k === todayKey ? 0 : k > todayKey ? 1 : 2);
+  const nowDt = new Date();
+  const todayKey = localDateKey(nowDt.toISOString());
+  const yesterdayKey = localDateKey(new Date(nowDt.getFullYear(), nowDt.getMonth(), nowDt.getDate() - 1).toISOString());
+  const tomorrowKey = localDateKey(new Date(nowDt.getFullYear(), nowDt.getMonth(), nowDt.getDate() + 1).toISOString());
+
+  // Exact serial: 0 = Yesterday, 1 = Today, 2 = Tomorrow, 3 = Upcoming (asc), 4 = Older past (desc), 5 = Unknown
+  const dateRank = (k) => (
+    k === 'unknown' ? 5 :
+    k === yesterdayKey ? 0 :
+    k === todayKey ? 1 :
+    k === tomorrowKey ? 2 :
+    k > tomorrowKey ? 3 : 4
+  );
   const sortedKeys = [...groupsMap.keys()].sort((a, b) => {
     const ra = dateRank(a);
     const rb = dateRank(b);
     if (ra !== rb) return ra - rb;
-    if (ra === 1) return a < b ? -1 : a > b ? 1 : 0; // upcoming: nearest date first
-    return a < b ? 1 : a > b ? -1 : 0;               // past: most recent first
+    if (ra === 3) return a < b ? -1 : a > b ? 1 : 0; // upcoming: nearest date first
+    return a < b ? 1 : a > b ? -1 : 0;               // older past: most recent first
   });
+
   const savedOpen = getSavedOpenDates();
-  const openSet = savedOpen !== null ? savedOpen : new Set(sortedKeys.slice(0, 1));
-  // Auto-open any brand-new date (e.g. today's newly scheduled posts) the first time it appears
+  const defaultOpenKey = groupsMap.has(todayKey) ? todayKey : sortedKeys[0];
+  const openSet = savedOpen !== null ? savedOpen : new Set(defaultOpenKey ? [defaultOpenKey] : []);
   let seenSet = null;
   try {
     const rawSeen = JSON.parse(localStorage.getItem(SEEN_DATES_KEY) || 'null');
     seenSet = Array.isArray(rawSeen) ? new Set(rawSeen) : new Set();
   } catch { seenSet = new Set(); }
   let seenChanged = false;
-  if (sortedKeys.length > 0 && !seenSet.has(sortedKeys[0])) {
-    openSet.add(sortedKeys[0]);
-    seenSet.add(sortedKeys[0]);
+  if (defaultOpenKey && !seenSet.has(defaultOpenKey)) {
+    openSet.add(defaultOpenKey);
+    seenSet.add(defaultOpenKey);
     seenChanged = true;
   }
   sortedKeys.forEach(k => { if (!seenSet.has(k)) { seenSet.add(k); seenChanged = true; } });
@@ -2512,19 +2593,24 @@ function renderQueue(items) {
     try { localStorage.setItem(SEEN_DATES_KEY, JSON.stringify([...seenSet])); } catch {}
   }
 
-  const toolbar = sortedKeys.length > 1
-    ? `<div class="history-toolbar">
-         <div class="ht-left">📅 মোট ${sortedKeys.length} দিনের হিস্ট্রি • তারিখে ক্লিক করে দেখুন</div>
-         <div class="ht-actions">
-           <button class="btn btn-sm" type="button" onclick="toggleAllHistoryDates(true)">সব খুলুন</button>
-           <button class="btn btn-sm" type="button" onclick="toggleAllHistoryDates(false)">সব বন্ধ</button>
-         </div>
-       </div>`
-    : '';
+  const isFiltering = Boolean(q || f !== 'all');
+  const coreKeys = [];
+  const upcomingKeys = [];
+  const olderKeys = [];
+  sortedKeys.forEach(k => {
+    const r = dateRank(k);
+    if (r <= 2) coreKeys.push(k);
+    else if (r === 3) upcomingKeys.push(k);
+    else olderKeys.push(k);
+  });
 
-  box.innerHTML = toolbar + sortedKeys.map(key => {
+  // Show next 5 upcoming days directly; tuck remaining far-future days + older history into clean 1-click sections
+  const nearUpcoming = upcomingKeys.slice(0, 5);
+  const farUpcoming = upcomingKeys.slice(5);
+
+  const renderDateGroupHtml = (key) => {
     const list = groupsMap.get(key).sort((a, b) => new Date(b.schedule_at || b.created_at) - new Date(a.schedule_at || a.created_at));
-    const isOpen = (q || f !== 'all') ? true : openSet.has(key);
+    const isOpen = isFiltering ? true : openSet.has(key);
     const okCount = list.filter(x => x.status === 'published').length;
     const partCount = list.filter(x => x.status === 'partial' || x.status === 'failed').length;
     const pendCount = list.filter(x => x.status === 'scheduled' || x.status === 'local_draft').length;
@@ -2548,8 +2634,73 @@ function renderQueue(items) {
         </div>
       </div>
     `;
-  }).join('');
+  };
+
+  // Quick-Jump Date Pills Bar (1-tap scroll + open)
+  const jumpPills = [];
+  if (groupsMap.has(yesterdayKey)) jumpPills.push(`<button type="button" class="qjump-pill" onclick="jumpToHistoryDate('${yesterdayKey}')">⬅️ গতকাল (${groupsMap.get(yesterdayKey).length})</button>`);
+  if (groupsMap.has(todayKey)) jumpPills.push(`<button type="button" class="qjump-pill jp-today" onclick="jumpToHistoryDate('${todayKey}')">📌 আজ (${groupsMap.get(todayKey).length})</button>`);
+  if (groupsMap.has(tomorrowKey)) jumpPills.push(`<button type="button" class="qjump-pill" onclick="jumpToHistoryDate('${tomorrowKey}')">➡️ আগামীকাল (${groupsMap.get(tomorrowKey).length})</button>`);
+  if (upcomingKeys.length) jumpPills.push(`<button type="button" class="qjump-pill" onclick="jumpToHistoryDate('${upcomingKeys[0]}')">🗓️ আসন্ন (${upcomingKeys.length} দিন)</button>`);
+  if (olderKeys.length) jumpPills.push(`<button type="button" class="qjump-pill" onclick="jumpToArchiveSection('olderHistorySection')">📜 পুরোনো (${olderKeys.length} দিন)</button>`);
+  const jumpBar = jumpPills.length ? `<div class="queue-jump-bar">${jumpPills.join('')}</div>` : '';
+
+  const toolbar = sortedKeys.length > 1
+    ? `<div class="history-toolbar">
+         <div class="ht-left">📅 মোট ${sortedKeys.length} দিন • গতকাল → আজ → আগামীকাল</div>
+         <div class="ht-actions">
+           <button class="btn btn-sm" type="button" onclick="toggleAllHistoryDates(true)">সব খুলুন</button>
+           <button class="btn btn-sm" type="button" onclick="toggleAllHistoryDates(false)">সব বন্ধ</button>
+         </div>
+       </div>`
+    : '';
+
+  const mainGroupsHtml = [...coreKeys, ...nearUpcoming].map(renderDateGroupHtml).join('');
+
+  const farCount = farUpcoming.reduce((s, k) => s + groupsMap.get(k).length, 0);
+  const farHtml = farUpcoming.length
+    ? `<div class="archive-section${isFiltering ? ' open' : ''}" id="farUpcomingSection">
+         <button class="archive-toggle-btn" type="button" onclick="this.parentElement.classList.toggle('open')">
+           <span><span class="archive-chev">▶</span>🗓️ আরও আসন্ন তারিখ (${farUpcoming.length} দিন • ${farCount} পোস্ট)</span>
+           <span>দেখুন</span>
+         </button>
+         <div class="archive-body">${farUpcoming.map(renderDateGroupHtml).join('')}</div>
+       </div>`
+    : '';
+
+  const olderCount = olderKeys.reduce((s, k) => s + groupsMap.get(k).length, 0);
+  const olderHtml = olderKeys.length
+    ? `<div class="archive-section${isFiltering ? ' open' : ''}" id="olderHistorySection">
+         <button class="archive-toggle-btn" type="button" onclick="this.parentElement.classList.toggle('open')">
+           <span><span class="archive-chev">▶</span>📜 পুরোনো হিস্ট্রি (${olderKeys.length} দিন • ${olderCount} পোস্ট)</span>
+           <span>দেখুন</span>
+         </button>
+         <div class="archive-body">${olderKeys.map(renderDateGroupHtml).join('')}</div>
+       </div>`
+    : '';
+
+  box.innerHTML = jumpBar + toolbar + mainGroupsHtml + farHtml + olderHtml;
 }
+
+window.jumpToHistoryDate = function(key) {
+  const el = document.querySelector(`.date-group[data-date="${key}"]`);
+  if (!el) return;
+  const parentArch = el.closest('.archive-section');
+  if (parentArch) parentArch.classList.add('open');
+  if (!el.classList.contains('open')) {
+    el.classList.add('open');
+    const s = getSavedOpenDates() || new Set();
+    s.add(key);
+    saveOpenDates(s);
+  }
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
+window.jumpToArchiveSection = function(id) {
+  const sec = document.getElementById(id);
+  if (!sec) return;
+  sec.classList.add('open');
+  sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
 
 // PIN-protected Delete Modal
 window.openDeleteModal = function(id) {
@@ -3465,5 +3616,10 @@ checkHealth().then(() => {
   }
 });
 </script>
+
+<div class="floating-nav-pill" aria-label="কুইক স্ক্রল">
+  <button class="fnav-btn" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ উপরে</button>
+  <button class="fnav-btn" type="button" onclick="var el=document.getElementById('queueContainer'); if(el){ var card=el.closest('.card')||el; card.scrollIntoView({behavior:'smooth',block:'start'}); }">📋 কিউ</button>
+</div>
 </body>
 </html>

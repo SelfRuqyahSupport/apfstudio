@@ -16914,7 +16914,7 @@
       const targetBitrate = W >= 1080 ? (fps >= 60 ? 10_000_000 : 7_000_000) : 4_500_000;
       let chosenVConfig = null;
       const codecCands = ['avc1.64002a', 'avc1.640028', 'avc1.4d0028', 'avc1.420028', 'avc1.42001f'];
-      const hwModes = [undefined, 'prefer-software'];
+      const hwModes = ['prefer-hardware', undefined, 'prefer-software'];
       outer: for (const hw of hwModes) {
         for (const cand of codecCands) {
           const cfg = { codec: cand, width: W, height: H, bitrate: targetBitrate, framerate: fps };
@@ -16944,7 +16944,7 @@
 
       const offCanvas = document.createElement('canvas');
       offCanvas.width = W; offCanvas.height = H;
-      const offCtx = offCanvas.getContext('2d');
+      const offCtx = offCanvas.getContext('2d', { alpha: false }) || offCanvas.getContext('2d');
 
       const t0 = performance.now();
       $('exportStatusText').textContent = 'ভিডিও ফ্রেম রেন্ডার হচ্ছে...';
@@ -16952,9 +16952,9 @@
         if (state.cancelExportFlag) throw new Error('এক্সপোর্ট বাতিল করা হয়েছে।');
         if (exportError) throw exportError;
 
-        while (videoEncoder.encodeQueueSize > 4) {
+        while (videoEncoder.encodeQueueSize > 12) {
           if (state.cancelExportFlag) throw new Error('এক্সপোর্ট বাতিল করা হয়েছে।');
-          await sleep(15);
+          await sleep(2);
         }
 
         const t = f / fps;
@@ -16986,7 +16986,7 @@
           frame.close();
         }
 
-        if (f % 5 === 0 || f === totalFrames - 1) {
+        if (f % 10 === 0 || f === totalFrames - 1) {
           const pct = Math.round(((f + 1) / totalFrames) * 85);
           const elapsed = (performance.now() - t0) / 1000;
           const eta = elapsed > 0.2 ? Math.max(0, Math.round((elapsed / (f + 1)) * (totalFrames - f - 1))) : 0;
@@ -17007,7 +17007,7 @@
         for (let offIdx = 0; offIdx < mixedAudio.length; offIdx += chunkFrames) {
           if (state.cancelExportFlag) throw new Error('এক্সপোর্ট বাতিল করা হয়েছে।');
           if (exportError) throw exportError;
-          while (audioEncoder.encodeQueueSize > 8) await sleep(15);
+          while (audioEncoder.encodeQueueSize > 16) await sleep(2);
           const count = Math.min(chunkFrames, mixedAudio.length - offIdx);
           const planar = new Float32Array(count * 2);
           planar.set(ch0.subarray(offIdx, offIdx + count), 0);
@@ -17062,7 +17062,7 @@
     $('exportStatusText').textContent = `WebM (${W}×${H} @ ${fps} FPS) রেকর্ড হচ্ছে...`;
     const offCanvas = document.createElement('canvas');
     offCanvas.width = W; offCanvas.height = H;
-    const offCtx = offCanvas.getContext('2d');
+    const offCtx = offCanvas.getContext('2d', { alpha: false }) || offCanvas.getContext('2d');
     const vStream = offCanvas.captureStream(fps);
     let audioCtxW = null;
     let audioSrcW = null;
