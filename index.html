@@ -1172,6 +1172,8 @@
                 <select id="subStyleSelect" class="w-full mt-0.5 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs">
                   <option value="karaoke_yellow">🟡 কারাওকে হলুদ বক্স (Sohel/Map v9.0)</option>
                   <option value="clean_color_highlight">🎨 বক্স-ছাড়া কালার-হাইলাইট (Viral)</option>
+                  <option value="tale_spark">⚡ টেল স্পার্ক — গোল্ড ও সায়ান (Tale Spark)</option>
+                  <option value="docubyte_gold">🎬 ডকু-বোল্ড গোল্ড (DocuByte / DB)</option>
                   <option value="glass_blur">🧊 গ্লাস ফ্রস্টেড পিল (Premium)</option>
                   <option value="word_glow">✨ ওয়ার্ড-বাই-ওয়ার্ড গ্লো (Tasabil v9.0)</option>
                   <option value="tape_note">🗒️ স্টিকি-টেপ নোট (Whiteboard / Kidspare)</option>
@@ -1188,6 +1190,14 @@
                   <option value="typewriter">⌨️ টাইপরাইটার</option>
                   <option value="neon_tube">💡 নিয়ন টিউব</option>
                   <option value="slide_words">⬆️ স্লাইড-আপ ওয়ার্ড</option>
+                  <option value="hormozi_pop">🔥 হরমজি আল্ট্রা-ভাইরাল পপ (Hormozi 3D)</option>
+                  <option value="cinema_serif">🎬 নেটফ্লিক্স সিনেমা সেরিফ (Cinema Serif)</option>
+                  <option value="vox_highlighter">🖍️ ভক্স মার্কার হাইলাইটার (Vox Brush)</option>
+                  <option value="blur_focus">🌫️ আলী আবদাল ব্লার-ফোকাস (Minimal Focus)</option>
+                  <option value="breaking_red_pill">🚨 ব্রেকিং নিউজ লাল পিল (Breaking Red)</option>
+                  <option value="noor_calligraphy">🕌 ইসলামিক নূর গোল্ড-গ্লো (Noor Gold)</option>
+                  <option value="apple_white_chip">🧊 অ্যাপল ফ্রস্টেড হোয়াইট চিপ (White Chip)</option>
+                  <option value="comic_3d_block">💥 কমিক ৩ডি ইম্প্যাক্ট ব্লক (Comic 3D)</option>
                 </select>
               </div>
               <div>
@@ -9086,7 +9096,9 @@
       }
       return tok;
     });
-    const chunkSize = (styleKey === 'dual_line' || styleKey === 'clean_color_highlight') ? 7 : 4;
+    if (styleKey === 'tale_spark') c.font = `800 ${Math.round(fs * 1.08)}px 'Baloo Da 2', '${font}', sans-serif`;
+    else if (styleKey === 'docubyte_gold') c.font = `800 ${Math.round(fs * 1.15)}px 'Anek Bangla', 'Noto Sans Bengali', '${font}', sans-serif`;
+    const chunkSize = (styleKey === 'dual_line' || styleKey === 'clean_color_highlight') ? 7 : (styleKey === 'hormozi_pop' ? 2 : ((styleKey === 'tale_spark' || styleKey === 'comic_3d_block') ? 3 : 4));
     const { chunkWords, activeWord, chunkStart = 0 } = getWeightedWordState(words, localT, dur, chunkSize, state.srtEntries.length > 0);
     const lines = wrapText(c, chunkWords.join(' '), sb.w - 28).slice(0, 2);
     const lh = fs * 1.3;
@@ -9168,6 +9180,444 @@
           const isHot = cursor === activeWord || taggedIndices.has(chunkStart + cursor);
           c.fillStyle = isHot ? (isLightBg ? '#047857' : '#fde047') : (isLightBg ? '#0f172a' : '#f8fafc');
           c.fillText(wd, wx, wy + 1);
+          wx += ww + baseSpace;
+          cursor++;
+        });
+      });
+    } else if (styleKey === 'tale_spark') {
+      // Tale Spark Reels style: Bold slightly-rounded Bengali sans-serif (Baloo Da 2),
+      // crisp White base, Golden-Amber (#fbbf24) & Sky-Cyan (#38bdf8) active word highlights,
+      // medium black outline + soft drop shadow, NO background box, 2-3 word single-line centered phrases.
+      const tsFs = Math.round(fs * 1.08);
+      c.font = `800 ${tsFs}px 'Baloo Da 2', '${font}', sans-serif`;
+      c.textBaseline = 'middle';
+      c.lineJoin = 'round';
+      const tsAccents = ['#fbbf24', '#38bdf8'];
+      const extraGap = 6;
+      const strokeW = Math.max(4, Math.round(tsFs * 0.16));
+      const tsLines = wrapText(c, chunkWords.join(' '), sb.w - 24).slice(0, 2);
+      const tsLh = tsFs * 1.26;
+      const tsStartY = sb.y + sb.h * 0.52 - ((tsLines.length - 1) * tsLh) / 2;
+      let cursor = 0;
+      tsLines.forEach((ln, li) => {
+        const wArr = ln.split(' ');
+        const baseSpace = c.measureText(' ').width + extraGap;
+        const totalW = wArr.reduce((acc, wd, wi) => acc + c.measureText(wd).width + (wi < wArr.length - 1 ? baseSpace : 0), 0);
+        let wx = W / 2 - totalW / 2;
+        const wy = tsStartY + li * tsLh;
+        c.textAlign = 'left';
+        wArr.forEach((wd) => {
+          const ww = c.measureText(wd).width;
+          const isHot = cursor === activeWord || taggedIndices.has(chunkStart + cursor);
+          const accentCol = tsAccents[(Math.floor((chunkStart + cursor) / 2) + (chunkStart % 2)) % tsAccents.length];
+          c.save();
+          if (isHot) {
+            c.translate(wx + ww / 2, wy);
+            c.scale(1.07, 1.07);
+            c.translate(-(wx + ww / 2), -wy);
+          }
+          c.shadowColor = 'rgba(0, 0, 0, 0.85)';
+          c.shadowBlur = 11;
+          c.shadowOffsetY = 3;
+          c.strokeStyle = '#050814';
+          c.lineWidth = strokeW;
+          c.strokeText(wd, wx, wy);
+          c.shadowBlur = isHot ? 14 : 6;
+          c.shadowColor = isHot ? (accentCol + '88') : 'rgba(0, 0, 0, 0.72)';
+          c.fillStyle = isHot ? accentCol : '#ffffff';
+          c.fillText(wd, wx, wy);
+          c.restore();
+          wx += ww + baseSpace;
+          cursor++;
+        });
+      });
+    } else if (styleKey === 'docubyte_gold') {
+      // DocuByte (DB) Documentary style: Ultra-bold sharp geometric sans-serif (Anek Bangla 800),
+      // crisp pure White (#ffffff) base, rich Golden-Amber vertical gradient (#fde047 -> #f59e0b)
+      // on active/highlighted keywords, NO box/pill, subtle soft bottom vignette + crisp dark shadow & thin stroke.
+      const dbFs = Math.round(fs * 1.15);
+      c.font = `800 ${dbFs}px 'Anek Bangla', 'Noto Sans Bengali', '${font}', sans-serif`;
+      c.textBaseline = 'middle';
+      c.lineJoin = 'round';
+      // Subtle bottom dark gradient lift behind lower-third text for readability on bright footage
+      c.save();
+      const bgLift = c.createLinearGradient(0, sb.y - dbFs * 0.9, 0, Math.min(H, sb.y + sb.h + dbFs * 0.7));
+      bgLift.addColorStop(0, 'rgba(0, 0, 0, 0)');
+      bgLift.addColorStop(0.55, 'rgba(0, 0, 0, 0.34)');
+      bgLift.addColorStop(1, 'rgba(0, 0, 0, 0.56)');
+      c.fillStyle = bgLift;
+      c.fillRect(0, sb.y - dbFs * 0.9, W, sb.h + dbFs * 1.6);
+      c.restore();
+
+      const extraGap = 7;
+      const thinStroke = Math.max(2.2, Math.round(dbFs * 0.08));
+      const dbLh = dbFs * 1.24;
+      const dbLines = wrapText(c, chunkWords.join(' '), sb.w - 20).slice(0, 2);
+      const dbStartY = sb.y + sb.h * 0.52 - ((dbLines.length - 1) * dbLh) / 2;
+      let cursor = 0;
+      dbLines.forEach((ln, li) => {
+        const wArr = ln.split(' ');
+        const baseSpace = c.measureText(' ').width + extraGap;
+        const totalW = wArr.reduce((acc, wd, wi) => acc + c.measureText(wd).width + (wi < wArr.length - 1 ? baseSpace : 0), 0);
+        let wx = W / 2 - totalW / 2;
+        const wy = dbStartY + li * dbLh;
+        c.textAlign = 'left';
+        wArr.forEach((wd) => {
+          const ww = c.measureText(wd).width;
+          const isHot = cursor === activeWord || taggedIndices.has(chunkStart + cursor);
+          c.save();
+          c.shadowColor = 'rgba(0, 0, 0, 0.92)';
+          c.shadowBlur = 14;
+          c.shadowOffsetX = 0;
+          c.shadowOffsetY = 5;
+          c.strokeStyle = 'rgba(2, 6, 23, 0.88)';
+          c.lineWidth = thinStroke;
+          c.strokeText(wd, wx, wy);
+          if (isHot) {
+            const goldG = c.createLinearGradient(0, wy - dbFs * 0.52, 0, wy + dbFs * 0.52);
+            goldG.addColorStop(0, '#fef08a');
+            goldG.addColorStop(0.45, '#facc15');
+            goldG.addColorStop(1, '#f59e0b');
+            c.fillStyle = goldG;
+          } else {
+            c.fillStyle = '#ffffff';
+          }
+          c.fillText(wd, wx, wy);
+          c.restore();
+          wx += ww + baseSpace;
+          cursor++;
+        });
+      });
+    } else if (styleKey === 'hormozi_pop') {
+      // #21 Hormozi Ultra-Viral 3D Pop: Huge 1-2 word punchy bold text, neon green/yellow active pop + slight tilt + 3D extruded shadow
+      const hFs = Math.round(fs * 1.24);
+      c.font = `800 ${hFs}px 'Anek Bangla', 'Baloo Da 2', '${font}', sans-serif`;
+      c.textBaseline = 'middle';
+      c.lineJoin = 'round';
+      const hAccents = ['#22c55e', '#facc15', '#38bdf8'];
+      const extraGap = 8;
+      const strokeW = Math.max(5, Math.round(hFs * 0.18));
+      const hLines = wrapText(c, chunkWords.join(' '), sb.w - 24).slice(0, 2);
+      const hLh = hFs * 1.24;
+      const hStartY = sb.y + sb.h * 0.50 - ((hLines.length - 1) * hLh) / 2;
+      let cursor = 0;
+      hLines.forEach((ln, li) => {
+        const wArr = ln.split(' ');
+        const baseSpace = c.measureText(' ').width + extraGap;
+        const totalW = wArr.reduce((acc, wd, wi) => acc + c.measureText(wd).width + (wi < wArr.length - 1 ? baseSpace : 0), 0);
+        let wx = W / 2 - totalW / 2;
+        const wy = hStartY + li * hLh;
+        c.textAlign = 'left';
+        wArr.forEach((wd) => {
+          const ww = c.measureText(wd).width;
+          const isHot = cursor === activeWord || taggedIndices.has(chunkStart + cursor);
+          const hotCol = hAccents[(chunkStart + cursor) % hAccents.length];
+          c.save();
+          if (isHot) {
+            const tilt = ((chunkStart + cursor) % 2 === 0 ? -0.045 : 0.045);
+            c.translate(wx + ww / 2, wy);
+            c.rotate(tilt);
+            c.scale(1.12, 1.12);
+            c.translate(-(wx + ww / 2), -wy);
+          }
+          // 3D hard drop extrusion
+          c.fillStyle = '#020617';
+          c.fillText(wd, wx, wy + Math.max(4, Math.round(hFs * 0.12)));
+          c.strokeStyle = '#020617';
+          c.lineWidth = strokeW;
+          c.strokeText(wd, wx, wy);
+          c.shadowColor = isHot ? (hotCol + '99') : 'rgba(0,0,0,0.85)';
+          c.shadowBlur = isHot ? 16 : 8;
+          c.fillStyle = isHot ? hotCol : '#ffffff';
+          c.fillText(wd, wx, wy);
+          c.restore();
+          wx += ww + baseSpace;
+          cursor++;
+        });
+      });
+    } else if (styleKey === 'cinema_serif') {
+      // #22 Netflix / Cinema Serif: Elegant Tiro Bangla / Noto Serif Bengali, warm ivory white, subtle cinematic bottom vignette
+      const csFs = Math.round(fs * 1.04);
+      c.font = `700 ${csFs}px 'Noto Serif Bengali', 'Tiro Bangla', serif`;
+      c.textBaseline = 'middle';
+      c.textAlign = 'center';
+      const csLines = wrapText(c, chunkWords.join(' '), sb.w - 28).slice(0, 2);
+      const csLh = csFs * 1.32;
+      const csStartY = sb.y + sb.h * 0.52 - ((csLines.length - 1) * csLh) / 2;
+      const fadeIn = Math.min(1, ((localT % Math.max(0.25, dur / Math.max(1, Math.ceil(words.length / chunkSize)))) / 0.18));
+      c.save();
+      c.globalAlpha *= (0.45 + 0.55 * fadeIn);
+      const vg = c.createLinearGradient(0, sb.y - csFs, 0, Math.min(H, sb.y + sb.h + csFs * 0.6));
+      vg.addColorStop(0, 'rgba(0,0,0,0)');
+      vg.addColorStop(1, 'rgba(0,0,0,0.48)');
+      c.fillStyle = vg;
+      c.fillRect(0, sb.y - csFs, W, sb.h + csFs * 1.6);
+      c.shadowColor = 'rgba(0, 0, 0, 0.92)';
+      c.shadowBlur = 12;
+      c.shadowOffsetY = 3;
+      c.fillStyle = '#fefce8';
+      csLines.forEach((ln, i) => c.fillText(ln, W / 2, csStartY + i * csLh));
+      c.restore();
+    } else if (styleKey === 'vox_highlighter') {
+      // #23 Vox / Johnny Harris Marker Highlighter: Hand-drawn yellow/crimson brush swipe behind active word
+      const vFs = Math.round(fs * 1.06);
+      c.font = `800 ${vFs}px 'Hind Siliguri', '${font}', sans-serif`;
+      c.textBaseline = 'middle';
+      const extraGap = 7;
+      const vLines = wrapText(c, chunkWords.join(' '), sb.w - 28).slice(0, 2);
+      const vLh = vFs * 1.34;
+      const vStartY = sb.y + sb.h * 0.52 - ((vLines.length - 1) * vLh) / 2;
+      let cursor = 0;
+      vLines.forEach((ln, li) => {
+        const wArr = ln.split(' ');
+        const baseSpace = c.measureText(' ').width + extraGap;
+        const totalW = wArr.reduce((acc, wd, wi) => acc + c.measureText(wd).width + (wi < wArr.length - 1 ? baseSpace : 0), 0);
+        let wx = W / 2 - totalW / 2;
+        const wy = vStartY + li * vLh;
+        c.textAlign = 'left';
+        wArr.forEach((wd) => {
+          const ww = c.measureText(wd).width;
+          const isHot = cursor === activeWord || taggedIndices.has(chunkStart + cursor);
+          c.save();
+          if (isHot) {
+            c.translate(wx + ww / 2, wy + 2);
+            c.rotate(-0.022);
+            c.fillStyle = isLightBg ? '#facc15' : '#fde047';
+            c.shadowColor = 'rgba(250, 204, 21, 0.45)';
+            c.shadowBlur = 10;
+            roundRect(c, -ww / 2 - 8, -vFs * 0.52, ww + 16, vFs * 1.08, 6);
+            c.fill();
+            c.shadowBlur = 0;
+            c.fillStyle = '#0f172a';
+            c.fillText(wd, -ww / 2, -1);
+          } else {
+            c.shadowColor = isLightBg ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.88)';
+            c.shadowBlur = 8;
+            c.fillStyle = isLightBg ? '#0f172a' : '#f8fafc';
+            c.fillText(wd, wx, wy);
+          }
+          c.restore();
+          wx += ww + baseSpace;
+          cursor++;
+        });
+      });
+    } else if (styleKey === 'blur_focus') {
+      // #24 Ali Abdaal Minimalist Blur-Focus: Active word crisp & bright, inactive words softly dimmed
+      const bfFs = Math.round(fs * 1.05);
+      c.font = `700 ${bfFs}px 'Hind Siliguri', 'Mukta', '${font}', sans-serif`;
+      c.textBaseline = 'middle';
+      const extraGap = 6;
+      const bfLines = wrapText(c, chunkWords.join(' '), sb.w - 28).slice(0, 2);
+      const bfLh = bfFs * 1.32;
+      const bfStartY = sb.y + sb.h * 0.52 - ((bfLines.length - 1) * bfLh) / 2;
+      let cursor = 0;
+      bfLines.forEach((ln, li) => {
+        const wArr = ln.split(' ');
+        const baseSpace = c.measureText(' ').width + extraGap;
+        const totalW = wArr.reduce((acc, wd, wi) => acc + c.measureText(wd).width + (wi < wArr.length - 1 ? baseSpace : 0), 0);
+        let wx = W / 2 - totalW / 2;
+        const wy = bfStartY + li * bfLh;
+        c.textAlign = 'left';
+        wArr.forEach((wd) => {
+          const ww = c.measureText(wd).width;
+          const isHot = cursor === activeWord || taggedIndices.has(chunkStart + cursor);
+          c.save();
+          if (isHot) {
+            c.globalAlpha = 1;
+            c.shadowColor = isLightBg ? 'rgba(15,23,42,0.18)' : 'rgba(255,255,255,0.45)';
+            c.shadowBlur = 12;
+            c.fillStyle = isLightBg ? '#0f172a' : '#ffffff';
+          } else {
+            c.globalAlpha = 0.42;
+            c.shadowColor = 'rgba(0,0,0,0.45)';
+            c.shadowBlur = 6;
+            c.fillStyle = isLightBg ? '#334155' : '#cbd5e1';
+          }
+          c.fillText(wd, wx, wy);
+          c.restore();
+          wx += ww + baseSpace;
+          cursor++;
+        });
+      });
+    } else if (styleKey === 'breaking_red_pill') {
+      // #25 Breaking News Red Badge: Bold white text with vivid crimson pill behind active word
+      const brFs = Math.round(fs * 1.06);
+      c.font = `800 ${brFs}px 'Anek Bangla', 'Hind Siliguri', '${font}', sans-serif`;
+      c.textBaseline = 'middle';
+      const extraGap = 9;
+      const brLines = wrapText(c, chunkWords.join(' '), sb.w - 30).slice(0, 2);
+      const brLh = brFs * 1.38;
+      const brStartY = sb.y + sb.h * 0.52 - ((brLines.length - 1) * brLh) / 2;
+      let cursor = 0;
+      brLines.forEach((ln, li) => {
+        const wArr = ln.split(' ');
+        const baseSpace = c.measureText(' ').width + extraGap;
+        const totalW = wArr.reduce((acc, wd, wi) => acc + c.measureText(wd).width + (wi < wArr.length - 1 ? baseSpace : 0), 0);
+        let wx = W / 2 - totalW / 2;
+        const wy = brStartY + li * brLh;
+        c.textAlign = 'left';
+        wArr.forEach((wd) => {
+          const ww = c.measureText(wd).width;
+          const isHot = cursor === activeWord || taggedIndices.has(chunkStart + cursor);
+          c.save();
+          if (isHot) {
+            const rg = c.createLinearGradient(wx, wy - brFs * 0.6, wx, wy + brFs * 0.6);
+            rg.addColorStop(0, '#ef4444');
+            rg.addColorStop(1, '#b91c1c');
+            c.fillStyle = rg;
+            c.shadowColor = 'rgba(220, 38, 38, 0.58)';
+            c.shadowBlur = 14;
+            roundRect(c, wx - 9, wy - brFs * 0.62, ww + 18, brFs * 1.24, 10);
+            c.fill();
+            c.shadowBlur = 0;
+            c.fillStyle = '#ffffff';
+            c.fillText(wd, wx, wy + 1);
+          } else {
+            c.strokeStyle = 'rgba(2, 6, 23, 0.85)';
+            c.lineWidth = Math.max(3, Math.round(brFs * 0.11));
+            c.lineJoin = 'round';
+            c.strokeText(wd, wx, wy);
+            c.shadowColor = 'rgba(0,0,0,0.85)';
+            c.shadowBlur = 10;
+            c.fillStyle = '#ffffff';
+            c.fillText(wd, wx, wy);
+          }
+          c.restore();
+          wx += ww + baseSpace;
+          cursor++;
+        });
+      });
+    } else if (styleKey === 'noor_calligraphy') {
+      // #26 Islamic Noor Gold-Glow: Warm serif ivory text with radiant golden active word + delicate gold underline
+      const nrFs = Math.round(fs * 1.08);
+      c.font = `700 ${nrFs}px 'Noto Serif Bengali', 'Tiro Bangla', serif`;
+      c.textBaseline = 'middle';
+      const extraGap = 7;
+      const nrLines = wrapText(c, chunkWords.join(' '), sb.w - 28).slice(0, 2);
+      const nrLh = nrFs * 1.36;
+      const nrStartY = sb.y + sb.h * 0.52 - ((nrLines.length - 1) * nrLh) / 2;
+      let cursor = 0;
+      nrLines.forEach((ln, li) => {
+        const wArr = ln.split(' ');
+        const baseSpace = c.measureText(' ').width + extraGap;
+        const totalW = wArr.reduce((acc, wd, wi) => acc + c.measureText(wd).width + (wi < wArr.length - 1 ? baseSpace : 0), 0);
+        let wx = W / 2 - totalW / 2;
+        const wy = nrStartY + li * nrLh;
+        c.textAlign = 'left';
+        wArr.forEach((wd) => {
+          const ww = c.measureText(wd).width;
+          const isHot = cursor === activeWord || taggedIndices.has(chunkStart + cursor);
+          c.save();
+          if (isHot) {
+            c.shadowColor = 'rgba(245, 158, 11, 0.85)';
+            c.shadowBlur = 16;
+            const gg = c.createLinearGradient(wx, wy - nrFs * 0.5, wx, wy + nrFs * 0.5);
+            gg.addColorStop(0, '#fef3c7');
+            gg.addColorStop(0.5, '#fbbf24');
+            gg.addColorStop(1, '#d97706');
+            c.fillStyle = gg;
+            c.fillText(wd, wx, wy);
+            c.strokeStyle = 'rgba(251, 191, 36, 0.85)';
+            c.lineWidth = 2.4;
+            c.beginPath();
+            c.moveTo(wx, wy + nrFs * 0.58);
+            c.lineTo(wx + ww, wy + nrFs * 0.58);
+            c.stroke();
+          } else {
+            c.shadowColor = 'rgba(2, 6, 23, 0.9)';
+            c.shadowBlur = 10;
+            c.shadowOffsetY = 2;
+            c.fillStyle = '#f8f5ee';
+            c.fillText(wd, wx, wy);
+          }
+          c.restore();
+          wx += ww + baseSpace;
+          cursor++;
+        });
+      });
+    } else if (styleKey === 'apple_white_chip') {
+      // #27 Apple Frosted White Chip: Sleek bright white pill container, crisp dark navy text, vibrant blue/emerald active word
+      const awFs = Math.round(fs * 0.98);
+      c.font = `700 ${awFs}px 'Hind Siliguri', 'Inter', '${font}', sans-serif`;
+      const awLines = wrapText(c, chunkWords.join(' '), sb.w - 44).slice(0, 2);
+      const awLh = awFs * 1.32;
+      const maxLineW = Math.max(...awLines.map((l) => c.measureText(l).width), 120);
+      const pw = Math.min(sb.w - 12, maxLineW + 52);
+      const ph = Math.max(sb.h * 0.86, awLines.length * awLh + 26);
+      const px = W / 2 - pw / 2;
+      const py = sb.y + sb.h / 2 - ph / 2;
+      c.save();
+      c.shadowColor = 'rgba(15, 23, 42, 0.28)';
+      c.shadowBlur = 20;
+      c.shadowOffsetY = 6;
+      c.fillStyle = 'rgba(255, 255, 255, 0.94)';
+      c.strokeStyle = 'rgba(226, 232, 240, 0.95)';
+      c.lineWidth = 1.6;
+      roundRect(c, px, py, pw, ph, Math.min(24, ph / 2));
+      c.fill();
+      c.stroke();
+      c.restore();
+      c.textBaseline = 'middle';
+      let cursor = 0;
+      awLines.forEach((ln, li) => {
+        const wArr = ln.split(' ');
+        const baseSpace = c.measureText(' ').width + 4;
+        const totalW = wArr.reduce((acc, wd, wi) => acc + c.measureText(wd).width + (wi < wArr.length - 1 ? baseSpace : 0), 0);
+        let wx = W / 2 - totalW / 2;
+        const wy = py + ph / 2 - ((awLines.length - 1) * awLh) / 2 + li * awLh;
+        c.textAlign = 'left';
+        wArr.forEach((wd) => {
+          const ww = c.measureText(wd).width;
+          const isHot = cursor === activeWord || taggedIndices.has(chunkStart + cursor);
+          c.fillStyle = isHot ? '#0284c7' : '#0f172a';
+          c.fillText(wd, wx, wy + 1);
+          wx += ww + baseSpace;
+          cursor++;
+        });
+      });
+    } else if (styleKey === 'comic_3d_block') {
+      // #28 Comic 3D Impact Block: Chunky Atma/Baloo Da 2 font, thick black comic border + hard offset 3D block shadow
+      const cmFs = Math.round(fs * 1.18);
+      c.font = `700 ${cmFs}px 'Atma', 'Baloo Da 2', '${font}', sans-serif`;
+      c.textBaseline = 'middle';
+      c.lineJoin = 'round';
+      const cmAccents = ['#fde047', '#fb7185', '#4ade80'];
+      const extraGap = 8;
+      const strokeW = Math.max(6, Math.round(cmFs * 0.20));
+      const cmLines = wrapText(c, chunkWords.join(' '), sb.w - 24).slice(0, 2);
+      const cmLh = cmFs * 1.26;
+      const cmStartY = sb.y + sb.h * 0.50 - ((cmLines.length - 1) * cmLh) / 2;
+      let cursor = 0;
+      cmLines.forEach((ln, li) => {
+        const wArr = ln.split(' ');
+        const baseSpace = c.measureText(' ').width + extraGap;
+        const totalW = wArr.reduce((acc, wd, wi) => acc + c.measureText(wd).width + (wi < wArr.length - 1 ? baseSpace : 0), 0);
+        let wx = W / 2 - totalW / 2;
+        const wy = cmStartY + li * cmLh;
+        c.textAlign = 'left';
+        wArr.forEach((wd) => {
+          const ww = c.measureText(wd).width;
+          const isHot = cursor === activeWord || taggedIndices.has(chunkStart + cursor);
+          const col = isHot ? cmAccents[(chunkStart + cursor) % cmAccents.length] : '#ffffff';
+          c.save();
+          if (isHot) {
+            c.translate(wx + ww / 2, wy);
+            c.scale(1.10, 1.10);
+            c.translate(-(wx + ww / 2), -wy);
+          }
+          // Hard comic 3D shadow layers
+          c.strokeStyle = '#020617';
+          c.lineWidth = strokeW;
+          c.strokeText(wd, wx + 4, wy + 6);
+          c.fillStyle = '#020617';
+          c.fillText(wd, wx + 4, wy + 6);
+          // Main comic outline + bright fill
+          c.strokeStyle = '#020617';
+          c.lineWidth = strokeW;
+          c.strokeText(wd, wx, wy);
+          c.fillStyle = col;
+          c.fillText(wd, wx, wy);
+          c.restore();
           wx += ww + baseSpace;
           cursor++;
         });
@@ -16914,7 +17364,7 @@
       const targetBitrate = W >= 1080 ? (fps >= 60 ? 10_000_000 : 7_000_000) : 4_500_000;
       let chosenVConfig = null;
       const codecCands = ['avc1.64002a', 'avc1.640028', 'avc1.4d0028', 'avc1.420028', 'avc1.42001f'];
-      const hwModes = ['prefer-hardware', undefined, 'prefer-software'];
+      const hwModes = [undefined, 'prefer-software'];
       outer: for (const hw of hwModes) {
         for (const cand of codecCands) {
           const cfg = { codec: cand, width: W, height: H, bitrate: targetBitrate, framerate: fps };
@@ -16944,7 +17394,7 @@
 
       const offCanvas = document.createElement('canvas');
       offCanvas.width = W; offCanvas.height = H;
-      const offCtx = offCanvas.getContext('2d', { alpha: false }) || offCanvas.getContext('2d');
+      const offCtx = offCanvas.getContext('2d');
 
       const t0 = performance.now();
       $('exportStatusText').textContent = 'ভিডিও ফ্রেম রেন্ডার হচ্ছে...';
@@ -16952,9 +17402,9 @@
         if (state.cancelExportFlag) throw new Error('এক্সপোর্ট বাতিল করা হয়েছে।');
         if (exportError) throw exportError;
 
-        while (videoEncoder.encodeQueueSize > 12) {
+        while (videoEncoder.encodeQueueSize > 4) {
           if (state.cancelExportFlag) throw new Error('এক্সপোর্ট বাতিল করা হয়েছে।');
-          await sleep(2);
+          await sleep(15);
         }
 
         const t = f / fps;
@@ -16986,7 +17436,7 @@
           frame.close();
         }
 
-        if (f % 10 === 0 || f === totalFrames - 1) {
+        if (f % 5 === 0 || f === totalFrames - 1) {
           const pct = Math.round(((f + 1) / totalFrames) * 85);
           const elapsed = (performance.now() - t0) / 1000;
           const eta = elapsed > 0.2 ? Math.max(0, Math.round((elapsed / (f + 1)) * (totalFrames - f - 1))) : 0;
@@ -17007,7 +17457,7 @@
         for (let offIdx = 0; offIdx < mixedAudio.length; offIdx += chunkFrames) {
           if (state.cancelExportFlag) throw new Error('এক্সপোর্ট বাতিল করা হয়েছে।');
           if (exportError) throw exportError;
-          while (audioEncoder.encodeQueueSize > 16) await sleep(2);
+          while (audioEncoder.encodeQueueSize > 8) await sleep(15);
           const count = Math.min(chunkFrames, mixedAudio.length - offIdx);
           const planar = new Float32Array(count * 2);
           planar.set(ch0.subarray(offIdx, offIdx + count), 0);
@@ -17062,7 +17512,7 @@
     $('exportStatusText').textContent = `WebM (${W}×${H} @ ${fps} FPS) রেকর্ড হচ্ছে...`;
     const offCanvas = document.createElement('canvas');
     offCanvas.width = W; offCanvas.height = H;
-    const offCtx = offCanvas.getContext('2d', { alpha: false }) || offCanvas.getContext('2d');
+    const offCtx = offCanvas.getContext('2d');
     const vStream = offCanvas.captureStream(fps);
     let audioCtxW = null;
     let audioSrcW = null;
@@ -18437,7 +18887,7 @@
     };
 
     // AI Skill Prompt & Notes (Copy / Save / Reset)
-    /*__2DF_SKILL_START__*/const DEFAULT_AI_SKILL = "---\nname: 2dfstudio-producer\ndescription: Produce 9:16 and 16:9 short-form, explainer, and e-commerce video content (ElevenLabs voice scripts, 100% synced 2DFStudio v9.0 JSON with 64 presets including 60 universal Style Mode presets, 45 scene engines, 18 subtitle styles, 14 title styles, 64 backgrounds, global Title ON/OFF, 0.3s intro thumbnails, top-right auto brand watermark, SRT subtitles, AI-direct cinematic thumbnails, and 1-click Studio + 4-Platform Auto-Scheduler ZIP packs with metadata.json + captions.txt for apfstudio.vercel.app/scheduler) for Alor Dastan (আলোর দাস্তান), Alorpothik (আলোর পথিক), and e-commerce promos on Facebook Reels, YouTube Shorts, TikTok, and Instagram.\n---\n# 2DFStudio v9.0 Producer, Thumbnail & 4-Platform Auto-Scheduler Packager\n\nCreate complete 9:16 short-form, 16:9 explainer, and e-commerce promo video production packages plus 2 separate 1-click `.zip` packs (`Studio_Pack.zip` + `AutoScheduler_Pack.zip`) for **Facebook Reels, YouTube Shorts, TikTok, and Instagram Reels** using **2DFStudio v9.0** (`https://apfstudio.vercel.app/` / `https://2dfstudio.selfruqyah.online`) and the **4-Platform Auto-Scheduler** (`https://apfstudio.vercel.app/scheduler`).\n\nStrict URL Rule: Always use `https://apfstudio.vercel.app/` and `https://apfstudio.vercel.app/scheduler`. Never reference `astudio-inky.vercel.app`.\n\n## 1. ElevenLabs Bengali Voiceover Script Rules\n- Write copy-ready plain Bengali text (zero markdown, zero emojis, zero stage directions inside the script block).\n- Spell out Bengali numbers in words (e.g., \"ত্রিপল নাইন\" for 999, \"পঞ্চাশ শতাংশ\" for 50%) and use natural punctuation/pause cues for crisp TTS pacing.\n\n## 2. Content-to-Preset Auto-Routing Matrix (64 Presets)\n60 of 64 presets are 100% universal in Style Mode (`🎨 স্টাইল বসান`). Only 4 specialized presets (#1 Geo-Map, #14 Actors Stage, #15 Arabic-Bangla Widget, #38 Radar Map) use `📄 ডেমো লোড`.\n- **Cinematic Islamic Explainers (#57 Ferar Poth)**: `ferar_poth_card` (`search_hook`, `quran_card`, `lesson_cards`, `checklist_pills`, `arch_portal`), bg `ferar_poth_horizon`, theme `twilight_sunset`, sub `clean_color_highlight`.\n- **E-Commerce & Super Ultra Hybrid Ads (#58–#64)**: `ecom_promo_overlay` (10 modes over uploaded product photos/videos across 9:16, 1:1, 16:9 + animated WhatsApp CTA bar + brand badge + watermark):\n  - `#58` Classic Product Promo (`cyan_stack`, `gold_box`, `ribbon_banner`, `spec_callout`; bg `ecom_outdoor_bokeh`; sub `pop_bounce`)\n  - `#59` Flash Sale & Countdown (`flash_sale_drop`; bg `ecom_flash_crimson`; sub `karaoke_yellow`)\n  - `#60` Luxury Fashion & Perfume (`luxury_editorial`; bg `ecom_luxury_noir`; sub `gold_pill`)\n  - `#61` Gadget & Tech HUD (`tech_hud_specs`; bg `midnight_navy_glow`; sub `neon`)\n  - `#62` 5-Star Customer Review (`review_social_proof`; bg `ecom_outdoor_bokeh`; sub `pop_bounce`)\n  - `#63` Real vs Fake / Before-After (`real_vs_fake`; bg `ecom_outdoor_bokeh`; sub `karaoke_gold`)\n  - `#64` Combo Pack & Free Gift (`combo_bundle`; bg `ecom_luxury_noir`; sub `pop_bounce`)\n- **Medical, First Aid & Safety**: `kinetic_text` (`mediaMode: \"fullscreen_bg\"`, 1-to-1 `1.jpg..N.jpg`) or `news_doc` (`cyber_intel`/`apple_frost`), theme `teal_medical`.\n- **Islamic Reminders & Dua**: `zikrullah_card` (#2–#5) or `ayah_scroll` / `waqt_explainer`, theme `emerald_islamic` / `royal_gold`.\n- **Quran Recitation**: `quran_recite` (#44–#47) with `misty_meadow`, `twilight_horizon`, `rain_glass`, `mystic_noor`, `islamic_geo`.\n- **History & Muslim Scientists**: `timeline_scroll`, `news_doc` (`royal_emerald`/`noir_gold`/`olive_archive`), `geo_map`.\n- **Cyber Scams, News & RealityCheck BD**: `news_doc` (`dark_breaking`/`editorial_red`/`crimson_duotone`/`halftone_yellow`/`red_splash_collage`), `paper_cutout`, `chat_story`, `tweet_card`.\n- **Bangla 2D Comedy Skits**: `bangla_cartoon` (#56) or `actors_stage` (#14).\n- **How-To, Lists & Money Psychology**: `whiteboard_board` (#11/#25), `apple_notes` (#52), `podcast_frame` (#50), `polaroid_notebook` (#51), `widget` (`tile_grid`), `dark_quote` (#55).\n- **Myth vs Fact & Rankings**: `vs_split` (`leftItems`, `rightItems`, `ranks`).\n\n## 3. Exact Studio Keys (v9.0 — 64 Presets, 45 Engines, 64 BGs)\n- **45 Scene Types**: `ferar_poth_card`, `ecom_promo_overlay`, `zikrullah_card`, `whiteboard_board`, `waqt_explainer`, `sketch_explainer`, `news_doc`, `chat_story`, `doodle_story`, `ayah_scroll`, `quran_recite`, `paper_cutout`, `podcast_frame`, `polaroid_notebook`, `apple_notes`, `tweet_card`, `timeline_scroll`, `dark_quote`, `vs_split`, `bangla_cartoon`, `kinetic_text`, `actors_stage`, `geo_map`, `widget`, `story`, `ayat`, `qa`, `steps`, `fact`, `hook`, `icon_sequence`, `dome`, `formula`, `big_number`, `list`, `compare`, `timeline`, `quiz`, `quote`, `chart`, `map`, `dialogue`, `custom_media`, `custom_code`, `outro`.\n- **11 Themes**: `royal_gold`, `emerald_islamic`, `cosmic_space`, `bronze_mech`, `twilight_sunset`, `teal_medical`, `midnight_dark`, `minimal_light`, `clean_light`, `editorial_crimson`, `warm_olive_doc`.\n- **18 Subtitle Styles**: `karaoke_yellow`, `clean_color_highlight`, `glass_blur`, `word_glow`, `tape_note`, `cream_card`, `gold_pill`, `dual_line`, `karaoke_gold`, `dark_pill`, `neon`, `clean_white`, `pop_bounce`, `outline_pop`, `karaoke_sweep`, `typewriter`, `neon_tube`, `slide_words`.\n- **14 Title Styles** (works with or without `[[...]]` & overrides E-Commerce overlay when changed from `green_box`): `green_box`, `karaoke_yellow_box`, `color_only`, `underline_glow`, `neon_pill`, `gradient_luxury`, `red_breaking`, `glass_frosted`, `cinema_gold_bar`, `royal_purple_glow`, `fire_gradient`, `cyan_electric`, `double_outline`, `brush_highlight`.\n- **64 Backgrounds**: 60 v9.0 BGs (`mahfil_stage`..`lined_notebook`) + `ferar_poth_horizon`, `ecom_outdoor_bokeh`, `ecom_luxury_noir`, `ecom_flash_crimson`.\n- **Global Controls**: `showTitleToggle` (Global Title ON/OFF), Title Size/Color, Top-Right Auto Brand Watermark, Mobile View Switcher, Full PWA (`manifest.json` + `sw.js`).\n\n## 4. Mandatory 2-ZIP Packaging Rules (`ZIP_STORED`)\n### Pack A: `Episode_Studio_Pack.zip` (1-Click Import -> `apfstudio.vercel.app`)\nFiles: `project.json` + `audio.mp3` + `subtitles.srt` + `intro.jpg` + `1.jpg..N.jpg` (or `1.mp4..N.mp4`).\n- Defaults: `version: \"9.0\"`, `aspect: \"9:16\"` (or `\"16:9\"`), `fps: 60`, `font: \"Hind Siliguri\"`, `watermark: \"\"`, `storyMode: false`, `character: { \"preset\": \"none\" }`, `introThumbnail: { \"file\": \"intro.jpg\", \"duration\": 0.3 }`.\n- **NO Smart Quotes (`“ ”`)** inside `project.json`.\n- **Strict 1-to-1 Media Mapping**: `1.jpg` -> Scene 1, ..., `N.jpg` -> Scene N (`1080x1920` RGB JPEG or 640px muted H.264 clip).\n- **Exact Audio Sync**: 44.1kHz stereo merged audio + `ffmpeg -i audio.mp3 -af silencedetect=noise=-34dB:d=0.22 -f null -` -> lock `voice: [start, end]` & `duration` to exact pause boundaries + 100% synced `subtitles.srt`.\n\n### Pack B: `Episode_AutoScheduler_Pack.zip` (1-Click Import -> `apfstudio.vercel.app/scheduler`)\nFiles: `metadata.json` + `captions.txt` + `intro.jpg` (`< 1.5 MB` RGB JPEG).\n- **Platform Defaults**:\n  - Facebook Reels: `Alor Dastan 2.0` (`Alorpothik` only when requested)\n  - YouTube Shorts: `Alor Dastan` (`privacy: \"public\"`, `categoryId: \"27\"`, title `<= 100` chars ending `#shorts`, 10–15 tags)\n  - TikTok: `Alor Dastan` (`@alordastan`, `privacy: \"SELF_ONLY\"` during Sandbox)\n  - Instagram Reels: `@alordastan`\n- **`metadata.json` Schema**:\n```json\n{\n  \"title\": \"YouTube Short Title <= 100 chars #shorts\",\n  \"facebook\": { \"page\": \"Alor Dastan 2.0\", \"caption\": \"...\" },\n  \"youtube\": { \"title\": \"... #shorts\", \"description\": \"...\", \"tags\": [\"...\"], \"categoryId\": \"27\", \"privacy\": \"public\" },\n  \"tiktok\": { \"caption\": \"...\", \"privacy\": \"SELF_ONLY\" },\n  \"instagram\": { \"caption\": \"...\" },\n  \"thumbnail\": \"intro.jpg\"\n}\n```\n\n## 5. Strict AI-Direct Cinematic Thumbnail Policy (`intro.jpg`)\n- **Zero Female Figures**: Never include any woman's photo, female face, female character preset, or female silhouette in thumbnails or scene visuals.\n- **AI-Direct Movie-Poster Quality**: Always generate `intro.jpg` directly via AI image generation with bold 3D Bengali/English typography (never flat Pillow text overlays) inside strict 9:16 safe margins (keep top 15% and bottom 25% clear of text/faces).\n";/*__2DF_SKILL_END__*/
+    /*__2DF_SKILL_START__*/const DEFAULT_AI_SKILL = "---\nname: 2dfstudio-producer\ndescription: Produce 9:16 and 16:9 short-form, explainer, and e-commerce video content (ElevenLabs voice scripts, 100% synced 2DFStudio v9.0 JSON with 64 presets including 60 universal Style Mode presets, 45 scene engines, 28 subtitle styles, 14 title styles, 64 backgrounds, global Title ON/OFF, 0.3s intro thumbnails, top-right auto brand watermark, SRT subtitles, AI-direct cinematic thumbnails, and 1-click Studio + 4-Platform Auto-Scheduler ZIP packs with metadata.json + captions.txt for apfstudio.vercel.app/scheduler) for Alor Dastan (আলোর দাস্তান), Alorpothik (আলোর পথিক), and e-commerce promos on Facebook Reels, YouTube Shorts, TikTok, and Instagram.\n---\n# 2DFStudio v9.0 Producer, Thumbnail & 4-Platform Auto-Scheduler Packager\n\nCreate complete 9:16 short-form, 16:9 explainer, and e-commerce promo video production packages plus 2 separate 1-click `.zip` packs (`Studio_Pack.zip` + `AutoScheduler_Pack.zip`) for **Facebook Reels, YouTube Shorts, TikTok, and Instagram Reels** using **2DFStudio v9.0** (`https://apfstudio.vercel.app/` / `https://2dfstudio.selfruqyah.online`) and the **4-Platform Auto-Scheduler** (`https://apfstudio.vercel.app/scheduler`).\n\nStrict URL Rule: Always use `https://apfstudio.vercel.app/` and `https://apfstudio.vercel.app/scheduler`. Never reference `astudio-inky.vercel.app`.\n\n## 1. ElevenLabs Bengali Voiceover Script Rules\n- Write copy-ready plain Bengali text (zero markdown, zero emojis, zero stage directions inside the script block).\n- Spell out Bengali numbers in words (e.g., \"ত্রিপল নাইন\" for 999, \"পঞ্চাশ শতাংশ\" for 50%) and use natural punctuation/pause cues for crisp TTS pacing.\n\n## 2. Content-to-Preset Auto-Routing Matrix (64 Presets)\n60 of 64 presets are 100% universal in Style Mode (`🎨 স্টাইল বসান`). Only 4 specialized presets (#1 Geo-Map, #14 Actors Stage, #15 Arabic-Bangla Widget, #38 Radar Map) use `📄 ডেমো লোড`.\n- **Cinematic Islamic Explainers (#57 Ferar Poth)**: `ferar_poth_card` (`search_hook`, `quran_card`, `lesson_cards`, `checklist_pills`, `arch_portal`), bg `ferar_poth_horizon`, theme `twilight_sunset`, sub `clean_color_highlight`.\n- **E-Commerce & Super Ultra Hybrid Ads (#58–#64)**: `ecom_promo_overlay` (10 modes over uploaded product photos/videos across 9:16, 1:1, 16:9 + animated WhatsApp CTA bar + brand badge + watermark):\n  - `#58` Classic Product Promo (`cyan_stack`, `gold_box`, `ribbon_banner`, `spec_callout`; bg `ecom_outdoor_bokeh`; sub `pop_bounce`)\n  - `#59` Flash Sale & Countdown (`flash_sale_drop`; bg `ecom_flash_crimson`; sub `karaoke_yellow`)\n  - `#60` Luxury Fashion & Perfume (`luxury_editorial`; bg `ecom_luxury_noir`; sub `gold_pill`)\n  - `#61` Gadget & Tech HUD (`tech_hud_specs`; bg `midnight_navy_glow`; sub `neon`)\n  - `#62` 5-Star Customer Review (`review_social_proof`; bg `ecom_outdoor_bokeh`; sub `pop_bounce`)\n  - `#63` Real vs Fake / Before-After (`real_vs_fake`; bg `ecom_outdoor_bokeh`; sub `karaoke_gold`)\n  - `#64` Combo Pack & Free Gift (`combo_bundle`; bg `ecom_luxury_noir`; sub `pop_bounce`)\n- **Medical, First Aid & Safety**: `kinetic_text` (`mediaMode: \"fullscreen_bg\"`, 1-to-1 `1.jpg..N.jpg`) or `news_doc` (`cyber_intel`/`apple_frost`), theme `teal_medical`.\n- **Islamic Reminders & Dua**: `zikrullah_card` (#2–#5) or `ayah_scroll` / `waqt_explainer`, theme `emerald_islamic` / `royal_gold`.\n- **Quran Recitation**: `quran_recite` (#44–#47) with `misty_meadow`, `twilight_horizon`, `rain_glass`, `mystic_noor`, `islamic_geo`.\n- **History & Muslim Scientists**: `timeline_scroll`, `news_doc` (`royal_emerald`/`noir_gold`/`olive_archive`), `geo_map`.\n- **Cyber Scams, News & RealityCheck BD**: `news_doc` (`dark_breaking`/`editorial_red`/`crimson_duotone`/`halftone_yellow`/`red_splash_collage`), `paper_cutout`, `chat_story`, `tweet_card`.\n- **Bangla 2D Comedy Skits**: `bangla_cartoon` (#56) or `actors_stage` (#14).\n- **How-To, Lists & Money Psychology**: `whiteboard_board` (#11/#25), `apple_notes` (#52), `podcast_frame` (#50), `polaroid_notebook` (#51), `widget` (`tile_grid`), `dark_quote` (#55).\n- **Myth vs Fact & Rankings**: `vs_split` (`leftItems`, `rightItems`, `ranks`).\n\n## 3. Exact Studio Keys (v9.0 — 64 Presets, 45 Engines, 64 BGs)\n- **45 Scene Types**: `ferar_poth_card`, `ecom_promo_overlay`, `zikrullah_card`, `whiteboard_board`, `waqt_explainer`, `sketch_explainer`, `news_doc`, `chat_story`, `doodle_story`, `ayah_scroll`, `quran_recite`, `paper_cutout`, `podcast_frame`, `polaroid_notebook`, `apple_notes`, `tweet_card`, `timeline_scroll`, `dark_quote`, `vs_split`, `bangla_cartoon`, `kinetic_text`, `actors_stage`, `geo_map`, `widget`, `story`, `ayat`, `qa`, `steps`, `fact`, `hook`, `icon_sequence`, `dome`, `formula`, `big_number`, `list`, `compare`, `timeline`, `quiz`, `quote`, `chart`, `map`, `dialogue`, `custom_media`, `custom_code`, `outro`.\n- **11 Themes**: `royal_gold`, `emerald_islamic`, `cosmic_space`, `bronze_mech`, `twilight_sunset`, `teal_medical`, `midnight_dark`, `minimal_light`, `clean_light`, `editorial_crimson`, `warm_olive_doc`.\n- **28 Subtitle Styles**: `karaoke_yellow`, `clean_color_highlight`, `tale_spark`, `docubyte_gold`, `glass_blur`, `word_glow`, `tape_note`, `cream_card`, `gold_pill`, `dual_line`, `karaoke_gold`, `dark_pill`, `neon`, `clean_white`, `pop_bounce`, `outline_pop`, `karaoke_sweep`, `typewriter`, `neon_tube`, `slide_words`, `hormozi_pop`, `cinema_serif`, `vox_highlighter`, `blur_focus`, `breaking_red_pill`, `noor_calligraphy`, `apple_white_chip`, `comic_3d_block`.\n- **14 Title Styles** (works with or without `[[...]]` & overrides E-Commerce overlay when changed from `green_box`): `green_box`, `karaoke_yellow_box`, `color_only`, `underline_glow`, `neon_pill`, `gradient_luxury`, `red_breaking`, `glass_frosted`, `cinema_gold_bar`, `royal_purple_glow`, `fire_gradient`, `cyan_electric`, `double_outline`, `brush_highlight`.\n- **64 Backgrounds**: 60 v9.0 BGs (`mahfil_stage`..`lined_notebook`) + `ferar_poth_horizon`, `ecom_outdoor_bokeh`, `ecom_luxury_noir`, `ecom_flash_crimson`.\n- **Global Controls**: `showTitleToggle` (Global Title ON/OFF), Title Size/Color, Top-Right Auto Brand Watermark, Mobile View Switcher, Full PWA (`manifest.json` + `sw.js`).\n\n## 4. Mandatory 2-ZIP Packaging Rules (`ZIP_STORED`)\n### Pack A: `Episode_Studio_Pack.zip` (1-Click Import -> `apfstudio.vercel.app`)\nFiles: `project.json` + `audio.mp3` + `subtitles.srt` + `intro.jpg` + `1.jpg..N.jpg` (or `1.mp4..N.mp4`).\n- Defaults: `version: \"9.0\"`, `aspect: \"9:16\"` (or `\"16:9\"`), `fps: 60`, `font: \"Hind Siliguri\"`, `watermark: \"\"`, `storyMode: false`, `character: { \"preset\": \"none\" }`, `introThumbnail: { \"file\": \"intro.jpg\", \"duration\": 0.3 }`.\n- **NO Smart Quotes (`“ ”`)** inside `project.json`.\n- **Strict 1-to-1 Media Mapping**: `1.jpg` -> Scene 1, ..., `N.jpg` -> Scene N (`1080x1920` RGB JPEG or 640px muted H.264 clip).\n- **Exact Audio Sync**: 44.1kHz stereo merged audio + `ffmpeg -i audio.mp3 -af silencedetect=noise=-34dB:d=0.22 -f null -` -> lock `voice: [start, end]` & `duration` to exact pause boundaries + 100% synced `subtitles.srt`.\n\n### Pack B: `Episode_AutoScheduler_Pack.zip` (1-Click Import -> `apfstudio.vercel.app/scheduler`)\nFiles: `metadata.json` + `captions.txt` + `intro.jpg` (`< 1.5 MB` RGB JPEG).\n- **Platform Defaults**:\n  - Facebook Reels: `Alor Dastan 2.0` (`Alorpothik` only when requested)\n  - YouTube Shorts: `Alor Dastan` (`privacy: \"public\"`, `categoryId: \"27\"`, title `<= 100` chars ending `#shorts`, 10–15 tags)\n  - TikTok: `Alor Dastan` (`@alordastan`, `privacy: \"SELF_ONLY\"` during Sandbox)\n  - Instagram Reels: `@alordastan`\n- **`metadata.json` Schema**:\n```json\n{\n  \"title\": \"YouTube Short Title <= 100 chars #shorts\",\n  \"facebook\": { \"page\": \"Alor Dastan 2.0\", \"caption\": \"...\" },\n  \"youtube\": { \"title\": \"... #shorts\", \"description\": \"...\", \"tags\": [\"...\"], \"categoryId\": \"27\", \"privacy\": \"public\" },\n  \"tiktok\": { \"caption\": \"...\", \"privacy\": \"SELF_ONLY\" },\n  \"instagram\": { \"caption\": \"...\" },\n  \"thumbnail\": \"intro.jpg\"\n}\n```\n\n## 5. Strict AI-Direct Cinematic Thumbnail Policy (`intro.jpg`)\n- **Zero Female Figures**: Never include any woman's photo, female face, female character preset, or female silhouette in thumbnails or scene visuals.\n- **AI-Direct Movie-Poster Quality**: Always generate `intro.jpg` directly via AI image generation with bold 3D Bengali/English typography (never flat Pillow text overlays) inside strict 9:16 safe margins (keep top 15% and bottom 25% clear of text/faces).\n";/*__2DF_SKILL_END__*/
 
     if ($('aiSkillTextarea')) {
       const DEFAULT_FIREBASE_API_KEY = 'AIzaSyC3t0o6tP_HXNd2XxkmBvl6ROBVWVsUMlQ';
